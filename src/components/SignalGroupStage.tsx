@@ -233,7 +233,6 @@ function Stage({ groups, lede }: { groups: SignalGroupView[]; lede: string }) {
 
   return (
     <div className="sg-stage">
-      <ScrollGlow />
       <section
         className={
           landing
@@ -988,24 +987,6 @@ function PriceRail({ prices, onChange }: { prices: SignalPrice[]; onChange: (pri
     </div>
   );
 }
-
-function ScrollGlow() {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const bar = ref.current;
-    if (!bar) return;
-    const onScroll = () => {
-      const height = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = height > 0 ? window.scrollY / height : 0;
-      bar.style.transform = `scaleX(${progress})`;
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-  return <div ref={ref} className="sg-progress" aria-hidden="true" />;
-}
-
 
 function JoinLink({ group }: { group: SignalGroupView }) {
   if (!group.telegramUrl) return <span className="text-sm text-muted">No Telegram link</span>;
