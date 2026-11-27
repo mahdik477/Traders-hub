@@ -31,7 +31,7 @@ export default function SiteHeader() {
           <ThemeToggle />
           <ProfileMenu />
         </div>
-        <nav aria-label="Main" className="order-last w-full min-w-0 sm:order-2 sm:w-auto sm:flex-1">
+        <nav aria-label="Main" data-tour="nav" className="order-last w-full min-w-0 sm:order-2 sm:w-auto sm:flex-1">
           <EdgeFade activeSelector='[aria-current="page"]' watch={pathname}>
           <ul className="flex w-max gap-1 px-1 py-0.5">
             {sections.map((section) => {
@@ -41,6 +41,7 @@ export default function SiteHeader() {
                 <li key={section.slug} className="shrink-0">
                   <Link
                     href={href}
+                    data-tour={`nav-${section.slug}`}
                     aria-current={active ? "page" : undefined}
                     className={`flex min-h-11 items-center rounded-lg px-3 text-sm font-medium whitespace-nowrap transition-colors duration-150 ${
                       active

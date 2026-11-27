@@ -481,7 +481,7 @@ export default function Home() {
       {/* so a returning visitor sees where they got to.                    */}
       {/* ---------------------------------------------------------------- */}
       <ScrollReveal className="cv-auto">
-        <section aria-labelledby="start-here-heading" className="border-t border-border py-14">
+        <section aria-labelledby="start-here-heading" data-tour="start-here" className="border-t border-border py-14">
           <div className="start-here-band relative overflow-hidden rounded-2xl border border-accent/30 bg-surface p-6 shadow-glow sm:p-8">
             <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-br from-gold-fill/12 via-transparent to-transparent" />
             <div className="relative grid grid-cols-1 gap-6 lg:grid-cols-[1fr_1.1fr] lg:items-center">

@@ -5,6 +5,7 @@ import AuthProvider from "@/components/auth/AuthProvider";
 import BottomNav from "@/components/BottomNav";
 import RegisterServiceWorker from "@/components/RegisterServiceWorker";
 import ScrollProgress from "@/components/ScrollProgress";
+import SiteTour from "@/components/SiteTour";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { SITE_NAME } from "@/lib/sections";
@@ -106,6 +107,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </main>
           <SiteFooter />
           <BottomNav />
+          <SiteTour />
           <RegisterServiceWorker />
         </AuthProvider>
       </body>
