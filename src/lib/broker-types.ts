@@ -4,9 +4,8 @@
 import type { PricingTier, TrustpilotRating } from "./course-types";
 
 /**
- * Which Brokers tab a listing belongs on. These three are the whole
- * directory: CFD is the only tab with listings (VT Markets and PU Prime).
- * Stock brokers and crypto exchanges stay empty until a real listing exists.
+ * Which Brokers tab a listing belongs on. CFD holds the retail brokers.
+ * Crypto holds instant swaps. Stock brokers stay empty until a real listing exists.
  */
 export type BrokerCategory = "cfd" | "stocks" | "crypto";
 
@@ -39,7 +38,7 @@ export const BROKER_CATEGORY_PATHS: Record<BrokerCategory, string> = {
 export const BROKER_CATEGORY_DESCRIPTIONS: Record<BrokerCategory, string> = {
   cfd: "Two CFD brokers side by side: deposit, leverage and regulators. VT Markets is listed first. We do not score trading results.",
   stocks: "Stock brokers for trading your own capital. None are listed yet.",
-  crypto: "Crypto exchanges for trading your own capital. None are listed yet.",
+  crypto: "Instant crypto swaps. They are not CFD accounts, and we do not score trading results.",
 };
 
 /** Route segments that are tabs, not broker pages. A listing id must not use one. */
@@ -127,6 +126,13 @@ export type BrokerView = {
   headquarters: string | null;
   /** Plain number in `currency`. Null = not stated by the broker. */
   minDeposit: number | null;
+  /**
+   * Replaces the deposit figure on cards and the detail page when there is
+   * no account deposit to show, e.g. "No account deposit".
+   */
+  depositLabel: string | null;
+  /** An instant crypto swap, not an account you fund and keep open. */
+  spotSwap: boolean;
   currency: string;
   markets: BrokerMarket[];
   regulators: BrokerRegulator[];
@@ -177,6 +183,15 @@ export function brokerOutboundUrl(broker: {
   website: string | null;
 }): string | null {
   return broker.affiliateLink ?? broker.website;
+}
+
+/** The deposit line on cards and the detail page. A written label wins over the number. */
+export function shownDeposit(broker: {
+  minDeposit: number | null;
+  currency: string;
+  depositLabel: string | null;
+}): string {
+  return broker.depositLabel ?? formatDeposit(broker.minDeposit, broker.currency) ?? "Varies";
 }
 
 /** "$0", "$2,000" — in the broker's own currency, no conversion. */

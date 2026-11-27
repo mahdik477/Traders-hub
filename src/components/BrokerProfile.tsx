@@ -136,7 +136,9 @@ export default function BrokerProfile({ broker }: { broker: BrokerView }) {
               </ul>
             )}
             {broker.regulatorsNote && (
-              <BrokerAccordion title="How the licences differ">{broker.regulatorsNote}</BrokerAccordion>
+              <BrokerAccordion title={broker.regulators.length > 0 ? "How the licences differ" : "About this registration"}>
+                {broker.regulatorsNote}
+              </BrokerAccordion>
             )}
           </section>
         </ScrollReveal>
@@ -235,8 +237,10 @@ export default function BrokerProfile({ broker }: { broker: BrokerView }) {
       <ScrollReveal className="mt-24 sm:mt-32">
         <p className="max-w-2xl text-sm leading-6 text-muted">
           Fees, leverage and offers change often and can depend on where you live. We last checked these figures
-          against the broker&apos;s own pages and the notes in its data file. Confirm them there before you open an
-          account.
+          against the broker&apos;s own pages and the notes in its data file.{" "}
+          {broker.spotSwap
+            ? "Confirm them there before you send any crypto."
+            : "Confirm them there before you open an account."}
         </p>
       </ScrollReveal>
 
