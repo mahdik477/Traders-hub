@@ -10,6 +10,9 @@
 //                                    Reads the edit from stdin and only runs when
 //                                    a data file was touched.
 //
+// It also scans the text inside pages and components (src/) for banned
+// wording - see scanPageWording().
+//
 // ERRORS block a release (wrong shape, banned wording, broken links).
 // WARNINGS are things a human should look at (stale prices, missing fields).
 
@@ -113,6 +116,28 @@ const REVIEW = [
   [/\bpassive income\b/i, "uses 'passive income'"],
   [/\bAlpha (Futures|Capital)\b/, "mentions Alpha Futures / Alpha Capital (we list Alpha Funded)"],
 ];
+// Wording checked in text typed straight into pages and components (see
+// scanPageWording below). Same rules as BANNED, except "win rate" is fine on
+// its own in a lesson ("a low win rate can still be sound"); what we never
+// show is a win-rate *number*, so only that is flagged here.
+const PAGE_BANNED = [
+  [/guaranteed?\s+(profits?|returns?|income|payouts?|results?|funding)/i, "promises a guaranteed outcome"],
+  [/\brisk[\s-]?free\b/i, "says trading is risk-free"],
+  [/%\s*(win[\s-]?rate|winning trades|accura(te|cy))/i, "shows a win-rate or accuracy number"],
+  [/\bwin[\s-]?rate\s*(of|is|was|at)?\s*[:=]?\s*(\d|$)/i, "shows a win-rate number"],
+  [/\bcan'?t\s+lose\b|\bno[\s-]?lose\b/i, "implies you can't lose"],
+  [/\bget\s+rich\b/i, "get-rich wording"],
+];
+const PAGE_REVIEW = [
+  [/\bpassive income\b/i, "uses 'passive income'"],
+  [/\bAlpha (Futures|Capital)\b/, "mentions Alpha Futures / Alpha Capital (we list Alpha Funded)"],
+];
+// Words that usually mean we're warning a beginner, not making a claim
+// ("No strategy is risk-free", "beware of guaranteed profits").
+const CAUTION_WORDS =
+  /\b(no|not|never|nobody|nothing|none|neither|nor|don'?t|doesn'?t|isn'?t|aren'?t|won'?t|wasn'?t|cannot|without|avoid|beware|warning|careful|scams?|scammers?|red[\s-]flags?|claims?|claiming|claimed|promis\w*|myths?|false|fake|misleading|suspicious)\b/i;
+const SOURCE_DIR = "src";
+const SOURCE_EXT = /\.(tsx?|jsx?|mjs)$/i;
 // Fields where quoting someone else is expected; banned wording here is a
 // warning (we may be quoting the provider) rather than an error.
 const QUOTE_FIELDS = new Set(["quote", "name_note"]);
@@ -792,11 +817,110 @@ function checkAll() {
   return files.length;
 }
 
-function report(count) {
+// ---- Page and component wording ----------------------------------------
+// The data scan above only sees the JSON listing files. Text typed straight
+// into pages and components (FAQs, Learn topics, strategy write-ups, quizzes,
+// page descriptions) is checked here, so banned wording can't slip in through
+// the code either.
+//
+// Only real text is read (strings and JSX text), never variable names.
+// - A hit with a caution word on the same line ("no", "never", "beware"...)
+//   is usually us warning beginners: WARNING, for a human to read.
+// - Any other hit: ERROR.
+// Once a person has checked a line and it's fine, add a comment containing
+// `wording-ok` on that line or the line above and it won't be reported again.
+
+async function loadTypeScript() {
+  try {
+    return (await import("typescript")).default;
+  } catch {
+    warn("pages", "TypeScript isn't installed, so text inside pages wasn't checked - run npm install");
+    return null;
+  }
+}
+
+function listSourceFiles(dir) {
+  const out = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...listSourceFiles(full));
+    else if (SOURCE_EXT.test(entry.name)) out.push(full);
+  }
+  return out;
+}
+
+function scanSourceFile(ts, full) {
+  const rel = path.relative(ROOT, full).split(path.sep).join("/");
+  const text = readFileSync(full, "utf-8");
+  // Fast skip: most files contain none of the words at all.
+  if (![...PAGE_BANNED, ...PAGE_REVIEW].some(([re]) => re.test(text))) return;
+  const lines = text.split(/\r?\n/);
+  const reviewed = (n) => /wording-ok/.test(lines[n] ?? "") || /wording-ok/.test(lines[n - 1] ?? "");
+  const kind = /\.tsx$/i.test(full)
+    ? ts.ScriptKind.TSX
+    : /\.jsx$/i.test(full)
+      ? ts.ScriptKind.JSX
+      : /\.m?js$/i.test(full)
+        ? ts.ScriptKind.JS
+        : ts.ScriptKind.TS;
+  const sf = ts.createSourceFile(full, text, ts.ScriptTarget.Latest, true, kind);
+
+  const check = (node, value) => {
+    const n = sf.getLineAndCharacterOfPosition(node.getStart(sf)).line;
+    if (reviewed(n)) return;
+    const where = `${rel}:${n + 1}`;
+    const snippet = value.replace(/\s+/g, " ").trim().slice(0, 140);
+    for (const [re, why] of PAGE_BANNED) {
+      if (!re.test(value)) continue;
+      // Look for a caution word on the line (JSX often splits one sentence
+      // into several pieces), ignoring the flagged words themselves.
+      const context = `${lines[n] ?? ""} ${value}`.replace(new RegExp(re.source, "gi"), " ");
+      if (CAUTION_WORDS.test(context)) warn(where, `${why} - looks like a warning to readers, check it reads that way: "${snippet}"`);
+      else err(where, `${why}: "${snippet}"`);
+      break; // one report per piece of text is enough
+    }
+    for (const [re, why] of PAGE_REVIEW) {
+      if (re.test(value)) warn(where, `${why}: "${snippet}"`);
+    }
+  };
+
+  const visit = (node) => {
+    const p = node.parent;
+    const inImport = p && (ts.isImportDeclaration(p) || ts.isExportDeclaration(p) || ts.isExternalModuleReference(p));
+    if (!inImport) {
+      if (
+        ts.isStringLiteral(node) ||
+        ts.isNoSubstitutionTemplateLiteral(node) ||
+        ts.isTemplateHead(node) ||
+        ts.isTemplateMiddle(node) ||
+        ts.isTemplateTail(node) ||
+        ts.isJsxText(node)
+      )
+        check(node, node.text);
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(sf);
+}
+
+// Checks every page/component file, or just `onlyFile` when given.
+async function scanPageWording(onlyFile) {
+  const base = path.join(ROOT, SOURCE_DIR);
+  if (!existsSync(base)) return 0;
+  const ts = await loadTypeScript();
+  if (!ts) return 0;
+  const files = onlyFile ? [onlyFile] : listSourceFiles(base);
+  for (const full of files) scanSourceFile(ts, full);
+  return files.length;
+}
+
+function report(count, pageCount = 0) {
   const out = [];
   if (errors.length) out.push(`ERRORS (must fix):\n${errors.map((e) => `  - ${e}`).join("\n")}`);
   if (warnings.length) out.push(`WARNINGS (review):\n${warnings.map((w) => `  - ${w}`).join("\n")}`);
-  out.push(`Checked ${count} data file(s): ${errors.length} error(s), ${warnings.length} warning(s).`);
+  out.push(
+    `Checked ${count} data file(s) and ${pageCount} page/component file(s): ${errors.length} error(s), ${warnings.length} warning(s).`,
+  );
   return out.join("\n\n");
 }
 
@@ -811,13 +935,27 @@ async function main() {
       process.exit(0);
     }
     const name = path.basename(filePath);
+    // A page or component was edited: check just that file's wording.
+    const relEdited = path.relative(path.join(ROOT, SOURCE_DIR), path.resolve(filePath));
+    const isSource = relEdited && !relEdited.startsWith("..") && !path.isAbsolute(relEdited) && SOURCE_EXT.test(name);
+    if (isSource && existsSync(filePath)) {
+      await scanPageWording(path.resolve(filePath));
+      if (errors.length) {
+        console.error(
+          `Wording check failed after editing ${name}. Fix these (or, if a person has checked the line and it's fine, add a "wording-ok" comment):\n\n${errors.map((e) => `  - ${e}`).join("\n")}`,
+        );
+        process.exit(2);
+      }
+      process.exit(0);
+    }
     if (
       !PROP_PATTERN.test(name) &&
       !COURSE_PATTERN.test(name) &&
       !PROVIDER_PATTERN.test(name) &&
       !BROKER_PATTERN.test(name) &&
       !TOOL_PATTERN.test(name) &&
-      !SIGNAL_PATTERN.test(name)
+      !SIGNAL_PATTERN.test(name) &&
+      name !== STRATEGY_FILE
     )
       process.exit(0);
     const count = checkAll();
@@ -830,7 +968,8 @@ async function main() {
   }
 
   const count = checkAll();
-  console.log(report(count));
+  const pageCount = await scanPageWording();
+  console.log(report(count, pageCount));
   process.exit(errors.length ? 1 : 0);
 }
 
