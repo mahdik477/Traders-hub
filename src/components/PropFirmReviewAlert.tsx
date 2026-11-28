@@ -4,10 +4,10 @@
 import { formatDate } from "@/components/PropFirmReviews";
 import type { ReviewAlert } from "@/lib/propfirm-types";
 
-// TEAM REMINDER (2026-10-11): UAE defamation law can treat negative statements
-// about a company as a criminal matter, even if true. Get UAE legal advice on
-// publishing these alerts before the site goes fully live, then set this to
-// false (and delete the reminder from CLAUDE.md).
+// TEAM REMINDER (2026-10-11): in some countries defamation law can treat
+// negative statements about a company as a criminal matter, even if true. Get
+// legal advice on publishing these alerts before the site goes fully live,
+// then set this to false (and delete the reminder from CLAUDE.md).
 const SHOW_LEGAL_REMINDER = true;
 
 export default function PropFirmReviewAlert({ alert }: { alert: ReviewAlert }) {
@@ -38,9 +38,9 @@ export default function PropFirmReviewAlert({ alert }: { alert: ReviewAlert }) {
       </p>
       {SHOW_LEGAL_REMINDER && (
         <p className="mt-3 rounded-lg border border-dashed border-danger/60 px-3 py-2 text-xs text-danger">
-          Team reminder (remove before launch): get UAE legal advice on publishing review
-          warnings like this one before the site goes fully live. UAE defamation rules can apply
-          even when statements are true.
+          Team reminder (remove before launch): get legal advice on publishing review
+          warnings like this one before the site goes fully live. Defamation rules in some
+          countries can apply even when statements are true.
         </p>
       )}
     </section>
