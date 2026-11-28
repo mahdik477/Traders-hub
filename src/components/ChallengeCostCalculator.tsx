@@ -5,7 +5,8 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, useMemo, useState } from "react";
 import type { FirmView } from "@/lib/propfirm-types";
 import { defaultPlanFor, resolvePlan, type PlanKey } from "@/lib/propfirm-compare";
-import { money, sizeLabel } from "@/lib/format-money";
+import { sizeLabel } from "@/lib/format-money";
+import { useCurrency } from "@/components/CurrencyProvider";
 import { MARKET_LABELS } from "@/components/PropFirmPricing";
 import FirmBadge from "@/components/FirmBadge";
 import Picker from "@/components/Picker";
@@ -58,6 +59,7 @@ function num(s: string): number {
 }
 
 function Calculator({ firms, initialFirm }: { firms: FirmView[]; initialFirm: string | null }) {
+  const { code: shownCode, converts, format } = useCurrency();
   const [key, setKey] = useState<PlanKey | null>(() => {
     const firm = firms.find((f) => f.id === initialFirm) ?? firms[0];
     return firm ? defaultPlanFor(firm) : null;
@@ -159,8 +161,8 @@ function Calculator({ firms, initialFirm }: { firms: FirmView[]; initialFirm: st
               <p className="meta">
                 {plan.account.lowestPrice == null
                   ? "Price not confirmed from the firm's page — type it below."
-                  : `${money(plan.account.lowestPrice, cur)}${monthly ? "/month" : ""} on the firm's page${
-                      plan.account.promoPrice != null ? ` (discounted from ${money(plan.account.standardPrice!, cur)})` : ""
+                  : `${format(plan.account.lowestPrice, cur)}${monthly ? "/month" : ""} on the firm's page${
+                      plan.account.promoPrice != null ? ` (discounted from ${format(plan.account.standardPrice!, cur)})` : ""
                     }${plan.firm.lastVerified ? `, checked ${plan.firm.lastVerified}` : ""}.`}
               </p>
             </div>
@@ -219,10 +221,15 @@ function Calculator({ firms, initialFirm }: { firms: FirmView[]; initialFirm: st
       <aside className="lg:sticky lg:top-28 lg:self-start">
         <div className="terminal-panel rounded-2xl border border-border-strong bg-surface p-5 shadow-glow sm:p-6" aria-live="polite">
           <p className="eyebrow">Total cost before any trading</p>
-          <p className="figure-lg cost-total mt-2 font-mono text-4xl text-accent sm:text-5xl">{money(total, cur)}</p>
+          <p className="figure-lg cost-total mt-2 font-mono text-4xl text-accent sm:text-5xl">{format(total, cur)}</p>
           <p className="meta mt-1">
             {sizeLabel(plan.account.size, cur)} {MARKET_LABELS[plan.market.market].toLowerCase()} account · {plan.firm.name}
           </p>
+          {converts(cur) && (
+            <p className="meta mt-1">
+              The boxes on the left are in {cur}. Totals are shown in {shownCode} at today&apos;s approximate rates.
+            </p>
+          )}
 
           {total > 0 && (
             <>
@@ -232,7 +239,7 @@ function Calculator({ firms, initialFirm }: { firms: FirmView[]; initialFirm: st
                     key={p.label}
                     className={`cost-bar h-full ${p.tone}`}
                     style={{ width: `${(p.value / total) * 100}%` }}
-                    title={`${p.label}: ${money(p.value, cur)}`}
+                    title={`${p.label}: ${format(p.value, cur)}`}
                   />
                 ))}
               </div>
@@ -243,7 +250,7 @@ function Calculator({ firms, initialFirm }: { firms: FirmView[]; initialFirm: st
                       <span className={`inline-block size-2.5 rounded-full ${p.tone}`} aria-hidden="true" />
                       {p.label}
                     </dt>
-                    <dd className="font-mono font-semibold tabular-nums">{money(p.value, cur)}</dd>
+                    <dd className="font-mono font-semibold tabular-nums">{format(p.value, cur)}</dd>
                   </div>
                 ))}
               </dl>

@@ -20,6 +20,7 @@ import ScrollReveal from "@/components/ScrollReveal";
 import FaqDetails from "@/components/FaqDetails";
 import AuroraHero, { WordReveal } from "@/components/hero/AuroraHero";
 import HeroSearchButton from "@/components/hero/HeroSearchButton";
+import Price from "@/components/Price";
 import CountUpStat from "@/components/CountUpStat";
 import SpotlightRow from "@/components/explore/SpotlightRow";
 import MiniCurriculumPath from "@/components/explore/MiniCurriculumPath";
@@ -79,6 +80,8 @@ type SnapshotItem = {
   logo: string | null;
   logoBg: "white" | "dark";
   primary: string | null;
+  /** A price that should follow the visitor's chosen currency (replaces `primary`). */
+  price?: { amount: number; currency: string; suffix: string };
   secondary: string | null;
 };
 
@@ -101,6 +104,9 @@ function fundedAccountsSnapshot(): SnapshotItem[] {
       logo: firm.logo,
       logoBg: firm.logoBg,
       primary: cheapest ? money(cheapest.lowestPrice!, firm.currency) + (cheapest.monthly ? "/mo" : "") : null,
+      price: cheapest
+        ? { amount: cheapest.lowestPrice!, currency: firm.currency, suffix: cheapest.monthly ? "/mo" : "" }
+        : undefined,
       secondary: splits.length > 0 ? `up to ${Math.max(...splits)}% split` : null,
     };
   });
@@ -400,7 +406,7 @@ export default function Home() {
         <div className="mx-auto flex w-full min-w-0 max-w-4xl flex-col items-center py-[clamp(2.5rem,9vh,6rem)] text-center">
           <p className="hero-intro eyebrow flex items-center gap-2.5 text-[0.7rem]">
             <Image src="/brand/tradox-td.png" alt="" width={44} height={44} priority className="size-7 rounded-lg" />
-            UAE · Trading, simplified for everyone
+            Trading, simplified for everyone
           </p>
           <h1
             id="hero-heading"
@@ -668,9 +674,15 @@ function SnapshotList({ items }: { items: SnapshotItem[] }) {
           <>
             <FirmBadge name={item.name} logo={item.logo} logoBg={item.logoBg} />
             <span className="min-w-0 flex-1 truncate font-semibold">{item.name}</span>
-            {(item.primary || item.secondary) && (
+            {(item.primary || item.price || item.secondary) && (
               <span className="shrink-0 text-right">
-                {item.primary && <span className="figure block text-accent">{item.primary}</span>}
+                {item.price ? (
+                  <span className="figure block text-accent">
+                    <Price amount={item.price.amount} from={item.price.currency} suffix={item.price.suffix} />
+                  </span>
+                ) : (
+                  item.primary && <span className="figure block text-accent">{item.primary}</span>
+                )}
                 {item.secondary && <span className="meta block">{item.secondary}</span>}
               </span>
             )}

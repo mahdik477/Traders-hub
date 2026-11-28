@@ -22,8 +22,8 @@ export default function PrivacyPage() {
       <PageIntro eyebrow="Legal" title={<>Privacy Policy</>} />
       <p className="meta mt-3">Last updated: 15 November 2026.</p>
       <p className="mt-3 rounded-lg border border-dashed border-danger/60 px-3 py-2 text-xs text-danger">
-        Team reminder (remove before launch): have a lawyer review this page — UAE PDPL and UK/EU GDPR
-        — before the site goes fully live, and replace the placeholder contact address at the bottom.
+        Team reminder (remove before launch): have a lawyer review this page — GDPR and any other
+        data-protection law that applies — before the site goes fully live, and replace the placeholder contact address at the bottom.
       </p>
 
       <div className="mt-8 space-y-8 text-muted">
@@ -180,7 +180,7 @@ export default function PrivacyPage() {
         <section>
           <h2 className="section-title text-foreground">Your rights</h2>
           <p className="mt-2">
-            Under GDPR (and the UAE&apos;s PDPL, which gives you similar rights), you can ask us to:
+            Under GDPR (and similar data-protection laws elsewhere), you can ask us to:
           </p>
           <ul className="mt-2 list-disc space-y-1 pl-5">
             <li>tell you what data of yours we hold (almost all of it is visible in My Hub);</li>

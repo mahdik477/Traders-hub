@@ -18,7 +18,7 @@ import {
   type PlanKey,
   type ResolvedPlan,
 } from "@/lib/propfirm-compare";
-import { money, moneyRound, sizeLabel } from "@/lib/format-money";
+import { moneyRound, sizeLabel } from "@/lib/format-money";
 import { MARKET_LABELS } from "@/components/PropFirmPricing";
 import FirmBadge from "@/components/FirmBadge";
 import Picker, { type PickerOption } from "@/components/Picker";
@@ -27,6 +27,7 @@ import CopyButton from "@/components/CopyButton";
 import SaveComparisonButton from "@/components/SaveComparisonButton";
 import VisitSiteLink from "@/components/VisitSiteLink";
 import { formatDate } from "@/components/PropFirmReviews";
+import { useCurrency } from "@/components/CurrencyProvider";
 
 // Side-by-side view of up to 3 prop-firm plans. The selection lives in the
 // address (?p=firm/market/challenge/tier/size, repeated) so a comparison is
@@ -401,6 +402,7 @@ function PlanCard({
   onRemove: () => void;
 }) {
   const firm = firms.find((f) => f.id === p.firm.id)!;
+  const { format } = useCurrency();
   const price = p.account.lowestPrice;
   const period = p.tier.billing === "monthly" ? "/mo" : "";
   return (
@@ -427,9 +429,9 @@ function PlanCard({
       </div>
 
       <p className="mt-3 flex items-baseline gap-2">
-        <span className="figure-lg text-3xl text-accent">{price != null ? money(price, p.firm.currency) + period : "—"}</span>
+        <span className="figure-lg text-3xl text-accent">{price != null ? format(price, p.firm.currency) + period : "—"}</span>
         {p.account.promoPrice != null && p.account.standardPrice != null && (
-          <span className="text-xs text-subtle line-through">{money(p.account.standardPrice, p.firm.currency)}{period}</span>
+          <span className="text-xs text-subtle line-through">{format(p.account.standardPrice, p.firm.currency)}{period}</span>
         )}
       </p>
       <p className="meta">
@@ -459,19 +461,20 @@ function PlanField({ label, value, options, onChange }: { label: string; value: 
 
 function PriceCell({ plan: p }: { plan: ResolvedPlan }) {
   const { account, firm, tier, market } = p;
+  const { format } = useCurrency();
   const period = tier.billing === "monthly" ? "/month" : "";
   if (account.lowestPrice == null) return <Dash />;
   return (
     <div>
       <div className="figure-lg text-accent">
-        {money(account.lowestPrice, firm.currency)}
+        {format(account.lowestPrice, firm.currency)}
         {period}
       </div>
       {account.promoPrice != null && account.standardPrice != null && (
         <>
           <div className="mt-1 text-xs text-subtle line-through">
             <span className="sr-only">Full price </span>
-            {money(account.standardPrice, firm.currency)}
+            {format(account.standardPrice, firm.currency)}
             {period}
           </div>
           <span className="badge badge-promo mt-1 whitespace-normal">{market.promoCode ? `with code ${market.promoCode}` : "current promo"}</span>
@@ -592,6 +595,7 @@ function AddPlanControl({
   onRemove?: (index: number) => void;
 }) {
   const full = plans.length >= MAX_COMPARE;
+  const { format } = useCurrency();
   const options = useMemo<PickerOption[]>(() => {
     const added = new Set(plans.map((p) => p.firm.id));
     return [...firms]
@@ -611,12 +615,12 @@ function AddPlanControl({
           keywords: f.markets.map((m) => MARKET_LABELS[m.market]).join(" "),
           badge: { logo: f.logo, logoBg: f.logoBg },
           tags: f.markets.map((m) => MARKET_LABELS[m.market]),
-          meta: cheapest ? `from ${money(cheapest.lowestPrice!, f.currency)}${cheapest.monthly ? "/month" : ""}` : undefined,
+          meta: cheapest ? `from ${format(cheapest.lowestPrice!, f.currency)}${cheapest.monthly ? "/month" : ""}` : undefined,
           warning: f.reviewAlert ? "Payout complaints in recent reviews" : undefined,
           disabledNote: added.has(f.id) ? "Added" : undefined,
         };
       });
-  }, [firms, plans]);
+  }, [firms, plans, format]);
 
   return (
     <div className="w-full min-w-0 sm:max-w-md">

@@ -13,9 +13,26 @@ import { firmAvailability, type Availability } from "./countries";
 import { defaultPlanFor, resolvePlan, ruleAmount, type PlanKey, type ResolvedPlan } from "./propfirm-compare";
 import { money, moneyRound, sizeLabel } from "./format-money";
 
+/** How to show and compare money. The page passes the visitor's chosen
+ *  currency; the default leaves every price in the firm's own currency. */
+export type MoneyContext = {
+  /** The currency the visitor sees prices in. */
+  code: string;
+  /** Express an amount in USD (the unit the budget answer is stored in). */
+  toUsd: (amount: number, from: string) => number;
+  /** A ready-to-show price. */
+  format: (amount: number, from: string) => string;
+};
+
+const OWN_CURRENCY: MoneyContext = {
+  code: "USD",
+  toUsd: (amount) => amount,
+  format: (amount, from) => money(amount, from),
+};
+
 export type MatcherAnswers = {
-  /** Max price per attempt (one month for subscriptions), in the firm's
-   *  currency as listed. "" = no limit. */
+  /** Max price per attempt (one month for subscriptions), in US dollars
+   *  (converted from each firm's own currency to compare). "" = no limit. */
   budget: string;
   market: "" | "forex" | "futures";
   /** Account size in dollars, "" = any. */
@@ -95,19 +112,24 @@ function allPlanKeys(firm: FirmView): PlanKey[] {
   return keys;
 }
 
-function planFits(p: ResolvedPlan, a: MatcherAnswers): boolean {
+function planFits(p: ResolvedPlan, a: MatcherAnswers, ctx: MoneyContext): boolean {
   if (a.market && p.market.market !== a.market) return false;
   if (a.size && p.account.size !== Number(a.size)) return false;
   if (a.budget) {
     const max = Number(a.budget);
     if (!Number.isFinite(max)) return true;
-    if (p.account.lowestPrice == null || p.account.lowestPrice > max) return false;
+    if (p.account.lowestPrice == null || ctx.toUsd(p.account.lowestPrice, p.firm.currency) > max) return false;
   }
   if (a.drawdown && p.tier.drawdownKind !== a.drawdown) return false;
   return true;
 }
 
-export function matchFirms(firms: FirmView[], a: MatcherAnswers, sort: "name" | "price" = "name"): FirmMatch[] {
+export function matchFirms(
+  firms: FirmView[],
+  a: MatcherAnswers,
+  sort: "name" | "price" = "name",
+  ctx: MoneyContext = OWN_CURRENCY,
+): FirmMatch[] {
   const out: FirmMatch[] = [];
   for (const firm of firms) {
     const availability = a.country ? firmAvailability(firm.countries, a.country) : null;
@@ -115,18 +137,17 @@ export function matchFirms(firms: FirmView[], a: MatcherAnswers, sort: "name" | 
 
     const fitting = allPlanKeys(firm)
       .map((k) => resolvePlan(k, firms))
-      .filter((p): p is ResolvedPlan => p != null && planFits(p, a));
+      .filter((p): p is ResolvedPlan => p != null && planFits(p, a, ctx));
     if (fitting.length === 0) continue;
 
     const plan = [...fitting].sort(
       (x, y) => (x.account.lowestPrice ?? Infinity) - (y.account.lowestPrice ?? Infinity),
     )[0];
-    out.push({ firm, plan, fittingPlans: fitting.length, reasons: explain(plan, a, availability), availability });
+    out.push({ firm, plan, fittingPlans: fitting.length, reasons: explain(plan, a, availability, ctx), availability });
   }
   out.sort((x, y) =>
     sort === "price"
-      ? (x.plan.account.lowestPrice ?? Infinity) - (y.plan.account.lowestPrice ?? Infinity) ||
-        x.firm.name.localeCompare(y.firm.name)
+      ? priceInUsd(x, ctx) - priceInUsd(y, ctx) || x.firm.name.localeCompare(y.firm.name)
       : x.firm.name.localeCompare(y.firm.name),
   );
   return out;
@@ -134,7 +155,12 @@ export function matchFirms(firms: FirmView[], a: MatcherAnswers, sort: "name" | 
 
 /** Plain-English facts about why this plan fits — one line per answer the
  *  visitor actually gave, plus the loss limits in money. */
-function explain(p: ResolvedPlan, a: MatcherAnswers, availability: Availability | null): string[] {
+function priceInUsd(m: FirmMatch, ctx: MoneyContext): number {
+  const price = m.plan.account.lowestPrice;
+  return price == null ? Infinity : ctx.toUsd(price, m.firm.currency);
+}
+
+function explain(p: ResolvedPlan, a: MatcherAnswers, availability: Availability | null, ctx: MoneyContext): string[] {
   const cur = p.firm.currency;
   const price = p.account.lowestPrice;
   const period = p.tier.billing === "monthly" ? " a month" : "";
@@ -143,11 +169,11 @@ function explain(p: ResolvedPlan, a: MatcherAnswers, availability: Availability 
 
   reasons.push(
     `${p.market.market === "forex" ? "Forex" : "Futures"} ${planName}, ${sizeLabel(p.account.size, cur)} account${
-      price != null ? ` — ${money(price, cur)}${period}` : ""
-    }${p.account.promoPrice != null ? ` with the current promo (full price ${money(p.account.standardPrice!, cur)})` : ""}.`,
+      price != null ? ` — ${ctx.format(price, cur)}${period}` : ""
+    }${p.account.promoPrice != null ? ` with the current promo (full price ${ctx.format(p.account.standardPrice!, cur)})` : ""}.`,
   );
   if (a.budget && price != null) {
-    reasons.push(`That's within your ${money(Number(a.budget), cur)} budget${period ? " per month" : ""}.`);
+    reasons.push(`That's within your ${ctx.format(Number(a.budget), "USD")} budget${period ? " per month" : ""}.`);
   }
   const daily = ruleAmount(p, "dailyLoss");
   const max = ruleAmount(p, "maxLoss");

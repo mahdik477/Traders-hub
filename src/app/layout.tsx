@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
 import { ViewTransition } from "react";
 import AuthProvider from "@/components/auth/AuthProvider";
+import CurrencyProvider from "@/components/CurrencyProvider";
 import BottomNav from "@/components/BottomNav";
 import RegisterServiceWorker from "@/components/RegisterServiceWorker";
 import ScrollProgress from "@/components/ScrollProgress";
@@ -96,6 +97,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Accounts are optional: with no Supabase variables set, this
             provider stays inert and every sign-in control hides itself. */}
         <AuthProvider>
+          <CurrencyProvider>
           <ScrollProgress />
           <SiteHeader />
           {/* Every page sits in the same centred container as the header. */}
@@ -109,6 +111,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <BottomNav />
           <SiteTour />
           <RegisterServiceWorker />
+          </CurrencyProvider>
         </AuthProvider>
       </body>
     </html>

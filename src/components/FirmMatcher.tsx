@@ -13,9 +13,10 @@ import {
   matchFirms,
   sizeOptions,
   type MatcherAnswers,
+  type MoneyContext,
 } from "@/lib/propfirm-matcher";
 import { countryOptions } from "@/lib/countries";
-import { money } from "@/lib/format-money";
+import { useCurrency } from "@/components/CurrencyProvider";
 
 // Sizes are pooled across firms that price in different currencies, so the
 // chips show "100K" with no symbol; result cards use each firm's own currency.
@@ -62,6 +63,7 @@ function Matcher({ firms, initial }: { firms: FirmView[]; initial: MatcherAnswer
   // Jump straight to results when the address already holds answers.
   const [step, setStep] = useState<number>(answeredCount(initial) > 0 ? STEPS.length : 0);
   const [sort, setSort] = useState<"name" | "price">("name");
+  const { convert, format } = useCurrency();
   const [countries, setCountries] = useState<{ code: string; name: string }[]>([]);
 
   useEffect(() => {
@@ -72,7 +74,14 @@ function Matcher({ firms, initial }: { firms: FirmView[]; initial: MatcherAnswer
 
   const sizes = useMemo(() => sizeOptions(firms, answers.market), [firms, answers.market]);
   const showingResults = step >= STEPS.length;
-  const results = useMemo(() => (showingResults ? matchFirms(firms, answers, sort) : []), [firms, answers, sort, showingResults]);
+  const moneyContext = useMemo<MoneyContext>(
+    () => ({ code: "", toUsd: (amount, from) => convert(amount, from, "USD"), format }),
+    [convert, format],
+  );
+  const results = useMemo(
+    () => (showingResults ? matchFirms(firms, answers, sort, moneyContext) : []),
+    [firms, answers, sort, showingResults, moneyContext],
+  );
 
   function update(patch: Partial<MatcherAnswers>) {
     const next = { ...answers, ...patch };
@@ -165,7 +174,7 @@ function Matcher({ firms, initial }: { firms: FirmView[]; initial: MatcherAnswer
             <>
               <p className="meta mt-2">
                 The most you&apos;d pay for one attempt (for monthly subscriptions, one month). Compared against the
-                discounted price where the firm has a promo, in the firm&apos;s own currency.
+                discounted price where the firm has a promo. Amounts are US dollars, shown in your chosen currency at today&apos;s approximate rates.
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
                 <Chip selected={answers.budget === ""} onClick={() => update({ budget: "" })}>
@@ -173,12 +182,12 @@ function Matcher({ firms, initial }: { firms: FirmView[]; initial: MatcherAnswer
                 </Chip>
                 {BUDGETS.map((b) => (
                   <Chip key={b} selected={answers.budget === String(b)} onClick={() => update({ budget: String(b) })}>
-                    Up to {money(b)}
+                    Up to {format(b, "USD")}
                   </Chip>
                 ))}
               </div>
               <label className="mt-4 flex max-w-xs flex-col gap-1">
-                <span className="eyebrow">Or type an amount</span>
+                <span className="eyebrow">Or type an amount (USD)</span>
                 <input
                   type="number"
                   inputMode="decimal"
@@ -424,10 +433,11 @@ function AnswerChips({
   countries: { code: string; name: string }[];
   onEdit: (step: number) => void;
 }) {
+  const { format } = useCurrency();
   const chips: { step: number; label: string }[] = [];
   chips.push({ step: 0, label: answers.market ? (answers.market === "forex" ? "Forex" : "Futures") : "Any market" });
   chips.push({ step: 1, label: answers.size ? `${plainSize(Number(answers.size))} account` : "Any size" });
-  chips.push({ step: 2, label: answers.budget ? `Up to ${money(Number(answers.budget))}` : "Any budget" });
+  chips.push({ step: 2, label: answers.budget ? `Up to ${format(Number(answers.budget), "USD")}` : "Any budget" });
   chips.push({ step: 3, label: answers.drawdown ? DRAWDOWN_LABELS[answers.drawdown as keyof typeof DRAWDOWN_LABELS] : "Any drawdown type" });
   chips.push({
     step: 4,

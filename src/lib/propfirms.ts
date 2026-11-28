@@ -425,6 +425,9 @@ function buildTier(
         full: full == null ? null : money(full, currency) + period,
         discounted: hasDiscount ? money(a.promo!, currency) + period : null,
         discountLabel: hasDiscount ? discountLabel : null,
+        fullAmount: full ?? null,
+        discountedAmount: hasDiscount ? a.promo! : null,
+        period,
       };
     }),
     accounts: accounts.map((a) => ({

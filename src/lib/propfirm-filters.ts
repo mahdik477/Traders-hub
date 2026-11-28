@@ -62,13 +62,15 @@ export function allAccounts(firm: FirmView): Account[] {
   );
 }
 
-export function matchesFilters(a: Account, f: Filters) {
+/** `toChosen` turns a price in the firm's own currency into the currency the
+ *  visitor picked, because the "Max price" box is typed in that currency. */
+export function matchesFilters(a: Account, f: Filters, toChosen: (price: number) => number = (n) => n) {
   const maxPrice = f.maxPrice === "" ? NaN : Number(f.maxPrice);
   return (
     (!f.market || a.market === f.market) &&
     (!f.challenge || a.challengeLabel === f.challenge) &&
     (!f.size || a.size === Number(f.size)) &&
-    (Number.isNaN(maxPrice) || (a.lowestPrice != null && a.lowestPrice <= maxPrice)) &&
+    (Number.isNaN(maxPrice) || (a.lowestPrice != null && toChosen(a.lowestPrice) <= maxPrice)) &&
     (!f.minSplit || (a.profitSplit != null && a.profitSplit >= Number(f.minSplit))) &&
     (!f.feeRefund || a.feeRefund === (f.feeRefund === "yes"))
   );
@@ -112,6 +114,10 @@ export function filtersFromQuery(params: { get(name: string): string | null }): 
 }
 
 /** The first market / challenge / tier of this firm that matches the filters. */
-export function firstMatch(firm: FirmView, f: Filters): Account | undefined {
-  return allAccounts(firm).find((a) => matchesFilters(a, f));
+export function firstMatch(
+  firm: FirmView,
+  f: Filters,
+  toChosen: (price: number, from: string) => number = (n) => n,
+): Account | undefined {
+  return allAccounts(firm).find((a) => matchesFilters(a, f, (n) => toChosen(n, firm.currency)));
 }

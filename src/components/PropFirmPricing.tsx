@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { Cell, FirmView } from "@/lib/propfirm-types";
 import type { PricingSelection } from "@/lib/propfirm-filters";
 import VisitSiteLink from "@/components/VisitSiteLink";
+import { useCurrency } from "@/components/CurrencyProvider";
 
 export const MARKET_LABELS = { forex: "Forex", futures: "Futures" } as const;
 
@@ -26,6 +27,7 @@ export default function PropFirmPricing({
   onSelect: (selection: PricingSelection) => void;
 }) {
   const [hoveredCol, setHoveredCol] = useState<number | null>(null);
+  const { format } = useCurrency();
 
   const market = pick(firm.markets, (m) => m.market === selection.market);
   const challenge = pick(market.challenges, (c) => c.key === selection.challenge);
@@ -142,17 +144,17 @@ export default function PropFirmPricing({
                       <CellValue value={null} rowLabel="Price" />
                     ) : p.discounted ? (
                       <>
-                        <div className="figure text-accent">{p.discounted}</div>
+                        <div className="figure text-accent">{p.discountedAmount != null ? format(p.discountedAmount, firm.currency) + p.period : p.discounted}</div>
                         <div className="mt-1.5 flex flex-col items-center gap-1">
                           <span className="text-xs text-subtle line-through">
                             <span className="sr-only">Full price </span>
-                            {p.full}
+                            {p.fullAmount != null ? format(p.fullAmount, firm.currency) + p.period : p.full}
                           </span>
                           <span className="badge badge-promo">{p.discountLabel}</span>
                         </div>
                       </>
                     ) : (
-                      <div className="figure text-accent">{p.full}</div>
+                      <div className="figure text-accent">{p.fullAmount != null ? format(p.fullAmount, firm.currency) + p.period : p.full}</div>
                     )}
                   </td>
                 ))}
