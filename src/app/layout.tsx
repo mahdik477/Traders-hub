@@ -4,6 +4,8 @@ import { ViewTransition } from "react";
 import AuthProvider from "@/components/auth/AuthProvider";
 import BottomNav from "@/components/BottomNav";
 import RegisterServiceWorker from "@/components/RegisterServiceWorker";
+import ScrollProgress from "@/components/ScrollProgress";
+import SiteTour from "@/components/SiteTour";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { SITE_NAME } from "@/lib/sections";
@@ -94,6 +96,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Accounts are optional: with no Supabase variables set, this
             provider stays inert and every sign-in control hides itself. */}
         <AuthProvider>
+          <ScrollProgress />
           <SiteHeader />
           {/* Every page sits in the same centred container as the header. */}
           {/* Route changes cross-fade via the browser's View Transitions API
@@ -104,6 +107,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </main>
           <SiteFooter />
           <BottomNav />
+          <SiteTour />
           <RegisterServiceWorker />
         </AuthProvider>
       </body>

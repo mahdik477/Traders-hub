@@ -1,4 +1,5 @@
 import Link from "next/link";
+import TourLink from "@/components/TourLink";
 import { SITE_NAME } from "@/lib/sections";
 
 // Shown on every page. The disclaimer line is required on every page
@@ -21,6 +22,7 @@ export default function SiteFooter() {
           <Link href="/privacy" className="underline hover:text-foreground">
             View our privacy policy
           </Link>
+          <TourLink />
         </p>
         <p className="text-xs text-subtle">
           Firm names and logos belong to their owners; showing them doesn&apos;t

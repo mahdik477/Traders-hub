@@ -3044,19 +3044,26 @@ input.signal-filter-search {
   gap: 1rem;
 }
 
-.sg-progress {
+.scroll-progress {
   position: fixed;
   top: 0;
   left: 0;
   z-index: 60;
   width: 100%;
   height: 2px;
+  opacity: 0;
   transform-origin: left center;
   transform: scaleX(0);
   background: var(--color-gold-fill);
   pointer-events: none;
+  transition: opacity 150ms linear;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress {
+    transition: none;
+  }
+}
 
 .sg-joinbar .btn {
   width: 100%;
@@ -3231,5 +3238,65 @@ input.signal-filter-search {
   .sg-quote-price {
     transform: none;
     animation: none;
+  }
+}
+
+/* ---- Guided tour (SiteTour.tsx) ------------------------------------------ */
+
+.tour-root {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+}
+
+.tour-blocker {
+  position: fixed;
+  inset: 0;
+}
+
+/* Dims the whole page for centred steps. */
+.tour-dim {
+  position: fixed;
+  inset: 0;
+  background: color-mix(in srgb, var(--color-background) 80%, transparent);
+  pointer-events: none;
+}
+
+/* The cut-out: a gold-outlined box whose huge shadow dims everything else. */
+.tour-spot {
+  position: fixed;
+  border-radius: 0.75rem;
+  box-shadow:
+    0 0 0 2px var(--color-gold-fill),
+    0 0 0 200vmax color-mix(in srgb, var(--color-background) 80%, transparent);
+  pointer-events: none;
+}
+
+.tour-place {
+  position: fixed;
+}
+
+.tour-centre {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  pointer-events: none;
+}
+
+.tour-card {
+  width: min(22rem, calc(100vw - 1.5rem));
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tour-spot {
+    transition:
+      top 220ms ease,
+      left 220ms ease,
+      width 220ms ease,
+      height 220ms ease;
   }
 }
