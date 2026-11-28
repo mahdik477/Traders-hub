@@ -602,7 +602,7 @@
       "execution_type": "mechanical",
       "win_rate_note": "Reversion variants tend to win more often with occasional large losses; breakout variants win less often with larger winners. Marketing often quotes only the reversion figure.",
       "evidence": {
-        "summary": "The 2016 FX study found Bollinger-based rules robustly profitable across currencies in its recent sub-sample, a rare positive post-2006 result. Equity evidence is thin.",
+        "summary": "In historical tests, the 2016 FX study found Bollinger-based rules made money across currencies in its recent sub-sample, a rare positive post-2006 result. Past performance does not indicate future results. Equity evidence is thin.",
         "rating": "mixed"
       },
       "platform_testability": "Built into TradingView.",
