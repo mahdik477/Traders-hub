@@ -21,14 +21,8 @@ export default function LearnPage() {
     <div>
       <PageIntro
         size="lg"
-        eyebrow={section.title}
-        title={
-          <>Start here if you&apos;re{" "}
-            <span className="brand-wordmark" style={{ fontFamily: "var(--font-heading)" }}>
-              new
-            </span>{" "}
-            to trading</>
-        }
+        eyebrow="Beginner guides"
+        title={<>{section.title}</>}
         lede={<>A 9-part walkthrough of everything a beginner actually needs: what you can trade, how
             orders work, reading a chart, timeframes, analysis, risk, psychology and costs. No
             account, no email, free. Go in order or jump straight to what you need.</>}

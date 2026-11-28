@@ -25,14 +25,8 @@ export default function CoursesPage() {
     <>
       <PageIntro
         size="lg"
-        eyebrow={section.title}
-        title={
-          <>Find a course that{" "}
-            <span className="brand-wordmark" style={{ fontFamily: "var(--font-heading)" }}>
-              actually fits
-            </span>{" "}
-            how you trade</>
-        }
+        eyebrow="Trading education"
+        title={<>{section.title}</>}
         lede={<>What each course covers, how it&apos;s delivered and what it costs — plus independent
             Trustpilot ratings, not just the provider&apos;s own claims. We don&apos;t verify
             trading performance or results.</>}
