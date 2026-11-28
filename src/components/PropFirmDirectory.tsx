@@ -23,21 +23,13 @@ import {
   type PlanKey,
 } from "@/lib/propfirm-compare";
 import CountrySwitch, { useCountry } from "@/components/CountrySwitch";
+import { useCurrency } from "@/components/CurrencyProvider";
 import SaveButton from "@/components/SaveButton";
 import { firmAvailability } from "@/lib/countries";
 import Picker from "@/components/Picker";
 
 function uniqueSorted<T>(values: T[], compare?: (a: T, b: T) => number): T[] {
   return [...new Set(values)].sort(compare);
-}
-
-function money(n: number, currency: string) {
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency,
-    minimumFractionDigits: Number.isInteger(n) ? 0 : 2,
-    maximumFractionDigits: 2,
-  }).format(n);
 }
 
 function sizeLabel(size: number) {
@@ -62,6 +54,7 @@ function DirectoryFromAddress({ firms }: { firms: FirmView[] }) {
 
 function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilters: Filters }) {
   const [filters, setFilters] = useState<Filters>(initialFilters);
+  const { code: currencyCode, toChosen, format } = useCurrency();
   // Plans ticked for the compare page. Each is the first plan of that firm
   // that matches the current filters, so "Compare" on a futures-filtered
   // list lines up futures plans, not whatever the firm lists first.
@@ -113,7 +106,7 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
   const withAvailability = firms
     .map((firm) => ({
       firm,
-      matches: accountsByFirm.get(firm.id)!.filter((a) => matchesFilters(a, filters)),
+      matches: accountsByFirm.get(firm.id)!.filter((a) => matchesFilters(a, filters, (n) => toChosen(n, firm.currency))),
       availability: country ? firmAvailability(firm.countries, country) : null,
     }))
     .filter((x) => x.matches.length > 0);
@@ -146,7 +139,7 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
   }
 
   const query = filtersToQuery(filters);
-  const chips = activeFilterChips(filters);
+  const chips = activeFilterChips(filters, currencyCode);
 
   return (
     <div className={comparePlans.length > 0 ? "pb-24" : ""}>
@@ -205,7 +198,7 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
           options={sizeOptions.map((s) => [String(s), sizeLabel(s)])}
         />
         <label className="flex flex-col gap-1">
-          <span className="eyebrow">Max price</span>
+          <span className="eyebrow">Max price ({currencyCode})</span>
           <input
             type="number"
             inputMode="decimal"
@@ -330,7 +323,7 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
                   <div className="figure-lg mt-1 text-accent">
                     {cheapest ? (
                       <>
-                        {money(cheapest.lowestPrice!, firm.currency)}
+                        {format(cheapest.lowestPrice!, firm.currency)}
                         {cheapest.monthly && <span className="ml-1 text-sm font-medium text-muted">/month</span>}
                       </>
                     ) : (
@@ -493,7 +486,7 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
   );
 }
 
-function activeFilterChips(f: Filters): { key: keyof Filters; label: string }[] {
+function activeFilterChips(f: Filters, currencyCode: string): { key: keyof Filters; label: string }[] {
   const chips: { key: keyof Filters; label: string }[] = [];
   if (f.market) {
     chips.push({
@@ -503,7 +496,7 @@ function activeFilterChips(f: Filters): { key: keyof Filters; label: string }[] 
   }
   if (f.challenge) chips.push({ key: "challenge", label: f.challenge });
   if (f.size) chips.push({ key: "size", label: `${sizeLabel(Number(f.size))} account` });
-  if (f.maxPrice) chips.push({ key: "maxPrice", label: `Max price ${f.maxPrice}` });
+  if (f.maxPrice) chips.push({ key: "maxPrice", label: `Max price ${f.maxPrice} ${currencyCode}` });
   if (f.minSplit) chips.push({ key: "minSplit", label: `${f.minSplit}%+ split` });
   if (f.feeRefund) {
     chips.push({ key: "feeRefund", label: `Fee refund: ${f.feeRefund === "yes" ? "Yes" : "No"}` });

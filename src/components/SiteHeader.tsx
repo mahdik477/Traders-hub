@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import ProfileMenu from "@/components/auth/ProfileMenu";
+import CurrencySelect from "@/components/CurrencySelect";
 import SiteSearch from "@/components/SiteSearch";
 import ThemeToggle from "@/components/ThemeToggle";
 import EdgeFade from "@/components/EdgeFade";
@@ -28,6 +29,7 @@ export default function SiteHeader() {
         </Link>
         <div className="flex items-center gap-2 sm:order-3">
           <SiteSearch />
+          <CurrencySelect />
           <ThemeToggle />
           <ProfileMenu />
         </div>

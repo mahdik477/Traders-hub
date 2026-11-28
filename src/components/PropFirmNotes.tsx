@@ -1,3 +1,7 @@
+"use client";
+
+import { useCurrency } from "@/components/CurrencyProvider";
+
 // "How to read this page" — the notes shown above the prop firm listings and
 // pricing tables, collapsed until clicked.
 export default function PropFirmNotes({
@@ -8,6 +12,7 @@ export default function PropFirmNotes({
   currencies: string[];
   filterNote?: boolean;
 }) {
+  const { code } = useCurrency();
   return (
     <details className="group rounded-xl border border-border bg-surface">
       <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-colors hover:bg-surface-2 [&::-webkit-details-marker]:hidden">
@@ -30,17 +35,15 @@ export default function PropFirmNotes({
           rules are shown as a percentage of the account size; futures rules are
           fixed US dollar amounts.
         </li>
-        {currencies.length > 1 ? (
-          <li>
-            Prices are shown in each firm&apos;s own currency ({currencies.join(", ")})
-            and are not converted.
-          </li>
-        ) : (
-          <li>Prices are shown in {currencies[0]}.</li>
-        )}
+        <li>
+          <strong className="font-semibold text-foreground">Currency:</strong> firms list their fees in{" "}
+          {currencies.join(", ")}. Fees are converted to the currency you picked at the top of the page ({code}) using
+          live exchange rates, so they are approximate. The firm charges in its own currency, and your bank may
+          add its own rate and fees. Account sizes and loss limits stay in the firm&apos;s currency.
+        </li>
         {filterNote && (
           <li>
-            The max price filter and the &ldquo;From&rdquo; price on each firm
+            The max price filter (typed in your chosen currency) and the &ldquo;From&rdquo; price on each firm
             card use the discounted price where there is one. Monthly
             subscriptions are compared using one month&apos;s fee.
           </li>

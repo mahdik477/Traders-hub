@@ -4,11 +4,12 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import type { Deal } from "@/lib/deals";
 import { daysSince } from "@/lib/deals";
-import { money, sizeLabel } from "@/lib/format-money";
+import { sizeLabel } from "@/lib/format-money";
 import { MARKET_LABELS } from "@/components/PropFirmPricing";
 import CopyButton from "@/components/CopyButton";
 import FirmBadge from "@/components/FirmBadge";
 import { formatDate } from "@/components/PropFirmReviews";
+import { useCurrency } from "@/components/CurrencyProvider";
 
 // The Deals page body: filter chips (market, code vs automatic), then one
 // card per deal with the code, the discount, an example price and the date
@@ -92,6 +93,7 @@ function DealCard({ deal: d, index }: { deal: Deal; index: number }) {
   const stale = age != null && age > STALE_DAYS;
   const pct = d.minDiscountPct === d.maxDiscountPct ? `${d.maxDiscountPct}%` : `${d.minDiscountPct}–${d.maxDiscountPct}%`;
   const period = d.example?.monthly ? "/month" : "";
+  const { format } = useCurrency();
 
   return (
     <li
@@ -136,8 +138,8 @@ function DealCard({ deal: d, index }: { deal: Deal; index: number }) {
       {d.example && (
         <p className="mt-4 text-sm text-foreground/90">
           <span className="font-semibold">Example: </span>
-          {d.example.plan}, {sizeLabel(d.example.size, d.currency)} — {money(d.example.promo, d.currency)}
-          {period} <span className="text-subtle line-through">{money(d.example.standard, d.currency)}{period}</span>
+          {d.example.plan}, {sizeLabel(d.example.size, d.currency)} — {format(d.example.promo, d.currency)}
+          {period} <span className="text-subtle line-through">{format(d.example.standard, d.currency)}{period}</span>
           {d.discountedAccounts > 1 && (
             <span className="text-muted">
               {" "}

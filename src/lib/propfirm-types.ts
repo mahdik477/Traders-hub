@@ -17,6 +17,12 @@ export type PriceCell = {
   discounted: string | null;
   /** e.g. "with code FALL" or "current promo". */
   discountLabel: string | null;
+  /** The same prices as raw numbers (in the firm's own currency), so the
+   *  page can convert them to the visitor's chosen currency. */
+  fullAmount: number | null;
+  discountedAmount: number | null;
+  /** "/month" for subscriptions, otherwise "". */
+  period: string;
 };
 
 /** A raw rule value as written in the data file. "n/a" = doesn't apply to
