@@ -45,14 +45,14 @@ export const sections: Section[] = [
     slug: "brokers",
     title: "Brokers",
     summary:
-      "CFD brokers are listed now. Stock brokers and crypto exchanges are coming soon. Published terms only — we do not score results.",
+      "CFD brokers are listed now, and instant crypto swaps are on the Crypto exchanges tab. Stock brokers are still coming soon. Published terms only — we do not score results.",
     status: "live",
   },
   {
     slug: "tools",
     title: "Tools",
     summary:
-      "Charting, indicators, backtesting, scanners, automation, trade copiers and trading VPS hosting, with prices copied from each tool's own site when we could confirm them.",
+      "Charting, indicators, backtesting, scanners, automation, trade copiers, trading VPS hosting and hardware wallets, with prices copied from each tool's own site when we could confirm them.",
     status: "live",
   },
   {

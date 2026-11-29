@@ -128,7 +128,7 @@ function coursesSnapshot(): SnapshotItem[] {
 }
 
 function brokersSnapshot(): SnapshotItem[] {
-  // CFD is the only tab with listings. Our choice (VT Markets) stays first.
+  // Homepage preview stays on the CFD tab. Crypto swaps live on /brokers/crypto.
   const picked = sortBrokers(
     brokers.filter((b) => b.category === "cfd"),
     "name",

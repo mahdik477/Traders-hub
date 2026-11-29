@@ -4,6 +4,7 @@ import { BROKER_MARKET_LABELS, formatDeposit, type BrokerView } from "./broker-t
 /** Short lines for cards and the comparison table. Every value comes from the listing. */
 
 export function depositLine(broker: BrokerView): string {
+  if (broker.depositLabel) return broker.depositLabel;
   const formatted = formatDeposit(broker.minDeposit, broker.currency);
   if (formatted) return formatted;
   const stated = broker.otherFees.find((row) => /minimum deposit/i.test(row.label));
