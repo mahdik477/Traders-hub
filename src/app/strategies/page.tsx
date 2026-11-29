@@ -23,14 +23,8 @@ export default function StrategiesPage() {
     <div>
       <PageIntro
         size="lg"
-        eyebrow={section.title}
-        title={
-          <>Learn a strategy, then{" "}
-            <span className="brand-wordmark" style={{ fontFamily: "var(--font-heading)" }}>
-              prove
-            </span>{" "}
-            you&apos;ve got it</>
-        }
+        eyebrow="Trading strategies"
+        title={<>{section.title}</>}
         lede={<>{strategies.length} trading strategies explained in plain English — what each one is,
             how it&apos;s traditionally traded, and a live chart you can click on, right on the
             page. Never a claim that any of them will make you money.</>}
