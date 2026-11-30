@@ -184,7 +184,7 @@ function strategiesSnapshot() {
 // figures, never a ranking. Same curated firms as fundedAccountsSnapshot,
 // so the two parts of the row stay consistent with each other.
 function fundedAccountsSplitChart(): BarItem[] {
-  const ids = ["ftmo", "alpha-funded", "topstep", "fundingpips"];
+  const ids = ["ftmo", "alpha-funded", "topstep"];
   const chosen = ids.map((id) => propFirms.find((f) => f.id === id)).filter((f) => f != null);
   return chosen
     .map((firm) => {

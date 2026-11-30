@@ -21,7 +21,6 @@
     },
     "partner_firms": [
       { "name": "Apex Funding", "internal_id": "apex-trader-funding" },
-      { "name": "Lucid Trading", "internal_id": null },
       { "name": "Tradeify", "internal_id": "tradeify" },
       { "name": "Fundnext", "internal_id": "fundednext" },
       { "name": "Alpha Futures", "internal_id": null },
