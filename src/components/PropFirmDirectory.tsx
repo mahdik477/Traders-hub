@@ -27,6 +27,8 @@ import { useCurrency } from "@/components/CurrencyProvider";
 import SaveButton from "@/components/SaveButton";
 import { firmAvailability } from "@/lib/countries";
 import Picker from "@/components/Picker";
+import OurChoiceBadge from "@/components/OurChoiceBadge";
+import { firmVisit } from "@/lib/firm-visit";
 
 function uniqueSorted<T>(values: T[], compare?: (a: T, b: T) => number): T[] {
   return [...new Set(values)].sort(compare);
@@ -110,8 +112,15 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
       availability: country ? firmAvailability(firm.countries, country) : null,
     }))
     .filter((x) => x.matches.length > 0);
-  const matchingFirms = withAvailability.filter((x) => x.availability?.status !== "restricted");
-  const restrictedFirms = withAvailability.filter((x) => x.availability?.status === "restricted");
+  // Firms we earn from (a real affiliate link) stay on top. Sort is stable,
+  // so within each group the loader's existing order is kept. Firms with no
+  // link sit at the bottom.
+  const matchingFirms = withAvailability
+    .filter((x) => x.availability?.status !== "restricted")
+    .sort(recommendedFirst);
+  const restrictedFirms = withAvailability
+    .filter((x) => x.availability?.status === "restricted")
+    .sort(recommendedFirst);
 
   function updateFilters(changes: Partial<Filters>) {
     const next = { ...filters, ...changes };
@@ -257,6 +266,11 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
         )}
       </div>
 
+      <p className="meta mt-4 max-w-3xl">
+        Recommended means we earn a commission if you sign up through that firm, so those firms are listed first. It is
+        not a score of trading results, and it is not a recommendation to open an account.
+      </p>
+
       {/* Firm cards */}
       {matchingFirms.length === 0 ? (
         <div className="mt-6 rounded-xl border border-dashed border-border-strong p-10 text-center">
@@ -276,6 +290,7 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
               );
             const splits = matches.map((a) => a.profitSplit).filter((s): s is number => s != null);
             const inCompare = comparePlans.some((p) => p.firm === firm.id);
+            const visit = firmVisit(firm);
             const sizes = matches.map((a) => a.size);
             const minSize = Math.min(...sizes);
             const maxSize = Math.max(...sizes);
@@ -287,11 +302,14 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
                 <div className="flex items-start gap-3">
                   <FirmBadge name={firm.name} logo={firm.logo} logoBg={firm.logoBg} />
                   <div className="min-w-0 flex-1">
-                    <h2 className="line-clamp-2 break-words text-lg font-semibold leading-tight">
-                      <Link href={`/funded-accounts/${firm.id}${query}`} className="card-stretch rounded-2xl">
-                        {firm.name}
-                      </Link>
-                    </h2>
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                      <h2 className="line-clamp-2 break-words text-lg font-semibold leading-tight">
+                        <Link href={`/funded-accounts/${firm.id}${query}`} className="card-stretch rounded-2xl">
+                          {firm.name}
+                        </Link>
+                      </h2>
+                      {firm.affiliateLink && <OurChoiceBadge label="Recommended" />}
+                    </div>
                     <div className="mt-1.5 flex flex-wrap gap-1.5">
                       {firm.markets.map((m) => (
                         <span key={m.market} className="pill">
@@ -371,10 +389,11 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
                       <span className="sr-only"> — {firm.name}</span>
                     </button>
                   </div>
-                  {firm.affiliateLink && (
+                  {visit && (
                     <VisitSiteLink
-                      href={firm.affiliateLink}
+                      href={visit.href}
                       firmName={firm.name}
+                      sponsored={visit.sponsored}
                       variant="outline"
                       className="relative z-10 mt-2 w-full"
                     />
@@ -484,6 +503,10 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
       )}
     </div>
   );
+}
+
+function recommendedFirst<T extends { firm: { affiliateLink: string | null } }>(a: T, b: T) {
+  return Number(b.firm.affiliateLink != null) - Number(a.firm.affiliateLink != null);
 }
 
 function activeFilterChips(f: Filters, currencyCode: string): { key: keyof Filters; label: string }[] {

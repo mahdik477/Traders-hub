@@ -26,6 +26,7 @@ import FirmBadge from "@/components/FirmBadge";
 import Picker from "@/components/Picker";
 import { flagEmoji } from "@/components/CountrySwitch";
 import VisitSiteLink from "@/components/VisitSiteLink";
+import { firmVisit } from "@/lib/firm-visit";
 import { CheckIcon, ChevronLeftIcon, ChevronRightIcon } from "@/components/icons";
 
 // A five-step question flow. Answers live in the address so a result list
@@ -303,7 +304,9 @@ function Matcher({ firms, initial }: { firms: FirmView[]; initial: MatcherAnswer
             </div>
           ) : (
             <ul className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
-              {results.map((r, i) => (
+              {results.map((r, i) => {
+                const visit = firmVisit(r.firm);
+                return (
                 <li
                   key={r.firm.id}
                   className="match-card lift-card relative flex flex-col rounded-xl border border-border bg-surface p-5"
@@ -352,12 +355,19 @@ function Matcher({ firms, initial }: { firms: FirmView[]; initial: MatcherAnswer
                     >
                       Add to compare
                     </Link>
-                    {r.firm.affiliateLink && (
-                      <VisitSiteLink href={r.firm.affiliateLink} firmName={r.firm.name} variant="outline" className="flex-1" />
+                    {visit && (
+                      <VisitSiteLink
+                        href={visit.href}
+                        firmName={r.firm.name}
+                        sponsored={visit.sponsored}
+                        variant="outline"
+                        className="flex-1"
+                      />
                     )}
                   </div>
                 </li>
-              ))}
+                );
+              })}
             </ul>
           )}
         </section>

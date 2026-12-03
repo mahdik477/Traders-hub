@@ -295,7 +295,11 @@ function checkPropFirm(file, data) {
   checkCurrency(file, f.currency);
   checkLink(file, "firm.website", f.website);
   checkLink(file, "firm.affiliate_link", f.affiliate_link);
-  if (!f.affiliate_link) warn(file, `no affiliate_link yet - the "Visit site" button stays hidden`);
+  // Bulenox and LeeLoo have no payout method we can use, so Visit site goes to
+  // the public website (src/lib/firm-visit.ts) even though affiliate_link is empty.
+  if (!f.affiliate_link && f.id !== "bulenox" && f.id !== "leeloo-trading") {
+    warn(file, `no affiliate_link yet - the "Visit site" button stays hidden`);
+  }
   if (f.platforms !== null && !Array.isArray(f.platforms)) err(file, `firm.platforms must be a list or null`);
   checkCountries(file, f.countries);
   checkReviews(file, f.reviews);

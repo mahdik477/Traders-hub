@@ -1,12 +1,13 @@
-// "Visit site" button for a firm. Only rendered when the firm's data file has
-// an affiliate_link, so it can be swapped without touching code.
-// rel="sponsored" is the web standard for paid/affiliate links.
+// "Visit site" button. Callers pass an affiliate link when we earn from the
+// listing, or a firm's ordinary website when there is no affiliate link.
+// rel="sponsored" is only for the paid links.
 export default function VisitSiteLink({
   href,
   firmName,
   variant = "primary",
   className = "",
   label = "Visit site",
+  sponsored = true,
 }: {
   href: string;
   firmName: string;
@@ -14,12 +15,14 @@ export default function VisitSiteLink({
   className?: string;
   /** Visible button text. Brokers pass "Visit broker". */
   label?: string;
+  /** True for an affiliate link. A plain website link is not sponsored. */
+  sponsored?: boolean;
 }) {
   return (
     <a
       href={href}
       target="_blank"
-      rel="noopener sponsored"
+      rel={sponsored ? "noopener sponsored" : "noopener noreferrer"}
       className={`btn ${variant === "primary" ? "btn-primary" : "btn-outline"} ${className}`}
     >
       {label}
