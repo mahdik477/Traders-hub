@@ -1,0 +1,29 @@
+{
+  "_notes": {
+    "last_verified": "2026-12-03",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+  },
+  "broker": {
+    "id": "dukascopy",
+    "name": "Dukascopy",
+    "category": "cfd",
+    "logo": null,
+    "tagline": null,
+    "about": "Dukascopy is a Swiss broker that offers forex trading from its own website.",
+    "founded": null,
+    "headquarters": null,
+    "min_deposit": null,
+    "currency": "USD",
+    "markets": [
+      "forex",
+      "cfds"
+    ],
+    "regulators": [],
+    "platforms": [],
+    "plans": [],
+    "costs": [],
+    "leverage": [],
+    "website": "https://www.dukascopy.com/",
+    "affiliate_link": ""
+  }
+}

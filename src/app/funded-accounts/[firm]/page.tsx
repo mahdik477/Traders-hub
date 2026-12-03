@@ -60,9 +60,6 @@ export default async function FirmPage({ params }: PageProps<"/funded-accounts/[
               <h1 className="page-title">{firm.name}</h1>
               {firm.affiliateLink && <OurChoiceBadge label="Recommended" />}
             </div>
-            {firm.affiliateLink && (
-              <p className="meta mt-2">Featured listing on Tradox. It is not a score of trading results.</p>
-            )}
           </div>
           <div className="flex w-full flex-wrap gap-2 sm:w-auto">
             <SaveButton kind="firm" id={firm.id} name={firm.name} variant="label" />

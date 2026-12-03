@@ -1,0 +1,30 @@
+{
+  "_notes": {
+    "last_verified": "2026-12-03",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+  },
+  "broker": {
+    "id": "ig",
+    "name": "IG",
+    "category": "cfd",
+    "logo": null,
+    "tagline": null,
+    "about": "IG is a broker that offers contracts for difference, including currencies, indices and shares, from its own website.",
+    "founded": null,
+    "headquarters": null,
+    "min_deposit": null,
+    "currency": "USD",
+    "markets": [
+      "forex",
+      "cfds",
+      "stocks"
+    ],
+    "regulators": [],
+    "platforms": [],
+    "plans": [],
+    "costs": [],
+    "leverage": [],
+    "website": "https://www.ig.com/",
+    "affiliate_link": ""
+  }
+}

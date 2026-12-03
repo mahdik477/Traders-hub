@@ -1,0 +1,28 @@
+{
+  "_notes": {
+    "last_verified": "2026-12-03",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+  },
+  "broker": {
+    "id": "naga",
+    "name": "NAGA",
+    "category": "cfd",
+    "logo": null,
+    "tagline": null,
+    "about": "NAGA is a broker that offers contracts for difference from its own website.",
+    "founded": null,
+    "headquarters": null,
+    "min_deposit": null,
+    "currency": "USD",
+    "markets": [
+      "cfds"
+    ],
+    "regulators": [],
+    "platforms": [],
+    "plans": [],
+    "costs": [],
+    "leverage": [],
+    "website": "https://naga.com/",
+    "affiliate_link": ""
+  }
+}

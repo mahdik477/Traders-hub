@@ -13,6 +13,7 @@ export default function StickyVisitBar({
   price,
   visitHref,
   visitLabel = "Visit site",
+  visitSponsored = true,
   wideLogo = false,
   quiet = false,
 }: {
@@ -22,6 +23,8 @@ export default function StickyVisitBar({
   price: string | null;
   visitHref: string | null;
   visitLabel?: string;
+  /** False when the button is the firm's public website, not an affiliate link. */
+  visitSponsored?: boolean;
   /** Wider tile for wordmarks. Courses leave this off. */
   wideLogo?: boolean;
   /** Flat bar for broker pages. Courses and tools keep the floating card. */
@@ -72,7 +75,7 @@ export default function StickyVisitBar({
             <p className="truncate text-sm font-semibold text-foreground">{courseName}</p>
             {price && <p className="meta">{price}</p>}
           </div>
-          <VisitSiteLink href={visitHref} firmName={courseName} label={visitLabel} className="shrink-0" />
+          <VisitSiteLink href={visitHref} firmName={courseName} label={visitLabel} sponsored={visitSponsored} className="shrink-0" />
         </div>
       </div>
     </div>

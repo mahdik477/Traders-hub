@@ -1,0 +1,24 @@
+{
+  "_notes": {
+    "last_verified": "2026-12-03",
+    "source": null
+  },
+  "firm": {
+    "id": "seacrest-funded",
+    "name": "Seacrest Funded",
+    "logo": null,
+    "name_note": null,
+    "about": "Seacrest Funded is a prop firm that offers evaluation challenges from its own website.",
+    "about_note": "Prices and rules are not confirmed on this listing.",
+    "currency": "USD",
+    "website": "https://seacrestfunded.com/",
+    "affiliate_link": "",
+    "platforms": null,
+    "markets": [
+      {
+        "market": "forex",
+        "programs": []
+      }
+    ]
+  }
+}

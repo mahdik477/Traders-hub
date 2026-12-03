@@ -132,7 +132,7 @@ function brokersSnapshot(): SnapshotItem[] {
   const picked = sortBrokers(
     brokers.filter((b) => b.category === "cfd"),
     "name",
-  );
+  ).slice(0, 3);
   return picked.map((b) => ({
     href: `/brokers/${b.id}`,
     name: b.name,
@@ -335,11 +335,11 @@ const FAQ = [
   },
   {
     q: "Is anything on this site financial advice?",
-    a: "No. We're a discovery platform for informational purposes only. A Recommended or Our choice badge only shows that we earn a commission from that listing. It is not advice to use them, and it is not a score of trading results — see the full disclaimer for the details.",
+    a: "No. We're a discovery platform for informational purposes only. Nothing here is a recommendation to use any specific firm, course or strategy — see the full disclaimer for the details.",
   },
   {
-    q: "Why do some listings show \"Recommended\" or \"Our choice\"?",
-    a: "It means we have a tracked affiliate relationship with them, so those listings are shown first. It is not a performance ranking and it does not mean they are the best.",
+    q: "Why do some firms or courses show an \"Our choice\" badge?",
+    a: "It means we have a real, tracked affiliate relationship with them — not a performance ranking. It's there so you know exactly where our incentive sits, not to imply they're objectively \"best.\"",
   },
   {
     q: "Can I actually practice a strategy here, or is it just descriptions?",

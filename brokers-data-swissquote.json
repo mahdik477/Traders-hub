@@ -1,0 +1,30 @@
+{
+  "_notes": {
+    "last_verified": "2026-12-03",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+  },
+  "broker": {
+    "id": "swissquote",
+    "name": "Swissquote",
+    "category": "stocks",
+    "logo": null,
+    "tagline": null,
+    "about": "Swissquote is a Swiss bank and brokerage for stocks and currencies, from its own website.",
+    "founded": null,
+    "headquarters": null,
+    "min_deposit": null,
+    "currency": "USD",
+    "markets": [
+      "stocks",
+      "forex",
+      "crypto"
+    ],
+    "regulators": [],
+    "platforms": [],
+    "plans": [],
+    "costs": [],
+    "leverage": [],
+    "website": "https://www.swissquote.com/",
+    "affiliate_link": ""
+  }
+}

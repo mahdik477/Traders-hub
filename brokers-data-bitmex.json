@@ -1,0 +1,28 @@
+{
+  "_notes": {
+    "last_verified": "2026-12-03",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+  },
+  "broker": {
+    "id": "bitmex",
+    "name": "BitMEX",
+    "category": "crypto",
+    "logo": null,
+    "tagline": null,
+    "about": "BitMEX is a crypto derivatives exchange, from its own website.",
+    "founded": null,
+    "headquarters": null,
+    "min_deposit": null,
+    "currency": "USD",
+    "markets": [
+      "crypto"
+    ],
+    "regulators": [],
+    "platforms": [],
+    "plans": [],
+    "costs": [],
+    "leverage": [],
+    "website": "https://www.bitmex.com/",
+    "affiliate_link": ""
+  }
+}

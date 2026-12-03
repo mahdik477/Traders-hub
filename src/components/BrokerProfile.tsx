@@ -36,6 +36,7 @@ export default function BrokerProfile({ broker }: { broker: BrokerView }) {
             <BrokerLogo name={broker.name} logo={broker.logo} logoBg={broker.logoBg} size="md" priority />
             <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2">
               <h1 className="page-title">{broker.name}</h1>
+              {broker.affiliateLink && <OurChoiceBadge label="Recommended" compact />}
               {broker.ourChoice && <OurChoiceBadge compact />}
             </div>
             <p className="meta mt-3">
@@ -44,19 +45,19 @@ export default function BrokerProfile({ broker }: { broker: BrokerView }) {
               </Link>
               {broker.founded != null && <span> · Since {broker.founded}</span>}
             </p>
-            {broker.ourChoice && (
-              <p className="mt-4 max-w-xl text-sm leading-6 text-muted">
-                Listed first among the CFD brokers. This is not a score of trading results, and it is not a
-                recommendation to open an account.
-              </p>
-            )}
             {broker.tagline && <p className="mt-4 max-w-xl text-base leading-7 text-muted">{broker.tagline}</p>}
           </div>
           <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
             <SaveButton kind="broker" id={broker.id} name={broker.name} variant="label" className="w-full sm:w-auto" />
             <UsingButton kind="broker" id={broker.id} name={broker.name} className="w-full sm:w-auto" />
             {visitHref && (
-              <VisitSiteLink href={visitHref} firmName={broker.name} label="Visit broker" className="w-full sm:w-auto" />
+              <VisitSiteLink
+                href={visitHref}
+                firmName={broker.name}
+                label="Visit broker"
+                sponsored={broker.affiliateLink != null}
+                className="w-full sm:w-auto"
+              />
             )}
           </div>
         </div>
@@ -251,6 +252,7 @@ export default function BrokerProfile({ broker }: { broker: BrokerView }) {
         price={broker.minDeposit != null ? `Min. deposit ${deposit}` : deposit}
         visitHref={visitHref}
         visitLabel="Visit broker"
+        visitSponsored={broker.affiliateLink != null}
         wideLogo
         quiet
       />

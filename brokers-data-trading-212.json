@@ -1,0 +1,29 @@
+{
+  "_notes": {
+    "last_verified": "2026-12-03",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+  },
+  "broker": {
+    "id": "trading-212",
+    "name": "Trading 212",
+    "category": "stocks",
+    "logo": null,
+    "tagline": null,
+    "about": "Trading 212 is a brokerage for stocks and contracts for difference, from its own website.",
+    "founded": null,
+    "headquarters": null,
+    "min_deposit": null,
+    "currency": "USD",
+    "markets": [
+      "stocks",
+      "cfds"
+    ],
+    "regulators": [],
+    "platforms": [],
+    "plans": [],
+    "costs": [],
+    "leverage": [],
+    "website": "https://www.trading212.com/",
+    "affiliate_link": ""
+  }
+}

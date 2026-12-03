@@ -1,0 +1,24 @@
+{
+  "_notes": {
+    "last_verified": "2026-12-03",
+    "source": null
+  },
+  "firm": {
+    "id": "bespoke-funding",
+    "name": "Bespoke Funding",
+    "logo": null,
+    "name_note": null,
+    "about": "Bespoke Funding is a prop firm that offers evaluation challenges from its own website.",
+    "about_note": "Prices and rules are not confirmed on this listing.",
+    "currency": "USD",
+    "website": "https://bespokefunding.com/",
+    "affiliate_link": "",
+    "platforms": null,
+    "markets": [
+      {
+        "market": "forex",
+        "programs": []
+      }
+    ]
+  }
+}

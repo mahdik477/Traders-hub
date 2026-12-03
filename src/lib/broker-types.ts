@@ -36,9 +36,9 @@ export const BROKER_CATEGORY_PATHS: Record<BrokerCategory, string> = {
 };
 
 export const BROKER_CATEGORY_DESCRIPTIONS: Record<BrokerCategory, string> = {
-  cfd: "Two CFD brokers side by side: deposit, leverage and regulators. VT Markets is listed first. We do not score trading results.",
-  stocks: "Stock brokers for trading your own capital. None are listed yet.",
-  crypto: "Instant crypto swaps. They are not CFD accounts, and we do not score trading results.",
+  cfd: "CFD and forex brokers. A figure is shown only when that broker publishes it. We do not score trading results.",
+  stocks: "Stock brokers for trading your own capital. A figure is shown only when that broker publishes it. We do not score trading results.",
+  crypto: "Crypto exchanges and instant swaps. They are not CFD accounts, and we do not score trading results.",
 };
 
 /** Route segments that are tabs, not broker pages. A listing id must not use one. */

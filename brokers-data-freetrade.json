@@ -1,0 +1,28 @@
+{
+  "_notes": {
+    "last_verified": "2026-12-03",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+  },
+  "broker": {
+    "id": "freetrade",
+    "name": "Freetrade",
+    "category": "stocks",
+    "logo": null,
+    "tagline": null,
+    "about": "Freetrade is a UK brokerage for stocks, from its own website.",
+    "founded": null,
+    "headquarters": null,
+    "min_deposit": null,
+    "currency": "USD",
+    "markets": [
+      "stocks"
+    ],
+    "regulators": [],
+    "platforms": [],
+    "plans": [],
+    "costs": [],
+    "leverage": [],
+    "website": "https://freetrade.io/",
+    "affiliate_link": ""
+  }
+}

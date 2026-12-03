@@ -1,0 +1,29 @@
+{
+  "_notes": {
+    "last_verified": "2026-12-03",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+  },
+  "broker": {
+    "id": "questrade",
+    "name": "Questrade",
+    "category": "stocks",
+    "logo": null,
+    "tagline": null,
+    "about": "Questrade is a Canadian brokerage for stocks and options, from its own website.",
+    "founded": null,
+    "headquarters": null,
+    "min_deposit": null,
+    "currency": "USD",
+    "markets": [
+      "stocks",
+      "options"
+    ],
+    "regulators": [],
+    "platforms": [],
+    "plans": [],
+    "costs": [],
+    "leverage": [],
+    "website": "https://www.questrade.com/",
+    "affiliate_link": ""
+  }
+}

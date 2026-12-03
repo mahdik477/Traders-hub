@@ -9,7 +9,7 @@ import { SearchIcon } from "@/components/icons";
 // same one behind Ctrl+K), so there's one search on the site, not two. The
 // placeholder cycles through example queries — text only, opacity only.
 
-const EXAMPLES = ["Search 29 prop firms…", "Try “FTMO”", "Try “RSI divergence”", "Try “drawdown”", "Search courses, tools, signal groups…"];
+const EXAMPLES = ["Search prop firms…", "Try “FTMO”", "Try “RSI divergence”", "Try “drawdown”", "Search courses, tools, signal groups…"];
 
 export default function HeroSearchButton() {
   const [i, setI] = useState(0);

@@ -1,0 +1,24 @@
+{
+  "_notes": {
+    "last_verified": "2026-12-03",
+    "source": "This is Alpha Capital Group. It is not Alpha Funded."
+  },
+  "firm": {
+    "id": "alpha-capital-group",
+    "name": "Alpha Capital Group",
+    "logo": null,
+    "name_note": "This is Alpha Capital Group. It is not Alpha Funded.",
+    "about": "Alpha Capital Group is a UK prop firm that offers evaluation challenges from its own website.",
+    "about_note": "Prices and rules are not confirmed on this listing.",
+    "currency": "USD",
+    "website": "https://alphacapitalgroup.uk/",
+    "affiliate_link": "",
+    "platforms": null,
+    "markets": [
+      {
+        "market": "forex",
+        "programs": []
+      }
+    ]
+  }
+}

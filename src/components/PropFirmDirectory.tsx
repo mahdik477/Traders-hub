@@ -29,6 +29,7 @@ import { firmAvailability } from "@/lib/countries";
 import Picker from "@/components/Picker";
 import OurChoiceBadge from "@/components/OurChoiceBadge";
 import { firmVisit } from "@/lib/firm-visit";
+import { FIRM_RANK, compareRank } from "@/lib/listing-order";
 
 function uniqueSorted<T>(values: T[], compare?: (a: T, b: T) => number): T[] {
   return [...new Set(values)].sort(compare);
@@ -111,10 +112,7 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
       matches: accountsByFirm.get(firm.id)!.filter((a) => matchesFilters(a, filters, (n) => toChosen(n, firm.currency))),
       availability: country ? firmAvailability(firm.countries, country) : null,
     }))
-    .filter((x) => x.matches.length > 0);
-  // Firms we earn from (a real affiliate link) stay on top. Sort is stable,
-  // so within each group the loader's existing order is kept. Firms with no
-  // link sit at the bottom.
+    .filter((x) => firmStaysListed(x.firm, x.matches, filters, accountsByFirm.get(x.firm.id)!.length));
   const matchingFirms = withAvailability
     .filter((x) => x.availability?.status !== "restricted")
     .sort(recommendedFirst);
@@ -266,11 +264,6 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
         )}
       </div>
 
-      <p className="meta mt-4 max-w-3xl">
-        Recommended means we earn a commission if you sign up through that firm, so those firms are listed first. It is
-        not a score of trading results, and it is not a recommendation to open an account.
-      </p>
-
       {/* Firm cards */}
       {matchingFirms.length === 0 ? (
         <div className="mt-6 rounded-xl border border-dashed border-border-strong p-10 text-center">
@@ -292,8 +285,8 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
             const inCompare = comparePlans.some((p) => p.firm === firm.id);
             const visit = firmVisit(firm);
             const sizes = matches.map((a) => a.size);
-            const minSize = Math.min(...sizes);
-            const maxSize = Math.max(...sizes);
+            const minSize = sizes.length ? Math.min(...sizes) : null;
+            const maxSize = sizes.length ? Math.max(...sizes) : null;
             return (
               <li
                 key={firm.id}
@@ -356,7 +349,11 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
                     <div className="stat-cell">
                       <dt className="eyebrow">Sizes</dt>
                       <dd className="stat-value">
-                        {minSize === maxSize ? sizeLabel(minSize) : `${sizeLabel(minSize)}–${sizeLabel(maxSize)}`}
+                        {minSize == null || maxSize == null
+                          ? "—"
+                          : minSize === maxSize
+                            ? sizeLabel(minSize)
+                            : `${sizeLabel(minSize)}–${sizeLabel(maxSize)}`}
                       </dd>
                     </div>
                     <div className="stat-cell">
@@ -505,8 +502,25 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
   );
 }
 
-function recommendedFirst<T extends { firm: { affiliateLink: string | null } }>(a: T, b: T) {
-  return Number(b.firm.affiliateLink != null) - Number(a.firm.affiliateLink != null);
+function firmStaysListed(
+  firm: { markets: { market: string }[] },
+  matches: unknown[],
+  filters: Filters,
+  accountCount: number,
+) {
+  if (matches.length > 0) return true;
+  if (accountCount > 0) return false;
+  if (filters.challenge || filters.size || filters.maxPrice || filters.minSplit || filters.feeRefund) return false;
+  if (filters.market && !firm.markets.some((m) => m.market === filters.market)) return false;
+  return true;
+}
+
+function recommendedFirst<T extends { firm: { id: string; name: string; affiliateLink: string | null } }>(a: T, b: T) {
+  const aAff = a.firm.affiliateLink != null;
+  const bAff = b.firm.affiliateLink != null;
+  if (aAff !== bAff) return aAff ? -1 : 1;
+  if (aAff) return 0;
+  return compareRank(FIRM_RANK, a.firm, b.firm);
 }
 
 function activeFilterChips(f: Filters, currencyCode: string): { key: keyof Filters; label: string }[] {

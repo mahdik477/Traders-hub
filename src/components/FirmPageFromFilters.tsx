@@ -12,6 +12,7 @@ import PropFirmPricing from "@/components/PropFirmPricing";
 import RulesInMoney from "@/components/RulesInMoney";
 import {
   EMPTY_FILTERS,
+  allAccounts,
   filtersFromQuery,
   filtersToQuery,
   firstMatch,
@@ -35,10 +36,19 @@ function FirmPricingFromAddress({ firm }: { firm: FirmView }) {
 }
 
 function FirmPricing({ firm, filters }: { firm: FirmView; filters: Filters }) {
+  const priced = allAccounts(firm).length > 0;
   const [selection, setSelection] = useState(() => {
+    if (allAccounts(firm).length === 0) return {};
     const match = firstMatch(firm, filters);
     return match ? selectionFor(match) : {};
   });
+  if (!priced) {
+    return (
+      <p className="text-muted">
+        Pricing and rules are not confirmed on this listing yet. Check the firm&apos;s own site before you buy.
+      </p>
+    );
+  }
   return (
     <>
       <PropFirmPricing firm={firm} selection={selection} onSelect={setSelection} />
