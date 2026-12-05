@@ -403,7 +403,7 @@ export default function Home() {
       {/* opacity/transform only and switch off under reduced motion.      */}
       {/* ---------------------------------------------------------------- */}
       <AuroraHero>
-        <div className="mx-auto flex w-full min-w-0 max-w-4xl flex-col items-center py-[clamp(2.5rem,9vh,6rem)] text-center">
+        <div className="hero-copy mx-auto flex min-w-0 flex-col items-center py-[clamp(2.5rem,9vh,6rem)] text-center">
           <p className="hero-intro eyebrow flex items-center gap-2.5 text-[0.7rem]">
             <Image src="/brand/tradox-td.png" alt="" width={44} height={44} priority className="size-7 rounded-lg" />
             Trading, simplified for everyone
@@ -433,7 +433,7 @@ export default function Home() {
           </div>
 
           <dl
-            className="hero-intro mt-10 grid w-full max-w-3xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-4"
+            className="hero-intro mt-10 grid w-full grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-4"
             style={{ animationDelay: "440ms" }}
           >
             {heroStats.map((s) => (
@@ -597,7 +597,7 @@ export default function Home() {
           </h2>
           <p className="mt-2 max-w-xl text-muted">The short version of how this site works and why we built it this way.</p>
 
-          <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {WHY_POINTS.map(({ icon: Icon, title, text }) => (
               <li
                 key={title}
@@ -624,7 +624,7 @@ export default function Home() {
           <h2 id="faq-heading" className="section-title text-3xl sm:text-4xl">
             Questions people actually ask
           </h2>
-          <div className="mt-6 max-w-2xl">
+          <div className="mt-6 max-w-3xl">
             <FaqDetails items={FAQ} />
           </div>
           <p className="meta mt-6">

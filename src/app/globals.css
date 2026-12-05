@@ -5,11 +5,7 @@
    are defined. Pages use these names (bg-surface, text-accent, page-title…)
    rather than raw colours, so the whole site stays consistent.
 
-   Champagne gold is the dark-mode accent. Light mode uses a stone page,
-   white cards and bronze. Light button fills are the darker bronze so
-   white label text meets WCAG AA (#A87A1F with white text is 3.84:1).
-   Everything else switches with the `data-theme` attribute on <html>.
-   Dark is the default; light is opt-in via the toggle (see ThemeToggle).
+   Champagne gold is the accent. The site is dark only.
    ========================================================================== */
 
 :root {
@@ -18,7 +14,7 @@
   --color-gold: #e8c56a;
   --color-gold-deep: #b8860b;
   --color-gold-ink: #161208;
-  /* Dark-mode fills. Light mode overrides these so white button text stays readable. */
+  /* Gold button fills. */
   --color-gold-fill: #e0b44a;
   --color-gold-fill-hover: #f5d76e;
   --shadow-glow-color: 0 0 0 1px rgb(232 197 106 / 0.35), 0 16px 40px -22px rgb(184 134 11 / 0.55);
@@ -44,38 +40,6 @@
   --color-success: #3dce86;
   --color-warning: #e8a317;
   --color-danger: #ef5b56;
-}
-
-:root[data-theme="light"] {
-  color-scheme: light;
-
-  --color-background: #edebe6;
-  --color-surface: #ffffff;
-  --color-surface-2: #e4e1da; /* section bands, table headers, hover panels */
-  --color-border: #ddd9d0;
-  --color-border-strong: #cfc9be;
-
-  --color-foreground: #141414;
-  --color-muted: #5c5a55;
-  /* #8A877F is about 3:1 on this stone, so captions sit a step darker. */
-  --color-subtle: #67645c;
-
-  /* #A87A1F is 2.9:1 on the stone band, so words use a darker bronze.
-     Lines, glows and the title rule stay #A87A1F. */
-  --color-brand: #734f10;
-  --color-brand-hover: #5c3e0c;
-  --color-gold: #a87a1f;
-  --color-gold-deep: #8f6716;
-  --color-gold-bright: #a87a1f;
-  /* #8F6716 with white text is 5.10:1. Hover is darker, still bronze. */
-  --color-gold-fill: #8f6716;
-  --color-gold-fill-hover: #734f10;
-  --color-gold-ink: #ffffff;
-  --color-success: #0f7a45;
-  --color-warning: #8a5a00;
-  --color-danger: #b42318;
-
-  --shadow-glow-color: 0 1px 2px rgb(20 20 20 / 0.05), 0 14px 32px -16px rgb(20 20 20 / 0.18);
 }
 
 @theme inline {
@@ -150,6 +114,8 @@ body {
    logo lines up with page titles and the menu with the content's right edge. */
 @utility container-page {
   width: 100%;
+  /* Phones and tablets stay inside 80rem. Wider monitors step up so the
+     page is not a narrow column in the middle of the screen. */
   max-width: 80rem;
   margin-inline: auto;
   padding-inline: 1rem;
@@ -158,6 +124,21 @@ body {
   }
   @media (width >= 64rem) {
     padding-inline: 2rem;
+  }
+  @media (width >= 80rem) {
+    max-width: 90rem;
+  }
+  @media (width >= 96rem) {
+    max-width: 100rem;
+    padding-inline: 2.5rem;
+  }
+  @media (width >= 120rem) {
+    max-width: 112.5rem;
+    padding-inline: 3rem;
+  }
+  @media (width >= 160rem) {
+    max-width: 144rem;
+    padding-inline: 4rem;
   }
 }
 
@@ -177,6 +158,12 @@ body {
   @media (width >= 40rem) {
     font-size: 2.5rem;
   }
+  @media (width >= 96rem) {
+    font-size: 2.85rem;
+  }
+  @media (width >= 120rem) {
+    font-size: 3.15rem;
+  }
 }
 
 @utility section-title {
@@ -185,6 +172,12 @@ body {
   line-height: 1.4;
   font-weight: 600;
   letter-spacing: -0.01em;
+  @media (width >= 96rem) {
+    font-size: 1.4rem;
+  }
+  @media (width >= 120rem) {
+    font-size: 1.55rem;
+  }
 }
 
 /* Important numbers: prices, profit splits */
@@ -202,6 +195,12 @@ body {
   font-weight: 700;
   letter-spacing: -0.01em;
   font-variant-numeric: tabular-nums;
+  @media (width >= 96rem) {
+    font-size: 2rem;
+  }
+  @media (width >= 120rem) {
+    font-size: 2.2rem;
+  }
 }
 
 /* Secondary info: taglines, notes, captions */
@@ -617,6 +616,27 @@ body {
   }
 }
 
+@media (width >= 96rem) {
+  .signal-filter-bar {
+    margin-inline: -2.5rem;
+    padding-inline: 2.5rem;
+  }
+}
+
+@media (width >= 120rem) {
+  .signal-filter-bar {
+    margin-inline: -3rem;
+    padding-inline: 3rem;
+  }
+}
+
+@media (width >= 160rem) {
+  .signal-filter-bar {
+    margin-inline: -4rem;
+    padding-inline: 4rem;
+  }
+}
+
 input.signal-filter-search {
   height: 2.75rem;
   min-height: 2.75rem;
@@ -804,148 +824,6 @@ input.signal-filter-search {
   .hero-intro,
   .lift-card {
     animation: none;
-  }
-}
-
-/* ---- Light theme only ----------------------------------------------------
-   Dark rules above stay as they are. These overrides replace cream glows
-   and champagne hairlines once the page is stone and the cards are white.
-   -------------------------------------------------------------------------- */
-
-:root[data-theme="light"] ::selection {
-  background: rgb(168 122 31 / 0.22);
-  color: #141414;
-}
-
-:root[data-theme="light"] .site-wordmark {
-  color: #8f6716;
-}
-
-:root[data-theme="light"] .site-header {
-  background: color-mix(in srgb, #ffffff 97%, transparent);
-  box-shadow: 0 1px 0 #ddd9d0, 0 10px 24px -20px rgb(20 20 20 / 0.28);
-}
-
-:root[data-theme="light"] .signal-filter-bar {
-  background: color-mix(in srgb, #ffffff 94%, transparent);
-  box-shadow: none;
-}
-
-:root[data-theme="light"] .signal-popover {
-  box-shadow: 0 12px 28px -20px rgb(20 20 20 / 0.28);
-}
-
-:root[data-theme="light"] .nav-fade {
-  background: linear-gradient(90deg, rgb(255 255 255 / 0), #ffffff);
-}
-
-:root[data-theme="light"] .site-footer {
-  box-shadow: 0 -1px 0 #ddd9d0;
-}
-
-:root[data-theme="light"] .title-rule::after {
-  background: linear-gradient(90deg, #a87a1f, transparent);
-}
-
-:root[data-theme="light"] .panel-accent {
-  box-shadow: inset 3px 0 0 #a87a1f;
-}
-
-:root[data-theme="light"] .detail-hero.rounded-2xl.border.bg-surface {
-  box-shadow:
-    0 1px 2px rgb(20 20 20 / 0.05),
-    0 16px 36px -18px rgb(20 20 20 / 0.18);
-}
-
-:root[data-theme="light"] .field {
-  background: #ffffff;
-  border-color: #ddd9d0;
-  box-shadow: inset 0 1px 2px rgb(20 20 20 / 0.04);
-}
-
-:root[data-theme="light"] .field:hover {
-  border-color: #c9c4b8;
-}
-
-:root[data-theme="light"] .field::placeholder {
-  color: #5c5a55;
-  opacity: 1;
-}
-
-:root[data-theme="light"] :is(.rounded-xl, .rounded-2xl).border.bg-surface,
-:root[data-theme="light"] .rounded-full.border.bg-surface {
-  box-shadow: 0 1px 2px rgb(20 20 20 / 0.04), 0 10px 24px -14px rgb(20 20 20 / 0.16);
-}
-
-:root[data-theme="light"] .badge-success {
-  background: rgb(15 122 69 / 0.1);
-  box-shadow: inset 0 0 0 1px rgb(15 122 69 / 0.28);
-}
-
-:root[data-theme="light"] .badge-warning,
-:root[data-theme="light"] .badge-promo {
-  background: rgb(168 122 31 / 0.1);
-  box-shadow: inset 0 0 0 1px rgb(168 122 31 / 0.28);
-}
-
-:root[data-theme="light"] .badge-danger {
-  background: rgb(180 35 24 / 0.08);
-  box-shadow: inset 0 0 0 1px rgb(180 35 24 / 0.24);
-}
-
-:root[data-theme="light"] .our-choice-badge {
-  border-color: color-mix(in srgb, #a87a1f 50%, #ddd9d0);
-  background: #ffffff;
-  color: #8f6716;
-  box-shadow: 0 1px 2px rgb(20 20 20 / 0.05);
-}
-
-:root[data-theme="light"] .our-choice-mark {
-  color: #a87a1f;
-}
-
-:root[data-theme="light"] .our-choice-prominent {
-  border-color: #a87a1f;
-  background: #fff6e4;
-  color: #5c3e0c;
-  box-shadow: 0 0 0 1px rgb(168 122 31 / 0.28);
-}
-
-:root[data-theme="light"] .our-choice-prominent .our-choice-mark {
-  color: #8f6716;
-}
-
-:root[data-theme="light"] .choice-shell.is-settled {
-  box-shadow:
-    0 0 0 1px rgb(168 122 31 / 0.35),
-    0 10px 24px -16px rgb(143 103 22 / 0.45);
-}
-
-:root[data-theme="light"] .choice-shell.is-settled .choice-ring {
-  background: #c4922a;
-}
-
-/* Secondary line on a bronze fill. 75% white is 3.6:1; 92% clears AA. */
-:root[data-theme="light"] :is(.text-gold-ink\/75, .text-gold-ink\/80) {
-  color: rgb(255 255 255 / 0.92);
-}
-
-:root[data-theme="light"] .bg-accent\/20 {
-  background-color: rgb(168 122 31 / 0.12);
-}
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  :root[data-theme="light"] .lift-card:hover {
-    border-color: color-mix(in srgb, #a87a1f 35%, var(--color-border));
-    box-shadow:
-      0 1px 2px rgb(20 20 20 / 0.05),
-      0 8px 18px -14px rgb(20 20 20 / 0.22);
-  }
-}
-
-@media (hover: hover) and (prefers-reduced-motion: reduce) {
-  :root[data-theme="light"] .lift-card:hover {
-    border-color: color-mix(in srgb, #a87a1f 55%, #ddd9d0);
   }
 }
 
@@ -1169,10 +1047,6 @@ input.signal-filter-search {
   appearance: none;
 }
 
-:root[data-theme="light"] .search-overlay {
-  background: rgb(237 235 230 / 0.7);
-}
-
 /* Loading placeholder blocks — a soft shimmer across a surface-2 bar.
    Used by loading.tsx skeletons and anything that waits on the browser. */
 .skeleton {
@@ -1267,12 +1141,6 @@ input.signal-filter-search {
   }
 }
 
-/* Light bronze is too dark for the dashed code box in light mode; keep the
-   code itself readable on the pale tint. */
-:root[data-theme="light"] .deal-code {
-  color: #734f10;
-}
-
 /* ---- Cost calculator / drawdown chart / rules-in-money ------------------ */
 @media (prefers-reduced-motion: no-preference) {
   .cost-bar {
@@ -1349,11 +1217,6 @@ input.signal-filter-search {
   box-shadow: inset 0 1px 0 rgb(232 197 106 / 0.18);
 }
 
-:root[data-theme="light"] .bottom-nav {
-  background: color-mix(in srgb, #ffffff 97%, transparent);
-  box-shadow: 0 -1px 0 #ddd9d0;
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .bottom-nav-icon {
     transition: background-color 180ms ease, transform 180ms ease;
@@ -1404,6 +1267,38 @@ input.signal-filter-search {
    self-drawing price line sit under the copy. The section gets
    .is-offscreen once scrolled past, which pauses the drift so nothing
    animates off-screen. Reduced motion: same picture, perfectly still. */
+/* Homepage hero copy. Stays the familiar width on phones and laptops,
+   then grows with the monitor so the headline and stat row are not a
+   small island in the middle of a wide screen. */
+.hero-copy {
+  width: 100%;
+  max-width: 56rem;
+}
+
+@media (width >= 80rem) {
+  .hero-copy {
+    max-width: 64rem;
+  }
+}
+
+@media (width >= 96rem) {
+  .hero-copy {
+    max-width: 72rem;
+  }
+}
+
+@media (width >= 120rem) {
+  .hero-copy {
+    max-width: 80rem;
+  }
+}
+
+@media (width >= 160rem) {
+  .hero-copy {
+    max-width: 90rem;
+  }
+}
+
 .aurora-hero {
   margin-top: -2.5rem; /* cancels main's py-10 so the hero meets the header */
   --aurora-a: color-mix(in srgb, var(--color-gold) 55%, transparent);
@@ -1585,18 +1480,6 @@ input.signal-filter-search {
   }
 }
 
-:root[data-theme="light"] .aurora-hero {
-  --aurora-a: color-mix(in srgb, #c9972a 38%, transparent);
-  --aurora-b: color-mix(in srgb, #2fb7a6 22%, transparent);
-  --aurora-c: color-mix(in srgb, #a87a1f 30%, transparent);
-}
-
-:root[data-theme="light"] .hero-grid {
-  background-image:
-    linear-gradient(90deg, rgb(168 122 31 / 0.12) 1px, transparent 1px),
-    linear-gradient(rgb(168 122 31 / 0.12) 1px, transparent 1px);
-}
-
 /* ---- Page cross-fade (React <ViewTransition default="page"> in layout.tsx)
    Old page fades out, new one fades in and rises 6px. The sticky header is
    named so it stays put instead of fading with the page. Reduced motion:
@@ -1746,12 +1629,6 @@ input.signal-filter-search {
   -webkit-mask-image: linear-gradient(to bottom, black, transparent);
 }
 
-:root[data-theme="light"] .page-glow {
-  background:
-    radial-gradient(70% 100% at 0% 0%, rgb(168 122 31 / 0.14), rgb(168 122 31 / 0.045) 55%, transparent 100%),
-    radial-gradient(60% 90% at 100% 15%, rgb(47 183 166 / 0.08), transparent 100%);
-}
-
 /* Detail heroes pick up the terminal grid texture so firm/course/strategy
    pages share the homepage's data-readout feel. */
 .detail-hero {
@@ -1783,10 +1660,6 @@ input.signal-filter-search {
   background: color-mix(in srgb, var(--color-background) 97%, transparent);
 }
 
-:root[data-theme="light"] .signal-filter-bar {
-  background: color-mix(in srgb, #ffffff 97%, transparent);
-}
-
 /* Section headings on directory pages get the same short gold rule as
    page titles, so a page reads as one system top to bottom. */
 .section-rule::after {
@@ -1813,13 +1686,6 @@ input.signal-filter-search {
   border-radius: 1rem;
   background: linear-gradient(180deg, color-mix(in srgb, var(--color-gold) 4%, var(--color-surface)), var(--color-surface) 7rem);
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-gold-bright) 16%, transparent);
-}
-
-:root[data-theme="light"] .kit-panel {
-  background: var(--color-surface);
-  box-shadow:
-    0 1px 2px rgb(20 20 20 / 0.04),
-    0 10px 24px -20px rgb(20 20 20 / 0.25);
 }
 
 /* Listing cards: a gold hairline across the top that brightens on hover
@@ -1883,10 +1749,6 @@ input.signal-filter-search {
   min-width: 0;
   padding: 0.625rem 0.75rem;
   background: color-mix(in srgb, var(--color-background) 55%, var(--color-surface));
-}
-
-:root[data-theme="light"] .stat-cell {
-  background: color-mix(in srgb, var(--color-background) 45%, var(--color-surface));
 }
 
 .stat-value {
@@ -2184,14 +2046,6 @@ input.signal-filter-search {
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-gold-bright) 14%, transparent);
 }
 
-:root[data-theme="light"] .lift-card.bg-surface {
-  background-image: none;
-}
-
-:root[data-theme="light"] .lift-card.bg-surface:not(:hover) {
-  box-shadow: 0 1px 2px rgb(20 20 20 / 0.04);
-}
-
 /* A row in a "Next steps" panel (firm page). */
 .firm-step {
   display: flex;
@@ -2298,12 +2152,6 @@ input.signal-filter-search {
     0 2px 8px rgb(0 0 0 / 0.35);
 }
 
-:root[data-theme="light"] .picker-pop {
-  box-shadow:
-    0 24px 48px -22px rgb(20 20 20 / 0.35),
-    0 2px 8px rgb(20 20 20 / 0.08);
-}
-
 /* ---- Phone: bottom sheet -------------------------------------------------- */
 .picker-overlay {
   position: fixed;
@@ -2312,10 +2160,6 @@ input.signal-filter-search {
   display: flex;
   align-items: flex-end;
   background: rgb(0 0 0 / 0.62);
-}
-
-:root[data-theme="light"] .picker-overlay {
-  background: rgb(20 20 20 / 0.45);
 }
 
 .picker-sheet {
@@ -2579,10 +2423,6 @@ input.signal-filter-search {
   opacity: 1;
 }
 
-:root[data-theme="light"] .site-header .edge-fade {
-  --edge-fade-color: #ffffff;
-}
-
 /* Anything that scrolls sideways is the containing block for what's inside
    it. Without this, an absolutely positioned child (e.g. a screen-reader-
    only label in a wide table) escapes the scroller and makes the whole
@@ -2621,10 +2461,6 @@ input.signal-filter-search {
   font-family: var(--font-heading);
   font-weight: 700;
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-gold-fill) 22%, transparent);
-}
-
-:root[data-theme="light"] .avatar-gold {
-  color: #ffffff;
 }
 
 /* My Hub: one step of the 9-part Learn tracker. */
@@ -2718,12 +2554,6 @@ input.signal-filter-search {
 .sg-tile,
 .sg-card {
   --sg-ink: var(--sg-ink-raw, var(--color-gold));
-}
-
-:root[data-theme="light"] .sg-tile,
-:root[data-theme="light"] .sg-card,
-:root[data-theme="light"] .sg-monogram {
-  --sg-ink: color-mix(in srgb, var(--sg-ink-raw, #9a7420) 62%, #241806);
 }
 
 .sg-tile {
@@ -2851,10 +2681,6 @@ input.signal-filter-search {
 
 .sg-change.is-flat {
   color: #8a8378;
-}
-
-:root[data-theme="light"] .sg-change.is-flat {
-  color: #67645c;
 }
 
 :root[data-theme="dark"] .sg-change.is-up {
@@ -3219,9 +3045,6 @@ input.signal-filter-search {
   to {
     background-position: -120% 0;
   }
-}
-
-@media (width < 40rem) {
 }
 
 
