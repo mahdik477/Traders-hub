@@ -9,6 +9,8 @@
    ========================================================================== */
 
 :root {
+  /* Side gutter for the page column. Fixed on small screens, fluid after. */
+  --page-pad: 1rem;
   /* Champagne gold. One set, used everywhere an accent is needed. */
   --color-gold-bright: #f5d76e;
   --color-gold: #e8c56a;
@@ -18,6 +20,18 @@
   --color-gold-fill: #e0b44a;
   --color-gold-fill-hover: #f5d76e;
   --shadow-glow-color: 0 0 0 1px rgb(232 197 106 / 0.35), 0 16px 40px -22px rgb(184 134 11 / 0.55);
+}
+
+@media (width >= 40rem) {
+  :root {
+    --page-pad: 1.5rem;
+  }
+}
+
+@media (width >= 64rem) {
+  :root {
+    --page-pad: clamp(2rem, 1.6vw, 5rem);
+  }
 }
 
 :root,
@@ -114,31 +128,21 @@ body {
    logo lines up with page titles and the menu with the content's right edge. */
 @utility container-page {
   width: 100%;
-  /* Phones and tablets stay inside 80rem. Wider monitors step up so the
-     page is not a narrow column in the middle of the screen. */
-  max-width: 80rem;
+  /* No max-width. Phones and tablets keep the same side padding as before.
+     From a laptop up, the gutter grows with the viewport so a 5K screen
+     still has a margin, and the column itself never stops widening. */
+  max-width: none;
   margin-inline: auto;
-  padding-inline: 1rem;
+  padding-inline: var(--page-pad);
+}
+
+/* Cards stay a readable size and another column appears as soon as it fits. */
+@utility listing-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr);
   @media (width >= 40rem) {
-    padding-inline: 1.5rem;
-  }
-  @media (width >= 64rem) {
-    padding-inline: 2rem;
-  }
-  @media (width >= 80rem) {
-    max-width: 90rem;
-  }
-  @media (width >= 96rem) {
-    max-width: 100rem;
-    padding-inline: 2.5rem;
-  }
-  @media (width >= 120rem) {
-    max-width: 112.5rem;
-    padding-inline: 3rem;
-  }
-  @media (width >= 160rem) {
-    max-width: 144rem;
-    padding-inline: 4rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18.5rem), 1fr));
   }
 }
 
@@ -158,11 +162,8 @@ body {
   @media (width >= 40rem) {
     font-size: 2.5rem;
   }
-  @media (width >= 96rem) {
-    font-size: 2.85rem;
-  }
-  @media (width >= 120rem) {
-    font-size: 3.15rem;
+  @media (width >= 64rem) {
+    font-size: clamp(2.5rem, 1.35rem + 1.6vw, 4.5rem);
   }
 }
 
@@ -172,11 +173,8 @@ body {
   line-height: 1.4;
   font-weight: 600;
   letter-spacing: -0.01em;
-  @media (width >= 96rem) {
-    font-size: 1.4rem;
-  }
-  @media (width >= 120rem) {
-    font-size: 1.55rem;
+  @media (width >= 64rem) {
+    font-size: clamp(1.25rem, 0.85rem + 0.7vw, 2.15rem);
   }
 }
 
@@ -195,12 +193,14 @@ body {
   font-weight: 700;
   letter-spacing: -0.01em;
   font-variant-numeric: tabular-nums;
-  @media (width >= 96rem) {
-    font-size: 2rem;
+  @media (width >= 64rem) {
+    font-size: clamp(1.75rem, 1.15rem + 0.9vw, 3rem);
   }
-  @media (width >= 120rem) {
-    font-size: 2.2rem;
-  }
+}
+
+/* Long copy stays a readable line length. The page column around it does not. */
+@utility prose-measure {
+  max-width: 65ch;
 }
 
 /* Secondary info: taglines, notes, captions */
@@ -592,49 +592,14 @@ body {
 }
 
 /* Signal Groups filter bar. Sits under the sticky header. The negative
-   margins match container-page so the blur covers the content column. */
+   margins match container-page so the bar covers the content column. */
 .signal-filter-bar {
   position: sticky;
   z-index: 30;
-  margin-inline: -1rem;
-  padding: 0.75rem 1rem;
+  margin-inline: calc(var(--page-pad) * -1);
+  padding: 0.75rem var(--page-pad);
   border-bottom: 1px solid var(--color-border);
   background: color-mix(in srgb, var(--color-background) 92%, transparent);
-}
-
-@media (width >= 40rem) {
-  .signal-filter-bar {
-    margin-inline: -1.5rem;
-    padding-inline: 1.5rem;
-  }
-}
-
-@media (width >= 64rem) {
-  .signal-filter-bar {
-    margin-inline: -2rem;
-    padding-inline: 2rem;
-  }
-}
-
-@media (width >= 96rem) {
-  .signal-filter-bar {
-    margin-inline: -2.5rem;
-    padding-inline: 2.5rem;
-  }
-}
-
-@media (width >= 120rem) {
-  .signal-filter-bar {
-    margin-inline: -3rem;
-    padding-inline: 3rem;
-  }
-}
-
-@media (width >= 160rem) {
-  .signal-filter-bar {
-    margin-inline: -4rem;
-    padding-inline: 4rem;
-  }
 }
 
 input.signal-filter-search {
@@ -1267,35 +1232,35 @@ input.signal-filter-search {
    self-drawing price line sit under the copy. The section gets
    .is-offscreen once scrolled past, which pauses the drift so nothing
    animates off-screen. Reduced motion: same picture, perfectly still. */
-/* Homepage hero copy. Stays the familiar width on phones and laptops,
-   then grows with the monitor so the headline and stat row are not a
-   small island in the middle of a wide screen. */
+/* Homepage hero copy spans the page column. The lede keeps its own measure. */
 .hero-copy {
   width: 100%;
-  max-width: 56rem;
+  max-width: none;
 }
 
-@media (width >= 80rem) {
-  .hero-copy {
-    max-width: 64rem;
+.display-title {
+  font-size: 1.875rem;
+}
+
+@media (width >= 40rem) {
+  .display-title {
+    font-size: 2.25rem;
   }
 }
 
-@media (width >= 96rem) {
-  .hero-copy {
-    max-width: 72rem;
+@media (width >= 64rem) {
+  .display-title {
+    font-size: clamp(2.25rem, 1.15rem + 1.45vw, 4rem);
   }
 }
 
-@media (width >= 120rem) {
-  .hero-copy {
-    max-width: 80rem;
-  }
+.hero-title {
+  font-size: clamp(2.4rem, 9vw, 5.75rem);
 }
 
-@media (width >= 160rem) {
-  .hero-copy {
-    max-width: 90rem;
+@media (width >= 64rem) {
+  .hero-title {
+    font-size: clamp(5.75rem, 3rem + 2.6vw, 9.5rem);
   }
 }
 
