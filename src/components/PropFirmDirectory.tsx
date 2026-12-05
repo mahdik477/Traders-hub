@@ -273,7 +273,7 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
           </button>
         </div>
       ) : (
-        <ul className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3 min-[1600px]:grid-cols-4">
+        <ul className="listing-grid mt-5">
           {matchingFirms.map(({ firm, matches, availability }) => {
             const cheapest = matches
               .filter((a) => a.lowestPrice != null)

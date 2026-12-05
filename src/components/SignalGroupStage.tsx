@@ -386,7 +386,7 @@ function Stage({ groups, lede }: { groups: SignalGroupView[]; lede: string }) {
               {room.savedOnly ? "Nothing is saved in this browser yet." : "No groups match."}
             </p>
           ) : (
-            <ul key={`${room.market}-${page}-${room.query}-${room.sort}`} className="sg-page mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <ul key={`${room.market}-${page}-${room.query}-${room.sort}`} className="sg-page listing-grid mt-5">
               {slice.map((group, index) => (
                 <li key={group.slug} className="sg-in" style={{ animationDelay: `${index * 45}ms` }}>
                   <MiniCard group={group} market={room.market} onOpen={() => openPanel(group.slug)} />

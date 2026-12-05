@@ -410,12 +410,12 @@ export default function Home() {
           </p>
           <h1
             id="hero-heading"
-            className="mt-5 max-w-full text-balance text-[clamp(2.4rem,9vw,5.75rem)] font-bold leading-[0.98] tracking-[-0.03em] text-foreground"
+            className="hero-title mt-5 max-w-full text-balance font-bold leading-[0.98] tracking-[-0.03em] text-foreground"
             style={{ fontFamily: "var(--font-heading)" }}
           >
             <WordReveal text="Trading, decoded." />
           </h1>
-          <p className="hero-intro mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg" style={{ animationDelay: "160ms" }}>
+          <p className="hero-intro prose-measure mt-5 text-base leading-relaxed text-muted sm:text-lg" style={{ animationDelay: "160ms" }}>
             Prop firms, courses, signal groups, brokers, tools and strategies — real pricing, real
             rules, and live simulators you can practise on before you spend a cent.
           </p>
@@ -460,7 +460,7 @@ export default function Home() {
           <h2 id="how-heading" className="sr-only">
             How {SITE_NAME} works
           </h2>
-          <div className="grid grid-cols-1 gap-8 sm:grid-cols-3 sm:gap-6">
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-[repeat(auto-fill,minmax(min(100%,16rem),1fr))] sm:gap-6">
             {HOW_IT_WORKS.map(({ icon: Icon, title, text }, i) => (
               <div key={title} className="relative pl-0 sm:border-t-2 sm:border-gold-fill/30 sm:pt-6">
                 <span
@@ -493,7 +493,7 @@ export default function Home() {
             <div className="relative grid grid-cols-1 gap-6 lg:grid-cols-[1fr_1.1fr] lg:items-center">
               <div>
                 <p className="eyebrow">Guided path</p>
-                <h2 id="start-here-heading" className="section-title mt-2 text-3xl sm:text-4xl">
+                <h2 id="start-here-heading" className="display-title section-title mt-2">
                   New to trading? Start here.
                 </h2>
                 <p className="mt-3 max-w-md text-muted">
@@ -536,10 +536,10 @@ export default function Home() {
       {/* now carries that job for Strategies specifically.                */}
       {/* ---------------------------------------------------------------- */}
       <section id="explore" aria-labelledby="explore-heading" className="scroll-mt-20 border-t border-border py-14">
-        <h2 id="explore-heading" className="section-title text-3xl sm:text-4xl">
+        <h2 id="explore-heading" className="display-title section-title">
           Everything we offer
         </h2>
-        <p className="mt-2 max-w-xl text-muted">One site, seven ways to get your bearings — pick wherever you want to start.</p>
+        <p className="prose-measure mt-2 text-muted">One site, seven ways to get your bearings — pick wherever you want to start.</p>
 
         <div className="mt-8 flex flex-col gap-5">
           {liveSections.map((s, i) => {
@@ -592,12 +592,12 @@ export default function Home() {
       {/* ---------------------------------------------------------------- */}
       <ScrollReveal className="cv-auto">
         <section aria-labelledby="why-heading" className="border-t border-border py-14">
-          <h2 id="why-heading" className="section-title text-3xl sm:text-4xl">
+          <h2 id="why-heading" className="display-title section-title">
             Why Tradox
           </h2>
-          <p className="mt-2 max-w-xl text-muted">The short version of how this site works and why we built it this way.</p>
+          <p className="prose-measure mt-2 text-muted">The short version of how this site works and why we built it this way.</p>
 
-          <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <ul className="listing-grid mt-8">
             {WHY_POINTS.map(({ icon: Icon, title, text }) => (
               <li
                 key={title}
@@ -621,10 +621,10 @@ export default function Home() {
       {/* ---------------------------------------------------------------- */}
       <ScrollReveal className="cv-auto">
         <section aria-labelledby="faq-heading" className="border-t border-border py-14">
-          <h2 id="faq-heading" className="section-title text-3xl sm:text-4xl">
+          <h2 id="faq-heading" className="display-title section-title">
             Questions people actually ask
           </h2>
-          <div className="mt-6 max-w-3xl">
+          <div className="prose-measure mt-6">
             <FaqDetails items={FAQ} />
           </div>
           <p className="meta mt-6">
