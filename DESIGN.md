@@ -7,7 +7,7 @@ and is to be migrated by following the patterns below. Tokens live in
 
 Non-negotiables carried over from `CLAUDE.md`: no performance, win-rate or
 "best" claims; payout-complaint warnings stay visible wherever a firm appears;
-every page keeps the footer disclaimer; "Sponsored"/"Our choice" labels stay;
+every page keeps the footer disclaimer; "Sponsored"/"Recommended" labels stay;
 listing data files are never touched by design work.
 
 ---
@@ -311,7 +311,7 @@ Status and the step-by-step recipe live in `docs/ROLLOUT.md`.
    `AuroraHero` treatment? **No** — rule 6: one weather layer per *site*
    entry point. Directory pages keep `TerminalStatPanel` and get scroll
    reveals + spotlight rows only.
-4. Keep every card's warning badge, "Sponsored"/"Our choice" label and
+4. Keep every card's warning badge, "Sponsored"/"Recommended" label and
    "not a ranking" copy exactly where it is.
 5. Re-run Lighthouse mobile on each migrated page; the budget in
    `docs/perf-before.md` / `docs/perf-after.md` applies to all of them.

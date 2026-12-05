@@ -7,7 +7,7 @@
     "id": "adss",
     "name": "ADSS",
     "category": "cfd",
-    "logo": null,
+    "logo": "/brokers/adss.svg",
     "tagline": null,
     "about": "ADSS is a broker that offers forex and contracts for difference from its own website.",
     "founded": null,
@@ -24,6 +24,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://www.adss.com/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "dark"
   }
 }

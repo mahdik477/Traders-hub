@@ -13,7 +13,7 @@ import { strategies, strategiesInDisplayOrder } from "@/lib/strategies";
 import { STRATEGY_TIER_LABELS, STRATEGY_CATEGORY_LABELS } from "@/lib/strategy-types";
 import { LEARN_TOPICS } from "@/lib/learn-topics";
 import { allAccounts } from "@/lib/propfirm-filters";
-import { BROKER_CATEGORY_ITEM_LABELS } from "@/lib/broker-types";
+import { BROKER_CATEGORY_ITEM_LABELS, brokerIsRecommended } from "@/lib/broker-types";
 import { sortBrokers } from "@/lib/broker-filters";
 import FirmBadge from "@/components/FirmBadge";
 import ScrollReveal from "@/components/ScrollReveal";
@@ -113,8 +113,8 @@ function fundedAccountsSnapshot(): SnapshotItem[] {
 }
 
 function coursesSnapshot(): SnapshotItem[] {
-  // Courses we actually earn from — the same ones that sort first and carry
-  // the Our choice badge on /courses (see CourseDirectory.tsx).
+  // Courses we have an affiliate relationship with. They sort first and
+  // carry the Recommended badge on /courses (see CourseDirectory.tsx).
   const affiliateCourses = courses.filter((c) => c.affiliateLink != null).slice(0, 3);
   const chosen = affiliateCourses.length >= 3 ? affiliateCourses : courses.slice(0, 3);
   return chosen.map((c) => ({
@@ -123,7 +123,7 @@ function coursesSnapshot(): SnapshotItem[] {
     logo: c.logo,
     logoBg: c.logoBg,
     primary: c.pricing[0]?.price ?? null,
-    secondary: c.affiliateLink != null ? "Our choice" : null,
+    secondary: c.affiliateLink != null ? "Recommended" : null,
   }));
 }
 
@@ -139,7 +139,7 @@ function brokersSnapshot(): SnapshotItem[] {
     logo: b.logo,
     logoBg: b.logoBg,
     primary: b.minDeposit != null ? `${money(b.minDeposit, b.currency)} min deposit` : null,
-    secondary: b.ourChoice ? "Our choice" : BROKER_CATEGORY_ITEM_LABELS[b.category],
+    secondary: brokerIsRecommended(b) ? "Recommended" : BROKER_CATEGORY_ITEM_LABELS[b.category],
   }));
 }
 
@@ -338,8 +338,8 @@ const FAQ = [
     a: "No. We're a discovery platform for informational purposes only. Nothing here is a recommendation to use any specific firm, course or strategy — see the full disclaimer for the details.",
   },
   {
-    q: "Why do some firms or courses show an \"Our choice\" badge?",
-    a: "It means we have a real, tracked affiliate relationship with them — not a performance ranking. It's there so you know exactly where our incentive sits, not to imply they're objectively \"best.\"",
+    q: "Why do some listings show a Recommended badge?",
+    a: "It means we have a real affiliate relationship with that listing. It is not a score of trading results, and it is not a statement that the listing is the best.",
   },
   {
     q: "Can I actually practice a strategy here, or is it just descriptions?",

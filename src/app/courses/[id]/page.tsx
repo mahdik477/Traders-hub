@@ -112,10 +112,16 @@ export default async function CourseOrProviderPage({ params }: PageProps<"/cours
             </div>
           )}
           <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-              <h1 className="page-title">{provider.name}</h1>
-              {provider.affiliateLink && <OurChoiceBadge />}
-              <span className="ml-auto flex flex-wrap gap-2">
+            <div className="flex items-start gap-3">
+              <div className="min-w-0 flex-1">
+                <h1 className="page-title break-words">{provider.name}</h1>
+                {provider.affiliateLink && (
+                  <div className="mt-2">
+                    <OurChoiceBadge />
+                  </div>
+                )}
+              </div>
+              <span className="relative z-10 flex shrink-0 flex-wrap justify-end gap-2">
                 <SaveButton kind="course" id={provider.id} name={provider.name} variant="label" />
                 <UsingButton kind="course" id={provider.id} name={provider.name} />
               </span>

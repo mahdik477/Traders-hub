@@ -7,7 +7,7 @@
     "id": "naga",
     "name": "NAGA",
     "category": "cfd",
-    "logo": null,
+    "logo": "/brokers/naga.svg",
     "tagline": null,
     "about": "NAGA is a broker that offers contracts for difference from its own website.",
     "founded": null,
@@ -23,6 +23,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://naga.com/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "white"
   }
 }

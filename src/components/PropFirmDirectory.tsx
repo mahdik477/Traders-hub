@@ -295,14 +295,11 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
                 <div className="flex items-start gap-3">
                   <FirmBadge name={firm.name} logo={firm.logo} logoBg={firm.logoBg} />
                   <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                      <h2 className="line-clamp-2 break-words text-lg font-semibold leading-tight">
-                        <Link href={`/funded-accounts/${firm.id}${query}`} className="card-stretch rounded-2xl">
-                          {firm.name}
-                        </Link>
-                      </h2>
-                      {firm.affiliateLink && <OurChoiceBadge label="Recommended" />}
-                    </div>
+                    <h2 className="line-clamp-2 break-words text-lg font-semibold leading-tight">
+                      <Link href={`/funded-accounts/${firm.id}${query}`} className="card-stretch rounded-2xl">
+                        {firm.name}
+                      </Link>
+                    </h2>
                     <div className="mt-1.5 flex flex-wrap gap-1.5">
                       {firm.markets.map((m) => (
                         <span key={m.market} className="pill">
@@ -315,6 +312,11 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
                     <SaveButton kind="firm" id={firm.id} name={firm.name} />
                   </div>
                 </div>
+                {firm.affiliateLink && (
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    <OurChoiceBadge />
+                  </div>
+                )}
 
                 {(firm.reviewAlert || availability?.status === "unknown") && (
                   <div className="mt-3 flex flex-wrap gap-1.5">
@@ -519,7 +521,6 @@ function recommendedFirst<T extends { firm: { id: string; name: string; affiliat
   const aAff = a.firm.affiliateLink != null;
   const bAff = b.firm.affiliateLink != null;
   if (aAff !== bAff) return aAff ? -1 : 1;
-  if (aAff) return 0;
   return compareRank(FIRM_RANK, a.firm, b.firm);
 }
 

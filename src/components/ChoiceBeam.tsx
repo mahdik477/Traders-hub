@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 /**
- * One gold sweep around an Our choice card, then a quiet gold edge.
+ * One gold sweep around a Recommended card, then a quiet gold edge.
  * Runs once when the card first comes into view. Reduced motion skips
  * the sweep and shows the settled edge immediately.
  */

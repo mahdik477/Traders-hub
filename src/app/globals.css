@@ -399,7 +399,7 @@ body {
   color: var(--color-gold-bright);
 }
 
-/* One sweep of gold around the Our choice card, then a still edge.
+/* One sweep of gold around a Recommended card, then a still edge.
    The ring clips the spinning light. The shell keeps the settled glow,
    which overflow would otherwise cut off. */
 .choice-shell {

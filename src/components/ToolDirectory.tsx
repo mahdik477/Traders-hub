@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useMemo, useState } from "react";
+import OurChoiceBadge from "@/components/OurChoiceBadge";
 import SaveButton from "@/components/SaveButton";
 import ToolLogo from "@/components/ToolLogo";
 import {
@@ -43,10 +44,17 @@ function Directory({ tools, initialQuery }: { tools: ToolView[]; initialQuery: s
   const activeCategory: ToolCategory | "all" =
     category !== "all" && (counts.get(category) ?? 0) === 0 ? "all" : category;
 
-  const matching = tools.filter((tool) => {
-    if (activeCategory !== "all" && tool.category !== activeCategory) return false;
-    return matchesQuery(tool, query);
-  });
+  const matching = tools
+    .filter((tool) => {
+      if (activeCategory !== "all" && tool.category !== activeCategory) return false;
+      return matchesQuery(tool, query);
+    })
+    .sort((a, b) => {
+      const aRec = a.affiliateLink != null;
+      const bRec = b.affiliateLink != null;
+      if (aRec !== bRec) return aRec ? -1 : 1;
+      return a.priority - b.priority || a.name.localeCompare(b.name);
+    });
 
   function writeAddress(nextCategory: ToolCategory | "all", nextQuery: string) {
     const next = new URLSearchParams();
@@ -102,7 +110,7 @@ function Directory({ tools, initialQuery }: { tools: ToolView[]; initialQuery: s
 
       <p aria-live="polite" className="meta mt-4">
         <span className="font-semibold text-foreground">{matching.length}</span> of {tools.length} shown
-        {activeCategory !== "all" ? ` in ${TOOL_CATEGORY_LABELS[activeCategory]}` : ""}. Forex and gold tools stay at the top.
+        {activeCategory !== "all" ? ` in ${TOOL_CATEGORY_LABELS[activeCategory]}` : ""}.
       </p>
 
       {matching.length === 0 ? (
@@ -180,8 +188,15 @@ function ToolCard({
             <span className="pill">{TOOL_CATEGORY_LABELS[tool.category]}</span>
           </p>
         </div>
-        <SaveButton kind="tool" id={tool.slug} name={tool.name} />
+        <div className="relative z-10 shrink-0">
+          <SaveButton kind="tool" id={tool.slug} name={tool.name} />
+        </div>
       </div>
+      {tool.affiliateLink && (
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          <OurChoiceBadge />
+        </div>
+      )}
 
       <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted">{tool.description}</p>
 

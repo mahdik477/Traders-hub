@@ -70,7 +70,7 @@ they are the two references. For each remaining directory/detail:
    an `icon-chip`.
 6. Never put a Tailwind utility for the same property on a kit class
    (kit classes are plain CSS and win over utilities).
-7. Don't change wording about firms, ratings, warnings, "Our choice",
+7. Don't change wording about firms, ratings, warnings, "Recommended",
    "Sponsored" or "not advice"; don't touch data files.
 8. After each page: `npx tsc --noEmit`, look at it at 375px and desktop
    in light and dark, then `npm run check`.

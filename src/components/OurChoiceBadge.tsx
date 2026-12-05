@@ -4,10 +4,10 @@
 
 export default function OurChoiceBadge({
   compact = false,
-  label = "Our choice",
+  label = "Recommended",
 }: {
   compact?: boolean;
-  /** Visible words. "Our choice" on courses and brokers; "Recommended" on prop firms. */
+  /** Visible words. Always "Recommended" — one badge per listing. */
   label?: string;
 }) {
   return (

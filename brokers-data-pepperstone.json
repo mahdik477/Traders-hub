@@ -1,27 +1,41 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+    "last_verified": "2026-12-05",
+    "source": "https://pepperstone.com/en-au/about-us read on 2026-12-05. The Australia page says the business was founded in Melbourne in 2010, names TradingView, MT5, MT4, cTrader and its own platform, and quotes Razor spreads from 0.0 with a commission of $3.50 per side. The footer names Pepperstone Group Limited, ACN 147 055 703, AFSL 414530, at Level 16, Tower One, 727 Collins Street, Melbourne. The same page says nine licensed entities exist and does not list the other licences, so only the Australian one is recorded here. The minimum deposit is not on that page."
   },
   "broker": {
     "id": "pepperstone",
     "name": "Pepperstone",
     "category": "cfd",
     "logo": "/brokers/pepperstone.png",
-    "tagline": null,
-    "about": "Pepperstone is a broker that offers forex and contracts for difference from its own website.",
-    "founded": null,
-    "headquarters": null,
+    "tagline": "A Melbourne CFD broker, founded in 2010. The Australia site names an ASIC licence and five platforms.",
+    "about": "Pepperstone says it was founded in Melbourne in 2010. The Australia about page names Pepperstone Group Limited at Level 16, Tower One, 727 Collins Street, Melbourne, and says that company holds Australian financial services licence 414530, regulated by ASIC. The same page says the group has nine licensed entities and does not name the others on that page. It lists five platforms: TradingView, MetaTrader 5, MetaTrader 4, cTrader and Pepperstone's own platform. It describes a Razor account with raw spreads from 0.0 and a commission of $3.50 per side. The page warns that CFDs and margin FX are risky and that a professional client could lose more than the amount deposited.",
+    "founded": 2010,
+    "headquarters": "Level 16, Tower One, 727 Collins Street, Melbourne, VIC 3008, Australia",
     "min_deposit": null,
-    "currency": "USD",
+    "currency": "AUD",
     "markets": [
       "forex",
       "cfds"
     ],
-    "regulators": [],
-    "platforms": [],
+    "regulators": [
+      { "regulator": "ASIC", "country": "AU", "entity": "Pepperstone Group Limited (AFSL 414530, ACN 147 055 703)" }
+    ],
+    "regulators_note": "Taken from the Australia about page on 2026-12-05. That page says the group has nine licensed entities and does not name the other eight there.",
+    "platforms": ["TradingView", "MetaTrader 5", "MetaTrader 4", "cTrader", "Pepperstone platform"],
     "plans": [],
-    "costs": [],
+    "costs": [
+      {
+        "title": "Razor account",
+        "rows": [
+          {
+            "label": "Spread",
+            "value": "From 0.0",
+            "note": "Australia about page: raw spreads from 0.0 and a flat commission of $3.50 per side. The page says other fees may apply."
+          }
+        ]
+      }
+    ],
     "leverage": [],
     "website": "https://pepperstone.com/",
     "affiliate_link": "",

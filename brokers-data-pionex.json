@@ -7,7 +7,7 @@
     "id": "pionex",
     "name": "Pionex",
     "category": "crypto",
-    "logo": null,
+    "logo": "/brokers/pionex.png",
     "tagline": null,
     "about": "Pionex is a crypto exchange for buying and selling digital assets, from its own website.",
     "founded": null,
@@ -23,6 +23,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://www.pionex.com/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "white"
   }
 }

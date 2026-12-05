@@ -1,12 +1,12 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": null
+    "last_verified": "2026-12-05",
+    "source": "On 2026-12-05 https://seacrestfunded.com/ was a domain-for-sale page. The listing is kept. Prices and rules were not confirmed."
   },
   "firm": {
     "id": "seacrest-funded",
     "name": "Seacrest Funded",
-    "logo": null,
+    "logo": "/funded-accounts/seacrest-funded.svg",
     "name_note": null,
     "about": "Seacrest Funded is a prop firm that offers evaluation challenges from its own website.",
     "about_note": "Prices and rules are not confirmed on this listing.",
@@ -19,6 +19,7 @@
         "market": "forex",
         "programs": []
       }
-    ]
+    ],
+    "logo_bg": "dark"
   }
 }

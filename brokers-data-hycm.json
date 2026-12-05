@@ -7,7 +7,7 @@
     "id": "hycm",
     "name": "Hantec Markets",
     "category": "cfd",
-    "logo": null,
+    "logo": "/brokers/hycm.svg",
     "tagline": null,
     "about": "Hantec Markets is a broker that offers forex and contracts for difference from its own website.",
     "founded": null,
@@ -24,6 +24,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://www.hycm.com/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "dark"
   }
 }

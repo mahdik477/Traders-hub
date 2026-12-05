@@ -67,7 +67,7 @@ type RawFile = {
     affiliate_link?: string | null;
     /** Featured listing. Only brokers set to true are pinned and badged. */
     our_choice?: boolean | null;
-    /** Default name-sort slot after Our choice. Not a badge. */
+    /** Default name-sort slot after Recommended. Not a badge. */
     directory_pin?: number | null;
   };
 };

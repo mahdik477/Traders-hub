@@ -189,10 +189,12 @@ function HeaderCell({ entry: e }: { entry: ComparableEntry }) {
           </div>
         )}
         <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
-            <span className="font-semibold text-foreground">{e.name}</span>
-            {e.affiliateLink && <OurChoiceBadge />}
-          </div>
+          <span className="block break-words font-semibold text-foreground">{e.name}</span>
+          {e.affiliateLink && (
+            <div className="mt-1.5">
+              <OurChoiceBadge />
+            </div>
+          )}
         </div>
       </div>
       {e.tagline && <p className="mt-2 text-xs text-muted">{e.tagline}</p>}
