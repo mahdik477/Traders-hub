@@ -38,8 +38,9 @@ export default function AuroraHero({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <section ref={ref} aria-labelledby="hero-heading" className="aurora-hero relative -mx-4 overflow-hidden px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
-      <div aria-hidden="true" className="aurora-layer pointer-events-none absolute inset-0">
+    <section ref={ref} aria-labelledby="hero-heading" className="aurora-hero relative">
+      <div aria-hidden="true" className="aurora-bleed pointer-events-none absolute inset-y-0 left-1/2 w-screen -translate-x-1/2 overflow-hidden">
+      <div aria-hidden="true" className="aurora-layer absolute inset-0">
         <span className="aurora-blob aurora-blob-a" />
         <span className="aurora-blob aurora-blob-b" />
         <span className="aurora-blob aurora-blob-c" />
@@ -56,6 +57,7 @@ export default function AuroraHero({ children }: { children: ReactNode }) {
           <circle cx="1200" cy="60" r="5" fill="var(--color-gold-bright)" className="hero-line-dot" />
         </svg>
         <span className="hero-fade absolute inset-x-0 bottom-0 h-40" />
+      </div>
       </div>
       <div className="relative">{children}</div>
     </section>

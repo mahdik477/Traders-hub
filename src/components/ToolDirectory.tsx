@@ -110,7 +110,7 @@ function Directory({ tools, initialQuery }: { tools: ToolView[]; initialQuery: s
           No tools match this search. Try another name, or clear the category.
         </p>
       ) : (
-        <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 min-[1600px]:grid-cols-4">
           {matching.map((tool, index) => (
             <ToolCard key={tool.slug} tool={tool} index={index} listingQuery={listingQuery} />
           ))}

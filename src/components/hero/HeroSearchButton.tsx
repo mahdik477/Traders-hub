@@ -30,7 +30,7 @@ export default function HeroSearchButton() {
       onClick={() => window.dispatchEvent(new Event(OPEN_SEARCH_EVENT))}
       aria-label="Search the site"
       aria-keyshortcuts="Control+K Meta+K"
-      className="hero-search group flex h-14 w-full max-w-xl items-center gap-3 rounded-2xl border border-border-strong bg-surface px-4 text-left shadow-glow transition-[border-color,transform] duration-200 hover:border-accent focus-visible:border-accent sm:h-16 sm:px-5"
+      className="hero-search group flex h-14 w-full max-w-xl items-center gap-3 rounded-2xl border border-border-strong bg-surface px-4 text-left shadow-glow transition-[border-color,transform] duration-200 hover:border-accent focus-visible:border-accent sm:h-16 sm:px-5 xl:max-w-2xl"
     >
       <SearchIcon className="size-5 shrink-0 text-accent" />
       <span className="relative min-w-0 flex-1 overflow-hidden text-base text-muted sm:text-lg" aria-hidden="true">

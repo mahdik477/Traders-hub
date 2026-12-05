@@ -61,16 +61,11 @@ export const metadata: Metadata = {
     "Discover and compare prop firms, brokers, courses, tools and signal groups. For information only — we do not verify trading performance.",
 };
 
-// Sets data-theme before hydration so the page never flashes the wrong
-// theme. Defaults to dark (the product default) unless the visitor
-// previously chose light mode.
+// Dark only. Runs before paint so a saved "light" choice cannot flash a
+// light page, then forgets that saved choice.
 const themeInitScript = `
-  try {
-    var theme = localStorage.getItem('theme');
-    document.documentElement.setAttribute('data-theme', theme === 'light' ? 'light' : 'dark');
-  } catch (e) {
-    document.documentElement.setAttribute('data-theme', 'dark');
-  }
+  try { localStorage.removeItem('theme'); } catch (e) {}
+  document.documentElement.setAttribute('data-theme', 'dark');
 `;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -78,9 +73,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-theme="dark"
-      // The blocking script below may switch this to "light" before React
-      // hydrates — intentional, so don't warn about it in development.
-      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} ${spaceGrotesk.variable} h-full antialiased`}
     >
       <head>
@@ -93,7 +85,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="flex min-h-full flex-col">
+      <body className="flex min-h-full flex-col overflow-x-clip">
         {/* Accounts are optional: with no Supabase variables set, this
             provider stays inert and every sign-in control hides itself. */}
         <AuthProvider>

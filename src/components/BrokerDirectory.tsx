@@ -221,7 +221,7 @@ function Directory({ brokers, initialQuery }: { brokers: BrokerView[]; initialQu
           No brokers match these filters.
         </p>
       ) : (
-        <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 min-[1600px]:grid-cols-4">
           {shown.map((broker, index) => (
             <BrokerCard
               key={broker.id}

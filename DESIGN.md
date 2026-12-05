@@ -152,7 +152,7 @@ item gets `bg-gold-fill/15 text-accent`. Never blur it. It carries
   `rel="sponsored"`, see `VisitSiteLink.tsx`).
 - Text link — `text-accent underline` for inline actions ("Clear", "Remove").
 - Icon button — 44×44 (`size-11`), rounded `--radius-md`, `aria-label`
-  required (`SaveButton.tsx` icon variant, `ThemeToggle.tsx`).
+  required (`SaveButton.tsx` icon variant).
 Pressed/toggled state: `aria-pressed` + `border-accent bg-accent/12`.
 
 ### Listing cards — reference `src/components/PropFirmDirectory.tsx` (firm card)

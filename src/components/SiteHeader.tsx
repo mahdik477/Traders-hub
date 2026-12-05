@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import ProfileMenu from "@/components/auth/ProfileMenu";
 import CurrencySelect from "@/components/CurrencySelect";
 import SiteSearch from "@/components/SiteSearch";
-import ThemeToggle from "@/components/ThemeToggle";
 import EdgeFade from "@/components/EdgeFade";
 import { SITE_NAME, sections } from "@/lib/sections";
 
@@ -30,7 +29,6 @@ export default function SiteHeader() {
         <div className="flex items-center gap-2 sm:order-3">
           <SiteSearch />
           <CurrencySelect />
-          <ThemeToggle />
           <ProfileMenu />
         </div>
         <nav aria-label="Main" data-tour="nav" className="order-last w-full min-w-0 sm:order-2 sm:w-auto sm:flex-1">

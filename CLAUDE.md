@@ -121,8 +121,8 @@ in `src/lib/` → a directory page with filters → a detail page per listing.
   Share images for firms/courses/strategies come from `/api/og/...` routes.
 - Styling: reuse the existing utility classes in `src/app/globals.css`
   (`page-title`, `section-title`, `meta`, `text-muted`, `container-page`, …)
-  and existing components in `src/components/`. Support light + dark mode
-  (`ThemeToggle`). Must work on a 375px-wide phone.
+  and existing components in `src/components/`. The site is dark only.
+  Must work on a 375px-wide phone.
 
 ## Commands
 - `npm run dev` — local preview at http://localhost:3000
