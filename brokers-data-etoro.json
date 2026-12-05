@@ -7,7 +7,7 @@
     "id": "etoro",
     "name": "eToro",
     "category": "stocks",
-    "logo": null,
+    "logo": "/brokers/etoro.svg",
     "tagline": null,
     "about": "eToro is a brokerage for stocks, crypto and contracts for difference, from its own website.",
     "founded": null,
@@ -25,6 +25,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://www.etoro.com/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "white"
   }
 }

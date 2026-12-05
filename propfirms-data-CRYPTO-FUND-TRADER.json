@@ -6,7 +6,7 @@
   "firm": {
     "id": "crypto-fund-trader",
     "name": "Crypto Fund Trader",
-    "logo": null,
+    "logo": "/funded-accounts/crypto-fund-trader-logo.svg",
     "name_note": null,
     "about": "Crypto Fund Trader is a prop firm that offers crypto challenges from its own website.",
     "about_note": "Prices and rules are not confirmed on this listing.",
@@ -14,6 +14,7 @@
     "website": "https://cryptofundtrader.com/",
     "affiliate_link": "",
     "platforms": null,
-    "markets": []
+    "markets": [],
+    "logo_bg": "white"
   }
 }

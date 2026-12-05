@@ -7,7 +7,7 @@
     "id": "bybit",
     "name": "Bybit",
     "category": "crypto",
-    "logo": null,
+    "logo": "/brokers/bybit.svg",
     "tagline": null,
     "about": "Bybit is a crypto exchange for buying and selling digital assets, from its own website.",
     "founded": null,
@@ -23,6 +23,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://www.bybit.com/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "white"
   }
 }

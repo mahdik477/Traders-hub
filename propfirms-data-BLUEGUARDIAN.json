@@ -82,7 +82,7 @@
             "tiers": [
               {
                 "tier": "1-Step Standard",
-                "tagline": "Trailing max loss · 90% split as a paid add-on",
+                "tagline": "Trailing max loss \u00b7 90% split as a paid add-on",
                 "rules": {
                   "unit": "percent",
                   "phase1_target": 9,
@@ -132,7 +132,7 @@
               },
               {
                 "tier": "1-Step Nano",
-                "tagline": "Cheapest 1-step · 50% consistency rule · 100% split as a paid add-on",
+                "tagline": "Cheapest 1-step \u00b7 50% consistency rule \u00b7 100% split as a paid add-on",
                 "rules": {
                   "unit": "percent",
                   "phase1_target": 10,
@@ -187,7 +187,7 @@
             "tiers": [
               {
                 "tier": "2-Step Standard",
-                "tagline": "Static max loss · 90% split as a paid add-on",
+                "tagline": "Static max loss \u00b7 90% split as a paid add-on",
                 "rules": {
                   "unit": "percent",
                   "phase1_target": 8,
@@ -237,7 +237,7 @@
               },
               {
                 "tier": "2-Step Nano",
-                "tagline": "Cheapest 2-step · 50% consistency rule on the funded account",
+                "tagline": "Cheapest 2-step \u00b7 50% consistency rule on the funded account",
                 "rules": {
                   "unit": "percent",
                   "phase1_target": 8,
@@ -282,7 +282,7 @@
             "tiers": [
               {
                 "tier": "Instant",
-                "tagline": "No evaluation · 20% consistency · 90% split as a paid add-on",
+                "tagline": "No evaluation \u00b7 20% consistency \u00b7 90% split as a paid add-on",
                 "rules": {
                   "unit": "percent",
                   "phase1_target": "n/a",
@@ -348,7 +348,7 @@
             "tiers": [
               {
                 "tier": "Standard",
-                "tagline": "One-time fee · No consistency rule in the evaluation, 40% when funded · No daily loss limit on 25K",
+                "tagline": "One-time fee \u00b7 No consistency rule in the evaluation, 40% when funded \u00b7 No daily loss limit on 25K",
                 "billing": "one-time",
                 "rules": {
                   "unit": "usd",
@@ -403,7 +403,7 @@
               },
               {
                 "tier": "Reserve",
-                "tagline": "One-time fee · No daily loss limit · 40% consistency in the evaluation only",
+                "tagline": "One-time fee \u00b7 No daily loss limit \u00b7 40% consistency in the evaluation only",
                 "billing": "one-time",
                 "rules": {
                   "unit": "usd",
@@ -458,7 +458,7 @@
               },
               {
                 "tier": "Express",
-                "tagline": "One-time fee · Daily payouts · 40% consistency in the evaluation only",
+                "tagline": "One-time fee \u00b7 Daily payouts \u00b7 40% consistency in the evaluation only",
                 "billing": "one-time",
                 "rules": {
                   "unit": "usd",
@@ -518,7 +518,7 @@
             "tiers": [
               {
                 "tier": "Direct",
-                "tagline": "No evaluation · Consistency 20% for the first payout, rising to 30%",
+                "tagline": "No evaluation \u00b7 Consistency 20% for the first payout, rising to 30%",
                 "billing": "one-time",
                 "rules": {
                   "unit": "usd",
@@ -575,6 +575,8 @@
           }
         ]
       }
-    ]
+    ],
+    "logo": "/funded-accounts/blue-guardian-logo.svg",
+    "logo_bg": "white"
   }
 }

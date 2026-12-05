@@ -7,7 +7,7 @@
     "id": "vanguard",
     "name": "Vanguard",
     "category": "stocks",
-    "logo": null,
+    "logo": "/brokers/vanguard.png",
     "tagline": null,
     "about": "Vanguard is a US brokerage for funds and stocks, from its own website.",
     "founded": null,
@@ -24,6 +24,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://investor.vanguard.com/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "white"
   }
 }

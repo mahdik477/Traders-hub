@@ -7,7 +7,7 @@
     "id": "saxo",
     "name": "Saxo",
     "category": "cfd",
-    "logo": null,
+    "logo": "/brokers/saxo.png",
     "tagline": null,
     "about": "Saxo is a broker that offers share dealing and contracts for difference from its own website.",
     "founded": null,
@@ -26,6 +26,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://www.home.saxo/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "white"
   }
 }

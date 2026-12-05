@@ -6,7 +6,7 @@
   "firm": {
     "id": "toptier-trader",
     "name": "TopTier Trader",
-    "logo": null,
+    "logo": "/funded-accounts/toptier-trader-logo.svg",
     "name_note": null,
     "about": "TopTier Trader is a futures prop firm that offers evaluation challenges from its own website.",
     "about_note": "Prices and rules are not confirmed on this listing.",
@@ -19,6 +19,7 @@
         "market": "futures",
         "programs": []
       }
-    ]
+    ],
+    "logo_bg": "dark"
   }
 }

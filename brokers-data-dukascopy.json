@@ -7,7 +7,7 @@
     "id": "dukascopy",
     "name": "Dukascopy",
     "category": "cfd",
-    "logo": null,
+    "logo": "/brokers/dukascopy.png",
     "tagline": null,
     "about": "Dukascopy is a Swiss broker that offers forex trading from its own website.",
     "founded": null,
@@ -24,6 +24,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://www.dukascopy.com/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "white"
   }
 }

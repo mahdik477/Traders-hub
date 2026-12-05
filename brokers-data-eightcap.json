@@ -7,7 +7,7 @@
     "id": "eightcap",
     "name": "Eightcap",
     "category": "cfd",
-    "logo": null,
+    "logo": "/brokers/eightcap.png",
     "tagline": null,
     "about": "Eightcap is a broker that offers forex and contracts for difference from its own website.",
     "founded": null,
@@ -24,6 +24,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://www.eightcap.com/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "white"
   }
 }

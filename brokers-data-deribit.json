@@ -7,7 +7,7 @@
     "id": "deribit",
     "name": "Deribit",
     "category": "crypto",
-    "logo": null,
+    "logo": "/brokers/deribit.png",
     "tagline": null,
     "about": "Deribit is a crypto derivatives exchange, from its own website.",
     "founded": null,
@@ -23,6 +23,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://www.deribit.com/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "white"
   }
 }

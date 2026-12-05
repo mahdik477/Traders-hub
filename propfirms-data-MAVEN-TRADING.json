@@ -6,7 +6,7 @@
   "firm": {
     "id": "maven-trading",
     "name": "Maven Trading",
-    "logo": null,
+    "logo": "/funded-accounts/maven-trading-logo.png",
     "name_note": null,
     "about": "Maven Trading is a prop firm that offers evaluation challenges from its own website.",
     "about_note": "Prices and rules are not confirmed on this listing.",
@@ -19,6 +19,7 @@
         "market": "forex",
         "programs": []
       }
-    ]
+    ],
+    "logo_bg": "white"
   }
 }

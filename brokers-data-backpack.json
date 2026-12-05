@@ -7,7 +7,7 @@
     "id": "backpack",
     "name": "Backpack",
     "category": "crypto",
-    "logo": null,
+    "logo": "/brokers/backpack.png",
     "tagline": null,
     "about": "Backpack is a crypto exchange for buying and selling digital assets, from its own website.",
     "founded": null,
@@ -23,6 +23,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://backpack.exchange/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "white"
   }
 }

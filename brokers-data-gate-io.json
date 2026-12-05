@@ -7,7 +7,7 @@
     "id": "gate-io",
     "name": "Gate.io",
     "category": "crypto",
-    "logo": null,
+    "logo": "/brokers/gate-io.svg",
     "tagline": null,
     "about": "Gate.io is a crypto exchange for buying and selling digital assets, from its own website.",
     "founded": null,
@@ -23,6 +23,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://www.gate.io/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "white"
   }
 }

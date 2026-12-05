@@ -6,7 +6,7 @@
   "firm": {
     "id": "sabio-trade",
     "name": "Sabio Trade",
-    "logo": null,
+    "logo": "/funded-accounts/sabio-trade-logo.png",
     "name_note": null,
     "about": "Sabio Trade is a prop firm that offers evaluation challenges from its own website.",
     "about_note": "Prices and rules are not confirmed on this listing.",
@@ -19,6 +19,7 @@
         "market": "forex",
         "programs": []
       }
-    ]
+    ],
+    "logo_bg": "white"
   }
 }

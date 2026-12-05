@@ -7,7 +7,7 @@
     "id": "fbs",
     "name": "FBS",
     "category": "cfd",
-    "logo": null,
+    "logo": "/brokers/fbs.svg",
     "tagline": null,
     "about": "FBS is a broker that offers forex and contracts for difference from its own website.",
     "founded": null,
@@ -24,6 +24,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://fbs.com/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "white"
   }
 }

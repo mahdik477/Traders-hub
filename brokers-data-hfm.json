@@ -7,7 +7,7 @@
     "id": "hfm",
     "name": "HFM",
     "category": "cfd",
-    "logo": null,
+    "logo": "/brokers/hfm.png",
     "tagline": null,
     "about": "HFM is a broker that offers forex and contracts for difference from its own website.",
     "founded": null,
@@ -24,6 +24,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://www.hfm.com/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "white"
   }
 }

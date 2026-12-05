@@ -7,7 +7,7 @@
     "id": "fxpro",
     "name": "FxPro",
     "category": "cfd",
-    "logo": null,
+    "logo": "/brokers/fxpro.svg",
     "tagline": null,
     "about": "FxPro is a broker that offers forex and contracts for difference from its own website.",
     "founded": null,
@@ -24,6 +24,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://www.fxpro.com/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "dark"
   }
 }

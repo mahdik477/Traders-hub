@@ -7,7 +7,7 @@
     "id": "pepperstone",
     "name": "Pepperstone",
     "category": "cfd",
-    "logo": null,
+    "logo": "/brokers/pepperstone.png",
     "tagline": null,
     "about": "Pepperstone is a broker that offers forex and contracts for difference from its own website.",
     "founded": null,
@@ -24,6 +24,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://pepperstone.com/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "white"
   }
 }

@@ -7,7 +7,7 @@
     "id": "stake",
     "name": "Stake",
     "category": "stocks",
-    "logo": null,
+    "logo": "/brokers/stake.png",
     "tagline": null,
     "about": "Stake is a brokerage for US and Australian stocks, from its own website.",
     "founded": null,
@@ -23,6 +23,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://hellostake.com/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "white"
   }
 }

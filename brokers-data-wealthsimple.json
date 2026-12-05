@@ -7,7 +7,7 @@
     "id": "wealthsimple",
     "name": "Wealthsimple",
     "category": "stocks",
-    "logo": null,
+    "logo": "/brokers/wealthsimple.png",
     "tagline": null,
     "about": "Wealthsimple is a Canadian brokerage for stocks, from its own website.",
     "founded": null,
@@ -24,6 +24,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://www.wealthsimple.com/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "white"
   }
 }

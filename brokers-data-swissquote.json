@@ -7,7 +7,7 @@
     "id": "swissquote",
     "name": "Swissquote",
     "category": "stocks",
-    "logo": null,
+    "logo": "/brokers/swissquote.svg",
     "tagline": null,
     "about": "Swissquote is a Swiss bank and brokerage for stocks and currencies, from its own website.",
     "founded": null,
@@ -25,6 +25,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://www.swissquote.com/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "white"
   }
 }

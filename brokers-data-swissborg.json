@@ -7,7 +7,7 @@
     "id": "swissborg",
     "name": "SwissBorg",
     "category": "crypto",
-    "logo": null,
+    "logo": "/brokers/swissborg.png",
     "tagline": null,
     "about": "SwissBorg is a crypto app for buying and selling digital assets, from its own website.",
     "founded": null,
@@ -23,6 +23,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://swissborg.com/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "white"
   }
 }

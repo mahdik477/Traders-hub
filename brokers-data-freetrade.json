@@ -7,7 +7,7 @@
     "id": "freetrade",
     "name": "Freetrade",
     "category": "stocks",
-    "logo": null,
+    "logo": "/brokers/freetrade.png",
     "tagline": null,
     "about": "Freetrade is a UK brokerage for stocks, from its own website.",
     "founded": null,
@@ -23,6 +23,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://freetrade.io/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "white"
   }
 }

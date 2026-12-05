@@ -7,7 +7,7 @@
     "id": "public-com",
     "name": "Public",
     "category": "stocks",
-    "logo": null,
+    "logo": "/brokers/public-com.png",
     "tagline": null,
     "about": "Public is a US brokerage for stocks, from its own website.",
     "founded": null,
@@ -24,6 +24,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://public.com/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "white"
   }
 }

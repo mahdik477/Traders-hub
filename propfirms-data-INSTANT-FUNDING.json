@@ -6,7 +6,7 @@
   "firm": {
     "id": "instant-funding",
     "name": "Instant Funding",
-    "logo": null,
+    "logo": "/funded-accounts/instant-funding-logo.png",
     "name_note": null,
     "about": "Instant Funding is a prop firm that offers accounts from its own website.",
     "about_note": "Prices and rules are not confirmed on this listing.",
@@ -19,6 +19,7 @@
         "market": "forex",
         "programs": []
       }
-    ]
+    ],
+    "logo_bg": "white"
   }
 }

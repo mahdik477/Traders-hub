@@ -7,7 +7,7 @@
     "id": "deriv",
     "name": "Deriv",
     "category": "cfd",
-    "logo": null,
+    "logo": "/brokers/deriv.png",
     "tagline": null,
     "about": "Deriv is a broker that offers forex and contracts for difference from its own website.",
     "founded": null,
@@ -24,6 +24,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://deriv.com/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "white"
   }
 }

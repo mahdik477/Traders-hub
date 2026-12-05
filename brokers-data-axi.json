@@ -7,7 +7,7 @@
     "id": "axi",
     "name": "Axi",
     "category": "cfd",
-    "logo": null,
+    "logo": "/brokers/axi.png",
     "tagline": null,
     "about": "Axi is a broker that offers forex and contracts for difference from its own website.",
     "founded": null,
@@ -24,6 +24,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://www.axi.com/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "white"
   }
 }

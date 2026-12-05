@@ -7,7 +7,7 @@
     "id": "sofi",
     "name": "SoFi Invest",
     "category": "stocks",
-    "logo": null,
+    "logo": "/brokers/sofi.svg",
     "tagline": null,
     "about": "SoFi Invest is a US brokerage for stocks, from its own website.",
     "founded": null,
@@ -23,6 +23,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://www.sofi.com/invest/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "dark"
   }
 }

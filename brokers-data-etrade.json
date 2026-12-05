@@ -7,7 +7,7 @@
     "id": "etrade",
     "name": "E*TRADE",
     "category": "stocks",
-    "logo": null,
+    "logo": "/brokers/etrade.png",
     "tagline": null,
     "about": "E*TRADE is a US brokerage for stocks and options, from its own website.",
     "founded": null,
@@ -24,6 +24,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://us.etrade.com/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "white"
   }
 }

@@ -6,7 +6,7 @@
   "firm": {
     "id": "oneup-trader",
     "name": "OneUp Trader",
-    "logo": null,
+    "logo": "/funded-accounts/oneup-trader-logo.png",
     "name_note": null,
     "about": "OneUp Trader is a futures prop firm that offers evaluation challenges from its own website.",
     "about_note": "Prices and rules are not confirmed on this listing.",
@@ -19,6 +19,7 @@
         "market": "futures",
         "programs": []
       }
-    ]
+    ],
+    "logo_bg": "white"
   }
 }

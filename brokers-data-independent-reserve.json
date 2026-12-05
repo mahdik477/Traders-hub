@@ -7,7 +7,7 @@
     "id": "independent-reserve",
     "name": "Independent Reserve",
     "category": "crypto",
-    "logo": null,
+    "logo": "/brokers/independent-reserve.png",
     "tagline": null,
     "about": "Independent Reserve is a crypto exchange for buying and selling digital assets, from its own website.",
     "founded": null,
@@ -23,6 +23,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://www.independentreserve.com/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "white"
   }
 }

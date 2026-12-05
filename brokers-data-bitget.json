@@ -7,7 +7,7 @@
     "id": "bitget",
     "name": "Bitget",
     "category": "crypto",
-    "logo": null,
+    "logo": "/brokers/bitget.svg",
     "tagline": null,
     "about": "Bitget is a crypto exchange for buying and selling digital assets, from its own website.",
     "founded": null,
@@ -23,6 +23,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://www.bitget.com/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "white"
   }
 }

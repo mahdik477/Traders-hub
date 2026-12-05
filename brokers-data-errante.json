@@ -7,7 +7,7 @@
     "id": "errante",
     "name": "Errante",
     "category": "cfd",
-    "logo": null,
+    "logo": "/brokers/errante.png",
     "tagline": null,
     "about": "Errante is a broker that offers forex and contracts for difference from its own website.",
     "founded": null,
@@ -24,6 +24,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://errante.com/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "white"
   }
 }

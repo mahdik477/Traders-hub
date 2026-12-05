@@ -7,7 +7,7 @@
     "id": "capital-com",
     "name": "Capital.com",
     "category": "cfd",
-    "logo": null,
+    "logo": "/brokers/capital-com.png",
     "tagline": null,
     "about": "Capital.com is a broker that offers contracts for difference from its own website.",
     "founded": null,
@@ -23,6 +23,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://capital.com/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "white"
   }
 }
