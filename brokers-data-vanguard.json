@@ -1,0 +1,29 @@
+{
+  "_notes": {
+    "last_verified": "2026-12-03",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+  },
+  "broker": {
+    "id": "vanguard",
+    "name": "Vanguard",
+    "category": "stocks",
+    "logo": null,
+    "tagline": null,
+    "about": "Vanguard is a US brokerage for funds and stocks, from its own website.",
+    "founded": null,
+    "headquarters": null,
+    "min_deposit": null,
+    "currency": "USD",
+    "markets": [
+      "stocks",
+      "funds"
+    ],
+    "regulators": [],
+    "platforms": [],
+    "plans": [],
+    "costs": [],
+    "leverage": [],
+    "website": "https://investor.vanguard.com/",
+    "affiliate_link": ""
+  }
+}

@@ -27,6 +27,9 @@ import { useCurrency } from "@/components/CurrencyProvider";
 import SaveButton from "@/components/SaveButton";
 import { firmAvailability } from "@/lib/countries";
 import Picker from "@/components/Picker";
+import OurChoiceBadge from "@/components/OurChoiceBadge";
+import { firmVisit } from "@/lib/firm-visit";
+import { FIRM_RANK, compareRank } from "@/lib/listing-order";
 
 function uniqueSorted<T>(values: T[], compare?: (a: T, b: T) => number): T[] {
   return [...new Set(values)].sort(compare);
@@ -109,9 +112,13 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
       matches: accountsByFirm.get(firm.id)!.filter((a) => matchesFilters(a, filters, (n) => toChosen(n, firm.currency))),
       availability: country ? firmAvailability(firm.countries, country) : null,
     }))
-    .filter((x) => x.matches.length > 0);
-  const matchingFirms = withAvailability.filter((x) => x.availability?.status !== "restricted");
-  const restrictedFirms = withAvailability.filter((x) => x.availability?.status === "restricted");
+    .filter((x) => firmStaysListed(x.firm, x.matches, filters, accountsByFirm.get(x.firm.id)!.length));
+  const matchingFirms = withAvailability
+    .filter((x) => x.availability?.status !== "restricted")
+    .sort(recommendedFirst);
+  const restrictedFirms = withAvailability
+    .filter((x) => x.availability?.status === "restricted")
+    .sort(recommendedFirst);
 
   function updateFilters(changes: Partial<Filters>) {
     const next = { ...filters, ...changes };
@@ -276,9 +283,10 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
               );
             const splits = matches.map((a) => a.profitSplit).filter((s): s is number => s != null);
             const inCompare = comparePlans.some((p) => p.firm === firm.id);
+            const visit = firmVisit(firm);
             const sizes = matches.map((a) => a.size);
-            const minSize = Math.min(...sizes);
-            const maxSize = Math.max(...sizes);
+            const minSize = sizes.length ? Math.min(...sizes) : null;
+            const maxSize = sizes.length ? Math.max(...sizes) : null;
             return (
               <li
                 key={firm.id}
@@ -287,11 +295,14 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
                 <div className="flex items-start gap-3">
                   <FirmBadge name={firm.name} logo={firm.logo} logoBg={firm.logoBg} />
                   <div className="min-w-0 flex-1">
-                    <h2 className="line-clamp-2 break-words text-lg font-semibold leading-tight">
-                      <Link href={`/funded-accounts/${firm.id}${query}`} className="card-stretch rounded-2xl">
-                        {firm.name}
-                      </Link>
-                    </h2>
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                      <h2 className="line-clamp-2 break-words text-lg font-semibold leading-tight">
+                        <Link href={`/funded-accounts/${firm.id}${query}`} className="card-stretch rounded-2xl">
+                          {firm.name}
+                        </Link>
+                      </h2>
+                      {firm.affiliateLink && <OurChoiceBadge label="Recommended" />}
+                    </div>
                     <div className="mt-1.5 flex flex-wrap gap-1.5">
                       {firm.markets.map((m) => (
                         <span key={m.market} className="pill">
@@ -338,7 +349,11 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
                     <div className="stat-cell">
                       <dt className="eyebrow">Sizes</dt>
                       <dd className="stat-value">
-                        {minSize === maxSize ? sizeLabel(minSize) : `${sizeLabel(minSize)}–${sizeLabel(maxSize)}`}
+                        {minSize == null || maxSize == null
+                          ? "—"
+                          : minSize === maxSize
+                            ? sizeLabel(minSize)
+                            : `${sizeLabel(minSize)}–${sizeLabel(maxSize)}`}
                       </dd>
                     </div>
                     <div className="stat-cell">
@@ -371,10 +386,11 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
                       <span className="sr-only"> — {firm.name}</span>
                     </button>
                   </div>
-                  {firm.affiliateLink && (
+                  {visit && (
                     <VisitSiteLink
-                      href={firm.affiliateLink}
+                      href={visit.href}
                       firmName={firm.name}
+                      sponsored={visit.sponsored}
                       variant="outline"
                       className="relative z-10 mt-2 w-full"
                     />
@@ -484,6 +500,27 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
       )}
     </div>
   );
+}
+
+function firmStaysListed(
+  firm: { markets: { market: string }[] },
+  matches: unknown[],
+  filters: Filters,
+  accountCount: number,
+) {
+  if (matches.length > 0) return true;
+  if (accountCount > 0) return false;
+  if (filters.challenge || filters.size || filters.maxPrice || filters.minSplit || filters.feeRefund) return false;
+  if (filters.market && !firm.markets.some((m) => m.market === filters.market)) return false;
+  return true;
+}
+
+function recommendedFirst<T extends { firm: { id: string; name: string; affiliateLink: string | null } }>(a: T, b: T) {
+  const aAff = a.firm.affiliateLink != null;
+  const bAff = b.firm.affiliateLink != null;
+  if (aAff !== bAff) return aAff ? -1 : 1;
+  if (aAff) return 0;
+  return compareRank(FIRM_RANK, a.firm, b.firm);
 }
 
 function activeFilterChips(f: Filters, currencyCode: string): { key: keyof Filters; label: string }[] {

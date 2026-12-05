@@ -2,11 +2,18 @@
 // marker, so the badge is not identified by colour alone. It is not a
 // score of trading results.
 
-export default function OurChoiceBadge({ compact = false }: { compact?: boolean }) {
+export default function OurChoiceBadge({
+  compact = false,
+  label = "Our choice",
+}: {
+  compact?: boolean;
+  /** Visible words. "Our choice" on courses and brokers; "Recommended" on prop firms. */
+  label?: string;
+}) {
   return (
     <span className={compact ? "our-choice-badge our-choice-prominent" : "our-choice-badge"}>
       {compact ? <StarMark /> : <BookmarkMark />}
-      <span>Our choice</span>
+      <span>{label}</span>
       <span className="sr-only">. Featured listing on Tradox, not a score of trading results.</span>
     </span>
   );

@@ -1,0 +1,24 @@
+{
+  "_notes": {
+    "last_verified": "2026-12-03",
+    "source": null
+  },
+  "firm": {
+    "id": "oneup-trader",
+    "name": "OneUp Trader",
+    "logo": null,
+    "name_note": null,
+    "about": "OneUp Trader is a futures prop firm that offers evaluation challenges from its own website.",
+    "about_note": "Prices and rules are not confirmed on this listing.",
+    "currency": "USD",
+    "website": "https://www.oneuptrader.com/",
+    "affiliate_link": "",
+    "platforms": null,
+    "markets": [
+      {
+        "market": "futures",
+        "programs": []
+      }
+    ]
+  }
+}

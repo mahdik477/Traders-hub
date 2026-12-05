@@ -1,0 +1,24 @@
+{
+  "_notes": {
+    "last_verified": "2026-12-03",
+    "source": null
+  },
+  "firm": {
+    "id": "the-trading-pit",
+    "name": "The Trading Pit",
+    "logo": null,
+    "name_note": null,
+    "about": "The Trading Pit is a prop firm that offers evaluation challenges from its own website.",
+    "about_note": "Prices and rules are not confirmed on this listing.",
+    "currency": "USD",
+    "website": "https://www.thetradingpit.com/",
+    "affiliate_link": "",
+    "platforms": null,
+    "markets": [
+      {
+        "market": "forex",
+        "programs": []
+      }
+    ]
+  }
+}

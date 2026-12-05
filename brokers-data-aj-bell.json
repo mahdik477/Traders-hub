@@ -1,0 +1,29 @@
+{
+  "_notes": {
+    "last_verified": "2026-12-03",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+  },
+  "broker": {
+    "id": "aj-bell",
+    "name": "AJ Bell",
+    "category": "stocks",
+    "logo": null,
+    "tagline": null,
+    "about": "AJ Bell is a UK brokerage for stocks and funds, from its own website.",
+    "founded": null,
+    "headquarters": null,
+    "min_deposit": null,
+    "currency": "USD",
+    "markets": [
+      "stocks",
+      "funds"
+    ],
+    "regulators": [],
+    "platforms": [],
+    "plans": [],
+    "costs": [],
+    "leverage": [],
+    "website": "https://www.ajbell.co.uk/",
+    "affiliate_link": ""
+  }
+}

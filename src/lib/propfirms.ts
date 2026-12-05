@@ -130,7 +130,7 @@ type RawFile = {
       market: string;
       partner?: string;
       promo_code?: string;
-      programs: RawProgram[];
+      programs?: RawProgram[];
     }[];
   };
 };
@@ -178,17 +178,20 @@ function loadFirms(): FirmView[] {
 
 function buildFirm(firm: RawFile["firm"], lastVerified: string | null): FirmView {
   const markets: MarketView[] = [];
-  for (const m of firm.markets) {
+  for (const m of firm.markets ?? []) {
     if (m.market !== "forex" && m.market !== "futures") continue;
     const discountLabel = m.promo_code ? `with code ${m.promo_code}` : "current promo";
+    const programs = m.programs ?? [];
     markets.push({
       market: m.market,
       partner: m.partner ?? null,
       promoCode: m.promo_code ?? null,
       challenges:
-        m.market === "forex"
-          ? m.programs.map((p) => forexChallenge(p, firm.currency, discountLabel))
-          : m.programs.flatMap((p) => futuresChallenges(p, firm.currency, discountLabel)),
+        programs.length === 0
+          ? []
+          : m.market === "forex"
+            ? programs.map((p) => forexChallenge(p, firm.currency, discountLabel))
+            : programs.flatMap((p) => futuresChallenges(p, firm.currency, discountLabel)),
     });
   }
   return {

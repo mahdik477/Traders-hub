@@ -1,0 +1,28 @@
+{
+  "_notes": {
+    "last_verified": "2026-12-03",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+  },
+  "broker": {
+    "id": "upbit",
+    "name": "Upbit",
+    "category": "crypto",
+    "logo": null,
+    "tagline": null,
+    "about": "Upbit is a crypto exchange for buying and selling digital assets, from its own website.",
+    "founded": null,
+    "headquarters": null,
+    "min_deposit": null,
+    "currency": "USD",
+    "markets": [
+      "crypto"
+    ],
+    "regulators": [],
+    "platforms": [],
+    "plans": [],
+    "costs": [],
+    "leverage": [],
+    "website": "https://upbit.com/",
+    "affiliate_link": ""
+  }
+}

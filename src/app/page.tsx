@@ -132,7 +132,7 @@ function brokersSnapshot(): SnapshotItem[] {
   const picked = sortBrokers(
     brokers.filter((b) => b.category === "cfd"),
     "name",
-  );
+  ).slice(0, 3);
   return picked.map((b) => ({
     href: `/brokers/${b.id}`,
     name: b.name,
@@ -184,7 +184,7 @@ function strategiesSnapshot() {
 // figures, never a ranking. Same curated firms as fundedAccountsSnapshot,
 // so the two parts of the row stay consistent with each other.
 function fundedAccountsSplitChart(): BarItem[] {
-  const ids = ["ftmo", "alpha-funded", "topstep"];
+  const ids = ["ftmo", "alpha-funded", "topstep", "fundingpips"];
   const chosen = ids.map((id) => propFirms.find((f) => f.id === id)).filter((f) => f != null);
   return chosen
     .map((firm) => {

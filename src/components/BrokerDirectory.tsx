@@ -285,6 +285,7 @@ function BrokerCard({
                 {broker.name}
               </Link>
             </h2>
+            {broker.affiliateLink && <OurChoiceBadge label="Recommended" />}
             {broker.ourChoice && <OurChoiceBadge />}
           </div>
           {broker.founded && <p className="meta mt-0.5">Since {broker.founded}</p>}

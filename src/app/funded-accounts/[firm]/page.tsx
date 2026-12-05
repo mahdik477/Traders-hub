@@ -9,6 +9,7 @@ import SaveButton from "@/components/SaveButton";
 import UsingButton from "@/components/UsingButton";
 import TrackView from "@/components/TrackView";
 import AlertOptIn from "@/components/AlertOptIn";
+import OurChoiceBadge from "@/components/OurChoiceBadge";
 import Link from "next/link";
 import { CalculatorIcon, GridIcon, TagIcon } from "@/components/icons";
 import { formatDate } from "@/components/PropFirmReviews";
@@ -55,7 +56,10 @@ export default async function FirmPage({ params }: PageProps<"/funded-accounts/[
           <FirmBadge name={firm.name} logo={firm.logo} logoBg={firm.logoBg} size="lg" />
           <div className="min-w-0 flex-1">
             <p className="eyebrow">Prop firm · {firm.markets.map((m) => (m.market === "forex" ? "Forex" : "Futures")).join(" & ")}</p>
-            <h1 className="page-title mt-1">{firm.name}</h1>
+            <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-2">
+              <h1 className="page-title">{firm.name}</h1>
+              {firm.affiliateLink && <OurChoiceBadge label="Recommended" />}
+            </div>
           </div>
           <div className="flex w-full flex-wrap gap-2 sm:w-auto">
             <SaveButton kind="firm" id={firm.id} name={firm.name} variant="label" />

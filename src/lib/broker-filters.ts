@@ -1,6 +1,7 @@
 // Filter-bar logic for the Brokers page — same idea as course-filters.ts.
 
 import type { BrokerMarket, BrokerView } from "./broker-types";
+import { BROKER_RANK, compareRank } from "./listing-order";
 
 export type SortKey = "name" | "deposit" | "rating";
 
@@ -118,16 +119,12 @@ function compareBySort(a: BrokerView, b: BrokerView, sort: SortKey): number {
 export function sortBrokers(list: BrokerView[], sort: SortKey): BrokerView[] {
   const copy = [...list];
   copy.sort((a, b) => {
-    if (a.ourChoice !== b.ourChoice) return a.ourChoice ? -1 : 1;
-    if (a.ourChoice && b.ourChoice) return a.name.localeCompare(b.name);
-    // Default name order only. Deposit and Trustpilot sorts ignore this slot.
-    // PU Prime uses directory_pin 2 so it sits directly after Our choice.
-    if (sort === "name" && (a.directoryPin != null || b.directoryPin != null)) {
-      if (a.directoryPin == null) return 1;
-      if (b.directoryPin == null) return -1;
-      if (a.directoryPin !== b.directoryPin) return a.directoryPin - b.directoryPin;
-    }
-    return compareBySort(a, b, sort);
+    const aAff = a.affiliateLink != null;
+    const bAff = b.affiliateLink != null;
+    if (aAff !== bAff) return aAff ? -1 : 1;
+    if (sort !== "name") return compareBySort(a, b, sort);
+    if (aAff && a.ourChoice !== b.ourChoice) return a.ourChoice ? -1 : 1;
+    return compareRank(BROKER_RANK, a, b);
   });
   return copy;
 }

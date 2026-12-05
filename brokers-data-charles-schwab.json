@@ -1,0 +1,30 @@
+{
+  "_notes": {
+    "last_verified": "2026-12-03",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+  },
+  "broker": {
+    "id": "charles-schwab",
+    "name": "Charles Schwab",
+    "category": "stocks",
+    "logo": null,
+    "tagline": null,
+    "about": "Charles Schwab is a US brokerage for stocks and funds, from its own website.",
+    "founded": null,
+    "headquarters": null,
+    "min_deposit": null,
+    "currency": "USD",
+    "markets": [
+      "stocks",
+      "options",
+      "funds"
+    ],
+    "regulators": [],
+    "platforms": [],
+    "plans": [],
+    "costs": [],
+    "leverage": [],
+    "website": "https://www.schwab.com/",
+    "affiliate_link": ""
+  }
+}

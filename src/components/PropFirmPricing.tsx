@@ -5,6 +5,7 @@ import type { Cell, FirmView } from "@/lib/propfirm-types";
 import type { PricingSelection } from "@/lib/propfirm-filters";
 import VisitSiteLink from "@/components/VisitSiteLink";
 import { useCurrency } from "@/components/CurrencyProvider";
+import { firmVisit } from "@/lib/firm-visit";
 
 export const MARKET_LABELS = { forex: "Forex", futures: "Futures" } as const;
 
@@ -28,6 +29,7 @@ export default function PropFirmPricing({
 }) {
   const [hoveredCol, setHoveredCol] = useState<number | null>(null);
   const { format } = useCurrency();
+  const visit = firmVisit(firm);
 
   const market = pick(firm.markets, (m) => m.market === selection.market);
   const challenge = pick(market.challenges, (c) => c.key === selection.challenge);
@@ -163,9 +165,9 @@ export default function PropFirmPricing({
           </table>
         </div>
 
-        {firm.affiliateLink && (
+        {visit && (
           <div className="mt-5">
-            <VisitSiteLink href={firm.affiliateLink} firmName={firm.name} />
+            <VisitSiteLink href={visit.href} firmName={firm.name} sponsored={visit.sponsored} />
           </div>
         )}
       </div>

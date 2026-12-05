@@ -26,6 +26,7 @@ import { allAccounts } from "@/lib/propfirm-filters";
 import CopyButton from "@/components/CopyButton";
 import SaveComparisonButton from "@/components/SaveComparisonButton";
 import VisitSiteLink from "@/components/VisitSiteLink";
+import { firmVisit } from "@/lib/firm-visit";
 import { formatDate } from "@/components/PropFirmReviews";
 import { useCurrency } from "@/components/CurrencyProvider";
 
@@ -240,6 +241,7 @@ function CompareFromAddress({ firms }: { firms: FirmView[] }) {
 }
 
 function PlanActions({ plan: p }: { plan: ResolvedPlan }) {
+  const visit = firmVisit(p.firm);
   return (
     <div className="flex flex-col gap-2">
       <Link
@@ -248,8 +250,14 @@ function PlanActions({ plan: p }: { plan: ResolvedPlan }) {
       >
         View {p.firm.name}
       </Link>
-      {p.firm.affiliateLink && (
-        <VisitSiteLink href={p.firm.affiliateLink} firmName={p.firm.name} variant="outline" className="w-full" />
+      {visit && (
+        <VisitSiteLink
+          href={visit.href}
+          firmName={p.firm.name}
+          sponsored={visit.sponsored}
+          variant="outline"
+          className="w-full"
+        />
       )}
     </div>
   );

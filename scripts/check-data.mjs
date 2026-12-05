@@ -295,7 +295,7 @@ function checkPropFirm(file, data) {
   checkCurrency(file, f.currency);
   checkLink(file, "firm.website", f.website);
   checkLink(file, "firm.affiliate_link", f.affiliate_link);
-  if (!f.affiliate_link) warn(file, `no affiliate_link yet - the "Visit site" button stays hidden`);
+  if (!f.affiliate_link && !f.website) warn(file, `no affiliate_link and no website - Visit site stays hidden`);
   if (f.platforms !== null && !Array.isArray(f.platforms)) err(file, `firm.platforms must be a list or null`);
   checkCountries(file, f.countries);
   checkReviews(file, f.reviews);
@@ -306,12 +306,18 @@ function checkPropFirm(file, data) {
   } else warn(file, `no firm.logo - the page shows the firm's initials instead`);
   if (f.logo_bg != null && f.logo_bg !== "white" && f.logo_bg !== "dark")
     err(file, `firm.logo_bg must be "white", "dark" or left out (got "${f.logo_bg}")`);
-  if (!Array.isArray(f.markets) || f.markets.length === 0) return err(file, `firm.markets must be a non-empty list`);
+  if (!Array.isArray(f.markets) || f.markets.length === 0) {
+    warn(file, `firm.markets is empty - the card will not show a forex or futures pill`);
+    return;
+  }
 
   f.markets.forEach((m, mi) => {
     const at = `markets[${mi}]`;
     if (m.market !== "forex" && m.market !== "futures") err(file, `${at}.market must be "forex" or "futures" (got "${m.market}")`);
-    if (!Array.isArray(m.programs) || m.programs.length === 0) return err(file, `${at}.programs must be a non-empty list`);
+    if (!Array.isArray(m.programs) || m.programs.length === 0) {
+      warn(file, `${at}.programs is empty - prices and rules are not confirmed`);
+      return;
+    }
     m.programs.forEach((p, pi) => {
       const pat = `${at}.programs[${pi}] (${p.program})`;
       if (!p.program) err(file, `${pat} has no "program" name`);
