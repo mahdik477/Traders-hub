@@ -7,7 +7,7 @@
     "id": "aj-bell",
     "name": "AJ Bell",
     "category": "stocks",
-    "logo": null,
+    "logo": "/brokers/aj-bell.svg",
     "tagline": null,
     "about": "AJ Bell is a UK brokerage for stocks and funds, from its own website.",
     "founded": null,
@@ -24,6 +24,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://www.ajbell.co.uk/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "white"
   }
 }

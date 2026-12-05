@@ -7,7 +7,7 @@
     "id": "plus500",
     "name": "Plus500",
     "category": "cfd",
-    "logo": null,
+    "logo": "/brokers/plus500.svg",
     "tagline": null,
     "about": "Plus500 is a broker that offers contracts for difference from its own website.",
     "founded": null,
@@ -23,6 +23,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://www.plus500.com/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "dark"
   }
 }

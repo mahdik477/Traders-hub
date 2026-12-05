@@ -7,7 +7,7 @@
     "id": "roboforex",
     "name": "RoboForex",
     "category": "cfd",
-    "logo": null,
+    "logo": "/brokers/roboforex.png",
     "tagline": null,
     "about": "RoboForex is a broker that offers forex and contracts for difference from its own website.",
     "founded": null,
@@ -24,6 +24,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://roboforex.com/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "white"
   }
 }

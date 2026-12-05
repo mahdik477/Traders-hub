@@ -6,7 +6,7 @@
   "firm": {
     "id": "ment-funding",
     "name": "Ment Funding",
-    "logo": null,
+    "logo": "/funded-accounts/ment-funding-logo.svg",
     "name_note": null,
     "about": "Ment Funding is a prop firm that offers evaluation challenges from its own website.",
     "about_note": "Prices and rules are not confirmed on this listing.",
@@ -19,6 +19,7 @@
         "market": "forex",
         "programs": []
       }
-    ]
+    ],
+    "logo_bg": "white"
   }
 }

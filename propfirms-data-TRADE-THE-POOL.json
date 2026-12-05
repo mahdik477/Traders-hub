@@ -6,7 +6,7 @@
   "firm": {
     "id": "trade-the-pool",
     "name": "Trade The Pool",
-    "logo": null,
+    "logo": "/funded-accounts/trade-the-pool-logo.png",
     "name_note": null,
     "about": "Trade The Pool is a futures prop firm that offers evaluation challenges from its own website.",
     "about_note": "Prices and rules are not confirmed on this listing.",
@@ -19,6 +19,7 @@
         "market": "futures",
         "programs": []
       }
-    ]
+    ],
+    "logo_bg": "white"
   }
 }

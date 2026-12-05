@@ -7,7 +7,7 @@
     "id": "merrill-edge",
     "name": "Merrill Edge",
     "category": "stocks",
-    "logo": null,
+    "logo": "/brokers/merrill-edge.svg",
     "tagline": null,
     "about": "Merrill Edge is a US brokerage for stocks and funds, from its own website.",
     "founded": null,
@@ -24,6 +24,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://www.merrilledge.com/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "white"
   }
 }

@@ -7,7 +7,7 @@
     "id": "robinhood",
     "name": "Robinhood",
     "category": "stocks",
-    "logo": null,
+    "logo": "/brokers/robinhood.png",
     "tagline": null,
     "about": "Robinhood is a US brokerage for stocks and options, from its own website.",
     "founded": null,
@@ -25,6 +25,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://robinhood.com/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "white"
   }
 }

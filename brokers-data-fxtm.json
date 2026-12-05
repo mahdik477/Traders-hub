@@ -7,7 +7,7 @@
     "id": "fxtm",
     "name": "FXTM",
     "category": "cfd",
-    "logo": null,
+    "logo": "/brokers/fxtm.svg",
     "tagline": null,
     "about": "FXTM is a broker that offers forex and contracts for difference from its own website.",
     "founded": null,
@@ -24,6 +24,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://www.fxtm.com/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "white"
   }
 }

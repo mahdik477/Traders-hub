@@ -7,7 +7,7 @@
     "id": "ig",
     "name": "IG",
     "category": "cfd",
-    "logo": null,
+    "logo": "/brokers/ig.png",
     "tagline": null,
     "about": "IG is a broker that offers contracts for difference, including currencies, indices and shares, from its own website.",
     "founded": null,
@@ -25,6 +25,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://www.ig.com/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "white"
   }
 }

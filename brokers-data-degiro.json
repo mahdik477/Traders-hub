@@ -7,7 +7,7 @@
     "id": "degiro",
     "name": "DEGIRO",
     "category": "stocks",
-    "logo": null,
+    "logo": "/brokers/degiro.png",
     "tagline": null,
     "about": "DEGIRO is a European brokerage for stocks, from its own website.",
     "founded": null,
@@ -23,6 +23,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://www.degiro.com/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "white"
   }
 }

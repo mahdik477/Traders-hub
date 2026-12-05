@@ -6,7 +6,7 @@
   "firm": {
     "id": "alpha-capital-group",
     "name": "Alpha Capital Group",
-    "logo": null,
+    "logo": "/funded-accounts/alpha-capital-group-logo.png",
     "name_note": "This is Alpha Capital Group. It is not Alpha Funded.",
     "about": "Alpha Capital Group is a UK prop firm that offers evaluation challenges from its own website.",
     "about_note": "Prices and rules are not confirmed on this listing.",
@@ -19,6 +19,7 @@
         "market": "forex",
         "programs": []
       }
-    ]
+    ],
+    "logo_bg": "white"
   }
 }

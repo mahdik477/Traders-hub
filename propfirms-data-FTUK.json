@@ -6,7 +6,7 @@
   "firm": {
     "id": "ftuk",
     "name": "FTUK",
-    "logo": null,
+    "logo": "/funded-accounts/ftuk-logo.png",
     "name_note": null,
     "about": "FTUK is a prop firm that offers evaluation challenges from its own website.",
     "about_note": "Prices and rules are not confirmed on this listing.",
@@ -19,6 +19,7 @@
         "market": "forex",
         "programs": []
       }
-    ]
+    ],
+    "logo_bg": "white"
   }
 }

@@ -6,7 +6,7 @@
   "firm": {
     "id": "lark-funding",
     "name": "Lark Funding",
-    "logo": null,
+    "logo": "/funded-accounts/lark-funding-logo.png",
     "name_note": null,
     "about": "Lark Funding is a prop firm that offers evaluation challenges from its own website.",
     "about_note": "Prices and rules are not confirmed on this listing.",
@@ -19,6 +19,7 @@
         "market": "forex",
         "programs": []
       }
-    ]
+    ],
+    "logo_bg": "white"
   }
 }

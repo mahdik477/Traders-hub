@@ -7,7 +7,7 @@
     "id": "avatrade",
     "name": "AvaTrade",
     "category": "cfd",
-    "logo": null,
+    "logo": "/brokers/avatrade.png",
     "tagline": null,
     "about": "AvaTrade is a broker that offers forex and contracts for difference from its own website.",
     "founded": null,
@@ -24,6 +24,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://www.avatrade.com/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "white"
   }
 }

@@ -7,7 +7,7 @@
     "id": "questrade",
     "name": "Questrade",
     "category": "stocks",
-    "logo": null,
+    "logo": "/brokers/questrade.svg",
     "tagline": null,
     "about": "Questrade is a Canadian brokerage for stocks and options, from its own website.",
     "founded": null,
@@ -24,6 +24,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://www.questrade.com/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "white"
   }
 }

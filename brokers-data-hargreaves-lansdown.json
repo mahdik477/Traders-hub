@@ -7,7 +7,7 @@
     "id": "hargreaves-lansdown",
     "name": "Hargreaves Lansdown",
     "category": "stocks",
-    "logo": null,
+    "logo": "/brokers/hargreaves-lansdown.svg",
     "tagline": null,
     "about": "Hargreaves Lansdown is a UK brokerage for stocks and funds, from its own website.",
     "founded": null,
@@ -24,6 +24,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://www.hl.co.uk/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "white"
   }
 }

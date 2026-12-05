@@ -7,7 +7,7 @@
     "id": "ic",
     "name": "IC",
     "category": "cfd",
-    "logo": null,
+    "logo": "/brokers/ic.png",
     "tagline": null,
     "about": "IC is a forex and CFD broker. Its public website is ic.com.",
     "founded": null,
@@ -24,6 +24,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://www.ic.com/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "white"
   }
 }

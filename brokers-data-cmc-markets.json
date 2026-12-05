@@ -7,7 +7,7 @@
     "id": "cmc-markets",
     "name": "CMC Markets",
     "category": "cfd",
-    "logo": null,
+    "logo": "/brokers/cmc-markets.png",
     "tagline": null,
     "about": "CMC Markets is a broker that offers contracts for difference on currencies, indices and commodities from its own website.",
     "founded": null,
@@ -24,6 +24,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://www.cmcmarkets.com/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "white"
   }
 }

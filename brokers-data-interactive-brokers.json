@@ -7,7 +7,7 @@
     "id": "interactive-brokers",
     "name": "Interactive Brokers",
     "category": "stocks",
-    "logo": null,
+    "logo": "/brokers/interactive-brokers.png",
     "tagline": null,
     "about": "Interactive Brokers is a brokerage for stocks, options and other listed markets, from its own website.",
     "founded": null,
@@ -28,6 +28,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://www.interactivebrokers.com/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "white"
   }
 }

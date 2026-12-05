@@ -7,7 +7,7 @@
     "id": "commsec",
     "name": "CommSec",
     "category": "stocks",
-    "logo": null,
+    "logo": "/brokers/commsec.png",
     "tagline": null,
     "about": "CommSec is an Australian brokerage for stocks, from its own website.",
     "founded": null,
@@ -23,6 +23,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://www.commsec.com.au/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "dark"
   }
 }

@@ -7,7 +7,7 @@
     "id": "mexc",
     "name": "MEXC",
     "category": "crypto",
-    "logo": null,
+    "logo": "/brokers/mexc.png",
     "tagline": null,
     "about": "MEXC is a crypto exchange for buying and selling digital assets, from its own website.",
     "founded": null,
@@ -23,6 +23,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://www.mexc.com/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "white"
   }
 }

@@ -7,7 +7,7 @@
     "id": "oanda",
     "name": "OANDA",
     "category": "cfd",
-    "logo": null,
+    "logo": "/brokers/oanda.png",
     "tagline": null,
     "about": "OANDA is a broker that offers forex trading from its own website.",
     "founded": null,
@@ -24,6 +24,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://www.oanda.com/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "white"
   }
 }

@@ -7,7 +7,7 @@
     "id": "windsor",
     "name": "Windsor Brokers",
     "category": "cfd",
-    "logo": null,
+    "logo": "/brokers/windsor.png",
     "tagline": null,
     "about": "Windsor Brokers is a broker that offers forex and contracts for difference from its own website.",
     "founded": null,
@@ -24,6 +24,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://windsorbrokers.com/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "white"
   }
 }

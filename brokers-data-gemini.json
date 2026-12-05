@@ -7,7 +7,7 @@
     "id": "gemini",
     "name": "Gemini",
     "category": "crypto",
-    "logo": null,
+    "logo": "/brokers/gemini.png",
     "tagline": null,
     "about": "Gemini is a crypto exchange for buying and selling digital assets, from its own website.",
     "founded": null,
@@ -23,6 +23,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://www.gemini.com/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "white"
   }
 }

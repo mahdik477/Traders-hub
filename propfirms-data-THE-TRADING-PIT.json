@@ -6,7 +6,7 @@
   "firm": {
     "id": "the-trading-pit",
     "name": "The Trading Pit",
-    "logo": null,
+    "logo": "/funded-accounts/the-trading-pit-logo.svg",
     "name_note": null,
     "about": "The Trading Pit is a prop firm that offers evaluation challenges from its own website.",
     "about_note": "Prices and rules are not confirmed on this listing.",
@@ -19,6 +19,7 @@
         "market": "forex",
         "programs": []
       }
-    ]
+    ],
+    "logo_bg": "dark"
   }
 }

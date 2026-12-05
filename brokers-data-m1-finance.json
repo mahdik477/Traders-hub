@@ -7,7 +7,7 @@
     "id": "m1-finance",
     "name": "M1",
     "category": "stocks",
-    "logo": null,
+    "logo": "/brokers/m1-finance.png",
     "tagline": null,
     "about": "M1 is a US brokerage for stocks and funds, from its own website.",
     "founded": null,
@@ -24,6 +24,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://m1.com/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "white"
   }
 }

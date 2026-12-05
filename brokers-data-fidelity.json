@@ -7,7 +7,7 @@
     "id": "fidelity",
     "name": "Fidelity",
     "category": "stocks",
-    "logo": null,
+    "logo": "/brokers/fidelity.png",
     "tagline": null,
     "about": "Fidelity is a US brokerage for stocks and funds, from its own website.",
     "founded": null,
@@ -24,6 +24,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://www.fidelity.com/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "white"
   }
 }

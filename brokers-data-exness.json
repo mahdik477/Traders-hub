@@ -7,7 +7,7 @@
     "id": "exness",
     "name": "Exness",
     "category": "cfd",
-    "logo": null,
+    "logo": "/brokers/exness.png",
     "tagline": null,
     "about": "Exness is a broker that offers forex and contracts for difference from its own website.",
     "founded": null,
@@ -24,6 +24,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://www.exness.com/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "dark"
   }
 }

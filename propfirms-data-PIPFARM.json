@@ -6,7 +6,7 @@
   "firm": {
     "id": "pipfarm",
     "name": "PipFarm",
-    "logo": null,
+    "logo": "/funded-accounts/pipfarm-logo.png",
     "name_note": null,
     "about": "PipFarm is a prop firm that offers evaluation challenges from its own website.",
     "about_note": "Prices and rules are not confirmed on this listing.",
@@ -19,6 +19,7 @@
         "market": "forex",
         "programs": []
       }
-    ]
+    ],
+    "logo_bg": "white"
   }
 }

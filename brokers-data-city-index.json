@@ -7,7 +7,7 @@
     "id": "city-index",
     "name": "City Index",
     "category": "cfd",
-    "logo": null,
+    "logo": "/brokers/city-index.svg",
     "tagline": null,
     "about": "City Index is a broker that offers contracts for difference from its own website.",
     "founded": null,
@@ -24,6 +24,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://www.cityindex.com/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "white"
   }
 }
