@@ -3,7 +3,6 @@
 import { Suspense, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ChevronLeft, ChevronRight, Search, Users, X } from "lucide-react";
-import { WordReveal } from "@/components/hero/AuroraHero";
 import { QuoteLine, TileChart, useMarketQuotes } from "@/components/MarketPrice";
 import EdgeFade from "@/components/EdgeFade";
 import Picker from "@/components/Picker";
@@ -419,10 +418,10 @@ function LandingCopy({ lede, total }: { lede: string; total: number }) {
   return (
     <div className="relative max-w-3xl pb-4 pt-6 sm:pt-10">
       <p className="eyebrow">Telegram directory</p>
-      <h1 id="signal-hero-heading" className="sg-display mt-4 text-[clamp(3.2rem,8vw,6rem)] leading-[0.92]">
-        <WordReveal text="Signal Groups" />
+      <h1 id="signal-hero-heading" className="title-rule page-title mt-2 text-[clamp(2rem,5vw,3rem)] leading-[1.05]">
+        Signal Groups
       </h1>
-      <p className="mt-6 max-w-xl text-lg leading-8 text-muted">{lede}</p>
+      <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{lede}</p>
       <p className="mt-5 font-mono text-sm text-subtle">
         <CountUp to={total} /> groups · shown nine at a time
       </p>
