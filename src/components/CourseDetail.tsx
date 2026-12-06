@@ -171,7 +171,7 @@ export default function CourseDetail({
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
               <h1 className="page-title">{name}</h1>
-              {ourChoice && <OurChoiceBadge />}
+              {ourChoice && <OurChoiceBadge label="Recommended" />}
               {saveId && (
                 <span className="ml-auto flex flex-wrap gap-2">
                   <SaveButton kind="course" id={saveId} name={name} variant="label" />

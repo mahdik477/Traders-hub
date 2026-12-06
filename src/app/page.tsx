@@ -114,7 +114,7 @@ function fundedAccountsSnapshot(): SnapshotItem[] {
 
 function coursesSnapshot(): SnapshotItem[] {
   // Courses we actually earn from — the same ones that sort first and carry
-  // the Our choice badge on /courses (see CourseDirectory.tsx).
+  // the Recommended badge on /courses (see CourseDirectory.tsx).
   const affiliateCourses = courses.filter((c) => c.affiliateLink != null).slice(0, 3);
   const chosen = affiliateCourses.length >= 3 ? affiliateCourses : courses.slice(0, 3);
   return chosen.map((c) => ({
@@ -123,7 +123,7 @@ function coursesSnapshot(): SnapshotItem[] {
     logo: c.logo,
     logoBg: c.logoBg,
     primary: c.pricing[0]?.price ?? null,
-    secondary: c.affiliateLink != null ? "Our choice" : null,
+    secondary: c.affiliateLink != null ? "Recommended" : null,
   }));
 }
 
@@ -338,7 +338,7 @@ const FAQ = [
     a: "No. We're a discovery platform for informational purposes only. Nothing here is a recommendation to use any specific firm, course or strategy — see the full disclaimer for the details.",
   },
   {
-    q: "Why do some firms or courses show an \"Our choice\" badge?",
+    q: "Why do some firms or courses show an \"Our choice\" or \"Recommended\" badge?",
     a: "It means we have a real, tracked affiliate relationship with them — not a performance ranking. It's there so you know exactly where our incentive sits, not to imply they're objectively \"best.\"",
   },
   {

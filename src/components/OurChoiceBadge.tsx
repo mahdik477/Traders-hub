@@ -7,7 +7,7 @@ export default function OurChoiceBadge({
   label = "Our choice",
 }: {
   compact?: boolean;
-  /** Visible words. "Our choice" on courses and brokers; "Recommended" on prop firms. */
+  /** Visible words. "Our choice" on brokers; "Recommended" on prop firms and courses. */
   label?: string;
 }) {
   return (

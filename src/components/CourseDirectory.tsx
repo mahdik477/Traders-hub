@@ -37,7 +37,7 @@ type Entry = {
   listing: Listing;
   /** A real tracked affiliate link means we actually earn from this listing
    *  — those are the ones we vouch for enough to put our name behind, so
-   *  they get the Our choice badge and sort first. Not a performance claim. */
+   *  they get the Recommended badge and sort first. Not a performance claim. */
   affiliateLink: string | null;
 };
 
@@ -290,7 +290,7 @@ function Directory({
                           {entry.name}
                         </Link>
                       </h2>
-                      {entry.affiliateLink && <OurChoiceBadge />}
+                      {entry.affiliateLink && <OurChoiceBadge label="Recommended" />}
                     </div>
                     {(entry.trustpilot || entry.whop) && (
                       <div className="relative z-10 mt-1 flex flex-col gap-0.5 text-xs">
