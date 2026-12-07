@@ -3,7 +3,7 @@
 // with a discounted price. The discount is worked out from the firm's own
 // standard vs promo prices — we never invent a percentage. Browser-safe.
 
-import type { FirmView } from "./propfirm-types";
+import type { FirmView, Market } from "./propfirm-types";
 
 export type Deal = {
   firmId: string;
@@ -11,7 +11,7 @@ export type Deal = {
   logo: string | null;
   logoBg: "white" | "dark";
   currency: string;
-  market: "forex" | "futures";
+  market: Market;
   /** The code to enter at checkout, or null when the discount is applied
    *  automatically ("current promo"). */
   code: string | null;

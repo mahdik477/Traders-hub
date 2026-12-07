@@ -19,7 +19,7 @@ import { useCurrency } from "@/components/CurrencyProvider";
 const STALE_DAYS = 30;
 
 export default function DealsList({ deals }: { deals: Deal[] }) {
-  const [market, setMarket] = useState<"" | "forex" | "futures">("");
+  const [market, setMarket] = useState<"" | "forex" | "futures" | "stocks">("");
   const [onlyCodes, setOnlyCodes] = useState(false);
 
   const shown = useMemo(
@@ -35,6 +35,7 @@ export default function DealsList({ deals }: { deals: Deal[] }) {
             ["", "All markets"],
             ["forex", "Forex"],
             ["futures", "Futures"],
+            ["stocks", "Stocks"],
           ] as const
         ).map(([v, label]) => (
           <button

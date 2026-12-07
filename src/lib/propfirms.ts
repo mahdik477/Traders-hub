@@ -181,7 +181,7 @@ function loadFirms(): FirmView[] {
 function buildFirm(firm: RawFile["firm"], lastVerified: string | null): FirmView {
   const markets: MarketView[] = [];
   for (const m of firm.markets ?? []) {
-    if (m.market !== "forex" && m.market !== "futures") continue;
+    if (m.market !== "forex" && m.market !== "futures" && m.market !== "stocks") continue;
     const discountLabel = m.promo_code ? `with code ${m.promo_code}` : "current promo";
     const programs = m.programs ?? [];
     markets.push({
@@ -191,9 +191,9 @@ function buildFirm(firm: RawFile["firm"], lastVerified: string | null): FirmView
       challenges:
         programs.length === 0
           ? []
-          : m.market === "forex"
-            ? programs.map((p) => forexChallenge(p, firm.currency, discountLabel))
-            : programs.flatMap((p) => futuresChallenges(p, firm.currency, discountLabel)),
+          : m.market === "futures"
+            ? programs.flatMap((p) => futuresChallenges(p, firm.currency, discountLabel))
+            : programs.map((p) => forexChallenge(p, firm.currency, discountLabel)),
     });
   }
   return {

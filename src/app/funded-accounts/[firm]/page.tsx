@@ -12,6 +12,7 @@ import AlertOptIn from "@/components/AlertOptIn";
 import OurChoiceBadge from "@/components/OurChoiceBadge";
 import Link from "next/link";
 import { CalculatorIcon, GridIcon, TagIcon } from "@/components/icons";
+import { MARKET_LABELS } from "@/components/PropFirmPricing";
 import { formatDate } from "@/components/PropFirmReviews";
 import { defaultPlanFor, plansToQuery } from "@/lib/propfirm-compare";
 import { getPropFirm, propFirms } from "@/lib/propfirms";
@@ -55,7 +56,7 @@ export default async function FirmPage({ params }: PageProps<"/funded-accounts/[
         <div className="flex flex-wrap items-center gap-4">
           <FirmBadge name={firm.name} logo={firm.logo} logoBg={firm.logoBg} size="lg" />
           <div className="min-w-0 flex-1">
-            <p className="eyebrow">Prop firm · {firm.markets.map((m) => (m.market === "forex" ? "Forex" : "Futures")).join(" & ")}</p>
+            <p className="eyebrow">Prop firm · {firm.markets.map((m) => MARKET_LABELS[m.market]).join(" & ")}</p>
             <h1 className="page-title mt-1 break-words">{firm.name}</h1>
             {firm.affiliateLink && (
               <div className="mt-2">
@@ -72,7 +73,7 @@ export default async function FirmPage({ params }: PageProps<"/funded-accounts/[
         <dl className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-4">
           {(
             [
-              ["Markets", firm.markets.map((m) => (m.market === "forex" ? "Forex" : "Futures")).join(" & ")],
+              ["Markets", firm.markets.map((m) => MARKET_LABELS[m.market]).join(" & ")],
               ["Currency", firm.currency],
               firm.platforms?.length ? ["Platforms", firm.platforms.join(", ")] : null,
               firm.lastVerified ? ["Data checked", formatDate(firm.lastVerified)] : null,

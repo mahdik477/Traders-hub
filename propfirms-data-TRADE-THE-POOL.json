@@ -1,23 +1,136 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": null
+    "last_verified": "2026-12-07",
+    "source": "Live https://tradethepool.com/the-program/ read on 2026-12-07. Day Trade and Swing each have a Beginner plan labelled FLEX and an Advanced plan labelled Edge. Buying power is the account size. A $40,000 Swing card is on the page with no price, so it is not listed.",
+    "pricing": "One price is shown for each plan. No discount code. Day Trade FLEX: $5K $59, $25K $120, $50K $285, $100K $545, $200K $1,475. Day Trade Edge is only priced on $50K ($156) and $100K ($266). Swing FLEX / Edge: $2K $87 / $69, $10K $420 / $297, $20K $670 / $447.",
+    "rules_detail": "Day Trade FLEX: target 6%, daily pause 2%, max loss 4%, minimum 10 positions, unlimited time, 70/30 split, 50% consistency, at least 3 days of 0.5% or more. Day Trade Edge: target 6%, max loss 4% ($2,000 on $50K and $4,000 on $100K), daily loss shown as $1,250 on $50K and $1,800 on $100K so it is not stored as one percentage, 80/20 split, unlimited time. Swing, both plans: target 15%, daily loss 3%, max loss 7%, minimum 5 positions, 70/30 split. Swing FLEX is unlimited time with 50% consistency and 3 days of 0.5% or more. Swing Edge is 100 days with 30% consistency.",
+    "sources": [
+      {
+        "url": "https://tradethepool.com/the-program/",
+        "date": "2026-12-07",
+        "what": "Day Trade and Swing buying power, prices and rules"
+      }
+    ]
   },
   "firm": {
     "id": "trade-the-pool",
     "name": "Trade The Pool",
     "logo": "/funded-accounts/trade-the-pool-logo.png",
     "name_note": null,
-    "about": "Trade The Pool is a futures prop firm that offers evaluation challenges from its own website.",
-    "about_note": "Prices and rules are not confirmed on this listing.",
+    "about": "Trade The Pool is a stock prop firm. Its program page sells day-trade and swing accounts sized by buying power, on two plans it labels FLEX and Edge.",
+    "about_note": null,
     "currency": "USD",
     "website": "https://tradethepool.com/",
     "affiliate_link": "",
     "platforms": null,
     "markets": [
       {
-        "market": "futures",
-        "programs": []
+        "market": "stocks",
+        "programs": [
+          {
+            "program": "Day Trade",
+            "tiers": [
+              {
+                "tier": "FLEX",
+                "tagline": "Beginner plan. At least 10 positions. At least 3 days with 0.5% or more.",
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": 6,
+                  "phase2_target": "n/a",
+                  "funded_target": null,
+                  "daily_loss": 2,
+                  "max_loss": 4,
+                  "drawdown_type": null,
+                  "profit_split_max": 70,
+                  "min_trading_days": null,
+                  "consistency": "50%",
+                  "trading_period": "unlimited",
+                  "fee_refund": null
+                },
+                "accounts": [
+                  { "size": 5000, "promo": null, "standard": 59 },
+                  { "size": 25000, "promo": null, "standard": 120 },
+                  { "size": 50000, "promo": null, "standard": 285 },
+                  { "size": 100000, "promo": null, "standard": 545 },
+                  { "size": 200000, "promo": null, "standard": 1475 }
+                ]
+              },
+              {
+                "tier": "Edge",
+                "tagline": "Advanced plan. At least 10 positions. Daily loss is $1,250 on $50K and $1,800 on $100K.",
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": 6,
+                  "phase2_target": "n/a",
+                  "funded_target": null,
+                  "daily_loss": null,
+                  "max_loss": 4,
+                  "drawdown_type": null,
+                  "profit_split_max": 80,
+                  "min_trading_days": null,
+                  "consistency": null,
+                  "trading_period": "unlimited",
+                  "fee_refund": null
+                },
+                "accounts": [
+                  { "size": 50000, "promo": null, "standard": 156 },
+                  { "size": 100000, "promo": null, "standard": 266 }
+                ]
+              }
+            ]
+          },
+          {
+            "program": "Swing",
+            "tiers": [
+              {
+                "tier": "FLEX",
+                "tagline": "Beginner plan. At least 5 positions. At least 3 days with 0.5% or more.",
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": 15,
+                  "phase2_target": "n/a",
+                  "funded_target": null,
+                  "daily_loss": 3,
+                  "max_loss": 7,
+                  "drawdown_type": null,
+                  "profit_split_max": 70,
+                  "min_trading_days": null,
+                  "consistency": "50%",
+                  "trading_period": "unlimited",
+                  "fee_refund": null
+                },
+                "accounts": [
+                  { "size": 2000, "promo": null, "standard": 87 },
+                  { "size": 10000, "promo": null, "standard": 420 },
+                  { "size": 20000, "promo": null, "standard": 670 }
+                ]
+              },
+              {
+                "tier": "Edge",
+                "tagline": "Advanced plan. At least 5 positions. 100 days.",
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": 15,
+                  "phase2_target": "n/a",
+                  "funded_target": null,
+                  "daily_loss": 3,
+                  "max_loss": 7,
+                  "drawdown_type": null,
+                  "profit_split_max": 70,
+                  "min_trading_days": null,
+                  "consistency": "30%",
+                  "trading_period": "100 days",
+                  "fee_refund": null
+                },
+                "accounts": [
+                  { "size": 2000, "promo": null, "standard": 69 },
+                  { "size": 10000, "promo": null, "standard": 297 },
+                  { "size": 20000, "promo": null, "standard": 447 }
+                ]
+              }
+            ]
+          }
+        ]
       }
     ],
     "logo_bg": "white"

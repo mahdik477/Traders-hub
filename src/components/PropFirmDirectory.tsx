@@ -165,6 +165,7 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
               ["", "All firms"],
               ["forex", MARKET_LABELS.forex],
               ["futures", MARKET_LABELS.futures],
+              ["stocks", MARKET_LABELS.stocks],
             ] as const
           ).map(([value, label]) => (
             <button
@@ -361,7 +362,11 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
                       )}
                       {minSize != null && maxSize != null && (
                         <div className="stat-cell">
-                          <dt className="eyebrow">Sizes</dt>
+                          <dt className="eyebrow">
+                            {firm.markets.length > 0 && firm.markets.every((m) => m.market === "stocks")
+                              ? "Buying power"
+                              : "Sizes"}
+                          </dt>
                           <dd className="stat-value">
                             {minSize === maxSize ? sizeLabel(minSize) : `${sizeLabel(minSize)}–${sizeLabel(maxSize)}`}
                           </dd>

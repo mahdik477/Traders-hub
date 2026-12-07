@@ -20,7 +20,7 @@ export async function GET(_req: Request, ctx: RouteContext<"/api/og/firm/[id]">)
   const accounts = allAccounts(firm);
   const cheapest = accounts.filter((a) => a.lowestPrice != null).sort((a, b) => a.lowestPrice! - b.lowestPrice!)[0];
   const splits = accounts.map((a) => a.profitSplit).filter((s): s is number => s != null);
-  const markets = firm.markets.map((m) => (m.market === "forex" ? "Forex" : "Futures")).join(" & ");
+  const markets = firm.markets.map((m) => (m.market === "forex" ? "Forex" : m.market === "stocks" ? "Stocks" : "Futures")).join(" & ");
 
   const facts = [
     markets,

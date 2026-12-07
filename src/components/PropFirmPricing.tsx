@@ -7,7 +7,7 @@ import VisitSiteLink from "@/components/VisitSiteLink";
 import { useCurrency } from "@/components/CurrencyProvider";
 import { firmVisit } from "@/lib/firm-visit";
 
-export const MARKET_LABELS = { forex: "Forex", futures: "Futures" } as const;
+export const MARKET_LABELS = { forex: "Forex", futures: "Futures", stocks: "Stocks" } as const;
 
 // Pick the chosen option if this firm/market offers it, otherwise fall back to
 // the first one.

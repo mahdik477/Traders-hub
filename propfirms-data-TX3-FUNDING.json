@@ -1,8 +1,8 @@
 {
   "_notes": {
     "last_verified": "2026-12-07",
-    "source": null,
-    "rebrand": "toptiertrader.com now redirects to Tx3 Funding (https://tx3funding.com/en/fx for forex, https://www.tx3futures.com/en/futures for futures). Consider updating the firm's name and website in the repo.",
+    "source": "Futures prices were already taken from https://www.tx3futures.com/en/futures on 2026-12-07. On 2026-12-07 https://tx3futures.com/ redirected to https://www.tx3futures.com/en, which is the website stored on this listing. The logo is the futures mark from that site.",
+    "rebrand": "The listing was renamed from the previous brand. The old page address redirects here.",
     "pricing": "standard = regularPrice, promo = price with code BF50 (Black Friday 50% off, started 2026-11-11, no end date), taken from the site's plan config in its JS bundle and the Instant cards on the page.",
     "contracts": "max_contracts = minis (micros are 10x).",
     "prestige_150k_payout_cap": "Not captured (the config was cut off).",
@@ -21,14 +21,14 @@
     ]
   },
   "firm": {
-    "id": "toptier-trader",
-    "name": "TopTier Trader",
-    "logo": "/funded-accounts/toptier-trader-logo.svg",
+    "id": "tx3-funding",
+    "name": "Tx3 Funding",
+    "logo": "/funded-accounts/tx3-funding.svg",
     "name_note": null,
-    "about": "TopTier Trader is a futures prop firm that offers evaluation challenges from its own website.",
+    "about": "Tx3 Funding, formerly Top Tier Trader, sells futures evaluation accounts from its own site. The plans listed here are the futures programs on that site.",
     "about_note": null,
     "currency": "USD",
-    "website": "https://www.toptiertrader.com/",
+    "website": "https://www.tx3futures.com/en",
     "affiliate_link": "",
     "platforms": null,
     "markets": [

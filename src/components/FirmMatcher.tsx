@@ -142,14 +142,15 @@ function Matcher({ firms, initial }: { firms: FirmView[]; initial: MatcherAnswer
 
           {current === "market" && (
             <>
-              <p className="meta mt-2">Forex firms quote rules as a percentage of the account; futures firms use fixed dollar amounts.</p>
+              <p className="meta mt-2">Forex and stock firms quote rules as a percentage. Futures firms use fixed dollar amounts.</p>
               <Choices
                 value={answers.market}
                 onChange={(v) => update({ market: v as MatcherAnswers["market"] })}
                 options={[
                   ["forex", "Forex & CFDs", "Currency pairs, gold, indices on MT5/cTrader-style platforms"],
                   ["futures", "Futures", "Index and commodity futures on platforms like Tradovate, NinjaTrader, Rithmic"],
-                  ["", "Either — show me both", "Don't filter by market"],
+                  ["stocks", "Stocks", "US stocks and ETFs, sized by buying power"],
+                  ["", "Any market", "Don't filter by market"],
                 ]}
               />
             </>
@@ -445,7 +446,10 @@ function AnswerChips({
 }) {
   const { format } = useCurrency();
   const chips: { step: number; label: string }[] = [];
-  chips.push({ step: 0, label: answers.market ? (answers.market === "forex" ? "Forex" : "Futures") : "Any market" });
+  chips.push({
+    step: 0,
+    label: answers.market === "forex" ? "Forex" : answers.market === "stocks" ? "Stocks" : answers.market === "futures" ? "Futures" : "Any market",
+  });
   chips.push({ step: 1, label: answers.size ? `${plainSize(Number(answers.size))} account` : "Any size" });
   chips.push({ step: 2, label: answers.budget ? `Up to ${format(Number(answers.budget), "USD")}` : "Any budget" });
   chips.push({ step: 3, label: answers.drawdown ? DRAWDOWN_LABELS[answers.drawdown as keyof typeof DRAWDOWN_LABELS] : "Any drawdown type" });
