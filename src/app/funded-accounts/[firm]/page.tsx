@@ -56,10 +56,12 @@ export default async function FirmPage({ params }: PageProps<"/funded-accounts/[
           <FirmBadge name={firm.name} logo={firm.logo} logoBg={firm.logoBg} size="lg" />
           <div className="min-w-0 flex-1">
             <p className="eyebrow">Prop firm · {firm.markets.map((m) => (m.market === "forex" ? "Forex" : "Futures")).join(" & ")}</p>
-            <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-2">
-              <h1 className="page-title">{firm.name}</h1>
-              {firm.affiliateLink && <OurChoiceBadge label="Recommended" />}
-            </div>
+            <h1 className="page-title mt-1 break-words">{firm.name}</h1>
+            {firm.affiliateLink && (
+              <div className="mt-2">
+                <OurChoiceBadge />
+              </div>
+            )}
           </div>
           <div className="flex w-full flex-wrap gap-2 sm:w-auto">
             <SaveButton kind="firm" id={firm.id} name={firm.name} variant="label" />

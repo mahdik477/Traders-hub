@@ -7,7 +7,7 @@
     "id": "vantage",
     "name": "Vantage",
     "category": "cfd",
-    "logo": null,
+    "logo": "/brokers/vantage.svg",
     "tagline": null,
     "about": "Vantage is a broker that offers forex and contracts for difference from its own website.",
     "founded": null,
@@ -24,6 +24,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://www.vantagemarkets.com/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "white"
   }
 }

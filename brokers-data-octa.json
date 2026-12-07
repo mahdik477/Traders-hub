@@ -1,17 +1,18 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+    "last_verified": "2026-12-05",
+    "source": "On 2026-12-05 https://octa.com/ was a shop selling tablet stands, not the broker. The broker's own site is https://www.octabroker.com/. Fees, regulators and account terms were not copied onto this listing."
   },
   "broker": {
     "id": "octa",
     "name": "Octa",
     "category": "cfd",
-    "logo": null,
-    "tagline": null,
-    "about": "Octa is a broker that offers forex and contracts for difference from its own website.",
+    "logo": "/brokers/octa.svg",
+    "tagline": "The broker site is run by Versustrategy Inc. in Saint Lucia.",
+    "about": "Octa's broker site, octabroker.com, says it is operated by Versustrategy Inc., registered in Saint Lucia under business number 2025-00917. The registered address on the site is the offices of Ace Corporate Services, Ground Floor, Rodney Court Building, Rodney Bay, Gros Islet, and the business address is the top floor of the same building. The site says that company does not serve residents of a list of places, including the United Kingdom, the European Union and the United States. The about page itself returned a missing-page notice. Fees, a minimum deposit and a licence number were not on the pages we could read.",
     "founded": null,
-    "headquarters": null,
+    "headquarters": "Top Floor, Rodney Court Building, Rodney Bay, Gros Islet, Saint Lucia",
+    "company_registration": "Versustrategy Inc., Saint Lucia business registration 2025-00917",
     "min_deposit": null,
     "currency": "USD",
     "markets": [
@@ -23,7 +24,8 @@
     "plans": [],
     "costs": [],
     "leverage": [],
-    "website": "https://octa.com/",
-    "affiliate_link": ""
+    "website": "https://www.octabroker.com/",
+    "affiliate_link": "",
+    "logo_bg": "white"
   }
 }

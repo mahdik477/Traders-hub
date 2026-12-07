@@ -1,18 +1,18 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+    "last_verified": "2026-12-05",
+    "source": "https://www.kraken.com/why-kraken read on 2026-12-05 (the /about address opened this page). It says Kraken launched more than 14 years ago and that someone can start trading with as little as $10. It does not state a founded year, a headquarters address or a licence number."
   },
   "broker": {
     "id": "kraken",
     "name": "Kraken",
     "category": "crypto",
     "logo": "/brokers/kraken.png",
-    "tagline": null,
-    "about": "Kraken is a crypto exchange for buying and selling digital assets, from its own website.",
+    "tagline": "A crypto exchange. Its site says an account can start from $10.",
+    "about": "Kraken's site says the exchange launched more than 14 years ago and that someone can start trading with as little as $10. The page we opened does not state a founded year, a headquarters address or a licence number.",
     "founded": null,
     "headquarters": null,
-    "min_deposit": null,
+    "min_deposit": 10,
     "currency": "USD",
     "markets": [
       "crypto"

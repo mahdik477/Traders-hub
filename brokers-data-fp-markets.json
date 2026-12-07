@@ -7,7 +7,7 @@
     "id": "fp-markets",
     "name": "FP Markets",
     "category": "cfd",
-    "logo": null,
+    "logo": "/brokers/fp-markets.svg",
     "tagline": null,
     "about": "FP Markets is a broker that offers forex and contracts for difference from its own website.",
     "founded": null,
@@ -24,6 +24,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://www.fpmarkets.com/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "white"
   }
 }

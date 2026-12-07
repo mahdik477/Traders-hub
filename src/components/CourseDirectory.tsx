@@ -284,14 +284,11 @@ function Directory({
                     </div>
                   )}
                   <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                      <h2 className="text-lg font-semibold leading-tight">
-                        <Link href={entry.href} className="card-stretch rounded-2xl">
-                          {entry.name}
-                        </Link>
-                      </h2>
-                      {entry.affiliateLink && <OurChoiceBadge label="Recommended" />}
-                    </div>
+                    <h2 className="break-words text-lg font-semibold leading-tight">
+                      <Link href={entry.href} className="card-stretch rounded-2xl">
+                        {entry.name}
+                      </Link>
+                    </h2>
                     {(entry.trustpilot || entry.whop) && (
                       <div className="relative z-10 mt-1 flex flex-col gap-0.5 text-xs">
                         {entry.trustpilot && <TrustpilotStars rating={entry.trustpilot} size="sm" />}
@@ -303,6 +300,11 @@ function Directory({
                     <SaveButton kind="course" id={entry.id} name={entry.name} />
                   </div>
                 </div>
+                {entry.affiliateLink && (
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    <OurChoiceBadge />
+                  </div>
+                )}
 
                 {entry.listing.markets.length > 0 && (
                   <div className="mt-3 flex flex-wrap gap-1.5">

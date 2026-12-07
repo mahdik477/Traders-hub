@@ -6,7 +6,7 @@ import SaveButton from "@/components/SaveButton";
 import ScrollReveal from "@/components/ScrollReveal";
 import VisitSiteLink from "@/components/VisitSiteLink";
 import { cardFacts } from "@/lib/broker-facts";
-import { brokerOutboundUrl, type BrokerView } from "@/lib/broker-types";
+import { brokerIsRecommended, brokerOutboundUrl, type BrokerView } from "@/lib/broker-types";
 
 /**
  * The CFD tab is a pair: VT Markets, then PU Prime. Two equal cards.
@@ -18,7 +18,7 @@ export default function CfdBrokerPair({ brokers }: { brokers: BrokerView[] }) {
       {brokers.map((broker, index) => (
         <li key={broker.id} className="h-full">
           <ScrollReveal delay={index * 80} className="h-full">
-            <ChoiceBeam active={broker.ourChoice}>
+            <ChoiceBeam active={brokerIsRecommended(broker)}>
               <CfdBrokerCard broker={broker} priority={index === 0} />
             </ChoiceBeam>
           </ScrollReveal>
@@ -35,13 +35,15 @@ function CfdBrokerCard({ broker, priority }: { broker: BrokerView; priority: boo
   return (
     <article
       className={`broker-panel relative flex h-full cursor-pointer flex-col bg-surface p-6 sm:p-8 ${
-        broker.ourChoice ? "rounded-[14px]" : "rounded-2xl border border-border"
+        brokerIsRecommended(broker) ? "rounded-[14px]" : "rounded-2xl border border-border"
       }`}
     >
-      <div className="flex items-start justify-between gap-4">
+      <div className="flex items-start gap-4">
         <BrokerLogo name={broker.name} logo={broker.logo} logoBg={broker.logoBg} size="md" priority={priority} />
-        <div className="flex items-center gap-2">
-          {broker.ourChoice && <OurChoiceBadge compact />}
+        <div className="min-w-0 flex-1">
+          {brokerIsRecommended(broker) && <OurChoiceBadge compact />}
+        </div>
+        <div className="relative z-10 shrink-0">
           <SaveButton kind="broker" id={broker.id} name={broker.name} />
         </div>
       </div>
