@@ -25,7 +25,7 @@ training data — check `node_modules/next/dist/docs/` before using an API.
 - Don't touch listing data files (`*-data-*.json`) or the Strategies
   section's directory/detail pages, simulators or quizzes.
 - No performance / win-rate / "best" wording; keep the footer disclaimer;
-  "Sponsored"/"Our choice" labels stay.
+  "Sponsored"/"Recommended" labels stay.
 - Anything touching **user data, emails, passwords or legal wording** gets
   a bold line in the PR under "Test carefully".
 - Every page must work at 375px, in light and dark mode, keyboard only.

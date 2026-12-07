@@ -1,6 +1,6 @@
 // Filter-bar logic for the Brokers page — same idea as course-filters.ts.
 
-import type { BrokerMarket, BrokerView } from "./broker-types";
+import { brokerIsRecommended, type BrokerMarket, type BrokerView } from "./broker-types";
 import { BROKER_RANK, compareRank } from "./listing-order";
 
 export type SortKey = "name" | "deposit" | "rating";
@@ -119,11 +119,12 @@ function compareBySort(a: BrokerView, b: BrokerView, sort: SortKey): number {
 export function sortBrokers(list: BrokerView[], sort: SortKey): BrokerView[] {
   const copy = [...list];
   copy.sort((a, b) => {
-    const aAff = a.affiliateLink != null;
-    const bAff = b.affiliateLink != null;
-    if (aAff !== bAff) return aAff ? -1 : 1;
+    const aRec = brokerIsRecommended(a);
+    const bRec = brokerIsRecommended(b);
+    if (aRec !== bRec) return aRec ? -1 : 1;
+    // Recommended listings stay in the hidden order under every sort.
+    if (aRec) return compareRank(BROKER_RANK, a, b);
     if (sort !== "name") return compareBySort(a, b, sort);
-    if (aAff && a.ourChoice !== b.ourChoice) return a.ourChoice ? -1 : 1;
     return compareRank(BROKER_RANK, a, b);
   });
   return copy;

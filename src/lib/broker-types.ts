@@ -160,13 +160,13 @@ export type BrokerView = {
   promotions: string | null;
   website: string | null;
   /**
-   * Featured listing. Pinned to the top of the brokers directory, with an
-   * "Our choice" badge. Not a score of trading results.
+   * Featured listing. Shown as one Recommended badge, the same badge an
+   * affiliate link gets. Not a score of trading results.
    */
   ourChoice: boolean;
   /**
-   * Slot in the default name sort, after every Our choice broker.
-   * 2 means second when one broker is already Our choice. Not a badge.
+   * Slot in the default name sort, after every Recommended broker.
+   * 2 means second when one broker is already Recommended. Not a badge.
    */
   directoryPin: number | null;
   /**
@@ -176,6 +176,14 @@ export type BrokerView = {
    */
   affiliateLink: string | null;
 };
+
+/** One Recommended badge. An affiliate link or the featured flag is enough. */
+export function brokerIsRecommended(broker: {
+  affiliateLink: string | null;
+  ourChoice: boolean;
+}): boolean {
+  return broker.affiliateLink != null || broker.ourChoice;
+}
 
 /** The single outbound URL for a broker. Affiliate link wins once it exists. */
 export function brokerOutboundUrl(broker: {

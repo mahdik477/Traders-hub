@@ -10,6 +10,7 @@ import Picker from "@/components/Picker";
 import TrustpilotStars from "@/components/TrustpilotStars";
 import {
   BROKER_MARKET_LABELS,
+  brokerIsRecommended,
   shownDeposit,
   type BrokerView,
 } from "@/lib/broker-types";
@@ -270,24 +271,20 @@ function BrokerCard({
       style={{ animationDelay: `${Math.min(index, 8) * 45}ms` }}
     >
       <div className="flex items-start gap-3">
-        <BrokerLogo name={broker.name} logo={broker.logo} logoBg={broker.logoBg} />
+        <BrokerLogo name={broker.name} logo={broker.logo} logoBg={broker.logoBg} size="sm" />
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <h2 className="text-base font-semibold tracking-tight text-foreground">
-              <Link
-                href={
-                  listingQuery
-                    ? `/brokers/${broker.id}?back=${encodeURIComponent(listingQuery)}`
-                    : `/brokers/${broker.id}`
-                }
-                className="card-stretch rounded-xl"
-              >
-                {broker.name}
-              </Link>
-            </h2>
-            {broker.affiliateLink && <OurChoiceBadge label="Recommended" />}
-            {broker.ourChoice && <OurChoiceBadge />}
-          </div>
+          <h2 className="break-words text-base font-semibold tracking-tight text-foreground">
+            <Link
+              href={
+                listingQuery
+                  ? `/brokers/${broker.id}?back=${encodeURIComponent(listingQuery)}`
+                  : `/brokers/${broker.id}`
+              }
+              className="card-stretch rounded-xl"
+            >
+              {broker.name}
+            </Link>
+          </h2>
           {broker.founded && <p className="meta mt-0.5">Since {broker.founded}</p>}
           {broker.trustpilot && (
             <div className="relative z-10 mt-1.5">
@@ -295,8 +292,15 @@ function BrokerCard({
             </div>
           )}
         </div>
-        <SaveButton kind="broker" id={broker.id} name={broker.name} />
+        <div className="relative z-10 shrink-0">
+          <SaveButton kind="broker" id={broker.id} name={broker.name} />
+        </div>
       </div>
+      {brokerIsRecommended(broker) && (
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          <OurChoiceBadge />
+        </div>
+      )}
 
       {broker.tagline && (
         <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted">{broker.tagline}</p>

@@ -15,6 +15,7 @@ import { leverageLabel } from "@/lib/broker-filters";
 import {
   BROKER_CATEGORY_LABELS,
   BROKER_CATEGORY_PATHS,
+  brokerIsRecommended,
   brokerOutboundUrl,
   type BrokerView,
   type CostRow,
@@ -34,11 +35,12 @@ export default function BrokerProfile({ broker }: { broker: BrokerView }) {
         <div className="mt-6 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="min-w-0 max-w-2xl">
             <BrokerLogo name={broker.name} logo={broker.logo} logoBg={broker.logoBg} size="md" priority />
-            <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2">
-              <h1 className="page-title">{broker.name}</h1>
-              {broker.affiliateLink && <OurChoiceBadge label="Recommended" compact />}
-              {broker.ourChoice && <OurChoiceBadge compact />}
-            </div>
+            <h1 className="page-title mt-6">{broker.name}</h1>
+            {brokerIsRecommended(broker) && (
+              <div className="mt-3">
+                <OurChoiceBadge compact />
+              </div>
+            )}
             <p className="meta mt-3">
               <Link href={BROKER_CATEGORY_PATHS[broker.category]} className="hover:text-foreground hover:underline">
                 {BROKER_CATEGORY_LABELS[broker.category]}

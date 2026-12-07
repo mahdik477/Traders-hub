@@ -113,7 +113,26 @@ export const BROKER_RANK: Record<string, number> = {
   "backpack": 360,
 };
 
+/** Recommended prop firms, highest commission first as of 7 Dec 2026.
+ *  The site never explains this order. */
+export const AFFILIATED_FIRM_ORDER = [
+  "city-traders-imperium",
+  "earn2trade",
+  "funded-futures-network",
+  "alpha-funded",
+  "funded-trading-plus",
+  "elite-trader-funding",
+  "blue-guardian",
+  "brightfunded",
+  "fundednext",
+  "audacity-capital",
+  "top-one-futures",
+  "the5ers",
+  "ftmo",
+] as const;
+
 export const FIRM_RANK: Record<string, number> = {
+  ...Object.fromEntries(AFFILIATED_FIRM_ORDER.map((id, index) => [id, index + 1])),
   "topstep": 10,
   "apex-trader-funding": 20,
   "fundingpips": 30,
@@ -138,16 +157,13 @@ export const FIRM_RANK: Record<string, number> = {
   "oneup-trader": 95,
   "aquafunded": 105,
   "trade-the-pool": 115,
-  "surgetrader": 125,
   "tickticktrader": 135,
   "toptier-trader": 145,
   "fintokei": 155,
-  "dna-funded": 165,
   "sabio-trade": 170,
   "ment-funding": 175,
   "for-traders": 180,
   "finotive-funding": 185,
-  "bespoke-funding": 190,
   "seacrest-funded": 195,
   "lark-funding": 200,
   "hola-prime": 205,

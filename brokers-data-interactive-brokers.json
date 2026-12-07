@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+    "last_verified": "2026-12-05",
+    "source": "https://www.interactivebrokers.com/en/general/about/info-and-history.php read on 2026-12-05. The platforms menu on that site names Client Portal, IBKR Desktop, IBKR Mobile, Trader Workstation (TWS) and IBKR GlobalTrader. The history year, headquarters, a licence number and a single minimum deposit were not on the text we could read."
   },
   "broker": {
     "id": "interactive-brokers",
@@ -23,7 +23,7 @@
       "funds"
     ],
     "regulators": [],
-    "platforms": [],
+    "platforms": ["Client Portal", "IBKR Desktop", "IBKR Mobile", "Trader Workstation (TWS)", "IBKR GlobalTrader"],
     "plans": [],
     "costs": [],
     "leverage": [],

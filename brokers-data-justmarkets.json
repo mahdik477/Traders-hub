@@ -7,7 +7,7 @@
     "id": "justmarkets",
     "name": "JustMarkets",
     "category": "cfd",
-    "logo": null,
+    "logo": "/brokers/justmarkets.svg",
     "tagline": null,
     "about": "JustMarkets is a broker that offers forex and contracts for difference from its own website.",
     "founded": null,
@@ -24,6 +24,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://justmarkets.com/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "white"
   }
 }

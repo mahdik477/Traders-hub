@@ -7,7 +7,7 @@
     "id": "bitmart",
     "name": "BitMart",
     "category": "crypto",
-    "logo": null,
+    "logo": "/brokers/bitmart.svg",
     "tagline": null,
     "about": "BitMart is a crypto exchange for buying and selling digital assets, from its own website.",
     "founded": null,
@@ -23,6 +23,7 @@
     "costs": [],
     "leverage": [],
     "website": "https://www.bitmart.com/",
-    "affiliate_link": ""
+    "affiliate_link": "",
+    "logo_bg": "white"
   }
 }

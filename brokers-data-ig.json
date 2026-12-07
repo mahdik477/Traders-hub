@@ -1,28 +1,42 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+    "last_verified": "2026-12-05",
+    "source": "https://www.ig.com/uk/about-ig-group read on 2026-12-05. The page says IG was founded in London in 1974, gives the registered address 88 Wood Street, London, EC2V 7QR, and says IG Markets Ltd, IG Trading and Investments Ltd and IG Index Ltd are authorised and regulated by the FCA. It also says other group companies are overseen by FINMA, BaFin, ASIC and MAS, without naming those companies on this page. Share-account cards say no commission or annual fees. No minimum deposit and no platform names were on this page."
   },
   "broker": {
     "id": "ig",
     "name": "IG",
     "category": "cfd",
     "logo": "/brokers/ig.png",
-    "tagline": null,
-    "about": "IG is a broker that offers contracts for difference, including currencies, indices and shares, from its own website.",
-    "founded": null,
-    "headquarters": null,
+    "tagline": "A London trading firm, founded in 1974. The UK about page names three FCA-regulated companies.",
+    "about": "IG's UK about page says the firm was founded in London in 1974 by Stuart Wheeler, as IG Index, to trade the gold price without owning the metal. It gives the registered address as 88 Wood Street, London, EC2V 7QR, and says IG Group Holdings plc is listed on the London Stock Exchange. In the UK it says IG Markets Ltd, IG Trading and Investments Ltd and IG Index Ltd are authorised and regulated by the Financial Conduct Authority. The same page says other group companies are overseen by local regulators including FINMA, BaFin, ASIC and MAS, and does not name those companies there. It describes spread betting, CFDs and share accounts. The share-account cards say there is no commission and no annual fee. This page does not state a minimum deposit or name the trading platforms.",
+    "founded": 1974,
+    "headquarters": "88 Wood Street, London, EC2V 7QR, United Kingdom",
     "min_deposit": null,
-    "currency": "USD",
+    "currency": "GBP",
     "markets": [
       "forex",
       "cfds",
       "stocks"
     ],
-    "regulators": [],
+    "regulators": [
+      { "regulator": "FCA", "country": "GB", "entity": "IG Markets Ltd, IG Trading and Investments Ltd and IG Index Ltd" }
+    ],
+    "regulators_note": "The UK about page says these three companies are authorised and regulated by the FCA. It also says other IG Group companies are overseen by FINMA, BaFin, ASIC and MAS, without naming those companies on this page.",
     "platforms": [],
     "plans": [],
-    "costs": [],
+    "costs": [
+      {
+        "title": "UK share accounts",
+        "rows": [
+          {
+            "label": "Commission",
+            "value": "None stated",
+            "note": "The UK about page says the ISA, Junior ISA, general investment account and SIPP have no commission and no annual fee. It does not give a CFD or spread-betting commission on this page."
+          }
+        ]
+      }
+    ],
     "leverage": [],
     "website": "https://www.ig.com/",
     "affiliate_link": "",

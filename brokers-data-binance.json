@@ -1,23 +1,26 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+    "last_verified": "2026-12-05",
+    "source": "https://www.binance.com/en/about read on 2026-12-05. The page says Changpeng Zhao launched Binance in July 2017, and that Binance Exchange is regulated by the ADGM Financial Services Regulatory Authority. It does not give a licence number, a headquarters address, a minimum deposit or a fee table."
   },
   "broker": {
     "id": "binance",
     "name": "Binance",
     "category": "crypto",
     "logo": "/brokers/binance.svg",
-    "tagline": null,
-    "about": "Binance is a crypto exchange for buying and selling digital assets, from its own website.",
-    "founded": null,
+    "tagline": "A crypto exchange launched in July 2017. Its about page says the exchange is regulated by the ADGM FSRA.",
+    "about": "Binance's about page says Changpeng Zhao launched the exchange in July 2017. It says Binance Exchange is regulated by the ADGM Financial Services Regulatory Authority. The page does not give a licence number, a headquarters address or a fee table.",
+    "founded": 2017,
     "headquarters": null,
     "min_deposit": null,
     "currency": "USD",
     "markets": [
       "crypto"
     ],
-    "regulators": [],
+    "regulators": [
+      { "regulator": "ADGM FSRA", "country": "AE", "entity": "Binance Exchange" }
+    ],
+    "regulators_note": "The about page says Binance Exchange is regulated by the ADGM Financial Services Regulatory Authority. It does not publish a licence number on that page.",
     "platforms": [],
     "plans": [],
     "costs": [],
