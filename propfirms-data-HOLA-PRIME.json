@@ -1,23 +1,322 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": null
+    "last_verified": "2026-12-07",
+    "source": "Live https://holaprime.com/forex/ and https://holaprime.com/futures/ read in the browser on 2026-12-07. Forex platforms named there are MT5 and cTrader. Futures platforms named there are Tradovate and NinjaTrader. The site banner said FLAT 20% OFF on All Fly Challenges, code FLY20.",
+    "pricing": "standard is the list price and promo is the discounted price on the forex page. Codes differ by plan: 1-Step Prime and Direct use WELCOME10, 2-Step Prime uses PRIM20, 2-Step Lite uses LITE20, and every Fly plan uses FLY20. Futures shows one fee and no discount, and does not say whether that fee is monthly, so it is stored as a one-time price. The 200K 2-Step Prime account has a lower max loss (8%) and daily loss (4%) than the smaller sizes (10% and 5%), so it is its own tier.",
+    "rules_detail": "Classic forex does not show a profit split, so profit_split_max is left null. Fly payouts are shown: 70% on 1-Step Fly and Direct Fly, 80% on 2-Step Fly. Fly profit targets are not shown. Futures payout is 90%, weekly. Futures contract limits are given as minis and micros (10 micros per mini): 1-Step Prime 1/10, 3/30, 7/70, 10/100; Direct 1/10, 3/30, 6/60, 9/90. The table stores the mini count. Futures news trading is allowed; overnight and weekend holding are not. Direct futures daily loss is described as soft.",
+    "sources": [
+      {
+        "url": "https://holaprime.com/forex/",
+        "date": "2026-12-07",
+        "what": "forex prices, codes, targets, drawdowns, leverage"
+      },
+      {
+        "url": "https://holaprime.com/futures/",
+        "date": "2026-12-07",
+        "what": "futures prices, drawdowns, contracts, payout"
+      }
+    ]
   },
   "firm": {
     "id": "hola-prime",
     "name": "Hola Prime",
     "logo": "/funded-accounts/hola-prime.png",
     "name_note": null,
-    "about": "Hola Prime is a prop firm that offers evaluation challenges from its own website.",
-    "about_note": "Prices and rules are not confirmed on this listing.",
+    "about": "Hola Prime sells forex and futures accounts from its own site. The forex page lists one-step, two-step and instant programs, plus a Fly set. The futures page lists a one-step program and an instant program.",
+    "about_note": null,
     "currency": "USD",
     "website": "https://holaprime.com/",
     "affiliate_link": "",
-    "platforms": null,
+    "platforms": ["MT5", "cTrader", "Tradovate", "NinjaTrader"],
     "markets": [
       {
         "market": "forex",
-        "programs": []
+        "programs": [
+          {
+            "program": "1-step",
+            "tiers": [
+              {
+                "tier": "Prime",
+                "tagline": "Leverage 1:50. News trading and swing trading are allowed.",
+                "promo_code": "WELCOME10",
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": 10,
+                  "phase2_target": "n/a",
+                  "funded_target": null,
+                  "daily_loss": 3,
+                  "max_loss": 6,
+                  "drawdown_type": null,
+                  "profit_split_max": null,
+                  "min_trading_days": 2,
+                  "consistency": null,
+                  "trading_period": null,
+                  "fee_refund": null
+                },
+                "accounts": [
+                  { "size": 5000, "promo": 44.1, "standard": 49 },
+                  { "size": 10000, "promo": 80.1, "standard": 89 },
+                  { "size": 25000, "promo": 179.1, "standard": 199 },
+                  { "size": 50000, "promo": 296.1, "standard": 329 },
+                  { "size": 100000, "promo": 494.1, "standard": 549 },
+                  { "size": 200000, "promo": 998.1, "standard": 1109 }
+                ]
+              }
+            ]
+          },
+          {
+            "program": "2-step",
+            "tiers": [
+              {
+                "tier": "Prime",
+                "tagline": "Leverage 1:100.",
+                "promo_code": "PRIM20",
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": 8,
+                  "phase2_target": 5,
+                  "funded_target": null,
+                  "daily_loss": 5,
+                  "max_loss": 10,
+                  "drawdown_type": null,
+                  "profit_split_max": null,
+                  "min_trading_days": 3,
+                  "consistency": null,
+                  "trading_period": null,
+                  "fee_refund": null
+                },
+                "accounts": [
+                  { "size": 5000, "promo": 39, "standard": 49 },
+                  { "size": 10000, "promo": 71, "standard": 89 },
+                  { "size": 25000, "promo": 151, "standard": 189 },
+                  { "size": 50000, "promo": 247, "standard": 309 },
+                  { "size": 100000, "promo": 415, "standard": 519 }
+                ]
+              },
+              {
+                "tier": "Prime 200K",
+                "tagline": "Leverage 1:100. This size has a lower loss limit than the smaller Prime accounts.",
+                "promo_code": "PRIM20",
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": 8,
+                  "phase2_target": 5,
+                  "funded_target": null,
+                  "daily_loss": 4,
+                  "max_loss": 8,
+                  "drawdown_type": null,
+                  "profit_split_max": null,
+                  "min_trading_days": 3,
+                  "consistency": null,
+                  "trading_period": null,
+                  "fee_refund": null
+                },
+                "accounts": [
+                  { "size": 200000, "promo": 831, "standard": 1039 }
+                ]
+              },
+              {
+                "tier": "Lite",
+                "tagline": "Leverage 1:100.",
+                "promo_code": "LITE20",
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": 8,
+                  "phase2_target": 4,
+                  "funded_target": null,
+                  "daily_loss": 3,
+                  "max_loss": 8,
+                  "drawdown_type": null,
+                  "profit_split_max": null,
+                  "min_trading_days": 3,
+                  "consistency": null,
+                  "trading_period": null,
+                  "fee_refund": null
+                },
+                "accounts": [
+                  { "size": 10000, "promo": 55, "standard": 69 },
+                  { "size": 25000, "promo": 111, "standard": 139 },
+                  { "size": 50000, "promo": 191, "standard": 239 },
+                  { "size": 100000, "promo": 319, "standard": 399 }
+                ]
+              }
+            ]
+          },
+          {
+            "program": "instant",
+            "tiers": [
+              {
+                "tier": "Direct",
+                "tagline": "Leverage 1:50. No news trading. Overnight holding is allowed, weekend holding is not.",
+                "promo_code": "WELCOME10",
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": "none",
+                  "phase2_target": "n/a",
+                  "funded_target": null,
+                  "daily_loss": 3,
+                  "max_loss": 7,
+                  "drawdown_type": "EOD trailing",
+                  "profit_split_max": null,
+                  "min_trading_days": null,
+                  "consistency": null,
+                  "trading_period": null,
+                  "fee_refund": null
+                },
+                "accounts": [
+                  { "size": 5000, "promo": 98.1, "standard": 109 },
+                  { "size": 10000, "promo": 179.1, "standard": 199 },
+                  { "size": 25000, "promo": 395.1, "standard": 439 },
+                  { "size": 50000, "promo": 746.1, "standard": 829 },
+                  { "size": 100000, "promo": 1133.1, "standard": 1259 }
+                ]
+              }
+            ]
+          },
+          {
+            "program": "1-Step Fly",
+            "tiers": [
+              {
+                "tier": "Fly",
+                "tagline": "Leverage 1:50. The profit target is not shown on the page.",
+                "promo_code": "FLY20",
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": null,
+                  "phase2_target": "n/a",
+                  "funded_target": null,
+                  "daily_loss": "none",
+                  "max_loss": 5,
+                  "drawdown_type": "EOD trailing (locks at initial balance)",
+                  "profit_split_max": 70,
+                  "min_trading_days": null,
+                  "consistency": null,
+                  "trading_period": null,
+                  "fee_refund": null
+                },
+                "accounts": [
+                  { "size": 10000, "promo": 47.2, "standard": 59 },
+                  { "size": 25000, "promo": 111.2, "standard": 139 },
+                  { "size": 50000, "promo": 183.2, "standard": 229 },
+                  { "size": 100000, "promo": 319.2, "standard": 399 }
+                ]
+              }
+            ]
+          },
+          {
+            "program": "2-Step Fly",
+            "tiers": [
+              {
+                "tier": "Fly",
+                "tagline": "Leverage 1:50. The profit targets are not shown on the page.",
+                "promo_code": "FLY20",
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": null,
+                  "phase2_target": null,
+                  "funded_target": null,
+                  "daily_loss": "none",
+                  "max_loss": 6,
+                  "drawdown_type": "EOD trailing",
+                  "profit_split_max": 80,
+                  "min_trading_days": null,
+                  "consistency": null,
+                  "trading_period": null,
+                  "fee_refund": null
+                },
+                "accounts": [
+                  { "size": 10000, "promo": 39.2, "standard": 49 },
+                  { "size": 25000, "promo": 87.2, "standard": 109 },
+                  { "size": 50000, "promo": 143.2, "standard": 179 },
+                  { "size": 100000, "promo": 239.2, "standard": 299 }
+                ]
+              }
+            ]
+          },
+          {
+            "program": "Direct Fly",
+            "tiers": [
+              {
+                "tier": "Fly",
+                "tagline": "Leverage 1:50. The profit target is not shown on the page.",
+                "promo_code": "FLY20",
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": null,
+                  "phase2_target": "n/a",
+                  "funded_target": null,
+                  "daily_loss": null,
+                  "max_loss": 4,
+                  "drawdown_type": "EOD trailing",
+                  "profit_split_max": 70,
+                  "min_trading_days": null,
+                  "consistency": null,
+                  "trading_period": null,
+                  "fee_refund": null
+                },
+                "accounts": [
+                  { "size": 10000, "promo": 135, "standard": 169 },
+                  { "size": 25000, "promo": 295, "standard": 369 },
+                  { "size": 50000, "promo": 519, "standard": 649 },
+                  { "size": 100000, "promo": 895, "standard": 1119 }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "market": "futures",
+        "programs": [
+          {
+            "program": "evaluation",
+            "tiers": [
+              {
+                "tier": "1-Step Prime",
+                "tagline": "News trading is allowed. No overnight or weekend holding. Payout is weekly. The contract count is minis; micros are ten per mini.",
+                "billing": "one-time",
+                "rules": {
+                  "unit": "usd",
+                  "drawdown_type": "trailing",
+                  "consistency_pct": 40,
+                  "min_trading_days": null,
+                  "profit_split_max": 90,
+                  "fee_refund": null
+                },
+                "accounts": [
+                  { "size": 25000, "promo": null, "standard": 99, "profit_target": 1500, "daily_loss": "none", "max_loss": 1000, "max_contracts": 1, "payout_cap": null },
+                  { "size": 50000, "promo": null, "standard": 159, "profit_target": 3000, "daily_loss": "none", "max_loss": 2000, "max_contracts": 3, "payout_cap": null },
+                  { "size": 100000, "promo": null, "standard": 259, "profit_target": 6000, "daily_loss": "none", "max_loss": 3000, "max_contracts": 7, "payout_cap": null },
+                  { "size": 150000, "promo": null, "standard": 359, "profit_target": 9000, "daily_loss": "none", "max_loss": 4500, "max_contracts": 10, "payout_cap": null }
+                ]
+              }
+            ]
+          },
+          {
+            "program": "instant",
+            "tiers": [
+              {
+                "tier": "Direct",
+                "tagline": "The daily loss is described as soft. News trading is allowed. No overnight or weekend holding. Payout is weekly. The contract count is minis; micros are ten per mini.",
+                "billing": "one-time",
+                "rules": {
+                  "unit": "usd",
+                  "drawdown_type": "trailing",
+                  "consistency_pct": 20,
+                  "min_trading_days": null,
+                  "profit_split_max": 90,
+                  "fee_refund": null
+                },
+                "accounts": [
+                  { "size": 25000, "promo": null, "standard": 348, "profit_target": "none", "daily_loss": 625, "max_loss": 1000, "max_contracts": 1, "payout_cap": null },
+                  { "size": 50000, "promo": null, "standard": 548, "profit_target": "none", "daily_loss": 1250, "max_loss": 2000, "max_contracts": 3, "payout_cap": null },
+                  { "size": 100000, "promo": null, "standard": 698, "profit_target": "none", "daily_loss": 2500, "max_loss": 3000, "max_contracts": 6, "payout_cap": null },
+                  { "size": 150000, "promo": null, "standard": 998, "profit_target": "none", "daily_loss": 3750, "max_loss": 4500, "max_contracts": 9, "payout_cap": null }
+                ]
+              }
+            ]
+          }
+        ]
       }
     ],
     "logo_bg": "dark"

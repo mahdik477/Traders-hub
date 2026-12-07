@@ -75,6 +75,8 @@ type RawTier = {
   tagline: string | null;
   /** "monthly" for subscription pricing (shown as "/month"). Default: one-time. */
   billing?: "one-time" | "monthly" | null;
+  /** Discount code for this tier, when it is not the same code for the whole market. */
+  promo_code?: string | null;
   rules: RawForexRules | RawFuturesRules;
   accounts: RawAccount[];
 };
@@ -289,7 +291,7 @@ function forexChallenge(p: RawProgram, currency: string, discountLabel: string):
   return {
     key: p.program,
     label: PROGRAM_LABELS[p.program] ?? p.program,
-    tagline: null,
+    tagline: p.tiers.length === 1 ? p.tiers[0].tagline : null,
     tiers: p.tiers.map((t) => buildTier(t, currency, discountLabel)),
   };
 }
@@ -329,6 +331,7 @@ function buildTier(
   const same = (v: Cell): Cell[] => Array(n).fill(v);
   const monthly = t.billing === "monthly";
   const period = monthly ? "/month" : "";
+  const priceLabel = t.promo_code ? `with code ${t.promo_code}` : discountLabel;
   const rows: TierView["rows"] = [];
 
   if (t.rules.unit === "percent") {
@@ -427,7 +430,7 @@ function buildTier(
       return {
         full: full == null ? null : money(full, currency) + period,
         discounted: hasDiscount ? money(a.promo!, currency) + period : null,
-        discountLabel: hasDiscount ? discountLabel : null,
+        discountLabel: hasDiscount ? priceLabel : null,
         fullAmount: full ?? null,
         discountedAmount: hasDiscount ? a.promo! : null,
         period,
