@@ -165,6 +165,7 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
               ["", "All firms"],
               ["forex", MARKET_LABELS.forex],
               ["futures", MARKET_LABELS.futures],
+              ["stocks", MARKET_LABELS.stocks],
             ] as const
           ).map(([value, label]) => (
             <button
@@ -332,37 +333,53 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
                 )}
 
                 <div className="mt-auto pt-5">
-                  <div className="eyebrow">From</div>
-                  <div className="figure-lg mt-1 text-accent">
-                    {cheapest ? (
-                      <>
+                  {cheapest && (
+                    <>
+                      <div className="eyebrow">From</div>
+                      <div className="figure-lg mt-1 text-accent">
                         {format(cheapest.lowestPrice!, firm.currency)}
                         {cheapest.monthly && <span className="ml-1 text-sm font-medium text-muted">/month</span>}
-                      </>
-                    ) : (
-                      "—"
-                    )}
-                  </div>
-                  <dl className="stat-strip mt-3 grid-cols-[1fr_1.4fr_1fr]">
-                    <div className="stat-cell">
-                      <dt className="eyebrow">Max split</dt>
-                      <dd className="stat-value">{splits.length > 0 ? `${Math.max(...splits)}%` : "—"}</dd>
-                    </div>
-                    <div className="stat-cell">
-                      <dt className="eyebrow">Sizes</dt>
-                      <dd className="stat-value">
-                        {minSize == null || maxSize == null
-                          ? "—"
-                          : minSize === maxSize
-                            ? sizeLabel(minSize)
-                            : `${sizeLabel(minSize)}–${sizeLabel(maxSize)}`}
-                      </dd>
-                    </div>
-                    <div className="stat-cell">
-                      <dt className="eyebrow">Accounts</dt>
-                      <dd className="stat-value">{matches.length}</dd>
-                    </div>
-                  </dl>
+                      </div>
+                    </>
+                  )}
+                  {(splits.length > 0 || (minSize != null && maxSize != null) || matches.length > 0) && (
+                    <dl
+                      className={`stat-strip mt-3 ${
+                        [splits.length > 0, minSize != null && maxSize != null, matches.length > 0].filter(Boolean)
+                          .length === 1
+                          ? "grid-cols-1"
+                          : [splits.length > 0, minSize != null && maxSize != null, matches.length > 0].filter(Boolean)
+                                .length === 2
+                            ? "grid-cols-2"
+                            : "grid-cols-[1fr_1.4fr_1fr]"
+                      }`}
+                    >
+                      {splits.length > 0 && (
+                        <div className="stat-cell">
+                          <dt className="eyebrow">Max split</dt>
+                          <dd className="stat-value">{Math.max(...splits)}%</dd>
+                        </div>
+                      )}
+                      {minSize != null && maxSize != null && (
+                        <div className="stat-cell">
+                          <dt className="eyebrow">
+                            {firm.markets.length > 0 && firm.markets.every((m) => m.market === "stocks")
+                              ? "Buying power"
+                              : "Sizes"}
+                          </dt>
+                          <dd className="stat-value">
+                            {minSize === maxSize ? sizeLabel(minSize) : `${sizeLabel(minSize)}–${sizeLabel(maxSize)}`}
+                          </dd>
+                        </div>
+                      )}
+                      {matches.length > 0 && (
+                        <div className="stat-cell">
+                          <dt className="eyebrow">Accounts</dt>
+                          <dd className="stat-value">{matches.length}</dd>
+                        </div>
+                      )}
+                    </dl>
+                  )}
 
                   {/* The whole card is clickable through the name link's overlay. */}
                   <div className="relative z-10 mt-4 flex gap-2">

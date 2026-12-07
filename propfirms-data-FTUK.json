@@ -1,7 +1,16 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": null
+    "last_verified": "2026-12-07",
+    "source": "Live https://ftuk.com/instant-pro fetched over plain HTTP on 2026-12-07 (size/price list and rules box).",
+    "pricing": "standard = normal price, promo = price with code PRO50 (50% off every size).",
+    "missing": "Flex Challenge (https://ftuk.com/flex-challenge: $9 to start plus an activation fee after passing, $56 / $98 / $204 / $374 / $672 / $1,200 for $5K-$200K) not listed because the page contradicts itself on the rules (visible text: 4% target, 5% daily, 6% trailing; embedded config: 4% / 4% / 4%). Standard Instant (https://ftuk.com/instant) prices load by script only and the static page shows placeholders. Instant Sim Funding (futures) not listed.",
+    "sources": [
+      {
+        "url": "https://ftuk.com/instant-pro",
+        "date": "2026-12-07",
+        "what": "Instant PRO prices and rules"
+      }
+    ]
   },
   "firm": {
     "id": "ftuk",
@@ -9,15 +18,76 @@
     "logo": "/funded-accounts/ftuk-logo.png",
     "name_note": null,
     "about": "FTUK is a prop firm that offers evaluation challenges from its own website.",
-    "about_note": "Prices and rules are not confirmed on this listing.",
+    "about_note": null,
     "currency": "USD",
     "website": "https://ftuk.com/",
     "affiliate_link": "",
-    "platforms": null,
+    "platforms": [
+      "MT5",
+      "TradeLocker",
+      "Match-Trader"
+    ],
     "markets": [
       {
         "market": "forex",
-        "programs": []
+        "promo_code": "PRO50",
+        "programs": [
+          {
+            "program": "instant",
+            "tiers": [
+              {
+                "tier": "Instant PRO",
+                "tagline": "No consistency rule; 1% max floating loss; first 3% profit stays as a safety buffer",
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": "n/a",
+                  "phase2_target": "n/a",
+                  "funded_target": "none",
+                  "daily_loss": 3,
+                  "max_loss": 5,
+                  "drawdown_type": null,
+                  "profit_split_max": 90,
+                  "min_trading_days": 7,
+                  "consistency": "none",
+                  "trading_period": null,
+                  "fee_refund": null
+                },
+                "accounts": [
+                  {
+                    "size": 5000,
+                    "promo": 99,
+                    "standard": 198
+                  },
+                  {
+                    "size": 10000,
+                    "promo": 149,
+                    "standard": 298
+                  },
+                  {
+                    "size": 25000,
+                    "promo": 299,
+                    "standard": 598
+                  },
+                  {
+                    "size": 50000,
+                    "promo": 449,
+                    "standard": 898
+                  },
+                  {
+                    "size": 100000,
+                    "promo": 749,
+                    "standard": 1498
+                  },
+                  {
+                    "size": 200000,
+                    "promo": 1349,
+                    "standard": 2698
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       }
     ],
     "logo_bg": "white"

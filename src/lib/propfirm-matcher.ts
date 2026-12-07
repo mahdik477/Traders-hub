@@ -34,7 +34,7 @@ export type MatcherAnswers = {
   /** Max price per attempt (one month for subscriptions), in US dollars
    *  (converted from each firm's own currency to compare). "" = no limit. */
   budget: string;
-  market: "" | "forex" | "futures";
+  market: "" | "forex" | "futures" | "stocks";
   /** Account size in dollars, "" = any. */
   size: string;
   drawdown: "" | DrawdownKind;
@@ -92,7 +92,7 @@ export function answersFromQuery(params: { get(name: string): string | null }): 
     const v = params.get(QUERY_KEYS[key]) ?? "";
     (a as Record<string, string>)[key] = v;
   }
-  if (a.market !== "forex" && a.market !== "futures") a.market = "";
+  if (a.market !== "forex" && a.market !== "futures" && a.market !== "stocks") a.market = "";
   if (!(a.drawdown in DRAWDOWN_LABELS)) a.drawdown = "";
   return a;
 }
@@ -168,7 +168,7 @@ function explain(p: ResolvedPlan, a: MatcherAnswers, availability: Availability 
   const reasons: string[] = [];
 
   reasons.push(
-    `${p.market.market === "forex" ? "Forex" : "Futures"} ${planName}, ${sizeLabel(p.account.size, cur)} account${
+    `${p.market.market === "forex" ? "Forex" : p.market.market === "stocks" ? "Stocks" : "Futures"} ${planName}, ${sizeLabel(p.account.size, cur)} account${
       price != null ? ` — ${ctx.format(price, cur)}${period}` : ""
     }${p.account.promoPrice != null ? ` with the current promo (full price ${ctx.format(p.account.standardPrice!, cur)})` : ""}.`,
   );

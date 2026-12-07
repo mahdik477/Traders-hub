@@ -313,7 +313,8 @@ function checkPropFirm(file, data) {
 
   f.markets.forEach((m, mi) => {
     const at = `markets[${mi}]`;
-    if (m.market !== "forex" && m.market !== "futures") err(file, `${at}.market must be "forex" or "futures" (got "${m.market}")`);
+    if (m.market !== "forex" && m.market !== "futures" && m.market !== "stocks")
+      err(file, `${at}.market must be "forex", "futures" or "stocks" (got "${m.market}")`);
     if (!Array.isArray(m.programs) || m.programs.length === 0) {
       warn(file, `${at}.programs is empty - prices and rules are not confirmed`);
       return;
@@ -326,7 +327,8 @@ function checkPropFirm(file, data) {
         if (t.billing != null && t.billing !== "one-time" && t.billing !== "monthly")
           err(file, `${tat}: billing must be "one-time" or "monthly" (got "${t.billing}")`);
         const unit = t.rules?.unit;
-        if (m.market === "forex" && unit !== "percent") err(file, `${tat}: forex rules must use "unit": "percent"`);
+        if ((m.market === "forex" || m.market === "stocks") && unit !== "percent")
+          err(file, `${tat}: ${m.market} rules must use "unit": "percent"`);
         if (m.market === "futures" && unit !== "usd") err(file, `${tat}: futures rules must use "unit": "usd"`);
         const split = t.rules?.profit_split_max;
         if (!isRuleValue(split) || (isNum(split) && (split <= 0 || split > 100))) err(file, `${tat}: profit_split_max must be ${RULE_HINT}, between 1 and 100`);

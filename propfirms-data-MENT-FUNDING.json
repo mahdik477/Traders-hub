@@ -1,7 +1,21 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": null
+    "last_verified": "2026-12-07",
+    "source": "Live https://mentfunding.com/ fetched over plain HTTP on 2026-12-07: account-picker data embedded in the page (fees per size, target/daily/max percentages) and the Rules section text.",
+    "pricing": "One-time fees in USD before promo. Promo on 2026-12-07: code EXCITEMENT = 40% off + all add-ons free, ends 13 Dec 2026 (from /js/mf-config.js); not applied. $5M forex is reached only via scaling. Equities (PropX: $5K $220 ... $100K $4,286) not listed.",
+    "rules_detail": "Forex: 10% target, 5% daily loss from prior day's 5 PM EST balance, 6% static max loss, no time limit, no min days, no consistency, 75% split (90% add-on). Futures: 10% target, 3% daily, 6% static, 90-day evaluation window, 33% consistency, 75%-90% split; USD amounts are the page's percentages times the account size. Contracts: 1 on $25K, 24 on $400K, others 'scale with size'.",
+    "sources": [
+      {
+        "url": "https://mentfunding.com/",
+        "date": "2026-12-07",
+        "what": "prices, sizes, targets, drawdowns, split"
+      },
+      {
+        "url": "https://mentfunding.com/js/mf-config.js",
+        "date": "2026-12-07",
+        "what": "current promo"
+      }
+    ]
   },
   "firm": {
     "id": "ment-funding",
@@ -9,15 +23,156 @@
     "logo": "/funded-accounts/ment-funding-logo.svg",
     "name_note": null,
     "about": "Ment Funding is a prop firm that offers evaluation challenges from its own website.",
-    "about_note": "Prices and rules are not confirmed on this listing.",
+    "about_note": null,
     "currency": "USD",
     "website": "https://mentfunding.com/",
     "affiliate_link": "",
-    "platforms": null,
+    "platforms": [
+      "MT5",
+      "DXtrade Futures",
+      "PropX"
+    ],
     "markets": [
       {
         "market": "forex",
-        "programs": []
+        "promo_code": "EXCITEMENT",
+        "programs": [
+          {
+            "program": "1-step",
+            "tiers": [
+              {
+                "tier": "1-Step Evaluation",
+                "tagline": "75% split default, 90% as a checkout add-on",
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": 10,
+                  "phase2_target": "n/a",
+                  "funded_target": "none",
+                  "daily_loss": 5,
+                  "max_loss": 6,
+                  "drawdown_type": "static (locks at starting balance after first payout)",
+                  "profit_split_max": 90,
+                  "min_trading_days": "none",
+                  "consistency": "none",
+                  "trading_period": "unlimited",
+                  "fee_refund": null
+                },
+                "accounts": [
+                  {
+                    "size": 25000,
+                    "promo": null,
+                    "standard": 250
+                  },
+                  {
+                    "size": 50000,
+                    "promo": null,
+                    "standard": 450
+                  },
+                  {
+                    "size": 100000,
+                    "promo": null,
+                    "standard": 750
+                  },
+                  {
+                    "size": 200000,
+                    "promo": null,
+                    "standard": 1500
+                  },
+                  {
+                    "size": 400000,
+                    "promo": null,
+                    "standard": 3000
+                  },
+                  {
+                    "size": 1000000,
+                    "promo": null,
+                    "standard": 8600
+                  },
+                  {
+                    "size": 2000000,
+                    "promo": null,
+                    "standard": 17200
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "market": "futures",
+        "promo_code": "EXCITEMENT",
+        "programs": [
+          {
+            "program": "evaluation",
+            "tiers": [
+              {
+                "tier": "1-Step CME",
+                "tagline": "90-calendar-day evaluation window; split 75%-90%",
+                "rules": {
+                  "unit": "usd",
+                  "drawdown_type": "static (locks at starting balance after first payout)",
+                  "consistency_pct": 33,
+                  "min_trading_days": "none",
+                  "profit_split_max": 90,
+                  "fee_refund": null
+                },
+                "accounts": [
+                  {
+                    "size": 25000,
+                    "profit_target": 2500,
+                    "daily_loss": 750,
+                    "max_loss": 1500,
+                    "max_contracts": 1,
+                    "payout_cap": null,
+                    "promo": null,
+                    "standard": 250
+                  },
+                  {
+                    "size": 50000,
+                    "profit_target": 5000,
+                    "daily_loss": 1500,
+                    "max_loss": 3000,
+                    "max_contracts": null,
+                    "payout_cap": null,
+                    "promo": null,
+                    "standard": 450
+                  },
+                  {
+                    "size": 100000,
+                    "profit_target": 10000,
+                    "daily_loss": 3000,
+                    "max_loss": 6000,
+                    "max_contracts": null,
+                    "payout_cap": null,
+                    "promo": null,
+                    "standard": 750
+                  },
+                  {
+                    "size": 200000,
+                    "profit_target": 20000,
+                    "daily_loss": 6000,
+                    "max_loss": 12000,
+                    "max_contracts": null,
+                    "payout_cap": null,
+                    "promo": null,
+                    "standard": 1500
+                  },
+                  {
+                    "size": 400000,
+                    "profit_target": 40000,
+                    "daily_loss": 12000,
+                    "max_loss": 24000,
+                    "max_contracts": 24,
+                    "payout_cap": null,
+                    "promo": null,
+                    "standard": 3000
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       }
     ],
     "logo_bg": "white"

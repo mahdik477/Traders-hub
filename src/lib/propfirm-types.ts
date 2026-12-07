@@ -4,7 +4,7 @@
 // The data is organised the way the firms' own pricing pages are:
 // firm → market → challenge type → tier → one column per account size.
 
-export type Market = "forex" | "futures";
+export type Market = "forex" | "futures" | "stocks";
 
 /** A table cell. null = not stated on the firm's pricing page (shown as a dash). */
 export type Cell = string | null;

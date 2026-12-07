@@ -1,7 +1,16 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": null
+    "last_verified": "2026-12-07",
+    "source": "Live https://www.breakoutprop.com/pricing/ fetched over plain HTTP on 2026-12-07 (plan data embedded in the page as window.breakoutHomepageData, cross-checked with the page's schema.org offers).",
+    "pricing": "standard = 80/20 price. The 90/10 upgrade prices are 20% higher (Classic $5K $54 ... $100K $960; Pro $40 ... $1,308; Turbo $24 ... $792). One-time fee, no subscriptions; fees non-refundable once trading begins.",
+    "market_note": "Breakout is a crypto prop firm (Kraken / Payward); 63 crypto markets incl. XYZ100 and S&P 500 perps, up to 10x leverage. Listed under the site's 'forex' market because the site only supports forex and futures. Payouts on demand in USDC (ERC-20), $50 minimum. Spark002 ($50K trailing, $99) is sold out and not listed.",
+    "sources": [
+      {
+        "url": "https://www.breakoutprop.com/pricing/",
+        "date": "2026-12-07",
+        "what": "prices, sizes, targets, drawdowns, split, refund"
+      }
+    ]
   },
   "firm": {
     "id": "breakout",
@@ -9,15 +18,168 @@
     "logo": "/funded-accounts/breakout-logo.png",
     "name_note": null,
     "about": "Breakout is a prop firm that offers evaluation challenges from its own website.",
-    "about_note": "Prices and rules are not confirmed on this listing.",
+    "about_note": null,
     "currency": "USD",
     "website": "https://www.breakoutprop.com/",
     "affiliate_link": "",
-    "platforms": null,
+    "platforms": [
+      "Breakout (web)"
+    ],
     "markets": [
       {
         "market": "forex",
-        "programs": []
+        "programs": [
+          {
+            "program": "1-step",
+            "tiers": [
+              {
+                "tier": "1-Step Classic",
+                "tagline": "80/20 split standard; 90/10 for a higher one-time fee at checkout",
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": 10,
+                  "phase2_target": "n/a",
+                  "funded_target": "none",
+                  "daily_loss": 3,
+                  "max_loss": 6,
+                  "drawdown_type": "static",
+                  "profit_split_max": 90,
+                  "min_trading_days": "none",
+                  "consistency": null,
+                  "trading_period": "unlimited",
+                  "fee_refund": false
+                },
+                "accounts": [
+                  {
+                    "size": 5000,
+                    "promo": null,
+                    "standard": 45
+                  },
+                  {
+                    "size": 10000,
+                    "promo": null,
+                    "standard": 85
+                  },
+                  {
+                    "size": 25000,
+                    "promo": null,
+                    "standard": 215
+                  },
+                  {
+                    "size": 50000,
+                    "promo": null,
+                    "standard": 400
+                  },
+                  {
+                    "size": 100000,
+                    "promo": null,
+                    "standard": 800
+                  }
+                ]
+              },
+              {
+                "tier": "1-Step Pro",
+                "tagline": "80/20 split standard; 90/10 for a higher one-time fee at checkout",
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": 12,
+                  "phase2_target": "n/a",
+                  "funded_target": "none",
+                  "daily_loss": 3,
+                  "max_loss": 5,
+                  "drawdown_type": "static",
+                  "profit_split_max": 90,
+                  "min_trading_days": "none",
+                  "consistency": null,
+                  "trading_period": "unlimited",
+                  "fee_refund": false
+                },
+                "accounts": [
+                  {
+                    "size": 5000,
+                    "promo": null,
+                    "standard": 33
+                  },
+                  {
+                    "size": 10000,
+                    "promo": null,
+                    "standard": 65
+                  },
+                  {
+                    "size": 25000,
+                    "promo": null,
+                    "standard": 150
+                  },
+                  {
+                    "size": 50000,
+                    "promo": null,
+                    "standard": 280
+                  },
+                  {
+                    "size": 100000,
+                    "promo": null,
+                    "standard": 545
+                  },
+                  {
+                    "size": 200000,
+                    "promo": null,
+                    "standard": 1090
+                  }
+                ]
+              },
+              {
+                "tier": "1-Step Turbo",
+                "tagline": "80/20 split standard; 90/10 for a higher one-time fee at checkout",
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": 9,
+                  "phase2_target": "n/a",
+                  "funded_target": "none",
+                  "daily_loss": 3,
+                  "max_loss": 3,
+                  "drawdown_type": "static",
+                  "profit_split_max": 90,
+                  "min_trading_days": "none",
+                  "consistency": null,
+                  "trading_period": "unlimited",
+                  "fee_refund": false
+                },
+                "accounts": [
+                  {
+                    "size": 5000,
+                    "promo": null,
+                    "standard": 20
+                  },
+                  {
+                    "size": 10000,
+                    "promo": null,
+                    "standard": 40
+                  },
+                  {
+                    "size": 25000,
+                    "promo": null,
+                    "standard": 95
+                  },
+                  {
+                    "size": 50000,
+                    "promo": null,
+                    "standard": 180
+                  },
+                  {
+                    "size": 100000,
+                    "promo": null,
+                    "standard": 330
+                  },
+                  {
+                    "size": 200000,
+                    "promo": null,
+                    "standard": 660
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       }
     ],
     "logo_bg": "white"

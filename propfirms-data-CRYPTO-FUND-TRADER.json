@@ -1,7 +1,16 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": null
+    "last_verified": "2026-12-07",
+    "source": "Live https://cryptofundtrader.com/ fetched over plain HTTP on 2026-12-07: WooCommerce product cards (data-fase / data-tier, same price on every platform) and the challenge rule tables on the same page.",
+    "pricing": "Prices are the WooCommerce display prices (regular = display, no sale running). Also sold but not listed because the page does not show their rules in a form that fits: Ascend ($5K $45 ... $200K $1,798), Instant ($2.5K $125, $5K $240, $10K $475) and Break ($25K $70, $50K $139, $100K $199 entry fee plus a second fee on passing, e.g. $138 on the 25K; USD targets/trailing drawdown, 40% consistency when funded).",
+    "market_note": "Mainly a crypto prop firm (540+ crypto pairs plus forex, indices, commodities and stocks on MT5/Match-Trader; Bybit and CFT Terminal). The data file had no market; it is listed under 'forex' because the site only supports forex and futures. Min days 0, no max days, leverage up to 1:100, news trading allowed.",
+    "sources": [
+      {
+        "url": "https://cryptofundtrader.com/",
+        "date": "2026-12-07",
+        "what": "prices, sizes, targets, drawdowns, split"
+      }
+    ]
   },
   "firm": {
     "id": "crypto-fund-trader",
@@ -9,12 +18,233 @@
     "logo": "/funded-accounts/crypto-fund-trader-logo.svg",
     "name_note": null,
     "about": "Crypto Fund Trader is a prop firm that offers crypto challenges from its own website.",
-    "about_note": "Prices and rules are not confirmed on this listing.",
+    "about_note": null,
     "currency": "USD",
     "website": "https://cryptofundtrader.com/",
     "affiliate_link": "",
-    "platforms": null,
-    "markets": [],
+    "platforms": [
+      "MT5",
+      "Match-Trader",
+      "Bybit",
+      "CFT Terminal"
+    ],
+    "markets": [
+      {
+        "market": "forex",
+        "programs": [
+          {
+            "program": "1-step",
+            "tiers": [
+              {
+                "tier": "1 Phase Classic",
+                "tagline": null,
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": 10,
+                  "phase2_target": "n/a",
+                  "funded_target": "none",
+                  "daily_loss": 3,
+                  "max_loss": 6,
+                  "drawdown_type": null,
+                  "profit_split_max": 80,
+                  "min_trading_days": "none",
+                  "consistency": null,
+                  "trading_period": "unlimited",
+                  "fee_refund": null
+                },
+                "accounts": [
+                  {
+                    "size": 5000,
+                    "promo": null,
+                    "standard": 59
+                  },
+                  {
+                    "size": 10000,
+                    "promo": null,
+                    "standard": 109
+                  },
+                  {
+                    "size": 25000,
+                    "promo": null,
+                    "standard": 269
+                  },
+                  {
+                    "size": 50000,
+                    "promo": null,
+                    "standard": 495
+                  },
+                  {
+                    "size": 100000,
+                    "promo": null,
+                    "standard": 949
+                  },
+                  {
+                    "size": 200000,
+                    "promo": null,
+                    "standard": 1999
+                  }
+                ]
+              },
+              {
+                "tier": "1 Phase Pro",
+                "tagline": null,
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": 12,
+                  "phase2_target": "n/a",
+                  "funded_target": "none",
+                  "daily_loss": 3,
+                  "max_loss": 5,
+                  "drawdown_type": null,
+                  "profit_split_max": 80,
+                  "min_trading_days": "none",
+                  "consistency": null,
+                  "trading_period": "unlimited",
+                  "fee_refund": null
+                },
+                "accounts": [
+                  {
+                    "size": 5000,
+                    "promo": null,
+                    "standard": 39
+                  },
+                  {
+                    "size": 10000,
+                    "promo": null,
+                    "standard": 79
+                  },
+                  {
+                    "size": 25000,
+                    "promo": null,
+                    "standard": 179
+                  },
+                  {
+                    "size": 50000,
+                    "promo": null,
+                    "standard": 349
+                  },
+                  {
+                    "size": 100000,
+                    "promo": null,
+                    "standard": 689
+                  },
+                  {
+                    "size": 200000,
+                    "promo": null,
+                    "standard": 1299
+                  }
+                ]
+              },
+              {
+                "tier": "1 Phase Turbo",
+                "tagline": null,
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": 9,
+                  "phase2_target": "n/a",
+                  "funded_target": "none",
+                  "daily_loss": 3,
+                  "max_loss": 3,
+                  "drawdown_type": null,
+                  "profit_split_max": 80,
+                  "min_trading_days": "none",
+                  "consistency": null,
+                  "trading_period": "unlimited",
+                  "fee_refund": null
+                },
+                "accounts": [
+                  {
+                    "size": 5000,
+                    "promo": null,
+                    "standard": 25
+                  },
+                  {
+                    "size": 10000,
+                    "promo": null,
+                    "standard": 49
+                  },
+                  {
+                    "size": 25000,
+                    "promo": null,
+                    "standard": 119
+                  },
+                  {
+                    "size": 50000,
+                    "promo": null,
+                    "standard": 249
+                  },
+                  {
+                    "size": 100000,
+                    "promo": null,
+                    "standard": 449
+                  },
+                  {
+                    "size": 200000,
+                    "promo": null,
+                    "standard": 849
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "program": "2-step",
+            "tiers": [
+              {
+                "tier": "2 Phases",
+                "tagline": null,
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": 8,
+                  "phase2_target": 5,
+                  "funded_target": "none",
+                  "daily_loss": 5,
+                  "max_loss": 10,
+                  "drawdown_type": null,
+                  "profit_split_max": 80,
+                  "min_trading_days": "none",
+                  "consistency": null,
+                  "trading_period": "unlimited",
+                  "fee_refund": null
+                },
+                "accounts": [
+                  {
+                    "size": 5000,
+                    "promo": null,
+                    "standard": 58
+                  },
+                  {
+                    "size": 10000,
+                    "promo": null,
+                    "standard": 110
+                  },
+                  {
+                    "size": 25000,
+                    "promo": null,
+                    "standard": 240
+                  },
+                  {
+                    "size": 50000,
+                    "promo": null,
+                    "standard": 389
+                  },
+                  {
+                    "size": 100000,
+                    "promo": null,
+                    "standard": 660
+                  },
+                  {
+                    "size": 200000,
+                    "promo": null,
+                    "standard": 1250
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "logo_bg": "white"
   }
 }

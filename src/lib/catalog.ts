@@ -43,7 +43,7 @@ function buildCatalog(): CatalogItem[] {
   const out: CatalogItem[] = [];
 
   for (const f of propFirms) {
-    const markets = f.markets.map((m) => (m.market === "forex" ? "Forex" : "Futures"));
+    const markets = f.markets.map((m) => (m.market === "forex" ? "Forex" : m.market === "stocks" ? "Stocks" : "Futures"));
     const programs = [...new Set(f.markets.flatMap((m) => m.challenges.map((c) => c.label)))];
     out.push(
       item(

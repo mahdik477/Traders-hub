@@ -1,7 +1,22 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": null
+    "last_verified": "2026-12-07",
+    "source": "Price list API behind the official RF-Zone programme widget (https://rf-zone.rebelsfunding.com/api/cennik), plus the programme pages on rebelsfunding.com.",
+    "pricing": "standard = priceUSD from the price list (EUR and CZK also published). Code NEWREBEL is 40% off and is not applied; there are also per-size 'specialDiscountPerc' values that are not applied.",
+    "min_trading": "The firm uses a minimum number of trades (Gold 8, Silver 6, Bronze 5, Diamond 5, Copper 4), not trading days, so min_trading_days is left null.",
+    "not_listed": "RF Copper 4-Phase (5/5/5/5 targets, 5% daily, 10% max, 80-90%, fee refund 200%; $1K-$320K: 9, 28, 44, 77, 135, 259, 516, 989) is not listed because the schema has no 4-step key.",
+    "sources": [
+      {
+        "url": "https://rf-zone.rebelsfunding.com/api/cennik",
+        "date": "2026-12-07",
+        "what": "prices and rules per size"
+      },
+      {
+        "url": "https://www.rebelsfunding.com/programs/",
+        "date": "2026-12-07",
+        "what": "programme list, drawdown type"
+      }
+    ]
   },
   "firm": {
     "id": "rebels-funding",
@@ -9,15 +24,210 @@
     "logo": "/funded-accounts/rebels-funding-logo.png",
     "name_note": null,
     "about": "RebelsFunding is a prop firm that offers evaluation challenges from its own website.",
-    "about_note": "Prices and rules are not confirmed on this listing.",
+    "about_note": null,
     "currency": "USD",
     "website": "https://www.rebelsfunding.com/",
     "affiliate_link": "",
-    "platforms": null,
+    "platforms": [
+      "RF-Trader"
+    ],
     "markets": [
       {
         "market": "forex",
-        "programs": []
+        "promo_code": "NEWREBEL",
+        "programs": [
+          {
+            "program": "1-step",
+            "tiers": [
+              {
+                "tier": "RF Gold 1-Phase",
+                "tagline": "No daily drawdown in the challenge (4% on the funded RCF account); min 8 trades; split 75-90%",
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": 10,
+                  "phase2_target": "n/a",
+                  "funded_target": "none",
+                  "daily_loss": "none",
+                  "max_loss": 6,
+                  "drawdown_type": "static",
+                  "profit_split_max": 90,
+                  "min_trading_days": null,
+                  "consistency": "none",
+                  "trading_period": "unlimited",
+                  "fee_refund": false
+                },
+                "accounts": [
+                  {
+                    "size": 5000,
+                    "promo": null,
+                    "standard": 79
+                  },
+                  {
+                    "size": 10000,
+                    "promo": null,
+                    "standard": 114
+                  },
+                  {
+                    "size": 20000,
+                    "promo": null,
+                    "standard": 184
+                  },
+                  {
+                    "size": 40000,
+                    "promo": null,
+                    "standard": 319
+                  },
+                  {
+                    "size": 80000,
+                    "promo": null,
+                    "standard": 609
+                  }
+                ]
+              },
+              {
+                "tier": "RF Diamond (8-level)",
+                "tagline": "8-level scaling programme; min 5 trades; scales to $132K-$530K",
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": 10,
+                  "phase2_target": "n/a",
+                  "funded_target": "none",
+                  "daily_loss": "none",
+                  "max_loss": 6,
+                  "drawdown_type": "static",
+                  "profit_split_max": 75,
+                  "min_trading_days": null,
+                  "consistency": null,
+                  "trading_period": "unlimited",
+                  "fee_refund": true
+                },
+                "accounts": [
+                  {
+                    "size": 5000,
+                    "promo": null,
+                    "standard": 192
+                  },
+                  {
+                    "size": 10000,
+                    "promo": null,
+                    "standard": 360
+                  },
+                  {
+                    "size": 20000,
+                    "promo": null,
+                    "standard": 690
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "program": "2-step",
+            "tiers": [
+              {
+                "tier": "RF Silver 2-Phase",
+                "tagline": "Min 6 trades per phase; split 75-90%",
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": 8,
+                  "phase2_target": 5,
+                  "funded_target": "none",
+                  "daily_loss": 5,
+                  "max_loss": 10,
+                  "drawdown_type": "static",
+                  "profit_split_max": 90,
+                  "min_trading_days": null,
+                  "consistency": null,
+                  "trading_period": "unlimited",
+                  "fee_refund": false
+                },
+                "accounts": [
+                  {
+                    "size": 5000,
+                    "promo": null,
+                    "standard": 50
+                  },
+                  {
+                    "size": 10000,
+                    "promo": null,
+                    "standard": 80
+                  },
+                  {
+                    "size": 20000,
+                    "promo": null,
+                    "standard": 142
+                  },
+                  {
+                    "size": 40000,
+                    "promo": null,
+                    "standard": 252
+                  },
+                  {
+                    "size": 80000,
+                    "promo": null,
+                    "standard": 459
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "program": "3-step",
+            "tiers": [
+              {
+                "tier": "RF Bronze 3-Phase",
+                "tagline": "Min 5 trades per phase; split 80-90%",
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": 5,
+                  "phase2_target": 5,
+                  "funded_target": "none",
+                  "daily_loss": 5,
+                  "max_loss": 10,
+                  "drawdown_type": "static",
+                  "profit_split_max": 90,
+                  "min_trading_days": null,
+                  "consistency": null,
+                  "trading_period": "unlimited",
+                  "fee_refund": true,
+                  "phase3_target": 5
+                },
+                "accounts": [
+                  {
+                    "size": 5000,
+                    "promo": null,
+                    "standard": 42
+                  },
+                  {
+                    "size": 10000,
+                    "promo": null,
+                    "standard": 64
+                  },
+                  {
+                    "size": 20000,
+                    "promo": null,
+                    "standard": 109
+                  },
+                  {
+                    "size": 40000,
+                    "promo": null,
+                    "standard": 192
+                  },
+                  {
+                    "size": 80000,
+                    "promo": null,
+                    "standard": 373
+                  },
+                  {
+                    "size": 160000,
+                    "promo": null,
+                    "standard": 714
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       }
     ],
     "logo_bg": "white"
