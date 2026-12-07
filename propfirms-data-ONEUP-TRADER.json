@@ -1,7 +1,16 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": null
+    "last_verified": "2026-12-07",
+    "source": "Live https://www.oneuptrader.com/ pricing box (#pricebox) fetched over plain HTTP on 2026-12-07 (Evaluation and Pro Evaluation, all five sizes).",
+    "pricing": "Monthly subscription prices ('Get For $65/mo'); 7-day free trial offered. Unlimited balance resets.",
+    "rules_detail": "No daily loss limit. Trailing drawdown stops at the initial starting balance. 90% split, first $10,000 profits free. Express Funding (funded in 3 days) not listed.",
+    "sources": [
+      {
+        "url": "https://www.oneuptrader.com/#pricebox",
+        "date": "2026-12-07",
+        "what": "prices, contracts, targets, drawdowns, split, min days"
+      }
+    ]
   },
   "firm": {
     "id": "oneup-trader",
@@ -9,15 +18,153 @@
     "logo": "/funded-accounts/oneup-trader-logo.png",
     "name_note": null,
     "about": "OneUp Trader is a futures prop firm that offers evaluation challenges from its own website.",
-    "about_note": "Prices and rules are not confirmed on this listing.",
+    "about_note": null,
     "currency": "USD",
     "website": "https://www.oneuptrader.com/",
     "affiliate_link": "",
-    "platforms": null,
+    "platforms": [
+      "NinjaTrader"
+    ],
     "markets": [
       {
         "market": "futures",
-        "programs": []
+        "programs": [
+          {
+            "program": "evaluation",
+            "tiers": [
+              {
+                "tier": "Evaluation",
+                "tagline": "Monthly subscription; first $10,000 profits 100% to trader, then 90%; free NinjaTrader licence and data; min 10 trading days",
+                "rules": {
+                  "unit": "usd",
+                  "drawdown_type": "trailing (stops at starting balance)",
+                  "consistency_pct": null,
+                  "min_trading_days": 10,
+                  "profit_split_max": 90,
+                  "fee_refund": null
+                },
+                "accounts": [
+                  {
+                    "size": 25000,
+                    "profit_target": 1500,
+                    "daily_loss": "none",
+                    "max_loss": 1500,
+                    "max_contracts": 3,
+                    "payout_cap": null,
+                    "promo": null,
+                    "standard": 65
+                  },
+                  {
+                    "size": 50000,
+                    "profit_target": 3000,
+                    "daily_loss": "none",
+                    "max_loss": 2500,
+                    "max_contracts": 6,
+                    "payout_cap": null,
+                    "promo": null,
+                    "standard": 75
+                  },
+                  {
+                    "size": 100000,
+                    "profit_target": 6000,
+                    "daily_loss": "none",
+                    "max_loss": 3500,
+                    "max_contracts": 12,
+                    "payout_cap": null,
+                    "promo": null,
+                    "standard": 150
+                  },
+                  {
+                    "size": 150000,
+                    "profit_target": 9000,
+                    "daily_loss": "none",
+                    "max_loss": 5000,
+                    "max_contracts": 15,
+                    "payout_cap": null,
+                    "promo": null,
+                    "standard": 175
+                  },
+                  {
+                    "size": 250000,
+                    "profit_target": 15000,
+                    "daily_loss": "none",
+                    "max_loss": 5500,
+                    "max_contracts": 25,
+                    "payout_cap": null,
+                    "promo": null,
+                    "standard": 325
+                  }
+                ],
+                "billing": "monthly"
+              },
+              {
+                "tier": "Pro Evaluation",
+                "tagline": "Monthly subscription; first $10,000 profits 100% to trader, then 90%; free NinjaTrader licence and data; min 5 trading days",
+                "rules": {
+                  "unit": "usd",
+                  "drawdown_type": "trailing (stops at starting balance)",
+                  "consistency_pct": null,
+                  "min_trading_days": 5,
+                  "profit_split_max": 90,
+                  "fee_refund": null
+                },
+                "accounts": [
+                  {
+                    "size": 25000,
+                    "profit_target": 1500,
+                    "daily_loss": "none",
+                    "max_loss": 1500,
+                    "max_contracts": 3,
+                    "payout_cap": null,
+                    "promo": null,
+                    "standard": 100
+                  },
+                  {
+                    "size": 50000,
+                    "profit_target": 3000,
+                    "daily_loss": "none",
+                    "max_loss": 2500,
+                    "max_contracts": 6,
+                    "payout_cap": null,
+                    "promo": null,
+                    "standard": 115
+                  },
+                  {
+                    "size": 100000,
+                    "profit_target": 6000,
+                    "daily_loss": "none",
+                    "max_loss": 3500,
+                    "max_contracts": 12,
+                    "payout_cap": null,
+                    "promo": null,
+                    "standard": 225
+                  },
+                  {
+                    "size": 150000,
+                    "profit_target": 9000,
+                    "daily_loss": "none",
+                    "max_loss": 5000,
+                    "max_contracts": 15,
+                    "payout_cap": null,
+                    "promo": null,
+                    "standard": 265
+                  },
+                  {
+                    "size": 250000,
+                    "profit_target": 15000,
+                    "daily_loss": "none",
+                    "max_loss": 5500,
+                    "max_contracts": 25,
+                    "payout_cap": null,
+                    "promo": null,
+                    "standard": 490
+                  }
+                ],
+                "billing": "monthly"
+              }
+            ]
+          }
+        ]
       }
     ],
     "logo_bg": "white"

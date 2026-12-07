@@ -1,7 +1,36 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "This is Alpha Capital Group. It is not Alpha Funded."
+    "last_verified": "2026-12-07",
+    "source": "Prices: the checkout catalog embedded in https://alphacapitalgroup.uk/ (window.__CHECKOUT_BOOT__, fetched 2026-12-07). Rules: help-centre articles Alpha Pro 8%/10% (updated 2026-07-22), Alpha One (2026-07-22), Alpha Swing (2026-07-24).",
+    "pricing": "Alpha Pro and Alpha One prices are the catalog 'ondemand_price' field; the help article https://help.alphacapitalgroup.uk/en/articles/16004122 confirms this field (25K Alpha Pro 8% base on-demand price $177, +$18 for 90% split = $195). Swing uses the catalog 'Price' field (Swing is on-demand only and has no other price). The catalog also has a bi-weekly 'Price' for Pro/One that does not follow the same pattern, so it is not used. Alpha Pro 6% (catalog only, no help article rules check) and unpublished plans (Alpha Direct, Alpha One 6%/12%) are not listed. 90% profit split costs about 10% extra.",
+    "fee_refund": "not confirmed",
+    "sources": [
+      {
+        "url": "https://alphacapitalgroup.uk/",
+        "date": "2026-12-07",
+        "what": "embedded checkout catalog: sizes and prices"
+      },
+      {
+        "url": "https://help.alphacapitalgroup.uk/en/articles/8420429-alpha-pro-8-10",
+        "date": "2026-12-07 (article dated 2026-07-22)",
+        "what": "Pro rules"
+      },
+      {
+        "url": "https://help.alphacapitalgroup.uk/en/articles/10097421-alpha-one-6-10-12",
+        "date": "2026-12-07 (article dated 2026-07-22)",
+        "what": "One rules"
+      },
+      {
+        "url": "https://help.alphacapitalgroup.uk/en/articles/9789907-alpha-swing",
+        "date": "2026-12-07 (article dated 2026-07-24)",
+        "what": "Swing rules"
+      },
+      {
+        "url": "https://help.alphacapitalgroup.uk/en/articles/16004122-90-profit-split-and-swap-free-add-ons",
+        "date": "2026-12-07",
+        "what": "price field check, 90% add-on"
+      }
+    ]
   },
   "firm": {
     "id": "alpha-capital-group",
@@ -9,15 +38,231 @@
     "logo": "/funded-accounts/alpha-capital-group-logo.png",
     "name_note": "This is Alpha Capital Group. It is not Alpha Funded.",
     "about": "Alpha Capital Group is a UK prop firm that offers evaluation challenges from its own website.",
-    "about_note": "Prices and rules are not confirmed on this listing.",
+    "about_note": null,
     "currency": "USD",
     "website": "https://alphacapitalgroup.uk/",
     "affiliate_link": "",
-    "platforms": null,
+    "platforms": [
+      "MT5",
+      "cTrader",
+      "TradeLocker",
+      "DXtrade"
+    ],
     "markets": [
       {
         "market": "forex",
-        "programs": []
+        "programs": [
+          {
+            "program": "1-step",
+            "tiers": [
+              {
+                "tier": "Alpha One 10%",
+                "tagline": "80% split standard; 90% with paid add-on",
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": 10,
+                  "phase2_target": "n/a",
+                  "funded_target": "none",
+                  "daily_loss": 4,
+                  "max_loss": 6,
+                  "drawdown_type": "trailing (high-water mark, locks at starting balance)",
+                  "profit_split_max": 90,
+                  "min_trading_days": 1,
+                  "consistency": null,
+                  "trading_period": null,
+                  "fee_refund": null
+                },
+                "accounts": [
+                  {
+                    "size": 5000,
+                    "promo": null,
+                    "standard": 47
+                  },
+                  {
+                    "size": 10000,
+                    "promo": null,
+                    "standard": 87
+                  },
+                  {
+                    "size": 25000,
+                    "promo": null,
+                    "standard": 187
+                  },
+                  {
+                    "size": 50000,
+                    "promo": null,
+                    "standard": 277
+                  },
+                  {
+                    "size": 100000,
+                    "promo": null,
+                    "standard": 477
+                  },
+                  {
+                    "size": 200000,
+                    "promo": null,
+                    "standard": 947
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "program": "2-step",
+            "tiers": [
+              {
+                "tier": "Alpha Pro 8%",
+                "tagline": "On-demand payouts; 80% split standard, 90% with paid add-on",
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": 8,
+                  "phase2_target": 5,
+                  "funded_target": "none",
+                  "daily_loss": 4,
+                  "max_loss": 8,
+                  "drawdown_type": "static",
+                  "profit_split_max": 90,
+                  "min_trading_days": 3,
+                  "consistency": null,
+                  "trading_period": null,
+                  "fee_refund": null
+                },
+                "accounts": [
+                  {
+                    "size": 5000,
+                    "promo": null,
+                    "standard": 37
+                  },
+                  {
+                    "size": 10000,
+                    "promo": null,
+                    "standard": 57
+                  },
+                  {
+                    "size": 25000,
+                    "promo": null,
+                    "standard": 177
+                  },
+                  {
+                    "size": 50000,
+                    "promo": null,
+                    "standard": 297
+                  },
+                  {
+                    "size": 100000,
+                    "promo": null,
+                    "standard": 527
+                  },
+                  {
+                    "size": 200000,
+                    "promo": null,
+                    "standard": 997
+                  }
+                ]
+              },
+              {
+                "tier": "Alpha Pro 10%",
+                "tagline": "On-demand payouts; 80% split standard, 90% with paid add-on",
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": 10,
+                  "phase2_target": 5,
+                  "funded_target": "none",
+                  "daily_loss": 5,
+                  "max_loss": 10,
+                  "drawdown_type": "static",
+                  "profit_split_max": 90,
+                  "min_trading_days": 3,
+                  "consistency": null,
+                  "trading_period": null,
+                  "fee_refund": null
+                },
+                "accounts": [
+                  {
+                    "size": 5000,
+                    "promo": null,
+                    "standard": 33
+                  },
+                  {
+                    "size": 10000,
+                    "promo": null,
+                    "standard": 77
+                  },
+                  {
+                    "size": 25000,
+                    "promo": null,
+                    "standard": 177
+                  },
+                  {
+                    "size": 50000,
+                    "promo": null,
+                    "standard": 267
+                  },
+                  {
+                    "size": 100000,
+                    "promo": null,
+                    "standard": 447
+                  },
+                  {
+                    "size": 200000,
+                    "promo": null,
+                    "standard": 897
+                  }
+                ]
+              },
+              {
+                "tier": "Alpha Swing",
+                "tagline": "Weekend holding allowed; on-demand payouts only",
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": 10,
+                  "phase2_target": 5,
+                  "funded_target": "none",
+                  "daily_loss": 5,
+                  "max_loss": 10,
+                  "drawdown_type": "static",
+                  "profit_split_max": 80,
+                  "min_trading_days": 3,
+                  "consistency": null,
+                  "trading_period": null,
+                  "fee_refund": null
+                },
+                "accounts": [
+                  {
+                    "size": 5000,
+                    "promo": null,
+                    "standard": 70
+                  },
+                  {
+                    "size": 10000,
+                    "promo": null,
+                    "standard": 147
+                  },
+                  {
+                    "size": 25000,
+                    "promo": null,
+                    "standard": 247
+                  },
+                  {
+                    "size": 50000,
+                    "promo": null,
+                    "standard": 357
+                  },
+                  {
+                    "size": 100000,
+                    "promo": null,
+                    "standard": 577
+                  },
+                  {
+                    "size": 200000,
+                    "promo": null,
+                    "standard": 1097
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       }
     ],
     "logo_bg": "white"

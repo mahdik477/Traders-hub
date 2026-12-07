@@ -70,12 +70,16 @@ export default async function FirmPage({ params }: PageProps<"/funded-accounts/[
         </div>
         {firm.nameNote && <p className="meta mt-3 max-w-3xl">{firm.nameNote}</p>}
         <dl className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-4">
-          {[
-            ["Markets", firm.markets.map((m) => (m.market === "forex" ? "Forex" : "Futures")).join(" & ")],
-            ["Currency", firm.currency],
-            ["Platforms", firm.platforms?.length ? firm.platforms.join(", ") : "—"],
-            ["Data checked", firm.lastVerified ? formatDate(firm.lastVerified) : "—"],
-          ].map(([label, value]) => (
+          {(
+            [
+              ["Markets", firm.markets.map((m) => (m.market === "forex" ? "Forex" : "Futures")).join(" & ")],
+              ["Currency", firm.currency],
+              firm.platforms?.length ? ["Platforms", firm.platforms.join(", ")] : null,
+              firm.lastVerified ? ["Data checked", formatDate(firm.lastVerified)] : null,
+            ] as Array<[string, string] | null>
+          )
+            .filter((row): row is [string, string] => row != null)
+            .map(([label, value]) => (
             <div key={label} className="min-w-0 bg-surface px-4 py-3">
               <dt className="eyebrow">{label}</dt>
               <dd className="mt-1 break-words font-mono text-sm font-semibold text-foreground">{value}</dd>

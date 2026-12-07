@@ -1,7 +1,21 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": null
+    "last_verified": "2026-12-07",
+    "source": "Live https://fortraders.com/challenges ('All plans & prices' table) and https://fortraders.com/our-rules fetched over plain HTTP on 2026-12-07.",
+    "pricing": "standard = struck-through regular price, promo = current offer with code TRADE15 (-15%, applied at checkout). 24/7 Trading Fast ($5K $46 ... $50K $493) and Instant / Pay After Pass not listed.",
+    "rules_detail": "Profit split 80% on these plans (site says 'up to 90%', reached through the loyalty club). Drawdown protection: open positions may not reach -2% floating loss. News trading restricted on Master accounts (no new trades 5 min around high-impact news). Max reward per cycle $15,000.",
+    "sources": [
+      {
+        "url": "https://fortraders.com/challenges",
+        "date": "2026-12-07",
+        "what": "prices and sizes"
+      },
+      {
+        "url": "https://fortraders.com/our-rules",
+        "date": "2026-12-07",
+        "what": "targets, drawdowns, split"
+      }
+    ]
   },
   "firm": {
     "id": "for-traders",
@@ -9,15 +23,165 @@
     "logo": "/funded-accounts/for-traders-logo.png",
     "name_note": null,
     "about": "For Traders is a prop firm that offers evaluation challenges from its own website.",
-    "about_note": "Prices and rules are not confirmed on this listing.",
+    "about_note": null,
     "currency": "USD",
     "website": "https://fortraders.com/",
     "affiliate_link": "",
-    "platforms": null,
+    "platforms": [
+      "MT5",
+      "TradeLocker"
+    ],
     "markets": [
       {
         "market": "forex",
-        "programs": []
+        "promo_code": "TRADE15",
+        "programs": [
+          {
+            "program": "1-step",
+            "tiers": [
+              {
+                "tier": "Fast",
+                "tagline": "Min 3 winning days; rewards every 14 days",
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": 9,
+                  "phase2_target": "n/a",
+                  "funded_target": "none",
+                  "daily_loss": 3,
+                  "max_loss": 6,
+                  "drawdown_type": "trailing",
+                  "profit_split_max": 80,
+                  "min_trading_days": 3,
+                  "consistency": null,
+                  "trading_period": "unlimited",
+                  "fee_refund": null
+                },
+                "accounts": [
+                  {
+                    "size": 6000,
+                    "promo": 41,
+                    "standard": 49
+                  },
+                  {
+                    "size": 15000,
+                    "promo": 84,
+                    "standard": 99
+                  },
+                  {
+                    "size": 25000,
+                    "promo": 152,
+                    "standard": 179
+                  },
+                  {
+                    "size": 50000,
+                    "promo": 211,
+                    "standard": 249
+                  },
+                  {
+                    "size": 100000,
+                    "promo": 398,
+                    "standard": 469
+                  }
+                ]
+              },
+              {
+                "tier": "Fast Static",
+                "tagline": "Static drawdown; leverage 1:20",
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": 10,
+                  "phase2_target": "n/a",
+                  "funded_target": "none",
+                  "daily_loss": 3,
+                  "max_loss": 6,
+                  "drawdown_type": "static",
+                  "profit_split_max": 80,
+                  "min_trading_days": 3,
+                  "consistency": null,
+                  "trading_period": "unlimited",
+                  "fee_refund": null
+                },
+                "accounts": [
+                  {
+                    "size": 6000,
+                    "promo": 58,
+                    "standard": 69
+                  },
+                  {
+                    "size": 15000,
+                    "promo": 118,
+                    "standard": 139
+                  },
+                  {
+                    "size": 25000,
+                    "promo": 194,
+                    "standard": 229
+                  },
+                  {
+                    "size": 50000,
+                    "promo": 330,
+                    "standard": 389
+                  },
+                  {
+                    "size": 100000,
+                    "promo": 543,
+                    "standard": 639
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "program": "2-step",
+            "tiers": [
+              {
+                "tier": "Classic",
+                "tagline": null,
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": 8,
+                  "phase2_target": 5,
+                  "funded_target": "none",
+                  "daily_loss": 4,
+                  "max_loss": 8,
+                  "drawdown_type": "static",
+                  "profit_split_max": 80,
+                  "min_trading_days": 3,
+                  "consistency": null,
+                  "trading_period": "unlimited",
+                  "fee_refund": null
+                },
+                "accounts": [
+                  {
+                    "size": 6000,
+                    "promo": 56,
+                    "standard": 67
+                  },
+                  {
+                    "size": 15000,
+                    "promo": 99,
+                    "standard": 117
+                  },
+                  {
+                    "size": 25000,
+                    "promo": 186,
+                    "standard": 219
+                  },
+                  {
+                    "size": 50000,
+                    "promo": 305,
+                    "standard": 359
+                  },
+                  {
+                    "size": 100000,
+                    "promo": 509,
+                    "standard": 599
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       }
     ],
     "logo_bg": "white"

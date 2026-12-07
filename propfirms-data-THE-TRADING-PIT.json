@@ -1,7 +1,24 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": null
+    "last_verified": "2026-12-07",
+    "source": null,
+    "currency": "All fees are shown in EUR (€) on the site as served to the box; account sizes are USD. Firm currency set to EUR so the card doesn't show euro prices as dollars. Check whether the site shows USD prices to other regions.",
+    "drawdown": "The CFD page lists equity-based, balance-based, trailing and static drawdown options without saying which applies to which plan, so drawdown_type is null for CFDs.",
+    "platforms": "The platform list is for futures; CFD platforms aren't stated on the page.",
+    "classic_note": "The Classic $10K row's target reads '10% ($20,000) / 5% ($10,000)' in the source JSON (it looks like a data error); 10% is used.",
+    "futures_payout": "Prime payout caps: $2,000 / $2,500 / $3,000 (50K/100K/150K), 50% of realised profit.",
+    "sources": [
+      {
+        "url": "https://www.thetradingpit.com/cfds-prop-trading",
+        "date": "2026-12-07",
+        "what": "CFD plan JSON embedded in page (prices, rules)"
+      },
+      {
+        "url": "https://www.thetradingpit.com/futures",
+        "date": "2026-12-07",
+        "what": "futures plans, prices, rules, platforms"
+      }
+    ]
   },
   "firm": {
     "id": "the-trading-pit",
@@ -9,15 +26,312 @@
     "logo": "/funded-accounts/the-trading-pit-logo.svg",
     "name_note": null,
     "about": "The Trading Pit is a prop firm that offers evaluation challenges from its own website.",
-    "about_note": "Prices and rules are not confirmed on this listing.",
-    "currency": "USD",
+    "about_note": null,
+    "currency": "EUR",
     "website": "https://www.thetradingpit.com/",
     "affiliate_link": "",
-    "platforms": null,
+    "platforms": [
+      "NinjaTrader",
+      "Tradovate",
+      "TradingView",
+      "ATAS",
+      "Quantower",
+      "DeepCharts",
+      "R|Trader"
+    ],
     "markets": [
       {
         "market": "forex",
-        "programs": []
+        "programs": [
+          {
+            "program": "1-step",
+            "tiers": [
+              {
+                "tier": "Prime 1-Phase",
+                "tagline": "Max loss is 10% on $100K/$200K (6% on smaller sizes)",
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": 10,
+                  "phase2_target": "n/a",
+                  "funded_target": "none",
+                  "daily_loss": 3,
+                  "max_loss": 6,
+                  "drawdown_type": null,
+                  "profit_split_max": 80,
+                  "min_trading_days": 3,
+                  "consistency": "none ($5K-$50K); 50% ($100K/$200K)",
+                  "trading_period": null,
+                  "fee_refund": null
+                },
+                "accounts": [
+                  {
+                    "size": 5000,
+                    "promo": null,
+                    "standard": 32
+                  },
+                  {
+                    "size": 10000,
+                    "promo": null,
+                    "standard": 75
+                  },
+                  {
+                    "size": 25000,
+                    "promo": null,
+                    "standard": 189
+                  },
+                  {
+                    "size": 50000,
+                    "promo": null,
+                    "standard": 303
+                  },
+                  {
+                    "size": 100000,
+                    "promo": null,
+                    "standard": 474
+                  },
+                  {
+                    "size": 200000,
+                    "promo": null,
+                    "standard": 949
+                  }
+                ]
+              },
+              {
+                "tier": "Classic 1-Phase",
+                "tagline": "Scaling programme; profit share 50-70% ($10K/$20K), 60-80% ($50K/$100K)",
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": 10,
+                  "phase2_target": "n/a",
+                  "funded_target": "none",
+                  "daily_loss": 4,
+                  "max_loss": 7,
+                  "drawdown_type": null,
+                  "profit_split_max": 80,
+                  "min_trading_days": 5,
+                  "consistency": null,
+                  "trading_period": null,
+                  "fee_refund": null
+                },
+                "accounts": [
+                  {
+                    "size": 10000,
+                    "promo": null,
+                    "standard": 99
+                  },
+                  {
+                    "size": 20000,
+                    "promo": null,
+                    "standard": 179
+                  },
+                  {
+                    "size": 50000,
+                    "promo": null,
+                    "standard": 399
+                  },
+                  {
+                    "size": 100000,
+                    "promo": null,
+                    "standard": 999
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "program": "2-step",
+            "tiers": [
+              {
+                "tier": "Prime 2-Phase",
+                "tagline": null,
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": 10,
+                  "phase2_target": 5,
+                  "funded_target": "none",
+                  "daily_loss": 5,
+                  "max_loss": 10,
+                  "drawdown_type": null,
+                  "profit_split_max": 80,
+                  "min_trading_days": 3,
+                  "consistency": null,
+                  "trading_period": null,
+                  "fee_refund": null
+                },
+                "accounts": [
+                  {
+                    "size": 5000,
+                    "promo": null,
+                    "standard": 36
+                  },
+                  {
+                    "size": 10000,
+                    "promo": null,
+                    "standard": 85
+                  },
+                  {
+                    "size": 25000,
+                    "promo": null,
+                    "standard": 238
+                  },
+                  {
+                    "size": 50000,
+                    "promo": null,
+                    "standard": 328
+                  },
+                  {
+                    "size": 100000,
+                    "promo": null,
+                    "standard": 513
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "program": "instant",
+            "tiers": [
+              {
+                "tier": "Instant Earning Account",
+                "tagline": "Max position loss 1% (0.5% from $50K)",
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": "n/a",
+                  "phase2_target": "n/a",
+                  "funded_target": "none",
+                  "daily_loss": 3,
+                  "max_loss": 6,
+                  "drawdown_type": null,
+                  "profit_split_max": 80,
+                  "min_trading_days": 5,
+                  "consistency": "30% ($5K-$20K), 25% ($50K), 20% ($100K)",
+                  "trading_period": null,
+                  "fee_refund": null
+                },
+                "accounts": [
+                  {
+                    "size": 5000,
+                    "promo": null,
+                    "standard": 112
+                  },
+                  {
+                    "size": 10000,
+                    "promo": null,
+                    "standard": 224
+                  },
+                  {
+                    "size": 20000,
+                    "promo": null,
+                    "standard": 440
+                  },
+                  {
+                    "size": 50000,
+                    "promo": null,
+                    "standard": 800
+                  },
+                  {
+                    "size": 100000,
+                    "promo": null,
+                    "standard": 1440
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "market": "futures",
+        "programs": [
+          {
+            "program": "evaluation",
+            "tiers": [
+              {
+                "tier": "Futures Prime",
+                "tagline": "30-day challenge; activation fee €0 (normally €129); daily pause, not breach",
+                "rules": {
+                  "unit": "usd",
+                  "drawdown_type": "EOD trailing (locks at starting balance)",
+                  "consistency_pct": "none",
+                  "min_trading_days": null,
+                  "profit_split_max": 80,
+                  "fee_refund": false
+                },
+                "accounts": [
+                  {
+                    "size": 50000,
+                    "profit_target": 3000,
+                    "daily_loss": 1000,
+                    "max_loss": 2000,
+                    "max_contracts": 5,
+                    "payout_cap": null,
+                    "promo": null,
+                    "standard": 99
+                  },
+                  {
+                    "size": 100000,
+                    "profit_target": 6000,
+                    "daily_loss": 2000,
+                    "max_loss": 3000,
+                    "max_contracts": 10,
+                    "payout_cap": null,
+                    "promo": null,
+                    "standard": 189
+                  },
+                  {
+                    "size": 150000,
+                    "profit_target": 9000,
+                    "daily_loss": 3000,
+                    "max_loss": 4500,
+                    "max_contracts": 15,
+                    "payout_cap": null,
+                    "promo": null,
+                    "standard": 289
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "program": "instant",
+            "tiers": [
+              {
+                "tier": "Futures Instant",
+                "tagline": "No challenge; payout caps rise to $3,000/$3,500 after 6 rewards",
+                "rules": {
+                  "unit": "usd",
+                  "drawdown_type": "EOD trailing (locks at starting balance)",
+                  "consistency_pct": 20,
+                  "min_trading_days": 5,
+                  "profit_split_max": 90,
+                  "fee_refund": "n/a"
+                },
+                "accounts": [
+                  {
+                    "size": 50000,
+                    "profit_target": 3000,
+                    "daily_loss": 1200,
+                    "max_loss": 2000,
+                    "max_contracts": 4,
+                    "payout_cap": 2000,
+                    "promo": null,
+                    "standard": 499
+                  },
+                  {
+                    "size": 100000,
+                    "profit_target": 6000,
+                    "daily_loss": 2200,
+                    "max_loss": 3500,
+                    "max_contracts": 8,
+                    "payout_cap": 2500,
+                    "promo": null,
+                    "standard": 699
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       }
     ],
     "logo_bg": "dark"

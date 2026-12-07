@@ -1,7 +1,31 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": null
+    "last_verified": "2026-12-07",
+    "source": "https://larkfunding.com/ is a single-page app; prices and rules read from its own published JS bundles on 2026-12-07: /assets/evaluationPlans-BmSraEnb.js (1-Step, 3-Step, Instant prices), /assets/oneStepMax-BqRzkKQh.js (1-Step Max prices and rules), /assets/LarkPlans-nVE9rpDO.js (plan rules and which sizes are offered). Homepage text confirms 80% / 90% splits, static drawdown, no min days.",
+    "pricing": "One-time fees in USD. 1-Step and 3-Step are not offered at $5K; Instant not at $200K (per the plan component). The homepage text says 3-Step runs $10K-$100K, but the plan component also offers $200K ($750). 100K Road promo ($10K for $99, up to $100K for $399) not listed.",
+    "platforms": "not confirmed",
+    "sources": [
+      {
+        "url": "https://larkfunding.com/assets/evaluationPlans-BmSraEnb.js",
+        "date": "2026-12-07",
+        "what": "prices"
+      },
+      {
+        "url": "https://larkfunding.com/assets/LarkPlans-nVE9rpDO.js",
+        "date": "2026-12-07",
+        "what": "rules and sizes"
+      },
+      {
+        "url": "https://larkfunding.com/assets/oneStepMax-BqRzkKQh.js",
+        "date": "2026-12-07",
+        "what": "1-Step Max"
+      },
+      {
+        "url": "https://larkfunding.com/",
+        "date": "2026-12-07",
+        "what": "summary text"
+      }
+    ]
   },
   "firm": {
     "id": "lark-funding",
@@ -9,7 +33,7 @@
     "logo": "/funded-accounts/lark-funding-logo.png",
     "name_note": null,
     "about": "Lark Funding is a prop firm that offers evaluation challenges from its own website.",
-    "about_note": "Prices and rules are not confirmed on this listing.",
+    "about_note": null,
     "currency": "USD",
     "website": "https://larkfunding.com/",
     "affiliate_link": "",
@@ -17,7 +41,204 @@
     "markets": [
       {
         "market": "forex",
-        "programs": []
+        "programs": [
+          {
+            "program": "1-step",
+            "tiers": [
+              {
+                "tier": "1-Step",
+                "tagline": "Funded accounts get the Lark Base monthly reward ($50/month per $10K)",
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": 10,
+                  "phase2_target": "n/a",
+                  "funded_target": "none",
+                  "daily_loss": 5,
+                  "max_loss": 7,
+                  "drawdown_type": "static",
+                  "profit_split_max": 80,
+                  "min_trading_days": "none",
+                  "consistency": "none",
+                  "trading_period": "unlimited",
+                  "fee_refund": null
+                },
+                "accounts": [
+                  {
+                    "size": 10000,
+                    "promo": null,
+                    "standard": 200
+                  },
+                  {
+                    "size": 25000,
+                    "promo": null,
+                    "standard": 300
+                  },
+                  {
+                    "size": 50000,
+                    "promo": null,
+                    "standard": 500
+                  },
+                  {
+                    "size": 100000,
+                    "promo": null,
+                    "standard": 800
+                  },
+                  {
+                    "size": 200000,
+                    "promo": null,
+                    "standard": 1500
+                  }
+                ]
+              },
+              {
+                "tier": "1-Step Max",
+                "tagline": "3 free restarts; 1% per-symbol loss limit; leverage 30:1",
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": 12,
+                  "phase2_target": "n/a",
+                  "funded_target": "none",
+                  "daily_loss": 5,
+                  "max_loss": 12,
+                  "drawdown_type": "static",
+                  "profit_split_max": 80,
+                  "min_trading_days": "none",
+                  "consistency": "none",
+                  "trading_period": null,
+                  "fee_refund": null
+                },
+                "accounts": [
+                  {
+                    "size": 10000,
+                    "promo": null,
+                    "standard": 99
+                  },
+                  {
+                    "size": 25000,
+                    "promo": null,
+                    "standard": 249
+                  },
+                  {
+                    "size": 50000,
+                    "promo": null,
+                    "standard": 389
+                  },
+                  {
+                    "size": 100000,
+                    "promo": null,
+                    "standard": 599
+                  },
+                  {
+                    "size": 200000,
+                    "promo": null,
+                    "standard": 899
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "program": "3-step",
+            "tiers": [
+              {
+                "tier": "3-Step",
+                "tagline": "No daily loss limit; leverage 50:1",
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": 5,
+                  "phase2_target": 4,
+                  "funded_target": "none",
+                  "daily_loss": "none",
+                  "max_loss": 5,
+                  "drawdown_type": "static",
+                  "profit_split_max": 80,
+                  "min_trading_days": "none",
+                  "consistency": "none",
+                  "trading_period": "unlimited",
+                  "fee_refund": null,
+                  "phase3_target": 3
+                },
+                "accounts": [
+                  {
+                    "size": 10000,
+                    "promo": null,
+                    "standard": 105
+                  },
+                  {
+                    "size": 25000,
+                    "promo": null,
+                    "standard": 175
+                  },
+                  {
+                    "size": 50000,
+                    "promo": null,
+                    "standard": 280
+                  },
+                  {
+                    "size": 100000,
+                    "promo": null,
+                    "standard": 370
+                  },
+                  {
+                    "size": 200000,
+                    "promo": null,
+                    "standard": 750
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "program": "instant",
+            "tiers": [
+              {
+                "tier": "Instant",
+                "tagline": "First payout on demand, then monthly",
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": "n/a",
+                  "phase2_target": "n/a",
+                  "funded_target": "none",
+                  "daily_loss": 5,
+                  "max_loss": 8,
+                  "drawdown_type": "trailing",
+                  "profit_split_max": 90,
+                  "min_trading_days": "none",
+                  "consistency": "none",
+                  "trading_period": "unlimited",
+                  "fee_refund": null
+                },
+                "accounts": [
+                  {
+                    "size": 5000,
+                    "promo": null,
+                    "standard": 200
+                  },
+                  {
+                    "size": 10000,
+                    "promo": null,
+                    "standard": 400
+                  },
+                  {
+                    "size": 25000,
+                    "promo": null,
+                    "standard": 1125
+                  },
+                  {
+                    "size": 50000,
+                    "promo": null,
+                    "standard": 2750
+                  },
+                  {
+                    "size": 100000,
+                    "promo": null,
+                    "standard": 4500
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       }
     ],
     "logo_bg": "white"

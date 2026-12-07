@@ -1,7 +1,26 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": null
+    "last_verified": "2026-12-07",
+    "source": "Prices: public WooCommerce Store API https://instantfunding.com/wp-json/wc/store/v1/products?type=variation&parent=<id> (MT5, Commission Free; same on cTrader/Match-Trader and RAW Spreads), fetched 2026-12-07. Rules: challenge rules sections on https://instantfunding.com/ (2026-12-07).",
+    "pricing": "regular_price = sale_price on 2026-12-07 (no automatic sale). Homepage promo codes (e.g. 30% off PRO & LITE for new customers) not applied. Instant Funding PRO sizes $625-$120K.",
+    "missing": "Store API also returns prices for Instant Funding Lite ($1.25K $67 ... $80K $2,959), IF Micro PRO ($5K $79 ... $300K $1,659), One-Phase PRO ($5K $44 ... $200K $1,379), One-Phase Lite ($5K $57 ... $100K $500) and IF Evolve ($10K $49, $25K $69, $50K $99), but the homepage rule blocks for those are not labelled by product in the static HTML, so they are not listed (rules could not be matched to a product without guessing).",
+    "sources": [
+      {
+        "url": "https://instantfunding.com/wp-json/wc/store/v1/products?type=variation&parent=359239",
+        "date": "2026-12-07",
+        "what": "Instant Funding PRO prices"
+      },
+      {
+        "url": "https://instantfunding.com/wp-json/wc/store/v1/products?type=variation&parent=1061366",
+        "date": "2026-12-07",
+        "what": "IF Micro Lite prices"
+      },
+      {
+        "url": "https://instantfunding.com/",
+        "date": "2026-12-07",
+        "what": "rules"
+      }
+    ]
   },
   "firm": {
     "id": "instant-funding",
@@ -9,15 +28,135 @@
     "logo": "/funded-accounts/instant-funding-logo.png",
     "name_note": null,
     "about": "Instant Funding is a prop firm that offers accounts from its own website.",
-    "about_note": "Prices and rules are not confirmed on this listing.",
+    "about_note": null,
     "currency": "USD",
     "website": "https://instantfunding.com/",
     "affiliate_link": "",
-    "platforms": null,
+    "platforms": [
+      "MT5",
+      "cTrader",
+      "Match-Trader"
+    ],
     "markets": [
       {
         "market": "forex",
-        "programs": []
+        "programs": [
+          {
+            "program": "instant",
+            "tiers": [
+              {
+                "tier": "Instant Funding PRO",
+                "tagline": "No consistency or daily drawdown; 80% split, 90% with paid add-on; first payout 14 days after first trade",
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": "n/a",
+                  "phase2_target": "n/a",
+                  "funded_target": "none",
+                  "daily_loss": "none",
+                  "max_loss": 10,
+                  "drawdown_type": "smart drawdown (moves to -5% once 5% profit is made)",
+                  "profit_split_max": 90,
+                  "min_trading_days": "none",
+                  "consistency": "none",
+                  "trading_period": null,
+                  "fee_refund": null
+                },
+                "accounts": [
+                  {
+                    "size": 625,
+                    "promo": null,
+                    "standard": 44
+                  },
+                  {
+                    "size": 1250,
+                    "promo": null,
+                    "standard": 84
+                  },
+                  {
+                    "size": 2500,
+                    "promo": null,
+                    "standard": 129
+                  },
+                  {
+                    "size": 5000,
+                    "promo": null,
+                    "standard": 239
+                  },
+                  {
+                    "size": 10000,
+                    "promo": null,
+                    "standard": 459
+                  },
+                  {
+                    "size": 20000,
+                    "promo": null,
+                    "standard": 899
+                  },
+                  {
+                    "size": 40000,
+                    "promo": null,
+                    "standard": 1849
+                  },
+                  {
+                    "size": 80000,
+                    "promo": null,
+                    "standard": 3699
+                  },
+                  {
+                    "size": 120000,
+                    "promo": null,
+                    "standard": 5499
+                  }
+                ]
+              },
+              {
+                "tier": "IF Micro Lite",
+                "tagline": "Payouts every 14 days after 5% minimum",
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": "n/a",
+                  "phase2_target": "n/a",
+                  "funded_target": "none",
+                  "daily_loss": 3,
+                  "max_loss": 6,
+                  "drawdown_type": "smart drawdown (locks at -3% once 3% profit is made)",
+                  "profit_split_max": 80,
+                  "min_trading_days": null,
+                  "consistency": "Best day max 15% of total profit",
+                  "trading_period": null,
+                  "fee_refund": null
+                },
+                "accounts": [
+                  {
+                    "size": 5000,
+                    "promo": null,
+                    "standard": 59
+                  },
+                  {
+                    "size": 10000,
+                    "promo": null,
+                    "standard": 99
+                  },
+                  {
+                    "size": 25000,
+                    "promo": null,
+                    "standard": 193
+                  },
+                  {
+                    "size": 50000,
+                    "promo": null,
+                    "standard": 341
+                  },
+                  {
+                    "size": 100000,
+                    "promo": null,
+                    "standard": 671
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       }
     ],
     "logo_bg": "white"

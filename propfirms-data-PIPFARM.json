@@ -1,7 +1,16 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": null
+    "last_verified": "2026-12-07",
+    "source": "Public plans API used by the site, https://api.pipfarm.com/public/plans (linked from pipfarm.com's own JS bundle), fetched 2026-12-07.",
+    "pricing": "Fee per size is the same for every programme in the API (5K $60, 10K $110, 20K $210, 50K $350, 100K $550, 150K $550; Instant also 2.5K $80). The 150K costing the same as 100K is what the API returns. Special-edition $1K Instant for $5 not listed. Pay-with-profits (PWP), Light, Consistency, Endurance and Swing variants are in the API but not listed.",
+    "rules_detail": "API fields: challenge dailyLossP 3, maxLossP 8 / staticMaxLossP 6 (1-step) and 12 / 9 (2-step); max_loss here uses the static figure. Profit share by rank: 70, 75, 80, 85, 90, 95, 99%. Payouts weekly.",
+    "sources": [
+      {
+        "url": "https://api.pipfarm.com/public/plans",
+        "date": "2026-12-07",
+        "what": "fees, sizes, targets, drawdowns, profit share"
+      }
+    ]
   },
   "firm": {
     "id": "pipfarm",
@@ -9,15 +18,188 @@
     "logo": "/funded-accounts/pipfarm-logo.png",
     "name_note": null,
     "about": "PipFarm is a prop firm that offers evaluation challenges from its own website.",
-    "about_note": "Prices and rules are not confirmed on this listing.",
+    "about_note": null,
     "currency": "USD",
     "website": "https://pipfarm.com/",
     "affiliate_link": "",
-    "platforms": null,
+    "platforms": [
+      "cTrader"
+    ],
     "markets": [
       {
         "market": "forex",
-        "programs": []
+        "programs": [
+          {
+            "program": "1-step",
+            "tiers": [
+              {
+                "tier": "Standard Classic 1-Step",
+                "tagline": "Profit share rises by rank from 70% to 99%",
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": 12,
+                  "phase2_target": "n/a",
+                  "funded_target": "none",
+                  "daily_loss": 3,
+                  "max_loss": 6,
+                  "drawdown_type": "static 6% (an 8% equity limit also applies)",
+                  "profit_split_max": 99,
+                  "min_trading_days": "none",
+                  "consistency": null,
+                  "trading_period": null,
+                  "fee_refund": null
+                },
+                "accounts": [
+                  {
+                    "size": 5000,
+                    "promo": null,
+                    "standard": 60
+                  },
+                  {
+                    "size": 10000,
+                    "promo": null,
+                    "standard": 110
+                  },
+                  {
+                    "size": 20000,
+                    "promo": null,
+                    "standard": 210
+                  },
+                  {
+                    "size": 50000,
+                    "promo": null,
+                    "standard": 350
+                  },
+                  {
+                    "size": 100000,
+                    "promo": null,
+                    "standard": 550
+                  },
+                  {
+                    "size": 150000,
+                    "promo": null,
+                    "standard": 550
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "program": "2-step",
+            "tiers": [
+              {
+                "tier": "Standard Classic 2-Step",
+                "tagline": "Profit share rises by rank from 70% to 99%",
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": 9,
+                  "phase2_target": 6,
+                  "funded_target": "none",
+                  "daily_loss": 3,
+                  "max_loss": 9,
+                  "drawdown_type": "static 9% (a 12% equity limit also applies)",
+                  "profit_split_max": 99,
+                  "min_trading_days": "none",
+                  "consistency": null,
+                  "trading_period": null,
+                  "fee_refund": null
+                },
+                "accounts": [
+                  {
+                    "size": 5000,
+                    "promo": null,
+                    "standard": 60
+                  },
+                  {
+                    "size": 10000,
+                    "promo": null,
+                    "standard": 110
+                  },
+                  {
+                    "size": 20000,
+                    "promo": null,
+                    "standard": 210
+                  },
+                  {
+                    "size": 50000,
+                    "promo": null,
+                    "standard": 350
+                  },
+                  {
+                    "size": 100000,
+                    "promo": null,
+                    "standard": 550
+                  },
+                  {
+                    "size": 150000,
+                    "promo": null,
+                    "standard": 550
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "program": "instant",
+            "tiers": [
+              {
+                "tier": "Instant (EOD trailing)",
+                "tagline": "Profit share rises by rank from 70% to 99%; equity-trailing (6%) and payout-trailing (4%) versions cost the same",
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": "n/a",
+                  "phase2_target": "n/a",
+                  "funded_target": "none",
+                  "daily_loss": "none",
+                  "max_loss": 5,
+                  "drawdown_type": "EOD trailing",
+                  "profit_split_max": 99,
+                  "min_trading_days": null,
+                  "consistency": "25% max consistency score",
+                  "trading_period": null,
+                  "fee_refund": null
+                },
+                "accounts": [
+                  {
+                    "size": 2500,
+                    "promo": null,
+                    "standard": 80
+                  },
+                  {
+                    "size": 5000,
+                    "promo": null,
+                    "standard": 60
+                  },
+                  {
+                    "size": 10000,
+                    "promo": null,
+                    "standard": 110
+                  },
+                  {
+                    "size": 20000,
+                    "promo": null,
+                    "standard": 210
+                  },
+                  {
+                    "size": 50000,
+                    "promo": null,
+                    "standard": 350
+                  },
+                  {
+                    "size": 100000,
+                    "promo": null,
+                    "standard": 550
+                  },
+                  {
+                    "size": 150000,
+                    "promo": null,
+                    "standard": 550
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       }
     ],
     "logo_bg": "white"

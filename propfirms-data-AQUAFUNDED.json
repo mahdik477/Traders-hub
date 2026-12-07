@@ -1,7 +1,21 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": null
+    "last_verified": "2026-12-07",
+    "source": "Live https://www.aquafunded.com/forex-funded-account fetched over plain HTTP on 2026-12-07: price config embedded in the page (MT5 prices; Match-Trader, TradeLocker and cTrader same, cTrader +$15) and the per-model rule tables (table-model-for / table-type-for / table-size-for attributes). Rules page https://www.aquafunded.com/forex-rules.",
+    "pricing": "standard = full price from the page's price config. Cyber Monday code CYBER gives 35% off every account until Thu 10 Dec 2026 (e.g. a $21 account shows as $14), not applied here. 'One-time fee, 100% refundable'.",
+    "rules_detail": "Profit split is 90%, or 100% with a paid add-on at checkout. 2-Step max drawdown is static from the starting balance; daily drawdown is recalculated at 00:00 UTC from the higher of balance/equity. One-step models need 3 winning days (0.5%+ each); three-step has no minimum winning days. Three-step: page shows two targets (6%, 6%), the third is not shown. Aqua Man: 2% target, 400K has 5% max loss. Elite 2-step, One Step Flex and Pay Later are shown without prices in the config, so not listed. Futures (AquaFutures) are a separate site, not listed.",
+    "sources": [
+      {
+        "url": "https://www.aquafunded.com/forex-funded-account",
+        "date": "2026-12-07",
+        "what": "prices, sizes, targets, drawdowns, split"
+      },
+      {
+        "url": "https://www.aquafunded.com/forex-rules",
+        "date": "2026-12-07",
+        "what": "drawdown type, winning days"
+      }
+    ]
   },
   "firm": {
     "id": "aquafunded",
@@ -9,15 +23,502 @@
     "logo": "/funded-accounts/aquafunded-logo.png",
     "name_note": null,
     "about": "AquaFunded is a prop firm that offers evaluation challenges from its own website.",
-    "about_note": "Prices and rules are not confirmed on this listing.",
+    "about_note": null,
     "currency": "USD",
     "website": "https://www.aquafunded.com/",
     "affiliate_link": "",
-    "platforms": null,
+    "platforms": [
+      "MT5",
+      "cTrader",
+      "Match-Trader",
+      "TradeLocker"
+    ],
     "markets": [
       {
         "market": "forex",
-        "programs": []
+        "promo_code": "CYBER",
+        "programs": [
+          {
+            "program": "1-step",
+            "tiers": [
+              {
+                "tier": "One Step Standard",
+                "tagline": "Minimum 3 winning days",
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": 9,
+                  "phase2_target": "n/a",
+                  "funded_target": "none",
+                  "daily_loss": 3,
+                  "max_loss": 6,
+                  "drawdown_type": null,
+                  "profit_split_max": 100,
+                  "min_trading_days": 3,
+                  "consistency": null,
+                  "trading_period": null,
+                  "fee_refund": null
+                },
+                "accounts": [
+                  {
+                    "size": 5000,
+                    "promo": null,
+                    "standard": 67
+                  },
+                  {
+                    "size": 10000,
+                    "promo": null,
+                    "standard": 113
+                  },
+                  {
+                    "size": 25000,
+                    "promo": null,
+                    "standard": 227
+                  },
+                  {
+                    "size": 50000,
+                    "promo": null,
+                    "standard": 327
+                  },
+                  {
+                    "size": 100000,
+                    "promo": null,
+                    "standard": 527
+                  },
+                  {
+                    "size": 200000,
+                    "promo": null,
+                    "standard": 1017
+                  }
+                ]
+              },
+              {
+                "tier": "One Step Pro",
+                "tagline": "Minimum 3 winning days",
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": 6,
+                  "phase2_target": "n/a",
+                  "funded_target": "none",
+                  "daily_loss": 3,
+                  "max_loss": 6,
+                  "drawdown_type": null,
+                  "profit_split_max": 100,
+                  "min_trading_days": 3,
+                  "consistency": null,
+                  "trading_period": null,
+                  "fee_refund": null
+                },
+                "accounts": [
+                  {
+                    "size": 5000,
+                    "promo": null,
+                    "standard": 59
+                  },
+                  {
+                    "size": 10000,
+                    "promo": null,
+                    "standard": 99
+                  },
+                  {
+                    "size": 25000,
+                    "promo": null,
+                    "standard": 199
+                  },
+                  {
+                    "size": 50000,
+                    "promo": null,
+                    "standard": 289
+                  },
+                  {
+                    "size": 100000,
+                    "promo": null,
+                    "standard": 459
+                  },
+                  {
+                    "size": 200000,
+                    "promo": null,
+                    "standard": 899
+                  }
+                ]
+              },
+              {
+                "tier": "Aqua Man",
+                "tagline": "2% target; 400K account has a 5% max loss",
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": 2,
+                  "phase2_target": "n/a",
+                  "funded_target": "none",
+                  "daily_loss": 3,
+                  "max_loss": 6,
+                  "drawdown_type": null,
+                  "profit_split_max": 100,
+                  "min_trading_days": null,
+                  "consistency": null,
+                  "trading_period": null,
+                  "fee_refund": null
+                },
+                "accounts": [
+                  {
+                    "size": 2500,
+                    "promo": null,
+                    "standard": 49
+                  },
+                  {
+                    "size": 5000,
+                    "promo": null,
+                    "standard": 89
+                  },
+                  {
+                    "size": 10000,
+                    "promo": null,
+                    "standard": 129
+                  },
+                  {
+                    "size": 25000,
+                    "promo": null,
+                    "standard": 269
+                  },
+                  {
+                    "size": 50000,
+                    "promo": null,
+                    "standard": 399
+                  },
+                  {
+                    "size": 100000,
+                    "promo": null,
+                    "standard": 629
+                  },
+                  {
+                    "size": 150000,
+                    "promo": null,
+                    "standard": 849
+                  },
+                  {
+                    "size": 200000,
+                    "promo": null,
+                    "standard": 1049
+                  },
+                  {
+                    "size": 250000,
+                    "promo": null,
+                    "standard": 1299
+                  },
+                  {
+                    "size": 300000,
+                    "promo": null,
+                    "standard": 1799
+                  },
+                  {
+                    "size": 400000,
+                    "promo": null,
+                    "standard": 2399
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "program": "2-step",
+            "tiers": [
+              {
+                "tier": "Two Step Standard",
+                "tagline": null,
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": 8,
+                  "phase2_target": 5,
+                  "funded_target": "none",
+                  "daily_loss": 5,
+                  "max_loss": 8,
+                  "drawdown_type": "static",
+                  "profit_split_max": 100,
+                  "min_trading_days": null,
+                  "consistency": null,
+                  "trading_period": null,
+                  "fee_refund": null
+                },
+                "accounts": [
+                  {
+                    "size": 5000,
+                    "promo": null,
+                    "standard": 36
+                  },
+                  {
+                    "size": 10000,
+                    "promo": null,
+                    "standard": 89
+                  },
+                  {
+                    "size": 25000,
+                    "promo": null,
+                    "standard": 139
+                  },
+                  {
+                    "size": 50000,
+                    "promo": null,
+                    "standard": 299
+                  },
+                  {
+                    "size": 100000,
+                    "promo": null,
+                    "standard": 469
+                  },
+                  {
+                    "size": 200000,
+                    "promo": null,
+                    "standard": 947
+                  }
+                ]
+              },
+              {
+                "tier": "Two Step Pro",
+                "tagline": null,
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": 10,
+                  "phase2_target": 5,
+                  "funded_target": "none",
+                  "daily_loss": 5,
+                  "max_loss": 10,
+                  "drawdown_type": "static",
+                  "profit_split_max": 100,
+                  "min_trading_days": null,
+                  "consistency": null,
+                  "trading_period": null,
+                  "fee_refund": null
+                },
+                "accounts": [
+                  {
+                    "size": 5000,
+                    "promo": null,
+                    "standard": 29
+                  },
+                  {
+                    "size": 10000,
+                    "promo": null,
+                    "standard": 63
+                  },
+                  {
+                    "size": 25000,
+                    "promo": null,
+                    "standard": 104
+                  },
+                  {
+                    "size": 50000,
+                    "promo": null,
+                    "standard": 215
+                  },
+                  {
+                    "size": 100000,
+                    "promo": null,
+                    "standard": 429
+                  },
+                  {
+                    "size": 200000,
+                    "promo": null,
+                    "standard": 822
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "program": "3-step",
+            "tiers": [
+              {
+                "tier": "Three Step",
+                "tagline": "Phase 3 target not shown on the page",
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": 6,
+                  "phase2_target": 6,
+                  "funded_target": "none",
+                  "daily_loss": 4,
+                  "max_loss": 8,
+                  "drawdown_type": null,
+                  "profit_split_max": 100,
+                  "min_trading_days": "none",
+                  "consistency": null,
+                  "trading_period": null,
+                  "fee_refund": null
+                },
+                "accounts": [
+                  {
+                    "size": 10000,
+                    "promo": null,
+                    "standard": 77
+                  },
+                  {
+                    "size": 25000,
+                    "promo": null,
+                    "standard": 157
+                  },
+                  {
+                    "size": 50000,
+                    "promo": null,
+                    "standard": 237
+                  },
+                  {
+                    "size": 100000,
+                    "promo": null,
+                    "standard": 377
+                  },
+                  {
+                    "size": 200000,
+                    "promo": null,
+                    "standard": 677
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "program": "instant",
+            "tiers": [
+              {
+                "tier": "Instant Standard",
+                "tagline": null,
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": "n/a",
+                  "phase2_target": "n/a",
+                  "funded_target": "none",
+                  "daily_loss": "none",
+                  "max_loss": 3,
+                  "drawdown_type": null,
+                  "profit_split_max": 100,
+                  "min_trading_days": null,
+                  "consistency": null,
+                  "trading_period": null,
+                  "fee_refund": null
+                },
+                "accounts": [
+                  {
+                    "size": 2500,
+                    "promo": null,
+                    "standard": 64
+                  },
+                  {
+                    "size": 5000,
+                    "promo": null,
+                    "standard": 117
+                  },
+                  {
+                    "size": 10000,
+                    "promo": null,
+                    "standard": 158
+                  },
+                  {
+                    "size": 25000,
+                    "promo": null,
+                    "standard": 317
+                  },
+                  {
+                    "size": 50000,
+                    "promo": null,
+                    "standard": 475
+                  },
+                  {
+                    "size": 100000,
+                    "promo": null,
+                    "standard": 767
+                  },
+                  {
+                    "size": 200000,
+                    "promo": null,
+                    "standard": 1265
+                  },
+                  {
+                    "size": 250000,
+                    "promo": null,
+                    "standard": 1560
+                  },
+                  {
+                    "size": 300000,
+                    "promo": null,
+                    "standard": 1810
+                  }
+                ]
+              },
+              {
+                "tier": "Instant Pro",
+                "tagline": null,
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": "n/a",
+                  "phase2_target": "n/a",
+                  "funded_target": "none",
+                  "daily_loss": 3,
+                  "max_loss": 6,
+                  "drawdown_type": null,
+                  "profit_split_max": 100,
+                  "min_trading_days": null,
+                  "consistency": null,
+                  "trading_period": null,
+                  "fee_refund": null
+                },
+                "accounts": [
+                  {
+                    "size": 2500,
+                    "promo": null,
+                    "standard": 60
+                  },
+                  {
+                    "size": 5000,
+                    "promo": null,
+                    "standard": 102
+                  },
+                  {
+                    "size": 10000,
+                    "promo": null,
+                    "standard": 155
+                  },
+                  {
+                    "size": 25000,
+                    "promo": null,
+                    "standard": 310
+                  },
+                  {
+                    "size": 50000,
+                    "promo": null,
+                    "standard": 465
+                  },
+                  {
+                    "size": 100000,
+                    "promo": null,
+                    "standard": 750
+                  },
+                  {
+                    "size": 150000,
+                    "promo": null,
+                    "standard": 980
+                  },
+                  {
+                    "size": 200000,
+                    "promo": null,
+                    "standard": 1250
+                  },
+                  {
+                    "size": 250000,
+                    "promo": null,
+                    "standard": 1540
+                  },
+                  {
+                    "size": 300000,
+                    "promo": null,
+                    "standard": 2099
+                  },
+                  {
+                    "size": 400000,
+                    "promo": null,
+                    "standard": 2699
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       }
     ],
     "logo_bg": "white"

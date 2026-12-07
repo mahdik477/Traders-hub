@@ -1,7 +1,24 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": null
+    "last_verified": "2026-12-07",
+    "source": null,
+    "rebrand": "toptiertrader.com now redirects to Tx3 Funding (https://tx3funding.com/en/fx for forex, https://www.tx3futures.com/en/futures for futures). Consider updating the firm's name and website in the repo.",
+    "pricing": "standard = regularPrice, promo = price with code BF50 (Black Friday 50% off, started 2026-11-11, no end date), taken from the site's plan config in its JS bundle and the Instant cards on the page.",
+    "contracts": "max_contracts = minis (micros are 10x).",
+    "prestige_150k_payout_cap": "Not captured (the config was cut off).",
+    "forex_not_added": "Tx3 also sells forex plans (One-Phase, Two-Phase Flex/Pro, Instant Standard/Pro at tx3funding.com/en/fx) that weren't captured; the repo lists this firm as futures only.",
+    "sources": [
+      {
+        "url": "https://www.tx3futures.com/en/futures",
+        "date": "2026-12-07",
+        "what": "Instant cards; plan config in /_next chunk 82070 (Core, Prestige)"
+      },
+      {
+        "url": "https://www.toptiertrader.com/pricing",
+        "date": "2026-12-07",
+        "what": "redirect to Tx3 Funding"
+      }
+    ]
   },
   "firm": {
     "id": "toptier-trader",
@@ -9,7 +26,7 @@
     "logo": "/funded-accounts/toptier-trader-logo.svg",
     "name_note": null,
     "about": "TopTier Trader is a futures prop firm that offers evaluation challenges from its own website.",
-    "about_note": "Prices and rules are not confirmed on this listing.",
+    "about_note": null,
     "currency": "USD",
     "website": "https://www.toptiertrader.com/",
     "affiliate_link": "",
@@ -17,7 +34,161 @@
     "markets": [
       {
         "market": "futures",
-        "programs": []
+        "promo_code": "BF50",
+        "programs": [
+          {
+            "program": "evaluation",
+            "tiers": [
+              {
+                "tier": "Core",
+                "tagline": "1-phase, no overnight holding, no activation fee; daily loss is a soft breach; funded 40% consistency",
+                "rules": {
+                  "unit": "usd",
+                  "drawdown_type": "EOD trailing",
+                  "consistency_pct": "none",
+                  "min_trading_days": 5,
+                  "profit_split_max": 90,
+                  "fee_refund": false
+                },
+                "accounts": [
+                  {
+                    "size": 50000,
+                    "profit_target": 3000,
+                    "daily_loss": 1000,
+                    "max_loss": 2000,
+                    "max_contracts": 5,
+                    "payout_cap": 2500,
+                    "promo": 107,
+                    "standard": 214
+                  },
+                  {
+                    "size": 100000,
+                    "profit_target": 6000,
+                    "daily_loss": 1500,
+                    "max_loss": 3000,
+                    "max_contracts": 10,
+                    "payout_cap": 3500,
+                    "promo": 177,
+                    "standard": 354
+                  },
+                  {
+                    "size": 150000,
+                    "profit_target": 9000,
+                    "daily_loss": 2000,
+                    "max_loss": 4500,
+                    "max_contracts": 15,
+                    "payout_cap": 4000,
+                    "promo": 257,
+                    "standard": 514
+                  }
+                ]
+              },
+              {
+                "tier": "Prestige",
+                "tagline": "1-phase, overnight holding allowed, no daily loss in evaluation",
+                "rules": {
+                  "unit": "usd",
+                  "drawdown_type": "EOD trailing",
+                  "consistency_pct": 50,
+                  "min_trading_days": 3,
+                  "profit_split_max": 90,
+                  "fee_refund": false
+                },
+                "accounts": [
+                  {
+                    "size": 50000,
+                    "profit_target": 3000,
+                    "daily_loss": "none",
+                    "max_loss": 2000,
+                    "max_contracts": 4,
+                    "payout_cap": 2500,
+                    "promo": 127,
+                    "standard": 254
+                  },
+                  {
+                    "size": 100000,
+                    "profit_target": 6000,
+                    "daily_loss": "none",
+                    "max_loss": 3000,
+                    "max_contracts": 8,
+                    "payout_cap": 3500,
+                    "promo": 217,
+                    "standard": 434
+                  },
+                  {
+                    "size": 150000,
+                    "profit_target": 9000,
+                    "daily_loss": "none",
+                    "max_loss": 4500,
+                    "max_contracts": 12,
+                    "payout_cap": null,
+                    "promo": 297,
+                    "standard": 594
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "program": "instant",
+            "tiers": [
+              {
+                "tier": "Instant",
+                "tagline": "No evaluation; no activation fee",
+                "rules": {
+                  "unit": "usd",
+                  "drawdown_type": "EOD trailing",
+                  "consistency_pct": 20,
+                  "min_trading_days": "none",
+                  "profit_split_max": 90,
+                  "fee_refund": "n/a"
+                },
+                "accounts": [
+                  {
+                    "size": 25000,
+                    "profit_target": 1500,
+                    "daily_loss": "none",
+                    "max_loss": 1000,
+                    "max_contracts": 1,
+                    "payout_cap": null,
+                    "promo": 266,
+                    "standard": 532
+                  },
+                  {
+                    "size": 50000,
+                    "profit_target": 3000,
+                    "daily_loss": 1250,
+                    "max_loss": 2000,
+                    "max_contracts": 4,
+                    "payout_cap": null,
+                    "promo": 383,
+                    "standard": 765
+                  },
+                  {
+                    "size": 100000,
+                    "profit_target": 4500,
+                    "daily_loss": 2500,
+                    "max_loss": 4000,
+                    "max_contracts": 8,
+                    "payout_cap": null,
+                    "promo": 499,
+                    "standard": 998
+                  },
+                  {
+                    "size": 150000,
+                    "profit_target": 6000,
+                    "daily_loss": 3750,
+                    "max_loss": 6000,
+                    "max_contracts": 12,
+                    "payout_cap": null,
+                    "promo": 616,
+                    "standard": 1232
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       }
     ],
     "logo_bg": "dark"
