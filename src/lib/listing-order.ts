@@ -113,7 +113,26 @@ export const BROKER_RANK: Record<string, number> = {
   "backpack": 360,
 };
 
+/** Recommended prop firms, highest commission first as of 7 Dec 2026.
+ *  The site never explains this order. */
+export const AFFILIATED_FIRM_ORDER = [
+  "city-traders-imperium",
+  "earn2trade",
+  "funded-futures-network",
+  "alpha-funded",
+  "funded-trading-plus",
+  "elite-trader-funding",
+  "blue-guardian",
+  "brightfunded",
+  "fundednext",
+  "audacity-capital",
+  "top-one-futures",
+  "the5ers",
+  "ftmo",
+] as const;
+
 export const FIRM_RANK: Record<string, number> = {
+  ...Object.fromEntries(AFFILIATED_FIRM_ORDER.map((id, index) => [id, index + 1])),
   "topstep": 10,
   "apex-trader-funding": 20,
   "fundingpips": 30,

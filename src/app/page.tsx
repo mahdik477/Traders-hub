@@ -14,6 +14,7 @@ import { STRATEGY_TIER_LABELS, STRATEGY_CATEGORY_LABELS } from "@/lib/strategy-t
 import { LEARN_TOPICS } from "@/lib/learn-topics";
 import { allAccounts } from "@/lib/propfirm-filters";
 import { BROKER_CATEGORY_ITEM_LABELS, brokerIsRecommended } from "@/lib/broker-types";
+import { AFFILIATED_FIRM_ORDER } from "@/lib/listing-order";
 import { sortBrokers } from "@/lib/broker-filters";
 import FirmBadge from "@/components/FirmBadge";
 import ScrollReveal from "@/components/ScrollReveal";
@@ -86,7 +87,7 @@ type SnapshotItem = {
 };
 
 function fundedAccountsSnapshot(): SnapshotItem[] {
-  const ids = ["ftmo", "alpha-funded", "topstep"];
+  const ids = AFFILIATED_FIRM_ORDER.slice(0, 3);
   const chosen = ids.map((id) => propFirms.find((f) => f.id === id)).filter((f) => f != null);
   const firms = chosen.length >= 3 ? chosen : [...chosen, ...propFirms].slice(0, 3);
   return firms.map((firm) => {
@@ -184,7 +185,7 @@ function strategiesSnapshot() {
 // figures, never a ranking. Same curated firms as fundedAccountsSnapshot,
 // so the two parts of the row stay consistent with each other.
 function fundedAccountsSplitChart(): BarItem[] {
-  const ids = ["ftmo", "alpha-funded", "topstep", "fundingpips"];
+  const ids = AFFILIATED_FIRM_ORDER.slice(0, 4);
   const chosen = ids.map((id) => propFirms.find((f) => f.id === id)).filter((f) => f != null);
   return chosen
     .map((firm) => {
