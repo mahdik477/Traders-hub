@@ -49,6 +49,13 @@ export const sections: Section[] = [
     status: "live",
   },
   {
+    slug: "crypto",
+    title: "Crypto",
+    summary:
+      "What major coins and meme coins are, in plain language, with public prices. Explanations and market data — not a recommendation to buy.",
+    status: "live",
+  },
+  {
     slug: "tools",
     title: "Tools",
     summary:
