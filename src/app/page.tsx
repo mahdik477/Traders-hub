@@ -415,7 +415,11 @@ export default function Home() {
   // data-driven visual per section rather than one widget reused seven
   // times. See src/components/explore/ for each one.
   const sectionCharts: Record<string, ReactNode> = {
-    learn: <MiniCurriculumPath topics={LEARN_TOPICS} />,
+    learn: (
+      <MiniCurriculumPath
+        topics={LEARN_TOPICS.map(({ slug, shortTitle, readMinutes }) => ({ slug, shortTitle, readMinutes }))}
+      />
+    ),
     "funded-accounts": <MiniBarCompare items={fundedAccountsSplitChart()} label="Profit split, by firm" />,
     courses: <MiniDotPlot items={coursesPriceDots()} />,
     "signal-groups": <MiniPulseFeed items={signalGroupsFeed()} />,
@@ -626,7 +630,7 @@ export default function Home() {
                     </div>
 
                     <div
-                      className={`flex items-stretch border-t border-border bg-surface-2/40 p-6 sm:p-8 lg:border-t-0 ${
+                      className={`relative z-10 flex items-stretch border-t border-border bg-surface-2/40 p-6 sm:p-8 lg:border-t-0 ${
                         chartFirst ? "lg:border-r" : "lg:border-l"
                       }`}
                     >

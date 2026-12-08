@@ -3026,6 +3026,81 @@ input.signal-filter-search {
   min-height: 4.75rem;
 }
 
+/* Learn path stops on the homepage card. Hover fills the ring; a finished
+   part stays green. The change chip colours are unrelated and stay as they are. */
+.learn-stop-hit {
+  fill: transparent;
+}
+
+.learn-stop-ring {
+  fill: var(--color-surface);
+  stroke: color-mix(in srgb, var(--color-gold-fill) 75%, transparent);
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    fill 220ms ease,
+    stroke 220ms ease,
+    transform 220ms ease;
+}
+
+.learn-stop-num {
+  fill: var(--color-muted);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 8px;
+  transition: fill 220ms ease;
+}
+
+.learn-stop-tick {
+  fill: none;
+  stroke: #102117;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.learn-stop-tip {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease;
+}
+
+.learn-stop:hover .learn-stop-ring,
+.learn-stop:focus-visible .learn-stop-ring {
+  fill: var(--color-gold-fill);
+  stroke: var(--color-gold-fill);
+  transform: scale(1.12);
+}
+
+.learn-stop:hover .learn-stop-num,
+.learn-stop:focus-visible .learn-stop-num {
+  fill: var(--color-gold-ink);
+}
+
+.learn-stop-tip.is-on {
+  opacity: 1;
+}
+
+.learn-stop:focus-visible {
+  outline: none;
+}
+
+.learn-stop:focus-visible .learn-stop-ring {
+  stroke: var(--color-gold-bright);
+  stroke-width: 2.25;
+}
+
+.learn-stop-ring.is-done {
+  fill: var(--color-success);
+  stroke: var(--color-success);
+}
+
+.learn-stop:hover .learn-stop-ring.is-done,
+.learn-stop:focus-visible .learn-stop-ring.is-done {
+  fill: var(--color-success);
+  stroke: var(--color-success);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .sg-tile-line {
     transform: none;
@@ -3039,6 +3114,15 @@ input.signal-filter-search {
   .sg-quote-price {
     transform: none;
     animation: none;
+  }
+  .learn-stop-ring,
+  .learn-stop-num,
+  .learn-stop-tip {
+    transition: none;
+  }
+  .learn-stop:hover .learn-stop-ring,
+  .learn-stop:focus-visible .learn-stop-ring {
+    transform: none;
   }
 }
 

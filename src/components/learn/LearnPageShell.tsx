@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ChevronLeftIcon, ChevronRightIcon } from "@/components/icons";
 import TrackView from "@/components/TrackView";
 import MarkDoneButton from "@/components/MarkDoneButton";
+import { DoneTick } from "@/components/ProgressBits";
 import { LEARN_TOPICS, learnTopicIndex, type LearnTopic } from "@/lib/learn-topics";
 
 // The shared shell every /learn/<slug> page wraps its content in — hero,
@@ -38,6 +39,7 @@ export default function LearnPageShell({
               Part {index + 1} of {LEARN_TOPICS.length}
             </span>
             <span className="pill">{topic.readMinutes} min read</span>
+            <DoneTick kind="learn" id={topic.slug} />
           </div>
           <div className="mt-4 flex flex-col items-start gap-3 sm:flex-row sm:gap-4">
             <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-accent/12 text-accent sm:size-14 sm:rounded-2xl">
