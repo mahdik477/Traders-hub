@@ -3013,6 +3013,19 @@ input.signal-filter-search {
 }
 
 
+/* Crypto tiles reuse the signal-group chart, without the corner motif. */
+.crypto-tile.sg-tile {
+  min-height: 12.5rem;
+}
+
+.crypto-tile .sg-tile-copy {
+  padding-right: 0;
+}
+
+.crypto-tile .sg-tile-chart {
+  min-height: 4.75rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .sg-tile-line {
     transform: none;

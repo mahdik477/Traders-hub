@@ -12,6 +12,7 @@ import { signalGroups } from "@/lib/signal-groups";
 import { strategies, strategiesInDisplayOrder } from "@/lib/strategies";
 import { STRATEGY_TIER_LABELS, STRATEGY_CATEGORY_LABELS } from "@/lib/strategy-types";
 import { LEARN_TOPICS } from "@/lib/learn-topics";
+import { MAINSTREAM, MEMES } from "@/lib/crypto-coins";
 import { allAccounts } from "@/lib/propfirm-filters";
 import { BROKER_CATEGORY_ITEM_LABELS, brokerIsRecommended } from "@/lib/broker-types";
 import { AFFILIATED_FIRM_ORDER } from "@/lib/listing-order";
@@ -181,6 +182,14 @@ function strategiesSnapshot() {
   }));
 }
 
+function cryptoSnapshot(): SnapshotItem[] {
+  return [
+    { href: "/crypto", name: "Bitcoin", logo: null, logoBg: "dark", primary: "Major coin", secondary: null },
+    { href: "/crypto", name: "Ethereum", logo: null, logoBg: "dark", primary: "Major coin", secondary: null },
+    { href: "/crypto/memes", name: "Meme coins", logo: null, logoBg: "dark", primary: "Explainers", secondary: null },
+  ];
+}
+
 // The small interactive chart on each "Everything we offer" row — real
 // figures, never a ranking. Same curated firms as fundedAccountsSnapshot,
 // so the two parts of the row stay consistent with each other.
@@ -282,13 +291,17 @@ const EXPLORE_META: Record<
     icon: WaveStructureIcon,
     blurb: "58 strategies explained in plain English — each with a live chart you can play with and a quiz to test what stuck.",
   },
+  crypto: {
+    icon: BoltIcon,
+    blurb: "What major coins and meme coins are, in plain language, with public prices. Not a recommendation to buy.",
+  },
 };
 
 const HOW_IT_WORKS = [
   {
     icon: SearchIcon,
     title: "Browse",
-    text: "Seven sections, real data pulled from each provider's own pages — not sales copy.",
+    text: "Eight sections, real data pulled from each provider's own pages — not sales copy.",
   },
   {
     icon: PlayIcon,
@@ -362,6 +375,7 @@ export default function Home() {
     brokers: brokers.length,
     tools: tools.length,
     strategies: strategies.length,
+    crypto: MAINSTREAM.length + MEMES.length,
   };
 
   const sectionSnapshots: Record<string, ReactNode> = {
@@ -372,6 +386,7 @@ export default function Home() {
     brokers: <SnapshotList items={brokersSnapshot()} />,
     tools: <SnapshotList items={toolsSnapshot()} />,
     strategies: <StrategySnapshotList items={strategiesSnapshot()} />,
+    crypto: <SnapshotList items={cryptoSnapshot()} />,
   };
 
   // The small interactive chart for each row — a different, genuinely
@@ -385,6 +400,16 @@ export default function Home() {
     brokers: <MiniBarCompare items={brokersDepositChart()} label="Minimum deposit, by broker" />,
     tools: <MiniIconCluster items={toolCategoryCluster()} />,
     strategies: <MiniCandlePreview />,
+    crypto: (
+      <MiniIconCluster
+        items={[
+          { label: "Bitcoin", icon: BoltIcon },
+          { label: "Ether", icon: GridIcon },
+          { label: "Solana", icon: WaveStructureIcon },
+          { label: "Memes", icon: SignalIcon },
+        ]}
+      />
+    ),
   };
 
   const heroStats = [
@@ -540,7 +565,7 @@ export default function Home() {
         <h2 id="explore-heading" className="display-title section-title">
           Everything we offer
         </h2>
-        <p className="prose-measure mt-2 text-muted">One site, seven ways to get your bearings — pick wherever you want to start.</p>
+        <p className="prose-measure mt-2 text-muted">One site, eight ways to get your bearings — pick wherever you want to start.</p>
 
         <div className="mt-8 flex flex-col gap-5">
           {liveSections.map((s, i) => {
