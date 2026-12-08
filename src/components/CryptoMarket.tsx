@@ -15,8 +15,50 @@ import {
 } from "@/lib/crypto-coins";
 import type { CryptoPricePayload, CryptoQuote } from "@/lib/crypto-quote-types";
 
-const INK = "#e0b44a";
 const PLACEHOLDER = [42, 44, 43, 46, 45, 47, 46, 49, 48, 50, 49, 51, 50, 52];
+
+/** Brand colours, lifted enough to read on the black page. */
+const BRAND: Record<string, string> = {
+  bitcoin: "#f7931a",
+  ethereum: "#8b9cf7",
+  solana: "#2ee0c8",
+  binancecoin: "#f3d03a",
+  ripple: "#8ea4c0",
+  cardano: "#4c84ff",
+  dogecoin: "#c9a227",
+  "shiba-inu": "#ff5a36",
+  pepe: "#5cbf3a",
+  bonk: "#ff7a33",
+  dogwifcoin: "#f0b4c4",
+  floki: "#e8a04a",
+  popcat: "#ff8fb8",
+  "based-brett": "#4aa3ff",
+  "goatseus-maximus": "#b6e36a",
+};
+
+/** Distinct accents for coins we have not assigned a brand colour. Stable per id. */
+const PALETTE = [
+  "#7eb6ff",
+  "#c4a1ff",
+  "#6ec6e6",
+  "#e07a9a",
+  "#9b8cff",
+  "#5fd0c0",
+  "#f0a0c8",
+  "#a8d08a",
+  "#d4a0e8",
+  "#7ec8e8",
+];
+
+function coinInk(id: string): string {
+  const brand = BRAND[id];
+  if (brand) return brand;
+  let hash = 0;
+  for (let index = 0; index < id.length; index += 1) {
+    hash = (hash * 31 + id.charCodeAt(index)) >>> 0;
+  }
+  return PALETTE[hash % PALETTE.length];
+}
 
 type Filter = "featured" | MemeCategory;
 type PriceStatus = "loading" | "live" | "unavailable";
@@ -169,18 +211,21 @@ function CoinTile({
   status: PriceStatus;
   onOpen: (id: string, element: HTMLElement) => void;
 }) {
+  const ink = coinInk(coin.id);
   return (
     <button
       type="button"
       className="crypto-tile sg-tile h-full w-full"
-      style={{ ["--sg-ink-raw" as string]: INK }}
+      style={{ ["--sg-ink-raw" as string]: ink }}
       aria-label={`Open details for ${coin.name}`}
       onClick={(event) => onOpen(coin.id, event.currentTarget)}
     >
       <span className="sg-tile-copy">
         <span className="flex items-baseline justify-between gap-3">
           <span className="sg-display block text-2xl">{coin.name}</span>
-          <span className="font-mono text-xs tracking-[0.14em] text-subtle">{coin.symbol}</span>
+          <span className="font-mono text-xs tracking-[0.14em]" style={{ color: ink }}>
+            {coin.symbol}
+          </span>
         </span>
         <span className="sg-tile-hint">{coin.hint}</span>
         <QuoteLine symbol={coin.symbol} quote={quote} status={status} />
@@ -191,7 +236,7 @@ function CoinTile({
       <span className="sg-tile-chart">
         <PriceChart
           data={quote?.points ?? PLACEHOLDER}
-          color={INK}
+          color={ink}
           variant="small"
           live={Boolean(quote) && !quote?.delayed}
           placeholder={!quote}
@@ -334,14 +379,24 @@ function Movers({
         <p className="meta mt-4">The mover list is unavailable right now. The coin cards above still explain the ones we wrote up.</p>
       ) : (
         <ul className="mt-5 grid grid-cols-1 gap-2 lg:grid-cols-2">
-          {movers.map((quote) => (
+          {movers.map((quote) => {
+            const ink = coinInk(quote.id);
+            return (
             <li key={quote.id}>
               <button
                 type="button"
-                className="flex w-full items-center gap-3 rounded-xl border border-border bg-surface px-3 py-2.5 text-left transition-colors hover:border-accent/50"
+                className="relative flex w-full items-center gap-3 overflow-hidden rounded-xl border bg-surface py-2.5 pr-3 pl-4 text-left"
+                style={{
+                  ["--sg-ink-raw" as string]: ink,
+                  borderColor: `color-mix(in srgb, ${ink} 42%, var(--color-border))`,
+                  background: `radial-gradient(90% 120% at 0% 0%, color-mix(in srgb, ${ink} 16%, transparent), transparent 58%), var(--color-surface)`,
+                }}
                 onClick={(event) => onOpen(quote.id, event.currentTarget)}
               >
-                <span className="w-14 shrink-0 font-mono text-xs tracking-[0.12em] text-accent">{quote.symbol}</span>
+                <span aria-hidden="true" className="absolute inset-y-2 left-0 w-0.5 rounded-full" style={{ background: ink }} />
+                <span className="w-14 shrink-0 font-mono text-xs tracking-[0.12em]" style={{ color: ink }}>
+                  {quote.symbol}
+                </span>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-medium text-foreground">{quote.name}</span>
                   <span className="mt-0.5 block font-mono text-xs text-muted">{formatPrice(quote.price)}</span>
@@ -349,12 +404,13 @@ function Movers({
                 <span className={`sg-change shrink-0 font-mono text-xs ${changeClass(quote.changePct)}`}>
                   {formatChange(quote.changePct)}
                 </span>
-                <span className="relative hidden h-10 w-24 shrink-0 sm:block" aria-hidden="true">
-                  <PriceChart data={quote.points} color={INK} variant="small" live={!quote.delayed} />
+                <span className="relative h-8 w-16 shrink-0 sm:h-10 sm:w-24" aria-hidden="true">
+                  <PriceChart data={quote.points} color={ink} variant="small" live={!quote.delayed} />
                 </span>
               </button>
             </li>
-          ))}
+            );
+          })}
         </ul>
       )}
     </section>
@@ -428,6 +484,7 @@ function CoinPanel({
   const [ready, setReady] = useState(false);
   const name = profile?.name ?? quote?.name ?? "This coin";
   const symbol = profile?.symbol ?? quote?.symbol ?? "";
+  const ink = coinInk(profile?.id ?? quote?.id ?? name);
   const about = profile
     ? profile.about
     : [
@@ -476,10 +533,15 @@ function CoinPanel({
         aria-labelledby={titleId}
         tabIndex={-1}
         onKeyDown={onKeyDown}
-        className={`sg-panel relative z-10 flex max-h-[88vh] w-full flex-col overflow-hidden rounded-t-3xl border border-border bg-background shadow-glow outline-none sm:max-h-none sm:rounded-none sm:border-y-0 sm:border-r-0 ${
+        className={`sg-panel relative z-10 flex max-h-[88vh] w-full flex-col overflow-hidden rounded-t-3xl border bg-background outline-none sm:max-h-none sm:rounded-none sm:border-y-0 sm:border-r-0 ${
           ready ? "is-in" : ""
         }`}
+        style={{
+          ["--sg-ink-raw" as string]: ink,
+          borderColor: `color-mix(in srgb, ${ink} 45%, var(--color-border))`,
+        }}
       >
+        <span aria-hidden="true" className="absolute inset-x-0 top-0 z-10 h-1" style={{ background: ink }} />
         <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-4 sm:px-8">
           <p className="text-[11px] font-medium tracking-[0.16em] text-subtle uppercase">
             {profile ? "Coin details" : "Market data only"}
@@ -494,7 +556,9 @@ function CoinPanel({
           </button>
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto px-5 py-6 pb-28 sm:px-8 sm:pb-10">
-          <p className="font-mono text-xs tracking-[0.16em] text-accent">{symbol}</p>
+          <p className="font-mono text-xs tracking-[0.16em]" style={{ color: ink }}>
+            {symbol}
+          </p>
           <h2 id={titleId} className="sg-display mt-2 text-3xl leading-tight sm:text-4xl">
             {name}
           </h2>
@@ -510,10 +574,16 @@ function CoinPanel({
           <div className="mt-4">
             <QuoteLine symbol={symbol} quote={quote ?? undefined} status={quote ? "live" : "unavailable"} />
           </div>
-          <div className="relative mt-4 h-36 overflow-hidden rounded-xl border border-border bg-surface">
+          <div
+            className="relative mt-4 h-36 overflow-hidden rounded-xl border bg-surface"
+            style={{
+              borderColor: `color-mix(in srgb, ${ink} 40%, var(--color-border))`,
+              background: `radial-gradient(80% 90% at 100% 100%, color-mix(in srgb, ${ink} 18%, transparent), transparent 60%), var(--color-surface)`,
+            }}
+          >
             <PriceChart
               data={quote?.points ?? PLACEHOLDER}
-              color={INK}
+              color={ink}
               variant="hero"
               live={Boolean(quote) && !quote?.delayed}
               placeholder={!quote}
