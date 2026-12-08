@@ -25,6 +25,7 @@ export default function CryptoMarket({ view }: { view: "mainstream" | "memes" })
   const { payload, status } = useCryptoPrices();
   const [filter, setFilter] = useState<Filter>("featured");
   const [openId, setOpenId] = useState<string | null>(null);
+  const [held, setHeld] = useState<CryptoQuote | null>(null);
   const trigger = useRef<HTMLElement | null>(null);
 
   const coins =
@@ -34,12 +35,14 @@ export default function CryptoMarket({ view }: { view: "mainstream" | "memes" })
         ? MEMES.filter((coin) => coin.featured)
         : MEMES.filter((coin) => coin.categories.includes(filter));
 
-  const openQuote = openId ? quoteFor(payload, openId) : null;
+  const liveQuote = openId ? quoteFor(payload, openId) : null;
+  const openQuote = liveQuote ?? (held && held.id === openId ? held : null);
   const openProfile = openId ? cryptoProfile(openId) ?? null : null;
 
   function open(id: string, element: HTMLElement) {
     trigger.current = element;
     setOpenId(id);
+    setHeld(quoteFor(payload, id));
   }
 
   function close() {
@@ -84,12 +87,7 @@ export default function CryptoMarket({ view }: { view: "mainstream" | "memes" })
       <SourceNote payload={payload} status={status} />
 
       {openId && (
-        <CoinPanel
-          profile={openProfile}
-          quote={openQuote}
-          fallbackId={openId}
-          onClose={close}
-        />
+        <CoinPanel profile={openProfile} quote={openQuote} onClose={close} />
       )}
     </div>
   );
@@ -396,31 +394,39 @@ function SourceNote({ payload, status }: { payload: CryptoPricePayload | null; s
       : payload?.source === "cache"
         ? "a saved copy of the last successful fetch"
         : "CoinGecko’s public market data";
+  const savedAt = payload?.source === "cache" ? formatSavedAt(payload.updatedAt) : null;
 
   return (
     <p className="meta mt-8 max-w-2xl">
       {status === "unavailable"
         ? "Live prices are unavailable right now. The explanations above do not depend on them."
-        : `Figures come from ${source}. They can be delayed or briefly wrong. Market cap and volume show a dash when the source did not provide them.`}
+        : `Figures come from ${source}. They can be delayed or briefly wrong. Market cap and volume show a dash when the source did not provide them.${
+            savedAt ? ` These figures were saved at ${savedAt}.` : ""
+          }`}
     </p>
   );
+}
+
+function formatSavedAt(iso: string | null): string | null {
+  if (!iso) return null;
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return null;
+  return date.toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 }
 
 function CoinPanel({
   profile,
   quote,
-  fallbackId,
   onClose,
 }: {
   profile: CryptoProfile | null;
   quote: CryptoQuote | null;
-  fallbackId: string;
   onClose: () => void;
 }) {
   const titleId = useId();
   const ref = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
-  const name = profile?.name ?? quote?.name ?? fallbackId;
+  const name = profile?.name ?? quote?.name ?? "This coin";
   const symbol = profile?.symbol ?? quote?.symbol ?? "";
   const about = profile
     ? profile.about

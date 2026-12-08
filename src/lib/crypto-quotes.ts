@@ -19,23 +19,27 @@ const YAHOO: Record<string, string> = {
   cardano: "ADA-USD",
   dogecoin: "DOGE-USD",
   "shiba-inu": "SHIB-USD",
-  pepe: "PEPE-USD",
   bonk: "BONK-USD",
   dogwifcoin: "WIF-USD",
   floki: "FLOKI-USD",
-  "based-brett": "BRETT-USD",
-  popcat: "POPCAT-USD",
-  "goatseus-maximus": "GOAT-USD",
+  // Pepe, Popcat and Brett have no Yahoo listing. GOAT-USD is a different
+  // coin (Goatcoin), so it is left out rather than showing the wrong price.
 };
 
-type CacheEntry = { at: number; body: CryptoPricePayload };
+type CacheEntry = {
+  /** When these figures were actually fetched. Not moved forward when we reuse them. */
+  fetchedAt: number;
+  /** Don't hit the public APIs again until this time. */
+  nextTry: number;
+  body: CryptoPricePayload;
+};
 
 let cache: CacheEntry | null = null;
 let pending: Promise<CryptoPricePayload> | null = null;
 
 export function getCryptoPrices(): Promise<CryptoPricePayload> {
   const now = Date.now();
-  if (cache && now - cache.at < FRESH_MS) return Promise.resolve(cache.body);
+  if (cache && now < cache.nextTry) return Promise.resolve(cache.body);
   if (!pending) {
     pending = load(now).finally(() => {
       pending = null;
@@ -47,32 +51,40 @@ export function getCryptoPrices(): Promise<CryptoPricePayload> {
 async function load(now: number): Promise<CryptoPricePayload> {
   try {
     const body = await fromCoinGecko();
-    cache = { at: now, body };
+    cache = { fetchedAt: now, nextTry: now + FRESH_MS, body };
     return body;
   } catch {
-    if (cache && now - cache.at < STALE_MS) {
-      const mark = (quote: CryptoQuote): CryptoQuote => ({ ...quote, delayed: true });
-      const body: CryptoPricePayload = {
-        ...cache.body,
-        source: "cache",
-        delayed: true,
-        quotes: Object.fromEntries(Object.entries(cache.body.quotes).map(([id, quote]) => [id, mark(quote)])),
-        movers: cache.body.movers.map(mark),
-      };
-      cache = { at: now, body };
+    if (cache && now - cache.fetchedAt < STALE_MS) {
+      const body = markDelayed(cache.body);
+      cache = { fetchedAt: cache.fetchedAt, nextTry: now + FRESH_MS, body };
       return body;
     }
     try {
       const body = await fromYahoo();
-      cache = { at: now, body };
+      cache = { fetchedAt: now, nextTry: now + FRESH_MS, body };
       return body;
     } catch {
-      if (cache) return { ...cache.body, source: "cache", delayed: true };
+      if (cache) {
+        const body = markDelayed(cache.body);
+        cache = { fetchedAt: cache.fetchedAt, nextTry: now + FRESH_MS, body };
+        return body;
+      }
       const empty = emptyPayload();
-      cache = { at: now, body: empty };
+      cache = { fetchedAt: now, nextTry: now + FRESH_MS, body: empty };
       return empty;
     }
   }
+}
+
+function markDelayed(body: CryptoPricePayload): CryptoPricePayload {
+  const mark = (quote: CryptoQuote): CryptoQuote => ({ ...quote, delayed: true });
+  return {
+    ...body,
+    source: "cache",
+    delayed: true,
+    quotes: Object.fromEntries(Object.entries(body.quotes).map(([id, quote]) => [id, mark(quote)])),
+    movers: body.movers.map(mark),
+  };
 }
 
 async function fromCoinGecko(): Promise<CryptoPricePayload> {
@@ -115,7 +127,11 @@ async function fromYahoo(): Promise<CryptoPricePayload> {
       const symbol = YAHOO[id];
       const profile = cryptoProfile(id);
       if (!symbol || !profile) return null;
-      return yahooQuote(id, symbol, profile.name, profile.symbol);
+      try {
+        return await yahooQuote(id, symbol, profile.name, profile.symbol);
+      } catch {
+        return null;
+      }
     }),
   );
   const quotes: Record<string, CryptoQuote> = {};
