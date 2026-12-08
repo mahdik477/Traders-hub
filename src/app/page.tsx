@@ -297,11 +297,33 @@ const EXPLORE_META: Record<
   },
 };
 
+const COUNT_WORDS = [
+  "zero",
+  "one",
+  "two",
+  "three",
+  "four",
+  "five",
+  "six",
+  "seven",
+  "eight",
+  "nine",
+  "ten",
+  "eleven",
+  "twelve",
+];
+
+function countWord(n: number, capital = false): string {
+  const word = COUNT_WORDS[n] ?? String(n);
+  if (!capital || word === String(n)) return word;
+  return word.charAt(0).toUpperCase() + word.slice(1);
+}
+
 const HOW_IT_WORKS = [
   {
     icon: SearchIcon,
     title: "Browse",
-    text: "Eight sections, real data pulled from each provider's own pages — not sales copy.",
+    text: "",
   },
   {
     icon: PlayIcon,
@@ -486,9 +508,9 @@ export default function Home() {
           <h2 id="how-heading" className="sr-only">
             How {SITE_NAME} works
           </h2>
-          <div className="grid grid-cols-1 gap-8 sm:grid-cols-[repeat(auto-fill,minmax(min(100%,16rem),1fr))] sm:gap-6">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-6">
             {HOW_IT_WORKS.map(({ icon: Icon, title, text }, i) => (
-              <div key={title} className="relative pl-0 sm:border-t-2 sm:border-gold-fill/30 sm:pt-6">
+              <div key={title} className="relative min-w-0 md:border-t-2 md:border-gold-fill/30 md:pt-6">
                 <span
                   aria-hidden="true"
                   className="block text-5xl font-bold text-border-strong sm:text-6xl"
@@ -500,7 +522,11 @@ export default function Home() {
                   <Icon className="size-5" />
                 </span>
                 <h3 className="mt-3 text-lg font-bold text-foreground">{title}</h3>
-                <p className="mt-1.5 max-w-xs text-sm leading-relaxed text-muted">{text}</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted">
+                  {title === "Browse"
+                    ? `${countWord(sections.length, true)} sections, real data pulled from each provider's own pages — not sales copy.`
+                    : text}
+                </p>
               </div>
             ))}
           </div>
@@ -565,7 +591,9 @@ export default function Home() {
         <h2 id="explore-heading" className="display-title section-title">
           Everything we offer
         </h2>
-        <p className="prose-measure mt-2 text-muted">One site, eight ways to get your bearings — pick wherever you want to start.</p>
+        <p className="prose-measure mt-2 text-muted">
+          One site, {countWord(sections.length)} ways to get your bearings — pick wherever you want to start.
+        </p>
 
         <div className="mt-8 flex flex-col gap-5">
           {liveSections.map((s, i) => {
