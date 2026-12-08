@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import CryptoExplainer from "@/components/CryptoExplainer";
 import CryptoMarket from "@/components/CryptoMarket";
 import CryptoTabs from "@/components/CryptoTabs";
 import PageIntro from "@/components/PageIntro";
@@ -8,7 +9,8 @@ const section = getSection("crypto");
 
 export const metadata: Metadata = {
   title: section.title,
-  description: section.summary,
+  description:
+    "What cryptocurrency is, in short pieces you can open, then six major coins with public prices. Not a recommendation.",
 };
 
 export default function CryptoPage() {
@@ -18,9 +20,10 @@ export default function CryptoPage() {
         eyebrow="Markets"
         title={section.title}
         size="lg"
-        lede="Six major coins, in plain language: what each one is and what people use it for, plus the public price. Not a recommendation."
+        lede="What cryptocurrency is, in short pieces you can open, then six major coins with the public price. Not a recommendation."
       />
       <CryptoTabs active="mainstream" />
+      <CryptoExplainer />
       <CryptoMarket view="mainstream" />
     </>
   );
