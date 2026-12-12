@@ -1,4 +1,4 @@
-# Tradox email templates (Supabase Auth)
+# Tola email templates (Supabase Auth)
 
 Branded versions of the emails Supabase sends when someone signs up or signs in. They are
 **not used until a founder pastes them into Supabase** — nothing in the site
@@ -6,9 +6,9 @@ code sends email.
 
 | File | Supabase template | Subject line to paste |
 |---|---|---|
-| `magic-link.html` | Magic Link | `Your Tradox sign-in link` |
-| `confirm-signup.html` | Confirm signup | `Confirm your email for Tradox` |
-| `reset-password.html` | Reset Password | `Choose a new Tradox password` |
+| `magic-link.html` | Magic Link | `Your Tola sign-in link` |
+| `confirm-signup.html` | Confirm signup | `Confirm your email for Tola` |
+| `reset-password.html` | Reset Password | `Choose a new Tola password` |
 
 `preview.html` shows all three side by side — open it in a browser to check
 how they look. It is for us only and is never sent.

@@ -21,7 +21,7 @@ const faqs = [
   },
   {
     q: "Do you rank brokers by results?",
-    a: "No. Tradox is a directory. We do not score win rate, accuracy or returns. Trustpilot numbers are that site's review scores, shown with a link back to the source.",
+    a: "No. Tola is a directory. We do not score win rate, accuracy or returns. Trustpilot numbers are that site's review scores, shown with a link back to the source.",
   },
 ];
 
