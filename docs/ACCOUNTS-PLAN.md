@@ -113,10 +113,10 @@ Two-column on desktop (single column on phones):
   `reset-password.html`. Table-based HTML, inline styles only (email
   clients ignore `<style>` and CSS variables), max width 560px, dark
   `#070708` page / `#101012` card, gold `#e0b44a` button with `#161208`
-  text, system font stack, a text-only logo "TRADOX" (no remote images —
+  text, system font stack, a text-only logo "TOLA" (no remote images —
   they get blocked), a plain-text fallback link under the button, "link
   expires in 1 hour and works once", "didn't ask for this? ignore it", and
-  the one-line disclaimer ("Tradox is a discovery platform… not financial
+  the one-line disclaimer ("Tola is a discovery platform… not financial
   advice"). No tracking pixels. Subject lines in `supabase/templates/README.md`
   with paste-in instructions (Dashboard → Authentication → Email Templates;
   set the redirect URL allow-list to include `/auth/callback`).

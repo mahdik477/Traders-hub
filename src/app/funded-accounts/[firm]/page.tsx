@@ -33,7 +33,7 @@ export async function generateMetadata({
   if (!firm) return {};
   const title = `${firm.name} — ${getSection("funded-accounts").title}`;
   const description = firm.about ?? `${firm.name} prop firm pricing and rules, from its own pricing page.`;
-  const image = { url: `/api/og/firm/${firm.id}`, width: 1200, height: 630, alt: `${firm.name} on Tradox` };
+  const image = { url: `/api/og/firm/${firm.id}`, width: 1200, height: 630, alt: `${firm.name} on Tola` };
   return {
     title,
     description,

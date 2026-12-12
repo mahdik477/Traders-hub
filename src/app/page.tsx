@@ -362,7 +362,7 @@ const WHY_POINTS = [
 
 const FAQ = [
   {
-    q: "How does Tradox make money?",
+    q: "How does Tola make money?",
     a: "Mainly affiliate commissions when you sign up with a firm, course or tool through our links, plus clearly labelled sponsored placements. It costs you nothing extra — most of these are the same prices you'd get going direct.",
   },
   {
@@ -462,11 +462,13 @@ export default function Home() {
           </p>
           <h1
             id="hero-heading"
-            className="hero-title mt-5 max-w-full text-balance font-bold leading-[0.98] tracking-[-0.03em] text-foreground"
+            className="hero-title hero-title-gold mt-5 max-w-full text-balance font-bold leading-[0.98] tracking-[-0.04em]"
             style={{ fontFamily: "var(--font-heading)" }}
           >
-            <WordReveal text="Trading, decoded." />
+            <WordReveal text="Tola" />
           </h1>
+          {/* Thin gold rule with a small diamond: a quiet underline for the name. */}
+          <div className="hero-intro hero-rule mt-4" aria-hidden="true" style={{ animationDelay: "120ms" }} />
           <p className="hero-intro prose-measure mt-5 text-base leading-relaxed text-muted sm:text-lg" style={{ animationDelay: "160ms" }}>
             Prop firms, courses, signal groups, brokers, tools and strategies — real pricing, real
             rules, and live simulators you can practise on before you spend a cent.
@@ -645,13 +647,13 @@ export default function Home() {
       </section>
 
       {/* ---------------------------------------------------------------- */}
-      {/* Why Tradox — the trust facts, presented as a real section        */}
+      {/* Why Tola — the trust facts, presented as a real section        */}
       {/* instead of a thin strip of text.                                  */}
       {/* ---------------------------------------------------------------- */}
       <ScrollReveal className="cv-auto">
         <section aria-labelledby="why-heading" className="border-t border-border py-14">
           <h2 id="why-heading" className="display-title section-title">
-            Why Tradox
+            Why Tola
           </h2>
           <p className="prose-measure mt-2 text-muted">The short version of how this site works and why we built it this way.</p>
 

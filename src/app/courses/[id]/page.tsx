@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: PageProps<"/courses/[id]">): 
   if (!entry) return {};
   const title = `${entry.name} — ${getSection("courses").title}`;
   const description = entry.tagline ?? `${entry.name} trading course: what it covers, formats and pricing.`;
-  const image = { url: `/api/og/course/${entry.id}`, width: 1200, height: 630, alt: `${entry.name} on Tradox` };
+  const image = { url: `/api/og/course/${entry.id}`, width: 1200, height: 630, alt: `${entry.name} on Tola` };
   return {
     title,
     description,
@@ -127,7 +127,7 @@ export default async function CourseOrProviderPage({ params }: PageProps<"/cours
               </span>
             </div>
             {provider.affiliateLink && (
-              <p className="meta mt-2">Featured listing on Tradox. It is not a score of trading results.</p>
+              <p className="meta mt-2">Featured listing on Tola. It is not a score of trading results.</p>
             )}
             {provider.tagline && <p className="mt-2 max-w-2xl text-base text-muted">{provider.tagline}</p>}
             {(provider.trustpilot || provider.whop) && (

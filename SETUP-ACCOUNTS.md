@@ -26,7 +26,7 @@ No coding.
    GitHub or Google.
 2. Click **New project**.
 3. Fill in:
-   - **Organization:** pick yours (or create one called "Tradox").
+   - **Organization:** pick yours (or create one called "Tola").
    - **Name:** `tradox`
    - **Database password:** click **Generate a password**, then **copy it into
      your password manager**. You will almost never need it, but you cannot see
@@ -84,7 +84,7 @@ No coding.
    Click **Save**.
 4. Optional but recommended, **Authentication → Emails** (older: Email
    Templates) → **Magic Link**: change the subject to something like
-   "Your Tradox sign-in link" and keep the `{{ .ConfirmationURL }}` placeholder
+   "Your Tola sign-in link" and keep the `{{ .ConfirmationURL }}` placeholder
    in the body. Supabase's free plan sends only a handful of emails per hour;
    if the site gets busy you will need to connect an email service here
    (**Authentication → SMTP Settings**) — that's a later job.
@@ -94,12 +94,12 @@ No coding.
 Do this in Google Cloud, then paste the result into Supabase.
 
 1. Go to <https://console.cloud.google.com> and sign in.
-2. Top bar → project picker → **New project** → name it `Tradox` → **Create**,
+2. Top bar → project picker → **New project** → name it `Tola` → **Create**,
    then make sure it's selected in the picker.
 3. Left menu → **APIs & Services** → **OAuth consent screen** (may be called
    **Google Auth Platform → Branding**):
    - **User type:** External → **Create**.
-   - **App name:** Tradox. **User support email:** your team email.
+   - **App name:** Tola. **User support email:** your team email.
    - **App logo:** optional (use `public/brand/tradox-td.png`).
    - **App domain → Application home page:** your site URL.
    - **Authorized domains:** add your site's domain (e.g. `vercel.app`, or your
@@ -112,7 +112,7 @@ Do this in Google Cloud, then paste the result into Supabase.
 4. Left menu → **APIs & Services** → **Credentials** → **Create credentials** →
    **OAuth client ID**:
    - **Application type:** Web application
-   - **Name:** Tradox web
+   - **Name:** Tola web
    - **Authorized JavaScript origins:** your site URL (e.g.
      `https://tradox.vercel.app`) and `http://localhost:3000`.
    - **Authorized redirect URIs:** this one is **Supabase's** address, not
@@ -128,7 +128,7 @@ Do this in Google Cloud, then paste the result into Supabase.
 
 ## Part 6 — Add the variables to Vercel (3 min)
 
-1. Go to <https://vercel.com>, open the Tradox project → **Settings** →
+1. Go to <https://vercel.com>, open the Tola project → **Settings** →
    **Environment Variables**.
 2. Add two variables. For each, tick **Production**, **Preview** and
    **Development** so every deployment gets them:

@@ -186,7 +186,7 @@ export default function CourseDetail({
               )}
             </div>
             {ourChoice && (
-              <p className="meta mt-2">Featured listing on Tradox. It is not a score of trading results.</p>
+              <p className="meta mt-2">Featured listing on Tola. It is not a score of trading results.</p>
             )}
             {tagline && <p className="mt-2 max-w-2xl text-base text-muted">{tagline}</p>}
             <div className="mt-3 flex flex-col flex-wrap gap-x-4 gap-y-1.5">

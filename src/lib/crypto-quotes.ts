@@ -176,7 +176,7 @@ async function geckoMarkets(query: string): Promise<GeckoRow[]> {
   const url = `https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&${query}`;
   const data = await getJson(url, {
     Accept: "application/json",
-    "User-Agent": "Tradox/1.0 (educational directory; +https://tradox-theta.vercel.app)",
+    "User-Agent": "Tola/1.0 (educational directory; +https://tradox-theta.vercel.app)",
   });
   if (!Array.isArray(data)) throw new Error("coingecko shape");
   return data as GeckoRow[];
