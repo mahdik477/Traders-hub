@@ -465,7 +465,7 @@ export default function Home() {
             className="hero-title mt-5 max-w-full text-balance font-bold leading-[0.98] tracking-[-0.03em] text-foreground"
             style={{ fontFamily: "var(--font-heading)" }}
           >
-            <WordReveal text="Trading, decoded." />
+            <WordReveal text="Tola" />
           </h1>
           <p className="hero-intro prose-measure mt-5 text-base leading-relaxed text-muted sm:text-lg" style={{ animationDelay: "160ms" }}>
             Prop firms, courses, signal groups, brokers, tools and strategies — real pricing, real

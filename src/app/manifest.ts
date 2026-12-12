@@ -6,7 +6,7 @@ import { SITE_NAME } from "@/lib/sections";
 // public/icons (see the maskable one for Android's adaptive shapes).
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${SITE_NAME} — Trading, decoded`,
+    name: SITE_NAME,
     short_name: SITE_NAME,
     description:
       "Compare prop firms, courses, brokers, tools and signal groups, and learn trading from the ground up. Discovery, not verification.",
