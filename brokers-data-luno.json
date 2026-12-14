@@ -54,6 +54,7 @@
     "staking": true,
     "proof_of_reserves_url": "https://guide.luno.com/hc/en-gb/articles/14371776098845-A-guide-to-Luno-s-Proof-of-Reserves",
     "countries_accepted": [
+      "AU",
       "ID"
     ],
     "countries_excluded": null,

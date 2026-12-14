@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.questrade.com/pricing/self-directed-investing/commissions https://www.questrade.com/about-us https://www.questrade.com/disclosure. Pricing page: $0 commissions on Canadian and US listed stocks and ETFs; $0 commissions on US equity options; Canadian and index options $0.99 per contract; bonds $24.95 per trade. About page: accounts are free to open, with no minimums, no opening fees and no minimum balance, and fractional shares of Canadian and US stocks and ETFs. The disclosure page did not state a regulator or licence number. A direct download of the homepage returned 403; these pages were read through a fetch. Trustpilot www.trustpilot.com/review/questrade.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.4 from 435 reviews, labelled Bad."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.questrade.com/pricing/self-directed-investing/commissions https://www.questrade.com/about-us https://www.questrade.com/disclosure. Pricing page: $0 commissions on Canadian and US listed stocks and ETFs; $0 commissions on US equity options; Canadian and index options $0.99 per contract; bonds $24.95 per trade. About page: accounts are free to open, with no minimums, no opening fees and no minimum balance, and fractional shares of Canadian and US stocks and ETFs. The disclosure page did not state a regulator or licence number. A direct download of the homepage returned 403; these pages were read through a fetch. Trustpilot www.trustpilot.com/review/questrade.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.4 from 435 reviews, labelled Bad. Country basis 2026-12-14: regulated-entity. https://www.questrade.com/disclosure/legal-notice-and-disclosures/legal-notices says Questrade, Inc. is a CIRO member and is registered as an investment dealer in every Canadian province. CIRO lists Questrade Inc. at https://www.ciro.ca/investors/choosing-investment-advisor/dealers-we-regulate/questrade-inc."
   },
   "broker": {
     "id": "questrade",
@@ -33,6 +33,10 @@
     "affiliate_link": "",
     "logo_bg": "white",
     "fractional_shares": true,
-    "stock_commission": "$0 on Canadian and US stocks and ETFs"
+    "stock_commission": "$0 on Canadian and US stocks and ETFs",
+    "countries_accepted": [
+      "CA"
+    ],
+    "country_basis": "regulated-entity"
   }
 }

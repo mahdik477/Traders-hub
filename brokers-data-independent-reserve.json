@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.independentreserve.com/ https://www.independentreserve.com/fees https://www.independentreserve.com/about. Independent Reserve Pty. Ltd., ABN 46 164 257 069, Level 26, 44 Market Street, Sydney. Order-book trading fee starts at 0.50% and steps down to 0.02% on 30-day AUD volume. The fees page does not split that rate into maker and taker. Crypto deposits are free. AUD bank-transfer deposits are free. The page says it keeps a 1:1 reserve and has an annual audit; no separate proof-of-reserves URL was opened. Mobile app is listed as a product feature. Trustpilot www.trustpilot.com/review/independentreserve.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.8 from 209 reviews, labelled Great."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.independentreserve.com/ https://www.independentreserve.com/fees https://www.independentreserve.com/about. Independent Reserve Pty. Ltd., ABN 46 164 257 069, Level 26, 44 Market Street, Sydney. Order-book trading fee starts at 0.50% and steps down to 0.02% on 30-day AUD volume. The fees page does not split that rate into maker and taker. Crypto deposits are free. AUD bank-transfer deposits are free. The page says it keeps a 1:1 reserve and has an annual audit; no separate proof-of-reserves URL was opened. Mobile app is listed as a product feature. Trustpilot www.trustpilot.com/review/independentreserve.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.8 from 209 reviews, labelled Great. Country basis 2026-12-14: regulated-entity. Licence already on this listing: AUSTRAC (AU). That licence is treated as accepting residents of that country."
   },
   "broker": {
     "id": "independent-reserve",
@@ -38,6 +38,10 @@
     "website": "https://www.independentreserve.com/",
     "affiliate_link": "",
     "logo_bg": "white",
-    "mobile_app": true
+    "mobile_app": true,
+    "countries_accepted": [
+      "AU"
+    ],
+    "country_basis": "regulated-entity"
   }
 }

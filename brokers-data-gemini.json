@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.gemini.com/ https://www.gemini.com/fees https://www.gemini.com/fees/trading. Homepage says commission-free trading of 4,000+ stocks and ETFs, and lists perpetuals and staking. Staking rewards are advertised up to 8% on ETH, SOL, MON and HYPE. The fees pages did not render a maker or taker schedule. Footer entities are Gemini Trust Company, LLC and Gemini Moonbase, LLC, with the NMLS numbers above, and copyright Gemini Space Station, LLC. User reviews on the page call it an app. No minimum deposit or proof-of-reserves URL was on these pages. Trustpilot www.trustpilot.com/review/gemini.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.3 from 1,497 reviews, labelled Bad."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.gemini.com/ https://www.gemini.com/fees https://www.gemini.com/fees/trading. Homepage says commission-free trading of 4,000+ stocks and ETFs, and lists perpetuals and staking. Staking rewards are advertised up to 8% on ETH, SOL, MON and HYPE. The fees pages did not render a maker or taker schedule. Footer entities are Gemini Trust Company, LLC and Gemini Moonbase, LLC, with the NMLS numbers above, and copyright Gemini Space Station, LLC. User reviews on the page call it an app. No minimum deposit or proof-of-reserves URL was on these pages. Trustpilot www.trustpilot.com/review/gemini.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.3 from 1,497 reviews, labelled Bad. Country basis 2026-12-14: regulated-entity. Licence already on this listing: NMLS state licence (US). That licence is treated as accepting residents of that country."
   },
   "broker": {
     "id": "gemini",
@@ -47,6 +47,10 @@
     "mobile_app": true,
     "futures_offered": true,
     "staking": true,
-    "stock_commission": "Commission-free stock trading."
+    "stock_commission": "Commission-free stock trading.",
+    "countries_accepted": [
+      "US"
+    ],
+    "country_basis": "regulated-entity"
   }
 }

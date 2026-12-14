@@ -71,6 +71,7 @@
     "spot_taker_fee": "0.10%",
     "proof_of_reserves_url": "https://www.bitget.com/promotion/proof-of-reserves",
     "countries_accepted": [
+      "AU",
       "ZA"
     ],
     "countries_excluded": null,
