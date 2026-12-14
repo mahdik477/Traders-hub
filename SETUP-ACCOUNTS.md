@@ -100,7 +100,7 @@ Do this in Google Cloud, then paste the result into Supabase.
    **Google Auth Platform → Branding**):
    - **User type:** External → **Create**.
    - **App name:** Tola. **User support email:** your team email.
-   - **App logo:** optional (use `public/brand/tradox-td.png`).
+   - **App logo:** optional (use `public/brand/tola-mark.png`).
    - **App domain → Application home page:** your site URL.
    - **Authorized domains:** add your site's domain (e.g. `vercel.app`, or your
      real domain) **and** `supabase.co`.
