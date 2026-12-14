@@ -1,15 +1,15 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.fpmarkets.com/. Spreads from 0.0 pips on major FX pairs; EURUSD and gold were not given their own figures. Platforms are stated as available on desktop, web and mobile. Copy trading: verified strategies can be allocated from USD 100. The prose also says the brand is authorised by CySEC and the Kenya CMA, but those licence numbers and entities are not in the footer. The site operator named on the page is FP Markets Ltd, Saint Lucia company 2025-00853. ASIC entity ABN 16 112 600 281. Founded 2005 in Sydney, as st Trustpilot www.trustpilot.com/review/fpmarkets.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.7 from 10,479 reviews, labelled Excellent. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (ASIC (AU), FSCA (ZA)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.fpmarkets.com/. Spreads from 0.0 pips on major FX pairs; EURUSD and gold were not given their own figures. Platforms are stated as available on desktop, web and mobile. Copy trading: verified strategies can be allocated from USD 100. The prose also says the brand is authorised by CySEC and the Kenya CMA, but those licence numbers and entities are not in the footer. The site operator named on the page is FP Markets Ltd, Saint Lucia company 2025-00853. ASIC entity ABN 16 112 600 281. Founded 2005 in Sydney, as st Trustpilot www.trustpilot.com/review/fpmarkets.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.7 from 10,479 reviews, labelled Excellent. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (ASIC (AU), FSCA (ZA)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Forex account types read 14 December 2026: https://www.fpmarkets.com/account-types/forex-account-types/. Standard from 1.0 pip with no commission. Raw from 0.0 pips plus US$3 per side. Maximum leverage 1:500. Minimum deposit not stated on that page."
   },
   "broker": {
     "id": "fp-markets",
     "name": "FP Markets",
     "category": "cfd",
     "logo": "/brokers/fp-markets.svg",
-    "tagline": null,
-    "about": "FP Markets is a broker that offers forex and contracts for difference from its own website.",
+    "tagline": "A forex and CFD broker. Its account page lists Standard and Raw, with maximum leverage stated as 1:500.",
+    "about": "FP Markets' forex account page describes a Standard account and a Raw account. Standard pricing is a spread from 1.0 pip with no commission. Raw pricing is a spread from 0.0 pips plus US$3 commission per lot per side. Both name a maximum leverage of 1:500, a minimum trade size of 0.01 lot, and a mobile app. Standard platforms named there are MetaTrader 4, MetaTrader 5 and cTrader. Raw also names TradingView. The page does not state a minimum deposit. The company on an account depends on where the client lives.",
     "founded": null,
     "headquarters": null,
     "min_deposit": null,
@@ -41,12 +41,52 @@
     "platforms": [
       "MetaTrader 4",
       "MetaTrader 5",
-      "cTrader",
-      "TradingView"
+      "TradingView",
+      "cTrader"
     ],
-    "plans": [],
-    "costs": [],
-    "leverage": [],
+    "plans": [
+      {
+        "name": "Standard",
+        "price": "Not stated",
+        "billing_note": "Forex account-types page, 14 December 2026: spreads from 1.0 pip, commission zero, maximum leverage 1:500, minimum size 0.01 lot. Platforms: MetaTrader 4, MetaTrader 5 and cTrader. Instruments named: forex, metals, indices, commodities and digital currencies. No minimum deposit is stated on this page.",
+        "highlight": null
+      },
+      {
+        "name": "Raw",
+        "price": "Not stated",
+        "billing_note": "Same page: spreads from 0.0 pips, commission US$3 per lot per side, maximum leverage 1:500, minimum size 0.01 lot. Platforms: MetaTrader 4, MetaTrader 5, cTrader and TradingView. Instruments also include stocks.",
+        "highlight": "Spread from 0.0 pips"
+      }
+    ],
+    "costs": [
+      {
+        "title": "Standard",
+        "rows": [
+          {
+            "label": "Spread",
+            "value": "From 1.0 pip",
+            "note": "No commission. Forex account-types page, 14 December 2026."
+          }
+        ]
+      },
+      {
+        "title": "Raw",
+        "rows": [
+          {
+            "label": "Spread",
+            "value": "From 0.0 pips",
+            "note": "Plus US$3 per lot per side."
+          }
+        ]
+      }
+    ],
+    "leverage": [
+      {
+        "market": "Account page",
+        "value": "Up to 1:500",
+        "note": "Stated as the maximum on both Standard and Raw on the forex account-types page, 14 December 2026. The cap a client receives can be lower."
+      }
+    ],
     "trustpilot": {
       "rating": 4.7,
       "review_count": 10479,
@@ -72,6 +112,7 @@
       "AU",
       "ZA"
     ],
-    "country_basis": "regulated-entity"
+    "country_basis": "regulated-entity",
+    "leverage_summary": "Up to 1:500"
   }
 }

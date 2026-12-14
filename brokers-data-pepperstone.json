@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "https://pepperstone.com/en-au/about-us read on 2026-12-05. The Australia page says the business was founded in Melbourne in 2010, names TradingView, MT5, MT4, cTrader and its own platform, and quotes Razor spreads from 0.0 with a commission of $3.50 per side. The footer names Pepperstone Group Limited, ACN 147 055 703, AFSL 414530, at Level 16, Tower One, 727 Collins Street, Melbourne. The same page says nine licensed entities exist and does not list the other licences, so only the Australian one is recorded here. The minimum deposit is not on that page. Checked 2026-12-14: https://pepperstone.com/en-au https://pepperstone.com/en-au/trading/costs-and-fees https://pepperstone.com/en-au/trading/trading-accounts https://pepperstone.com/en-au/about-us/how-we-protect-you https://pepperstone.com/en-au/trading/demo-account. Australian site. Pepperstone Group Limited, ACN 147 055 703, AFSL 414530, Level 16, Tower One, 727 Collins Street, Melbourne. Account table lists minimum deposit $0 for Standard and Razor. Costs page says several card and e-wallet methods have a 10 deposit minimum and bank wires have no minimum; the $ sign is not labelled AUD or USD. Razor EURUSD minimum spread is 0 and Standard is 1 on the costs table. The accounts page separately lists Standard spreads from 0.1 pips. Razor commission from 3.50 Trustpilot www.trustpilot.com/review/pepperstone.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.1 from 3,812 reviews, labelled Great. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (ASIC (AU)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
+    "source": "https://pepperstone.com/en-au/about-us read on 2026-12-05. The Australia page says the business was founded in Melbourne in 2010, names TradingView, MT5, MT4, cTrader and its own platform, and quotes Razor spreads from 0.0 with a commission of $3.50 per side. The footer names Pepperstone Group Limited, ACN 147 055 703, AFSL 414530, at Level 16, Tower One, 727 Collins Street, Melbourne. The same page says nine licensed entities exist and does not list the other licences, so only the Australian one is recorded here. The minimum deposit is not on that page. Checked 2026-12-14: https://pepperstone.com/en-au https://pepperstone.com/en-au/trading/costs-and-fees https://pepperstone.com/en-au/trading/trading-accounts https://pepperstone.com/en-au/about-us/how-we-protect-you https://pepperstone.com/en-au/trading/demo-account. Australian site. Pepperstone Group Limited, ACN 147 055 703, AFSL 414530, Level 16, Tower One, 727 Collins Street, Melbourne. Account table lists minimum deposit $0 for Standard and Razor. Costs page says several card and e-wallet methods have a 10 deposit minimum and bank wires have no minimum; the $ sign is not labelled AUD or USD. Razor EURUSD minimum spread is 0 and Standard is 1 on the costs table. The accounts page separately lists Standard spreads from 0.1 pips. Razor commission from 3.50 Trustpilot www.trustpilot.com/review/pepperstone.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.1 from 3,812 reviews, labelled Great. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (ASIC (AU)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Accounts page read 14 December 2026: https://pepperstone.com/en-au/trading/trading-accounts. Two CFD accounts, Standard and Razor, both with a $0 minimum deposit on that table."
   },
   "broker": {
     "id": "pepperstone",
@@ -33,20 +33,59 @@
       "cTrader",
       "Pepperstone platform"
     ],
-    "plans": [],
+    "plans": [
+      {
+        "name": "Standard",
+        "price": "$0",
+        "billing_note": "Australia accounts page, 14 December 2026: minimum deposit $0. The comparison table says spreads from 0.1 pips and no commission except on share CFDs. Share CFDs start at 0.07% per side on Australian share CFDs. Platforms named for this account: MetaTrader 5, cTrader and the Pepperstone platform. The same page says TradingView is not available on a Standard CFD account. Retail leverage up to 30:1 and professional leverage up to 500:1. The $ sign is not labelled as AUD or USD.",
+        "highlight": null
+      },
+      {
+        "name": "Razor",
+        "price": "$0",
+        "billing_note": "Same page: minimum deposit $0. Margin FX and spot gold use a raw spread plus a commission from $3.50 per lot per side. The table says spreads from 0.0 pips. A 0.01 lot commission is rounded up to $0.030. MetaTrader 4 commission is charged for both sides when the trade is opened. Platforms named: MetaTrader 4, MetaTrader 5, cTrader and the Pepperstone platform. Other markets are charged the same way as a Standard account. Retail leverage up to 30:1 and professional leverage up to 500:1.",
+        "highlight": "Spread from 0.0 pips"
+      }
+    ],
     "costs": [
       {
-        "title": "Razor account",
+        "title": "Razor",
         "rows": [
           {
-            "label": "Spread",
-            "value": "From 0.0",
-            "note": "Australia about page: raw spreads from 0.0 and a flat commission of $3.50 per side. The page says other fees may apply."
+            "label": "Margin FX",
+            "value": "From 0.0 pips",
+            "note": "Plus commission from $3.50 per lot per side. Australia accounts page, 14 December 2026."
+          },
+          {
+            "label": "Spot gold",
+            "value": "From 0.08",
+            "note": "The page says pts, plus the same commission model."
+          }
+        ]
+      },
+      {
+        "title": "Standard",
+        "rows": [
+          {
+            "label": "Spreads",
+            "value": "From 0.1 pips",
+            "note": "No commission except share CFDs. Share CFDs from 0.07% per side on Australian names."
           }
         ]
       }
     ],
-    "leverage": [],
+    "leverage": [
+      {
+        "market": "Retail",
+        "value": "Up to 30:1",
+        "note": "Australia accounts comparison table, 14 December 2026."
+      },
+      {
+        "market": "Professional",
+        "value": "Up to 500:1",
+        "note": "Same table. The about page says a professional client could lose more than the amount deposited."
+      }
+    ],
     "trustpilot": {
       "rating": 4.1,
       "review_count": 3812,
@@ -75,6 +114,7 @@
       "AU"
     ],
     "countries_excluded": null,
-    "country_basis": "regulated-entity"
+    "country_basis": "regulated-entity",
+    "leverage_summary": "Up to 500:1"
   }
 }
