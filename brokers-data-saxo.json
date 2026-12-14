@@ -1,15 +1,15 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "https://www.home.saxo/about-us read on 2026-12-05. The page says Saxo was founded in Copenhagen in 1992 and is headquartered in Denmark, and that it is part of J. Safra Sarasin Group. It does not name a licence number, a minimum deposit or the platform names on this page. Checked 2026-12-14: https://www.home.saxo/ https://www.home.saxo/legal/saxo-bank-licenses/saxo-bank-license-details https://www.home.saxo/en-mena https://www.home.saxo/rates-and-conditions/pricing-overview https://www.home.saxo/rates-and-conditions/stocks/commissions. Saxo Bank A/S company registration 15731249, Danish FSA licence 1149, banking licence received in 2001. The licence page also says the group holds a banking licence in Switzerland and financial licences in the United Kingdom, Singapore, Italy and Japan, without numbers on that page. The international homepage says there is no minimum initial funding and offers a 20-day demo. The UAE site is the Dubai representative office of Saxo Bank A/S, licensed by the CBUAE only for representative-office act Trustpilot www.trustpilot.com/review/home.saxo page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.4 from 9,326 reviews, labelled Average. Country basis 2026-12-14: regulated-entity. The FCA authorised-firms file, close of business 13 December 2026 (https://register.fca.org.uk/servlet/servlet.FileDownload?file=0150X000006gbb6), lists Saxo Capital Markets UK Ltd, FRN 551422, status Authorised. Denmark, Australia and Singapore entities were not on that UK file, so those countries stay not stated."
+    "source": "https://www.home.saxo/about-us read on 2026-12-05. The page says Saxo was founded in Copenhagen in 1992 and is headquartered in Denmark, and that it is part of J. Safra Sarasin Group. It does not name a licence number, a minimum deposit or the platform names on this page. Checked 2026-12-14: https://www.home.saxo/ https://www.home.saxo/legal/saxo-bank-licenses/saxo-bank-license-details https://www.home.saxo/en-mena https://www.home.saxo/rates-and-conditions/pricing-overview https://www.home.saxo/rates-and-conditions/stocks/commissions. Saxo Bank A/S company registration 15731249, Danish FSA licence 1149, banking licence received in 2001. The licence page also says the group holds a banking licence in Switzerland and financial licences in the United Kingdom, Singapore, Italy and Japan, without numbers on that page. The international homepage says there is no minimum initial funding and offers a 20-day demo. The UAE site is the Dubai representative office of Saxo Bank A/S, licensed by the CBUAE only for representative-office act Trustpilot www.trustpilot.com/review/home.saxo page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.4 from 9,326 reviews, labelled Average. Country basis 2026-12-14: regulated-entity. The FCA authorised-firms file, close of business 13 December 2026 (https://register.fca.org.uk/servlet/servlet.FileDownload?file=0150X000006gbb6), lists Saxo Capital Markets UK Ltd, FRN 551422, status Authorised. Denmark, Australia and Singapore entities were not on that UK file, so those countries stay not stated. About and licence pages structured on 14 December 2026. Founded 1992 in Copenhagen. Danish FSA licence 1149. No minimum initial funding on the international homepage."
   },
   "broker": {
     "id": "saxo",
     "name": "Saxo",
     "category": "cfd",
     "logo": "/brokers/saxo.png",
-    "tagline": "A Copenhagen broker, founded in 1992. The about page says it is part of J. Safra Sarasin Group.",
-    "about": "Saxo's about page says the firm was founded in Copenhagen in 1992 and is headquartered in Denmark. It says Saxo is part of J. Safra Sarasin Group. The page does not name a licence number, a minimum deposit or the platform names.",
+    "tagline": "A broker founded in Copenhagen in 1992. The international page says there is no minimum initial funding.",
+    "about": "Saxo's about page says the firm was founded in Copenhagen in 1992, is headquartered in Denmark, and is part of J. Safra Sarasin Group. Saxo Bank A/S, company registration 15731249, holds Danish FSA licence 1149. The page says the banking licence was received in 2001. The licence page says the group also holds a banking licence in Switzerland and financial licences in the United Kingdom, Singapore, Italy and Japan, and it does not print those numbers, so they are not added as rows. The international homepage says there is no minimum initial funding and offers a 20-day demo. The UAE site is the Dubai representative office of Saxo Bank A/S. It says the Central Bank of the UAE licence covers representative-office activity.",
     "founded": 1992,
     "headquarters": "Copenhagen, Denmark",
     "min_deposit": 0,
@@ -20,13 +20,27 @@
       "stocks",
       "bonds"
     ],
-    "regulators": [],
+    "regulators": [
+      {
+        "regulator": "Danish FSA",
+        "country": "DK",
+        "entity": "Saxo Bank A/S",
+        "licence_number": "1149"
+      }
+    ],
     "platforms": [
       "SaxoInvestor",
       "SaxoTrader",
       "TradingView"
     ],
-    "plans": [],
+    "plans": [
+      {
+        "name": "International account",
+        "price": "No minimum initial funding",
+        "billing_note": "International homepage, 14 December 2026. A 20-day demo is offered. Stock commission rates are on a separate page and were not given as one figure in the extract.",
+        "highlight": null
+      }
+    ],
     "costs": [],
     "leverage": [],
     "trustpilot": {
@@ -45,6 +59,7 @@
     "countries_accepted": [
       "GB"
     ],
-    "country_basis": "regulated-entity"
+    "country_basis": "regulated-entity",
+    "regulators_note": "Saxo Bank A/S, company 15731249, Danish FSA licence 1149. Banking licence received in 2001, as stated on the licence page. The same page says the group holds further licences in Switzerland, the United Kingdom, Singapore, Italy and Japan, without numbers, so those rows are not added. The Dubai site is a representative office of Saxo Bank A/S under the Central Bank of the UAE, for representative-office activity."
   }
 }

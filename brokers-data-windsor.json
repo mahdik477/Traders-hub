@@ -1,15 +1,15 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://windsorbrokers.com/ https://windsorbrokers.com/products/trading-with-wb/account-types/ https://windsorbrokers.com/products/wb-copy-trading/. Casual account: spreads from 1.0 pips, minimum deposit $50, FX commission $0 per lot round turn. ZERO account: forex spreads from 0.0 pips. VIP FX commission is $5 per lot round turn. The pro-account comparison cell showed both $1,000 and $50, and both $8 and $7, so those two cells are not recorded. Cent accounts start at $1 in US cents, are region-specific, use MT5 and have zero commissions. Negative balance protection and swap-free are listed account features; the page does not use the word Is Trustpilot www.trustpilot.com/review/windsorbrokers.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.5 from 108 reviews, labelled Average. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (JSC (JO)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://windsorbrokers.com/ https://windsorbrokers.com/products/trading-with-wb/account-types/ https://windsorbrokers.com/products/wb-copy-trading/. Casual account: spreads from 1.0 pips, minimum deposit $50, FX commission $0 per lot round turn. ZERO account: forex spreads from 0.0 pips. VIP FX commission is $5 per lot round turn. The pro-account comparison cell showed both $1,000 and $50, and both $8 and $7, so those two cells are not recorded. Cent accounts start at $1 in US cents, are region-specific, use MT5 and have zero commissions. Negative balance protection and swap-free are listed account features; the page does not use the word Is Trustpilot www.trustpilot.com/review/windsorbrokers.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.5 from 108 reviews, labelled Average. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (JSC (JO)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Account types structured on 14 December 2026 from https://windsorbrokers.com/products/trading-with-wb/account-types/. Conflicting pro-account cells were left out."
   },
   "broker": {
     "id": "windsor",
     "name": "Windsor Brokers",
     "category": "cfd",
     "logo": "/brokers/windsor.png",
-    "tagline": null,
-    "about": "Windsor Brokers is a broker that offers forex and contracts for difference from its own website.",
+    "tagline": "A CFD broker. Casual lists a $50 minimum and spreads from 1.0 pip. ZERO lists forex spreads from 0.0 pips.",
+    "about": "Windsor's account-types page lists a Casual account with spreads from 1.0 pip, a minimum deposit of $50, and FX commission of $0 per lot round turn. The ZERO account lists forex spreads from 0.0 pips. VIP FX commission is $5 per lot round turn. One comparison cell for a pro account showed both $1,000 and $50, and both $8 and $7, so those cells are not stored. Cent accounts start at $1 in US cents, are limited to some regions, use MetaTrader 5, and have zero commission. Negative balance protection and swap-free are listed as account features. The extract does not show the word Islamic.",
     "founded": null,
     "headquarters": null,
     "min_deposit": 50,
@@ -29,8 +29,54 @@
       "MetaTrader 4",
       "MetaTrader 5"
     ],
-    "plans": [],
-    "costs": [],
+    "plans": [
+      {
+        "name": "Casual",
+        "price": "$50",
+        "billing_note": "Account-types page, 14 December 2026: spreads from 1.0 pip. FX commission $0 per lot round turn.",
+        "highlight": null
+      },
+      {
+        "name": "ZERO",
+        "price": "Not stated",
+        "billing_note": "Same page: forex spreads from 0.0 pips. A separate minimum deposit was not in the extract.",
+        "highlight": "Forex spreads from 0.0 pips"
+      },
+      {
+        "name": "VIP",
+        "price": "Not stated",
+        "billing_note": "FX commission $5 per lot round turn. A minimum deposit for VIP was not in the extract.",
+        "highlight": null
+      },
+      {
+        "name": "Cent",
+        "price": "$1",
+        "billing_note": "Starts at $1 in US cents. Region-specific. MetaTrader 5. Zero commission.",
+        "highlight": null
+      }
+    ],
+    "costs": [
+      {
+        "title": "FX",
+        "rows": [
+          {
+            "label": "Casual spread",
+            "value": "From 1.0 pip",
+            "note": "Commission $0 per lot round turn."
+          },
+          {
+            "label": "ZERO spread",
+            "value": "From 0.0 pips",
+            "note": "Forex. 14 December 2026."
+          },
+          {
+            "label": "VIP commission",
+            "value": "$5 per lot round turn",
+            "note": "Account-types page."
+          }
+        ]
+      }
+    ],
     "leverage": [],
     "trustpilot": {
       "rating": 3.5,
@@ -50,6 +96,8 @@
       "JO"
     ],
     "countries_excluded": null,
-    "country_basis": "regulated-entity"
+    "country_basis": "regulated-entity",
+    "islamic_account": true,
+    "islamic_conditions": "The account-types page lists swap-free as an account feature. The extract does not use the word Islamic. It does not state an admin fee."
   }
 }

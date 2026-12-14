@@ -1,15 +1,15 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.tmgm.com/ https://www.tmgm.com/en https://www.tmgm.com/en-au/regulations https://www.tmgm.com/en-au/trading-accounts https://www.tmgm.com/en-au/deposit-and-withdrawal https://www.tmgm.com/en-au/swap-free-account. The root URL redirects to the Australia site. The Australia deposit page states a minimum deposit of 100 in the account currency (USD 100, EUR 100, GBP 100, AUD 100, NZD 100, CAD 100). Account cards on the same site also show Edge and Classic minimums of $50. The international /en page advertises a Cent account from $15 and a $100 headline minimum, and leverage up to 1:1000, while the Australia pages state leverage up to 1:30. Australia Edge pricing is shown as $3.50 per side ($7 round turn) in Trustpilot www.trustpilot.com/review/tmgm.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.3 from 1,266 reviews, labelled Excellent. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (ASIC (AU)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.tmgm.com/ https://www.tmgm.com/en https://www.tmgm.com/en-au/regulations https://www.tmgm.com/en-au/trading-accounts https://www.tmgm.com/en-au/deposit-and-withdrawal https://www.tmgm.com/en-au/swap-free-account. The root URL redirects to the Australia site. The Australia deposit page states a minimum deposit of 100 in the account currency (USD 100, EUR 100, GBP 100, AUD 100, NZD 100, CAD 100). Account cards on the same site also show Edge and Classic minimums of $50. The international /en page advertises a Cent account from $15 and a $100 headline minimum, and leverage up to 1:1000, while the Australia pages state leverage up to 1:30. Australia Edge pricing is shown as $3.50 per side ($7 round turn) in Trustpilot www.trustpilot.com/review/tmgm.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.3 from 1,266 reviews, labelled Excellent. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (ASIC (AU)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Australia and international pages structured on 14 December 2026. Deposit page minimum 100. Cards show $50. Leverage 1:30 on Australia pages and 1:1000 on the international page."
   },
   "broker": {
     "id": "tmgm",
     "name": "TMGM",
     "category": "cfd",
     "logo": "/brokers/tmgm.png",
-    "tagline": null,
-    "about": "TMGM is a broker that offers forex and contracts for difference from its own website.",
+    "tagline": "A CFD broker. The Australia deposit page says 100 in the account currency. Account cards also show $50. International leverage and Australia leverage do not match.",
+    "about": "TMGM's root address opens the Australia site. The Australia deposit page states a minimum of 100 in the account currency, and it lists USD, EUR, GBP, AUD, NZD and CAD. Account cards on that site also show Edge and Classic minimums of $50. The international page advertises a Cent account from $15 and a $100 headline minimum. Australia Edge pricing is shown as $3.50 per side, which is $7 round turn. The international page says leverage up to 1:1000. The Australia pages say leverage up to 1:30. Both caps are stored. The card does not collapse them into one number.",
     "founded": null,
     "headquarters": null,
     "min_deposit": 100,
@@ -30,9 +30,56 @@
       "MetaTrader 4",
       "MetaTrader 5"
     ],
-    "plans": [],
-    "costs": [],
-    "leverage": [],
+    "plans": [
+      {
+        "name": "Australia deposit page",
+        "price": "100 in account currency",
+        "billing_note": "Australia deposit page, 14 December 2026: USD 100, EUR 100, GBP 100, AUD 100, NZD 100 or CAD 100. Account cards on the same site also show Edge and Classic at $50.",
+        "highlight": null
+      },
+      {
+        "name": "Edge",
+        "price": "$50 on the card",
+        "billing_note": "Australia account cards show $50. Pricing shown as $3.50 per side, $7 round turn. This does not match the deposit page's 100.",
+        "highlight": null
+      },
+      {
+        "name": "Classic",
+        "price": "$50 on the card",
+        "billing_note": "Australia account cards show $50. A commission figure for Classic was not in the extract.",
+        "highlight": null
+      },
+      {
+        "name": "Cent, international page",
+        "price": "From $15",
+        "billing_note": "International page also shows a $100 headline minimum. Leverage on that page is up to 1:1000.",
+        "highlight": null
+      }
+    ],
+    "costs": [
+      {
+        "title": "Australia Edge",
+        "rows": [
+          {
+            "label": "Commission",
+            "value": "$3.50 per side",
+            "note": "$7 round turn. Australia site, 14 December 2026."
+          }
+        ]
+      }
+    ],
+    "leverage": [
+      {
+        "market": "International page",
+        "value": "Up to 1:1000",
+        "note": "https://www.tmgm.com/en on 14 December 2026."
+      },
+      {
+        "market": "Australia pages",
+        "value": "Up to 1:30",
+        "note": "Australia regulations and account pages, same day. The two sites do not match."
+      }
+    ],
     "trustpilot": {
       "rating": 4.3,
       "review_count": 1266,
@@ -58,6 +105,11 @@
       "AU"
     ],
     "countries_excluded": null,
-    "country_basis": "regulated-entity"
+    "country_basis": "regulated-entity",
+    "deposit_label": "Australia deposit page: 100 in the account currency. Account cards also show Edge and Classic at $50. The international page shows a Cent account from $15.",
+    "leverage_summary": "Up to 1:1000",
+    "leverage_note": "Leverage increases losses as well as gains, and you can lose more than you deposit. The cap depends on the product and where you live. Australia pages state up to 1:30. The international page states up to 1:1000.",
+    "commission_per_lot_side_usd": 3.5,
+    "costs_note": "The Australia deposit page says 100 in the account currency. Account cards show $50 for Edge and Classic. The international page shows Cent from $15 and a $100 headline. All three are kept."
   }
 }

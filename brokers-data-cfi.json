@@ -1,15 +1,15 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://cfi.trade/ https://cfi.trade/en/uae/company/regulations https://cfi.trade/en/uae/accounts. The UAE accounts page says the minimum deposit is none. The Zero Commission account is $0 commission with an EUR/USD spread between 0.4 and 1.1 pips. Dynamic Trader quotes EUR/USD from 0.0 pips with a volume-based commission that is not given as a number. Base currencies are USD, EUR, GBP and unnamed others, so AED is not recorded. The Bahrain number published is the commercial registration. Egypt is described by a Financial Regulatory Authority authorisation and company registration 101 of 1995 Trustpilot www.trustpilot.com/review/cfi.trade page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.5 from 2,093 reviews, labelled Excellent. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (CBB (BH), CMA (AE), CySEC (CY), FCA (GB), FRA (EG), FSCA (ZA), JSC (JO)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://cfi.trade/ https://cfi.trade/en/uae/company/regulations https://cfi.trade/en/uae/accounts. The UAE accounts page says the minimum deposit is none. The Zero Commission account is $0 commission with an EUR/USD spread between 0.4 and 1.1 pips. Dynamic Trader quotes EUR/USD from 0.0 pips with a volume-based commission that is not given as a number. Base currencies are USD, EUR, GBP and unnamed others, so AED is not recorded. The Bahrain number published is the commercial registration. Egypt is described by a Financial Regulatory Authority authorisation and company registration 101 of 1995 Trustpilot www.trustpilot.com/review/cfi.trade page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.5 from 2,093 reviews, labelled Excellent. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (CBB (BH), CMA (AE), CySEC (CY), FCA (GB), FRA (EG), FSCA (ZA), JSC (JO)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. UAE accounts structured on 14 December 2026 from https://cfi.trade/en/uae/accounts. Founded year and headquarters were not in the extract."
   },
   "broker": {
     "id": "cfi",
     "name": "CFI",
     "category": "cfd",
     "logo": "/brokers/cfi.png",
-    "tagline": null,
-    "about": "CFI is a broker that offers forex and contracts for difference from its own website.",
+    "tagline": "A CFD broker. The UAE accounts page says there is no minimum deposit.",
+    "about": "CFI's UAE accounts page says the minimum deposit is none. The Zero Commission account is described as $0 commission, with an EUR/USD spread between 0.4 and 1.1 pips. Dynamic Trader quotes EUR/USD from 0.0 pips, with a commission that depends on volume. That commission is not given as a number. Account currencies named are USD, EUR and GBP, plus others that are not named, so AED is not recorded. A Bahrain number on the regulation page is a commercial registration, not stored as a financial licence. Egypt is described by a Financial Regulatory Authority authorisation and company registration 101 of 1995. The extract does not give the Egypt licence number.",
     "founded": null,
     "headquarters": null,
     "min_deposit": 0,
@@ -108,20 +108,33 @@
       "TradingView",
       "CFI App"
     ],
-    "plans": [],
+    "plans": [
+      {
+        "name": "Zero Commission",
+        "price": "No minimum",
+        "billing_note": "UAE accounts page, 14 December 2026: $0 commission. EUR/USD spread between 0.4 and 1.1 pips.",
+        "highlight": null
+      },
+      {
+        "name": "Dynamic Trader",
+        "price": "No minimum",
+        "billing_note": "Same page: EUR/USD from 0.0 pips. Commission depends on volume and is not given as a number.",
+        "highlight": "EUR/USD from 0.0 pips"
+      }
+    ],
     "costs": [
       {
-        "title": "EUR/USD",
+        "title": "EUR/USD, UAE accounts",
         "rows": [
           {
-            "label": "EUR/USD spread",
-            "value": "From 0.0 pips",
-            "note": "Taken from the broker's published table. A from figure is a minimum, not a usual cost."
+            "label": "Zero Commission",
+            "value": "0.4 to 1.1 pips",
+            "note": "Commission $0. 14 December 2026."
           },
           {
-            "label": "Commission",
-            "value": "$0 per standard lot, per side",
-            "note": "Round trip counts this twice. One pip on one standard EUR/USD lot is treated as $10."
+            "label": "Dynamic Trader",
+            "value": "From 0.0 pips",
+            "note": "Volume-based commission. The rate is not printed."
           }
         ]
       }
@@ -185,6 +198,7 @@
       "ZA"
     ],
     "countries_excluded": null,
-    "country_basis": "regulated-entity"
+    "country_basis": "regulated-entity",
+    "deposit_label": "No minimum on the UAE accounts page."
   }
 }

@@ -1,17 +1,17 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://naga.com/en. Address: Suite 3, Jivan's Complex, Global Village, Mont Fleuri, Mahe, Seychelles. The page describes copying or replicating other traders. NAGA Trader app is offered. The NAGA Group AG is described as listed in Frankfurt, WKN A41YCM, ISIN DE000A41YCM0. NAGA Global (CY) Ltd, Nicosia, is named as a group company without a CySEC licence number on this page. No minimum deposit, spread or platform name such as MetaTrader was on the homepage. Trustpilot www.trustpilot.com/review/naga.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.2 from 4,119 reviews, labelled Average."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://naga.com/en. Address: Suite 3, Jivan's Complex, Global Village, Mont Fleuri, Mahe, Seychelles. The page describes copying or replicating other traders. NAGA Trader app is offered. The NAGA Group AG is described as listed in Frankfurt, WKN A41YCM, ISIN DE000A41YCM0. NAGA Global (CY) Ltd, Nicosia, is named as a group company without a CySEC licence number on this page. No minimum deposit, spread or platform name such as MetaTrader was on the homepage. Trustpilot www.trustpilot.com/review/naga.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.2 from 4,119 reviews, labelled Average. Homepage structured on 14 December 2026 from https://naga.com/en. Address in Mahé. NAGA Trader app. No minimum deposit or spread on that page."
   },
   "broker": {
     "id": "naga",
     "name": "NAGA",
     "category": "cfd",
     "logo": "/brokers/naga.svg",
-    "tagline": null,
-    "about": "NAGA is a broker that offers contracts for difference from its own website.",
+    "tagline": "A broker whose homepage describes copying other traders. The address on the page is in Mahé, Seychelles.",
+    "about": "NAGA's homepage gives the address Suite 3, Jivan's Complex, Global Village, Mont Fleuri, Mahé, Seychelles. The page describes copying or replicating other traders, and it offers the NAGA Trader app. The NAGA Group AG is described as listed in Frankfurt, WKN A41YCM, ISIN DE000A41YCM0. NAGA Global (CY) Ltd, in Nicosia, is named as a group company. No CySEC licence number is on this page. No minimum deposit, spread or MetaTrader name was on the homepage.",
     "founded": null,
-    "headquarters": null,
+    "headquarters": "Suite 3, Jivan's Complex, Global Village, Mont Fleuri, Mahé, Seychelles",
     "min_deposit": null,
     "currency": "USD",
     "markets": [
@@ -25,8 +25,17 @@
         "licence_number": "SD026"
       }
     ],
-    "platforms": [],
-    "plans": [],
+    "platforms": [
+      "NAGA Trader"
+    ],
+    "plans": [
+      {
+        "name": "NAGA account",
+        "price": "Not stated",
+        "billing_note": "Homepage, 14 December 2026: no minimum deposit was stated. The page describes copying other traders. No spread was stated.",
+        "highlight": null
+      }
+    ],
     "costs": [],
     "leverage": [],
     "trustpilot": {
@@ -46,6 +55,7 @@
       "NZ",
       "US"
     ],
-    "countries_accepted": null
+    "countries_accepted": null,
+    "regulators_note": "The NAGA Group AG is described as listed in Frankfurt, WKN A41YCM, ISIN DE000A41YCM0. NAGA Global (CY) Ltd in Nicosia is named without a CySEC licence number on the homepage."
   }
 }
