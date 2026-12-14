@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://tastytrade.com/ https://tastytrade.com/pricing https://tastytrade.com/commissions-and-fees. Commissions schedule last updated 28 October 2026. Fractional shares are $0 commission with a $0.10 clearing fee per transaction. Futures are $1.00 per contract to open and $1.00 to close, plus a $0.30 clearing fee, exchange fees and an NFA fee. tastytrade, Inc. is a member of FINRA, NFA and SIPC. Cryptocurrency trading on the schedule is provided by Zero Hash, so no tastytrade spot maker/taker rate is recorded. The homepage itself was only a title; the pricing and fee documents rendered."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://tastytrade.com/ https://tastytrade.com/pricing https://tastytrade.com/commissions-and-fees. Commissions schedule last updated 28 October 2026. Fractional shares are $0 commission with a $0.10 clearing fee per transaction. Futures are $1.00 per contract to open and $1.00 to close, plus a $0.30 clearing fee, exchange fees and an NFA fee. tastytrade, Inc. is a member of FINRA, NFA and SIPC. Cryptocurrency trading on the schedule is provided by Zero Hash, so no tastytrade spot maker/taker rate is recorded. The homepage itself was only a title; the pricing and fee documents rendered. Trustpilot www.trustpilot.com/review/tastytrade.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 2.9 from 649 reviews, labelled Average."
   },
   "broker": {
     "id": "tastytrade",
@@ -35,6 +35,12 @@
     "plans": [],
     "costs": [],
     "leverage": [],
+    "trustpilot": {
+      "rating": 2.9,
+      "review_count": 649,
+      "url": "https://www.trustpilot.com/review/tastytrade.com",
+      "label": "Average"
+    },
     "website": "https://tastytrade.com/",
     "affiliate_link": "",
     "logo_bg": "white",

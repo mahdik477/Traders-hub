@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.poloniex.com/ https://www.poloniex.com/fee https://www.poloniex.com/futures/trade. VIP 0 base spot rate on the fee page is 0.2000% maker and 0.2000% taker. The same row shows 0.1400%/0.1400% when the TRX/HTX deduction applies. Higher VIP tiers are lower, including a 0% maker rate at VIP 8. The futures page lists USDT perpetual contracts. No licence, UAE permission, P2P, staking or proof-of-reserves URL was on the pages opened."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.poloniex.com/ https://www.poloniex.com/fee https://www.poloniex.com/futures/trade. VIP 0 base spot rate on the fee page is 0.2000% maker and 0.2000% taker. The same row shows 0.1400%/0.1400% when the TRX/HTX deduction applies. Higher VIP tiers are lower, including a 0% maker rate at VIP 8. The futures page lists USDT perpetual contracts. No licence, UAE permission, P2P, staking or proof-of-reserves URL was on the pages opened. Trustpilot www.trustpilot.com/review/poloniex.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.9 from 415 reviews, labelled Poor."
   },
   "broker": {
     "id": "poloniex",
@@ -22,6 +22,12 @@
     "plans": [],
     "costs": [],
     "leverage": [],
+    "trustpilot": {
+      "rating": 1.9,
+      "review_count": 415,
+      "url": "https://www.trustpilot.com/review/poloniex.com",
+      "label": "Poor"
+    },
     "website": "https://www.poloniex.com/",
     "affiliate_link": "",
     "logo_bg": "white",

@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://windsorbrokers.com/ https://windsorbrokers.com/products/trading-with-wb/account-types/ https://windsorbrokers.com/products/wb-copy-trading/. Casual account: spreads from 1.0 pips, minimum deposit $50, FX commission $0 per lot round turn. ZERO account: forex spreads from 0.0 pips. VIP FX commission is $5 per lot round turn. The pro-account comparison cell showed both $1,000 and $50, and both $8 and $7, so those two cells are not recorded. Cent accounts start at $1 in US cents, are region-specific, use MT5 and have zero commissions. Negative balance protection and swap-free are listed account features; the page does not use the word Is"
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://windsorbrokers.com/ https://windsorbrokers.com/products/trading-with-wb/account-types/ https://windsorbrokers.com/products/wb-copy-trading/. Casual account: spreads from 1.0 pips, minimum deposit $50, FX commission $0 per lot round turn. ZERO account: forex spreads from 0.0 pips. VIP FX commission is $5 per lot round turn. The pro-account comparison cell showed both $1,000 and $50, and both $8 and $7, so those two cells are not recorded. Cent accounts start at $1 in US cents, are region-specific, use MT5 and have zero commissions. Negative balance protection and swap-free are listed account features; the page does not use the word Is Trustpilot www.trustpilot.com/review/windsorbrokers.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.5 from 108 reviews, labelled Average."
   },
   "broker": {
     "id": "windsor",
@@ -32,6 +32,12 @@
     "plans": [],
     "costs": [],
     "leverage": [],
+    "trustpilot": {
+      "rating": 3.5,
+      "review_count": 108,
+      "url": "https://www.trustpilot.com/review/windsorbrokers.com",
+      "label": "Average"
+    },
     "website": "https://windsorbrokers.com/",
     "affiliate_link": "",
     "logo_bg": "white",

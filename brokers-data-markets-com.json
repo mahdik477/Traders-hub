@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.markets.com/ https://www.markets.com/about/legal-trading-regulation/ https://www.markets.com/about/our-group/ https://www.markets.com/about/global-offering/ https://www.markets.com/ae/. Group page also lists Markets International Ltd, Saint Vincent and the Grenadines registration 27030 BC 2023, described as registered rather than as holding a named licence. The /ae/ page still cites CySEC and FSCA and does not state a UAE licence. Safecap company number HE186196. Negative balance protection is stated for the FSCA, CySEC and SVG descriptions, and again on the /ae/ page for eligible retail accounts."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.markets.com/ https://www.markets.com/about/legal-trading-regulation/ https://www.markets.com/about/our-group/ https://www.markets.com/about/global-offering/ https://www.markets.com/ae/. Group page also lists Markets International Ltd, Saint Vincent and the Grenadines registration 27030 BC 2023, described as registered rather than as holding a named licence. The /ae/ page still cites CySEC and FSCA and does not state a UAE licence. Safecap company number HE186196. Negative balance protection is stated for the FSCA, CySEC and SVG descriptions, and again on the /ae/ page for eligible retail accounts. Trustpilot www.trustpilot.com/review/markets.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.2 from 1,265 reviews, labelled Average."
   },
   "broker": {
     "id": "markets-com",
@@ -38,6 +38,12 @@
     "plans": [],
     "costs": [],
     "leverage": [],
+    "trustpilot": {
+      "rating": 3.2,
+      "review_count": 1265,
+      "url": "https://www.trustpilot.com/review/markets.com",
+      "label": "Average"
+    },
     "website": "https://www.markets.com/",
     "affiliate_link": "",
     "logo_bg": "white",

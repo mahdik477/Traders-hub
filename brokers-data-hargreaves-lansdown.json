@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.hl.co.uk/ https://www.hl.co.uk/charges. Hargreaves Lansdown is a trading name of Hargreaves Lansdown Asset Management Limited, company 01896481, FCA register number 115248. Registered office: Welcome Building, Avon Street, Bristol, BS2 0TR. Opening, closing and transferring an account is free; that is not stated as a zero minimum investment. Annual account charge is up to 0.35% of investments, billed monthly. Regular monthly Direct Debit investing has no dealing charge. Junior ISA has no account charge and no online dealing charge. iO"
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.hl.co.uk/ https://www.hl.co.uk/charges. Hargreaves Lansdown is a trading name of Hargreaves Lansdown Asset Management Limited, company 01896481, FCA register number 115248. Registered office: Welcome Building, Avon Street, Bristol, BS2 0TR. Opening, closing and transferring an account is free; that is not stated as a zero minimum investment. Annual account charge is up to 0.35% of investments, billed monthly. Regular monthly Direct Debit investing has no dealing charge. Junior ISA has no account charge and no online dealing charge. iO Trustpilot www.trustpilot.com/review/hl.co.uk page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.1 from 21,623 reviews, labelled Great."
   },
   "broker": {
     "id": "hargreaves-lansdown",
@@ -30,6 +30,12 @@
     "plans": [],
     "costs": [],
     "leverage": [],
+    "trustpilot": {
+      "rating": 4.1,
+      "review_count": 21623,
+      "url": "https://www.trustpilot.com/review/hl.co.uk",
+      "label": "Great"
+    },
     "website": "https://www.hl.co.uk/",
     "affiliate_link": "",
     "logo_bg": "white",

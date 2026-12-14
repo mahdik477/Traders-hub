@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.plus500.com/ https://www.plus500.com/en/Help/FeesCharges https://www.plus500.com/en/AboutUs https://www.plus500.ae/. plus500.com, the About page and plus500.ae all returned a US futures page: deposit as little as 10 USD, demo, zero platform and market-data fees, and Plus500US Financial Services LLC as a registered futures commission merchant and full CME Group and NFA member. No NFA ID number was printed. Plus500 Ltd is described as listed on the London Stock Exchange. The CFD fees page says Plus500 does not charge dealing commissions and is paid through the spread, gives a EUR/USD spread of 0.6 pips only as a"
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.plus500.com/ https://www.plus500.com/en/Help/FeesCharges https://www.plus500.com/en/AboutUs https://www.plus500.ae/. plus500.com, the About page and plus500.ae all returned a US futures page: deposit as little as 10 USD, demo, zero platform and market-data fees, and Plus500US Financial Services LLC as a registered futures commission merchant and full CME Group and NFA member. No NFA ID number was printed. Plus500 Ltd is described as listed on the London Stock Exchange. The CFD fees page says Plus500 does not charge dealing commissions and is paid through the spread, gives a EUR/USD spread of 0.6 pips only as a Trustpilot www.trustpilot.com/review/plus500.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.2 from 20,494 reviews, labelled Great."
   },
   "broker": {
     "id": "plus500",
@@ -28,6 +28,12 @@
     "plans": [],
     "costs": [],
     "leverage": [],
+    "trustpilot": {
+      "rating": 4.2,
+      "review_count": 20494,
+      "url": "https://www.trustpilot.com/review/plus500.com",
+      "label": "Great"
+    },
     "website": "https://www.plus500.com/",
     "affiliate_link": "",
     "logo_bg": "dark",

@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://cfi.trade/ https://cfi.trade/en/uae/company/regulations https://cfi.trade/en/uae/accounts. The UAE accounts page says the minimum deposit is none. The Zero Commission account is $0 commission with an EUR/USD spread between 0.4 and 1.1 pips. Dynamic Trader quotes EUR/USD from 0.0 pips with a volume-based commission that is not given as a number. Base currencies are USD, EUR, GBP and unnamed others, so AED is not recorded. The Bahrain number published is the commercial registration. Egypt is described by a Financial Regulatory Authority authorisation and company registration 101 of 1995"
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://cfi.trade/ https://cfi.trade/en/uae/company/regulations https://cfi.trade/en/uae/accounts. The UAE accounts page says the minimum deposit is none. The Zero Commission account is $0 commission with an EUR/USD spread between 0.4 and 1.1 pips. Dynamic Trader quotes EUR/USD from 0.0 pips with a volume-based commission that is not given as a number. Base currencies are USD, EUR, GBP and unnamed others, so AED is not recorded. The Bahrain number published is the commercial registration. Egypt is described by a Financial Regulatory Authority authorisation and company registration 101 of 1995 Trustpilot www.trustpilot.com/review/cfi.trade page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.5 from 2,093 reviews, labelled Excellent."
   },
   "broker": {
     "id": "cfi",
@@ -127,6 +127,12 @@
       }
     ],
     "leverage": [],
+    "trustpilot": {
+      "rating": 4.5,
+      "review_count": 2093,
+      "url": "https://www.trustpilot.com/review/cfi.trade",
+      "label": "Excellent"
+    },
     "website": "https://cfi.trade/",
     "affiliate_link": "",
     "logo_bg": "white",

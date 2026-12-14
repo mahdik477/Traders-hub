@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.avatrade.com/ https://www.avatrade.com/about-avatrade/why-avatrade/regulation https://www.avatrade.com/forex https://www.avatrade.com/trading-info/islamic-account. The forex page says you can start with $100 and that EUR/USD starts as low as 0.9 pips. The regulation page gives ADGM FSRA licence 190018 for Ava Trade Middle East Ltd in Abu Dhabi; that page writes the authority as FRSA in one heading, while the homepage names FSRA. The homepage also names ISA and CIRO without licence numbers, so those are not listed. Negative balance protection is stated on the forex page. No AED account currency was stated."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.avatrade.com/ https://www.avatrade.com/about-avatrade/why-avatrade/regulation https://www.avatrade.com/forex https://www.avatrade.com/trading-info/islamic-account. The forex page says you can start with $100 and that EUR/USD starts as low as 0.9 pips. The regulation page gives ADGM FSRA licence 190018 for Ava Trade Middle East Ltd in Abu Dhabi; that page writes the authority as FRSA in one heading, while the homepage names FSRA. The homepage also names ISA and CIRO without licence numbers, so those are not listed. Negative balance protection is stated on the forex page. No AED account currency was stated. Trustpilot www.trustpilot.com/review/avatrade.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.8 from 13,833 reviews, labelled Excellent."
   },
   "broker": {
     "id": "avatrade",
@@ -89,6 +89,12 @@
       }
     ],
     "leverage": [],
+    "trustpilot": {
+      "rating": 4.8,
+      "review_count": 13833,
+      "url": "https://www.trustpilot.com/review/avatrade.com",
+      "label": "Excellent"
+    },
     "website": "https://www.avatrade.com/",
     "affiliate_link": "",
     "logo_bg": "white",

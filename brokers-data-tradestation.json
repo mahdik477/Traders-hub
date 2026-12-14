@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.tradestation.com/ https://www.tradestation.com/pricing/ https://www.tradestation.com/platforms-and-tools/tradingview/ https://www.tradestation.com/platforms-and-tools/mobile-apps https://www.tradestation.com/platforms-and-tools/simulated-trading. Homepage: TradeStation Securities is registered with the CFTC and is a member of FINRA, NFA and SIPC, and offers securities and futures. Simulated trading is offered. The pricing page describes volume-based commissions, but the commission table did not render as text, so no stock commission figure is recorded."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.tradestation.com/ https://www.tradestation.com/pricing/ https://www.tradestation.com/platforms-and-tools/tradingview/ https://www.tradestation.com/platforms-and-tools/mobile-apps https://www.tradestation.com/platforms-and-tools/simulated-trading. Homepage: TradeStation Securities is registered with the CFTC and is a member of FINRA, NFA and SIPC, and offers securities and futures. Simulated trading is offered. The pricing page describes volume-based commissions, but the commission table did not render as text, so no stock commission figure is recorded. Trustpilot www.trustpilot.com/review/tradestation.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.5 from 1,482 reviews, labelled Excellent."
   },
   "broker": {
     "id": "tradestation",
@@ -47,6 +47,12 @@
     "plans": [],
     "costs": [],
     "leverage": [],
+    "trustpilot": {
+      "rating": 4.5,
+      "review_count": 1482,
+      "url": "https://www.trustpilot.com/review/tradestation.com",
+      "label": "Excellent"
+    },
     "website": "https://www.tradestation.com/",
     "affiliate_link": "",
     "logo_bg": "white",

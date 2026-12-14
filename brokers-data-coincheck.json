@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://coincheck.com/ https://coincheck.com/info/fee. Homepage says crypto can be bought and sold for as little as 500 JPY and that the Coincheck Exchange trades Bitcoin with no transaction fees. The fee page sets a marketplace fee equivalent of 0.1% to 5.0% (1.7% to 7.0% for some assets). Exchange, leverage and deposit fees are on separate pages that were not given numeric rates here. Staking: 70% of eligible ETH staking rewards is the granted percentage; Coincheck keeps the remainder as its fee. Registrations: crypto-asset exchange Kanto Finance"
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://coincheck.com/ https://coincheck.com/info/fee. Homepage says crypto can be bought and sold for as little as 500 JPY and that the Coincheck Exchange trades Bitcoin with no transaction fees. The fee page sets a marketplace fee equivalent of 0.1% to 5.0% (1.7% to 7.0% for some assets). Exchange, leverage and deposit fees are on separate pages that were not given numeric rates here. Staking: 70% of eligible ETH staking rewards is the granted percentage; Coincheck keeps the remainder as its fee. Registrations: crypto-asset exchange Kanto Finance Trustpilot www.trustpilot.com/review/coincheck.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.7 from 18 reviews, labelled Bad."
   },
   "broker": {
     "id": "coincheck",
@@ -22,6 +22,12 @@
     "plans": [],
     "costs": [],
     "leverage": [],
+    "trustpilot": {
+      "rating": 1.7,
+      "review_count": 18,
+      "url": "https://www.trustpilot.com/review/coincheck.com",
+      "label": "Bad"
+    },
     "website": "https://coincheck.com/",
     "affiliate_link": "",
     "logo_bg": "white",

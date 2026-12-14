@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.vantagemarkets.com/. Homepage FAQ: VIG Group, brand Vantage Markets, is a full-service investment dealer excluding underwriting, licensed by the Mauritius FSC, licence GB20026165. Platforms named: Vantage App, Vantage Web Trading, MetaTrader 4, MetaTrader 5 and TradingView. Standard STP is commission-free with spreads from 1.1 pips. RAW ECN spreads from 0.0 pips with commissions from USD 3.00 per standard lot per side. PRO ECN spreads from 0.0 pips with commissions from USD 1.50 per standard lot per side. Cent and s"
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.vantagemarkets.com/. Homepage FAQ: VIG Group, brand Vantage Markets, is a full-service investment dealer excluding underwriting, licensed by the Mauritius FSC, licence GB20026165. Platforms named: Vantage App, Vantage Web Trading, MetaTrader 4, MetaTrader 5 and TradingView. Standard STP is commission-free with spreads from 1.1 pips. RAW ECN spreads from 0.0 pips with commissions from USD 3.00 per standard lot per side. PRO ECN spreads from 0.0 pips with commissions from USD 1.50 per standard lot per side. Cent and s Trustpilot www.trustpilot.com/review/vantagemarkets.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.4 from 16,642 reviews, labelled Excellent."
   },
   "broker": {
     "id": "vantage",
@@ -29,6 +29,12 @@
     "plans": [],
     "costs": [],
     "leverage": [],
+    "trustpilot": {
+      "rating": 4.4,
+      "review_count": 16642,
+      "url": "https://www.trustpilot.com/review/vantagemarkets.com",
+      "label": "Excellent"
+    },
     "website": "https://www.vantagemarkets.com/",
     "affiliate_link": "",
     "logo_bg": "white",

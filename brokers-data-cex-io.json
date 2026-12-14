@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://cex.io/ https://cex.io/fees https://cex.io/limits-commissions. The homepage says CEX.IO is a FinCEN-registered money services business and offers spot trading, margin up to 20x, staking and an iOS and Android app. It does not give the MSB number or the legal entity. The fees URL returned 404 and the limits page did not render maker or taker percentages. A staking promotion says that offer is not available in the US and EEA; the same homepage still describes US and European service, so those places are not recorded as excluded."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://cex.io/ https://cex.io/fees https://cex.io/limits-commissions. The homepage says CEX.IO is a FinCEN-registered money services business and offers spot trading, margin up to 20x, staking and an iOS and Android app. It does not give the MSB number or the legal entity. The fees URL returned 404 and the limits page did not render maker or taker percentages. A staking promotion says that offer is not available in the US and EEA; the same homepage still describes US and European service, so those places are not recorded as excluded. Trustpilot www.trustpilot.com/review/cex.io page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 2.8 from 23,184 reviews, labelled Average."
   },
   "broker": {
     "id": "cex-io",
@@ -28,6 +28,12 @@
     "plans": [],
     "costs": [],
     "leverage": [],
+    "trustpilot": {
+      "rating": 2.8,
+      "review_count": 23184,
+      "url": "https://www.trustpilot.com/review/cex.io",
+      "label": "Average"
+    },
     "website": "https://cex.io/",
     "affiliate_link": "",
     "logo_bg": "white",

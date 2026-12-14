@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.ajbell.co.uk/ https://www.ajbell.co.uk/dealing-account/charges https://www.ajbell.co.uk/faq/there-minimum-order-size https://www.ajbell.co.uk/sites/ajbell/files/Terms_and_conditions.pdf https://www.ajbell.co.uk/sites/ajbell/files/DA_charges.pdf. Share orders must be large enough to buy at least one share, so fractional shares are not offered. Regular investing can start from £25 a month and dealing on that service is free; that is not an account-opening minimum. Cash payments are in pounds sterling. A Dealing account cannot be opened by a US or Canadian citizen or tax resident. ISAs and SIPPs require UK tax residence. No page stated a UAE entity. The empty platforms list is omitted below."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.ajbell.co.uk/ https://www.ajbell.co.uk/dealing-account/charges https://www.ajbell.co.uk/faq/there-minimum-order-size https://www.ajbell.co.uk/sites/ajbell/files/Terms_and_conditions.pdf https://www.ajbell.co.uk/sites/ajbell/files/DA_charges.pdf. Share orders must be large enough to buy at least one share, so fractional shares are not offered. Regular investing can start from £25 a month and dealing on that service is free; that is not an account-opening minimum. Cash payments are in pounds sterling. A Dealing account cannot be opened by a US or Canadian citizen or tax resident. ISAs and SIPPs require UK tax residence. No page stated a UAE entity. The empty platforms list is omitted below. Trustpilot www.trustpilot.com/review/ajbell.co.uk page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.9 from 18,793 reviews, labelled Excellent."
   },
   "broker": {
     "id": "aj-bell",
@@ -36,6 +36,12 @@
     "plans": [],
     "costs": [],
     "leverage": [],
+    "trustpilot": {
+      "rating": 4.9,
+      "review_count": 18793,
+      "url": "https://www.trustpilot.com/review/ajbell.co.uk",
+      "label": "Excellent"
+    },
     "website": "https://www.ajbell.co.uk/",
     "affiliate_link": "",
     "logo_bg": "white",

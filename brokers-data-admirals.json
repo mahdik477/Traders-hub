@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://admiralmarkets.com/ https://admiralmarkets.com/faq/trading-with-us-faq https://admiralmarkets.com/start-trading/islamic-account https://admiralmarkets.com/trading-platforms/metatrader-5 https://admiralmarkets.com/start-trading/account-types. MT5 account table shows Trade.MT5 and Zero.MT5 minimum deposits of 100 EUR (or equivalent) and Invest.MT5 from 1 EUR. Zero.MT5 spreads are from 0.0 pips and Trade.MT5 from 0.5 pips, but the page does not label those figures as EUR/USD. Zero FX and metals commission is from 0.05 USD per side and depends on monthly volume. The FAQ states negative balance protection, with terms depending on the entity. No page opened said which entity a UAE client receives or whether AED is an account currency."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://admiralmarkets.com/ https://admiralmarkets.com/faq/trading-with-us-faq https://admiralmarkets.com/start-trading/islamic-account https://admiralmarkets.com/trading-platforms/metatrader-5 https://admiralmarkets.com/start-trading/account-types. MT5 account table shows Trade.MT5 and Zero.MT5 minimum deposits of 100 EUR (or equivalent) and Invest.MT5 from 1 EUR. Zero.MT5 spreads are from 0.0 pips and Trade.MT5 from 0.5 pips, but the page does not label those figures as EUR/USD. Zero FX and metals commission is from 0.05 USD per side and depends on monthly volume. The FAQ states negative balance protection, with terms depending on the entity. No page opened said which entity a UAE client receives or whether AED is an account currency. Trustpilot www.trustpilot.com/review/admiralmarkets.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.1 from 2,168 reviews, labelled Great."
   },
   "broker": {
     "id": "admirals",
@@ -46,6 +46,12 @@
     "plans": [],
     "costs": [],
     "leverage": [],
+    "trustpilot": {
+      "rating": 4.1,
+      "review_count": 2168,
+      "url": "https://www.trustpilot.com/review/admiralmarkets.com",
+      "label": "Great"
+    },
     "website": "https://admiralmarkets.com/",
     "affiliate_link": "",
     "logo_bg": "white",

@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.moomoo.com/us https://www.moomoo.com/us/pricing https://www.moomoo.com/us/about. Moomoo Financial Inc. is described as an SEC-registered broker-dealer and FINRA/SIPC member. Futu Clearing Inc. is also a FINRA/SIPC member and provides clearing. Address: 185 Hudson St Ste. 2600, Jersey City, NJ 07302. The app is offered by Moomoo Technologies Inc., which says it is not a broker-dealer. Pricing navigation lists Fractional Shares and Paper Trade. A futures-trading commission was not on the pricing page."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.moomoo.com/us https://www.moomoo.com/us/pricing https://www.moomoo.com/us/about. Moomoo Financial Inc. is described as an SEC-registered broker-dealer and FINRA/SIPC member. Futu Clearing Inc. is also a FINRA/SIPC member and provides clearing. Address: 185 Hudson St Ste. 2600, Jersey City, NJ 07302. The app is offered by Moomoo Technologies Inc., which says it is not a broker-dealer. Pricing navigation lists Fractional Shares and Paper Trade. A futures-trading commission was not on the pricing page. Trustpilot www.trustpilot.com/review/moomoo.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.0 from 729 reviews, labelled Great."
   },
   "broker": {
     "id": "moomoo",
@@ -34,6 +34,12 @@
     "plans": [],
     "costs": [],
     "leverage": [],
+    "trustpilot": {
+      "rating": 4.0,
+      "review_count": 729,
+      "url": "https://www.trustpilot.com/review/moomoo.com",
+      "label": "Great"
+    },
     "website": "https://www.moomoo.com/",
     "affiliate_link": "",
     "logo_bg": "white",

@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://hellostake.com/ https://hellostake.com/au https://hellostake.com/au/pricing https://hellostake.com/nz. Australia pricing page. US fractional shares from US$10. Stake is Authorised Representative No. 1241398 of Stakeshop AFSL Pty Ltd. New Zealand page: Stakeshop Pty Ltd, NZBN 9429047452152, Financial Service Provider No. FSP774414, and a Financial Markets Authority licence to provide a financial advice service. The NZ page also says US brokerage of US$3 and fractional US shares from US$10. The homepage is a region selector."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://hellostake.com/ https://hellostake.com/au https://hellostake.com/au/pricing https://hellostake.com/nz. Australia pricing page. US fractional shares from US$10. Stake is Authorised Representative No. 1241398 of Stakeshop AFSL Pty Ltd. New Zealand page: Stakeshop Pty Ltd, NZBN 9429047452152, Financial Service Provider No. FSP774414, and a Financial Markets Authority licence to provide a financial advice service. The NZ page also says US brokerage of US$3 and fractional US shares from US$10. The homepage is a region selector. Trustpilot www.trustpilot.com/review/hellostake.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 2.2 from 157 reviews, labelled Poor."
   },
   "broker": {
     "id": "stake",
@@ -29,6 +29,12 @@
     "plans": [],
     "costs": [],
     "leverage": [],
+    "trustpilot": {
+      "rating": 2.2,
+      "review_count": 157,
+      "url": "https://www.trustpilot.com/review/hellostake.com",
+      "label": "Poor"
+    },
     "website": "https://hellostake.com/",
     "affiliate_link": "",
     "logo_bg": "white",

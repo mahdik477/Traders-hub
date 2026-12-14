@@ -192,12 +192,7 @@
       }
     ],
     "promotions": "Standard STP, RAW ECN and swap-free pages say a trading bonus is available. Those pages do not publish the amount, a code or the rules. The swap-free page also mentions a referral reward and does not publish the amount.",
-    "trustpilot": {
-      "rating": 4.1,
-      "review_count": 2598,
-      "url": "https://www.trustpilot.com/review/vtmarkets.com",
-      "label": "Great"
-    },
+    "trustpilot": null,
     "website": "https://www.vtmarkets.com/",
     "affiliate_link": "https://www.vtmarkets.com/trade-now/?affid=MjIyMDYzNjY=&invitecode=BLyHY3S2",
     "base_currencies": [

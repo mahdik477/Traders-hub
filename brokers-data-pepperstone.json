@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "https://pepperstone.com/en-au/about-us read on 2026-12-05. The Australia page says the business was founded in Melbourne in 2010, names TradingView, MT5, MT4, cTrader and its own platform, and quotes Razor spreads from 0.0 with a commission of $3.50 per side. The footer names Pepperstone Group Limited, ACN 147 055 703, AFSL 414530, at Level 16, Tower One, 727 Collins Street, Melbourne. The same page says nine licensed entities exist and does not list the other licences, so only the Australian one is recorded here. The minimum deposit is not on that page. Checked 2026-12-14: https://pepperstone.com/en-au https://pepperstone.com/en-au/trading/costs-and-fees https://pepperstone.com/en-au/trading/trading-accounts https://pepperstone.com/en-au/about-us/how-we-protect-you https://pepperstone.com/en-au/trading/demo-account. Australian site. Pepperstone Group Limited, ACN 147 055 703, AFSL 414530, Level 16, Tower One, 727 Collins Street, Melbourne. Account table lists minimum deposit $0 for Standard and Razor. Costs page says several card and e-wallet methods have a 10 deposit minimum and bank wires have no minimum; the $ sign is not labelled AUD or USD. Razor EURUSD minimum spread is 0 and Standard is 1 on the costs table. The accounts page separately lists Standard spreads from 0.1 pips. Razor commission from 3.50"
+    "source": "https://pepperstone.com/en-au/about-us read on 2026-12-05. The Australia page says the business was founded in Melbourne in 2010, names TradingView, MT5, MT4, cTrader and its own platform, and quotes Razor spreads from 0.0 with a commission of $3.50 per side. The footer names Pepperstone Group Limited, ACN 147 055 703, AFSL 414530, at Level 16, Tower One, 727 Collins Street, Melbourne. The same page says nine licensed entities exist and does not list the other licences, so only the Australian one is recorded here. The minimum deposit is not on that page. Checked 2026-12-14: https://pepperstone.com/en-au https://pepperstone.com/en-au/trading/costs-and-fees https://pepperstone.com/en-au/trading/trading-accounts https://pepperstone.com/en-au/about-us/how-we-protect-you https://pepperstone.com/en-au/trading/demo-account. Australian site. Pepperstone Group Limited, ACN 147 055 703, AFSL 414530, Level 16, Tower One, 727 Collins Street, Melbourne. Account table lists minimum deposit $0 for Standard and Razor. Costs page says several card and e-wallet methods have a 10 deposit minimum and bank wires have no minimum; the $ sign is not labelled AUD or USD. Razor EURUSD minimum spread is 0 and Standard is 1 on the costs table. The accounts page separately lists Standard spreads from 0.1 pips. Razor commission from 3.50 Trustpilot www.trustpilot.com/review/pepperstone.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.1 from 3,812 reviews, labelled Great."
   },
   "broker": {
     "id": "pepperstone",
@@ -47,6 +47,12 @@
       }
     ],
     "leverage": [],
+    "trustpilot": {
+      "rating": 4.1,
+      "review_count": 3812,
+      "url": "https://www.trustpilot.com/review/pepperstone.com",
+      "label": "Great"
+    },
     "website": "https://pepperstone.com/",
     "affiliate_link": "",
     "logo_bg": "white",

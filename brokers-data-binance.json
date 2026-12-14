@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-05",
-    "source": "https://www.binance.com/en/about read on 2026-12-05. The page says Changpeng Zhao launched Binance in July 2017, and that Binance Exchange is regulated by the ADGM Financial Services Regulatory Authority. It does not give a licence number, a headquarters address, a minimum deposit or a fee table."
+    "source": "https://www.binance.com/en/about read on 2026-12-05. The page says Changpeng Zhao launched Binance in July 2017, and that Binance Exchange is regulated by the ADGM Financial Services Regulatory Authority. It does not give a licence number, a headquarters address, a minimum deposit or a fee table. Trustpilot's page for binance.com says the rating is unavailable because of a breach of Trustpilot's guidelines. Review count on the page was 6274. No score stored."
   },
   "broker": {
     "id": "binance",
@@ -18,13 +18,18 @@
       "crypto"
     ],
     "regulators": [
-      { "regulator": "ADGM FSRA", "country": "AE", "entity": "Binance Exchange" }
+      {
+        "regulator": "ADGM FSRA",
+        "country": "AE",
+        "entity": "Binance Exchange"
+      }
     ],
     "regulators_note": "The about page says Binance Exchange is regulated by the ADGM Financial Services Regulatory Authority. It does not publish a licence number on that page.",
     "platforms": [],
     "plans": [],
     "costs": [],
     "leverage": [],
+    "trustpilot": null,
     "website": "https://www.binance.com/",
     "affiliate_link": "",
     "logo_bg": "white"

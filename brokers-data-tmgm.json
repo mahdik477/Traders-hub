@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.tmgm.com/ https://www.tmgm.com/en https://www.tmgm.com/en-au/regulations https://www.tmgm.com/en-au/trading-accounts https://www.tmgm.com/en-au/deposit-and-withdrawal https://www.tmgm.com/en-au/swap-free-account. The root URL redirects to the Australia site. The Australia deposit page states a minimum deposit of 100 in the account currency (USD 100, EUR 100, GBP 100, AUD 100, NZD 100, CAD 100). Account cards on the same site also show Edge and Classic minimums of $50. The international /en page advertises a Cent account from $15 and a $100 headline minimum, and leverage up to 1:1000, while the Australia pages state leverage up to 1:30. Australia Edge pricing is shown as $3.50 per side ($7 round turn) in"
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.tmgm.com/ https://www.tmgm.com/en https://www.tmgm.com/en-au/regulations https://www.tmgm.com/en-au/trading-accounts https://www.tmgm.com/en-au/deposit-and-withdrawal https://www.tmgm.com/en-au/swap-free-account. The root URL redirects to the Australia site. The Australia deposit page states a minimum deposit of 100 in the account currency (USD 100, EUR 100, GBP 100, AUD 100, NZD 100, CAD 100). Account cards on the same site also show Edge and Classic minimums of $50. The international /en page advertises a Cent account from $15 and a $100 headline minimum, and leverage up to 1:1000, while the Australia pages state leverage up to 1:30. Australia Edge pricing is shown as $3.50 per side ($7 round turn) in Trustpilot www.trustpilot.com/review/tmgm.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.3 from 1,266 reviews, labelled Excellent."
   },
   "broker": {
     "id": "tmgm",
@@ -33,6 +33,12 @@
     "plans": [],
     "costs": [],
     "leverage": [],
+    "trustpilot": {
+      "rating": 4.3,
+      "review_count": 1266,
+      "url": "https://www.trustpilot.com/review/tmgm.com",
+      "label": "Excellent"
+    },
     "website": "https://www.tmgm.com/",
     "affiliate_link": "",
     "logo_bg": "white",

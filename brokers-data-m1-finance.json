@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://m1.com/pricing. M1 Finance LLC is a FINRA and SIPC member, address 200 N LaSalle St., Ste. 810, Chicago, IL 60601. M1 Advisory Services, LLC is an SEC-registered investment adviser. FAQ says options, futures, short selling, mutual funds and OTC stocks are not available, and that fractional shares are available. No single brokerage account minimum was stated. Margin loans require at least 2,000 USD in eligible securities. The stated cash-account APY needs a 100 USD initial deposit. Homepage HTML did not render a"
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://m1.com/pricing. M1 Finance LLC is a FINRA and SIPC member, address 200 N LaSalle St., Ste. 810, Chicago, IL 60601. M1 Advisory Services, LLC is an SEC-registered investment adviser. FAQ says options, futures, short selling, mutual funds and OTC stocks are not available, and that fractional shares are available. No single brokerage account minimum was stated. Margin loans require at least 2,000 USD in eligible securities. The stated cash-account APY needs a 100 USD initial deposit. Homepage HTML did not render a Trustpilot www.trustpilot.com/review/m1.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.4 from 203 reviews, labelled Bad."
   },
   "broker": {
     "id": "m1-finance",
@@ -34,6 +34,12 @@
     "plans": [],
     "costs": [],
     "leverage": [],
+    "trustpilot": {
+      "rating": 1.4,
+      "review_count": 203,
+      "url": "https://www.trustpilot.com/review/m1.com",
+      "label": "Bad"
+    },
     "website": "https://m1.com/",
     "affiliate_link": "",
     "logo_bg": "white",

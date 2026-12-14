@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.trading212.com/. Homepage says commission-free investing and that other fees may apply, and that fractional shares allow investing from £1. It names 12 account currencies and displays GBP, EUR, USD, HUF, PLN, CZK, RON, DKK, NOK and SEK. UK entity: England and Wales company 08590005, FCA firm reference 609146. Bulgarian entity company 201659500, Financial Supervision Commission licence RG-03-0237. Cyprus entity HE 409763, CySEC licence 398/21. FSCS protection up to £120,000 is stated for the UK firm. A direct dow"
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.trading212.com/. Homepage says commission-free investing and that other fees may apply, and that fractional shares allow investing from £1. It names 12 account currencies and displays GBP, EUR, USD, HUF, PLN, CZK, RON, DKK, NOK and SEK. UK entity: England and Wales company 08590005, FCA firm reference 609146. Bulgarian entity company 201659500, Financial Supervision Commission licence RG-03-0237. Cyprus entity HE 409763, CySEC licence 398/21. FSCS protection up to £120,000 is stated for the UK firm. A direct dow Trustpilot www.trustpilot.com/review/trading212.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.6 from 110,819 reviews, labelled Excellent."
   },
   "broker": {
     "id": "trading-212",
@@ -36,6 +36,12 @@
     "plans": [],
     "costs": [],
     "leverage": [],
+    "trustpilot": {
+      "rating": 4.6,
+      "review_count": 110819,
+      "url": "https://www.trustpilot.com/review/trading212.com",
+      "label": "Excellent"
+    },
     "website": "https://www.trading212.com/",
     "affiliate_link": "",
     "logo_bg": "white",

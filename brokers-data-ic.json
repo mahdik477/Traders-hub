@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.ic.com/en/ https://www.ic.com/en/trading-accounts/overview https://www.ic.com/en/trading-accounts/raw-spread-account https://www.ic.com/en/trading-accounts/standard-account https://www.ic.com/en/trading-accounts/swap-free-account https://www.ic.com/en/trading-accounts/funding https://www.ic.com/en/trading-pricing/spreads. Trading name of Raw Trading Ltd, Seychelles registration 8419879-1. Raw Spread, cTrader Raw and Standard minimum deposit is $0; Cent is $1; Raw Pro is $5,000; Raw Pro+ is $100,000. Raw Spread MetaTrader commission is 3.50 USD per lot per side. Standard and Cent commission is $0. Raw Pro is $1.50 and Raw Pro+ is $1.00 per lot per side. cTrader and TradingView commission is 3 USD per 100,000 USD per side. Spreads table: EURUSD raw minimum 0, raw average 0.01, standard minimum 0.8, standard average"
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.ic.com/en/ https://www.ic.com/en/trading-accounts/overview https://www.ic.com/en/trading-accounts/raw-spread-account https://www.ic.com/en/trading-accounts/standard-account https://www.ic.com/en/trading-accounts/swap-free-account https://www.ic.com/en/trading-accounts/funding https://www.ic.com/en/trading-pricing/spreads. Trading name of Raw Trading Ltd, Seychelles registration 8419879-1. Raw Spread, cTrader Raw and Standard minimum deposit is $0; Cent is $1; Raw Pro is $5,000; Raw Pro+ is $100,000. Raw Spread MetaTrader commission is 3.50 USD per lot per side. Standard and Cent commission is $0. Raw Pro is $1.50 and Raw Pro+ is $1.00 per lot per side. cTrader and TradingView commission is 3 USD per 100,000 USD per side. Spreads table: EURUSD raw minimum 0, raw average 0.01, standard minimum 0.8, standard average The Trustpilot page for ic.com is a US marketing agency named IC, not this broker. Left null."
   },
   "broker": {
     "id": "ic",
@@ -51,6 +51,7 @@
       }
     ],
     "leverage": [],
+    "trustpilot": null,
     "website": "https://www.ic.com/",
     "affiliate_link": "",
     "logo_bg": "white",

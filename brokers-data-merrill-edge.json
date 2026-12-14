@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.merrilledge.com/pricing. Pricing page says no trade or balance minimum for those $0 online stock, ETF and option trades. Merrill Lynch, Pierce, Fenner & Smith Incorporated states it is a registered broker-dealer, a registered investment adviser and a SIPC member. The page does not name FINRA or give a licence number. Fractional shares were not mentioned on this page."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.merrilledge.com/pricing. Pricing page says no trade or balance minimum for those $0 online stock, ETF and option trades. Merrill Lynch, Pierce, Fenner & Smith Incorporated states it is a registered broker-dealer, a registered investment adviser and a SIPC member. The page does not name FINRA or give a licence number. Fractional shares were not mentioned on this page. Trustpilot www.trustpilot.com/review/merrilledge.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.3 from 126 reviews, labelled Bad."
   },
   "broker": {
     "id": "merrill-edge",
@@ -23,6 +23,12 @@
     "plans": [],
     "costs": [],
     "leverage": [],
+    "trustpilot": {
+      "rating": 1.3,
+      "review_count": 126,
+      "url": "https://www.trustpilot.com/review/merrilledge.com",
+      "label": "Bad"
+    },
     "website": "https://www.merrilledge.com/",
     "affiliate_link": "",
     "logo_bg": "white",

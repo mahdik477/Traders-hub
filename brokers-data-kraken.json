@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "https://www.kraken.com/why-kraken read on 2026-12-05 (the /about address opened this page). It says Kraken launched more than 14 years ago and that someone can start trading with as little as $10. It does not state a founded year, a headquarters address or a licence number. Checked 2026-12-14: https://www.kraken.com/ https://www.kraken.com/pro/fees https://www.kraken.com/proof-of-reserves https://www.kraken.com/legal. Tier 1 ($0+ 30-day spot volume) spot maker 0.40% and taker 0.80%. Futures at that tier are maker 0.02% and taker 0.05%. Higher tiers are lower. Legal page says residents of the UAE are on separate UAE terms, which means the service is offered there. No UAE entity or UAE licence number was on the pages opened. No exchange licence number was on the legal page text that was read. Proof-of-reserves page describes the review method, including futures wallet balances."
+    "source": "https://www.kraken.com/why-kraken read on 2026-12-05 (the /about address opened this page). It says Kraken launched more than 14 years ago and that someone can start trading with as little as $10. It does not state a founded year, a headquarters address or a licence number. Checked 2026-12-14: https://www.kraken.com/ https://www.kraken.com/pro/fees https://www.kraken.com/proof-of-reserves https://www.kraken.com/legal. Tier 1 ($0+ 30-day spot volume) spot maker 0.40% and taker 0.80%. Futures at that tier are maker 0.02% and taker 0.05%. Higher tiers are lower. Legal page says residents of the UAE are on separate UAE terms, which means the service is offered there. No UAE entity or UAE licence number was on the pages opened. No exchange licence number was on the legal page text that was read. Proof-of-reserves page describes the review method, including futures wallet balances. Trustpilot www.trustpilot.com/review/kraken.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.1 from 9,851 reviews, labelled Average."
   },
   "broker": {
     "id": "kraken",
@@ -24,6 +24,12 @@
     "plans": [],
     "costs": [],
     "leverage": [],
+    "trustpilot": {
+      "rating": 3.1,
+      "review_count": 9851,
+      "url": "https://www.trustpilot.com/review/kraken.com",
+      "label": "Average"
+    },
     "website": "https://www.kraken.com/",
     "affiliate_link": "",
     "logo_bg": "white",

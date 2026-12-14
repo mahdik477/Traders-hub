@@ -51,6 +51,12 @@
     "leverage": [],
     "leverage_summary": "Not offered",
     "leverage_note": "This is a crypto swap, not a leveraged account. A floating rate can finish higher or lower than the estimate, and sending coins to the wrong address can mean they cannot be recovered.",
+    "trustpilot": {
+      "rating": 4.6,
+      "review_count": 13996,
+      "url": "https://www.trustpilot.com/review/changenow.io",
+      "label": "Excellent"
+    },
     "website": "https://changenow.io/",
     "affiliate_link": "https://changenow.app.link/referral?link_id=55c0f2642d4f19",
     "mobile_app": true,
@@ -65,6 +71,6 @@
       "https://changenow.io/terms-of-use/changenow-terms",
       "https://changenow.io/faq/what-fees-are-there-during-an-exchange"
     ],
-    "source": "Checked 2026-12-14: https://changenow.io/ https://changenow.io/about. ChangeNOW offers instant crypto swaps and a wallet app that can store, buy, exchange and stake crypto. Perpetuals are marked as coming soon, so futures are not offered now. No numeric fee, licence or country list was in the text that rendered."
+    "source": "Checked 2026-12-14: https://changenow.io/ https://changenow.io/about. ChangeNOW offers instant crypto swaps and a wallet app that can store, buy, exchange and stake crypto. Perpetuals are marked as coming soon, so futures are not offered now. No numeric fee, licence or country list was in the text that rendered. Trustpilot www.trustpilot.com/review/changenow.io page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.6 from 13,996 reviews, labelled Excellent."
   }
 }

@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://capital.com/ https://capital.com/en-int/ways-to-trade/fees-and-charges https://capital.com/en-int/about-us https://capital.com/en-int/about-us/our-offices. On the international site, the card and Apple Pay minimum deposit is 10 USD, EUR or GBP, and a wire minimum is 50 EUR. The trading-commission row on the fees page had no figure, so commission is not recorded as zero. The international pages name only the Bahamas entity. A Dubai office is listed at Emirates Towers, but the page does not say UAE clients are accepted or which company they contract with."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://capital.com/ https://capital.com/en-int/ways-to-trade/fees-and-charges https://capital.com/en-int/about-us https://capital.com/en-int/about-us/our-offices. On the international site, the card and Apple Pay minimum deposit is 10 USD, EUR or GBP, and a wire minimum is 50 EUR. The trading-commission row on the fees page had no figure, so commission is not recorded as zero. The international pages name only the Bahamas entity. A Dubai office is listed at Emirates Towers, but the page does not say UAE clients are accepted or which company they contract with. Trustpilot www.trustpilot.com/review/capital.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.6 from 15,349 reviews, labelled Excellent."
   },
   "broker": {
     "id": "capital-com",
@@ -34,6 +34,12 @@
     "plans": [],
     "costs": [],
     "leverage": [],
+    "trustpilot": {
+      "rating": 4.6,
+      "review_count": 15349,
+      "url": "https://www.trustpilot.com/review/capital.com",
+      "label": "Excellent"
+    },
     "website": "https://capital.com/",
     "affiliate_link": "",
     "logo_bg": "white",

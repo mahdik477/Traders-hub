@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://fbs.com/ https://fbs.com/about https://fbs.com/legal-documents. Homepage offers a demo account, the FBS app, MetaTrader 4 and MetaTrader 5. The about page says FBS operates under multiple local licences and marked a 15-year anniversary in 2024, but it does not name a regulator or licence number. The legal-documents page did not list those licences. A live price widget showed EURUSD at 0.00 and is not recorded as a published spread. An award title mentions an Islamic account; the pages did not state current Islamic or swap-free terms."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://fbs.com/ https://fbs.com/about https://fbs.com/legal-documents. Homepage offers a demo account, the FBS app, MetaTrader 4 and MetaTrader 5. The about page says FBS operates under multiple local licences and marked a 15-year anniversary in 2024, but it does not name a regulator or licence number. The legal-documents page did not list those licences. A live price widget showed EURUSD at 0.00 and is not recorded as a published spread. An award title mentions an Islamic account; the pages did not state current Islamic or swap-free terms. Trustpilot www.trustpilot.com/review/fbs.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.3 from 10,666 reviews, labelled Excellent."
   },
   "broker": {
     "id": "fbs",
@@ -26,6 +26,12 @@
     "plans": [],
     "costs": [],
     "leverage": [],
+    "trustpilot": {
+      "rating": 4.3,
+      "review_count": 10666,
+      "url": "https://www.trustpilot.com/review/fbs.com",
+      "label": "Excellent"
+    },
     "website": "https://fbs.com/",
     "affiliate_link": "",
     "logo_bg": "white",

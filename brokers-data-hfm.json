@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.hfm.com/ https://www.hfm.com/ae/en/. Homepage says spreads from 0.0 pips and does not name the pair. Pro account is described as zero commission. Also listed, without a financial-licence number: HF Markets (SV) Ltd company 22747 IBC 2015; HF Markets SA (PTY) Ltd 2015/341406/07; HF Markets (Seychelles) Ltd 8419176-1; HF Markets Fintech Services Ltd HE 348222 (payment services). Browser platform uses TradingView charts; that is not stated as the TradingView brokerage product. The /ae/en/ page showed the same footer."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.hfm.com/ https://www.hfm.com/ae/en/. Homepage says spreads from 0.0 pips and does not name the pair. Pro account is described as zero commission. Also listed, without a financial-licence number: HF Markets (SV) Ltd company 22747 IBC 2015; HF Markets SA (PTY) Ltd 2015/341406/07; HF Markets (Seychelles) Ltd 8419176-1; HF Markets Fintech Services Ltd HE 348222 (payment services). Browser platform uses TradingView charts; that is not stated as the TradingView brokerage product. The /ae/en/ page showed the same footer. Trustpilot's page for hfm.com says the rating is unavailable because of a breach of Trustpilot's guidelines. Review count on the page was 2979. No score stored."
   },
   "broker": {
     "id": "hfm",
@@ -33,6 +33,7 @@
     "plans": [],
     "costs": [],
     "leverage": [],
+    "trustpilot": null,
     "website": "https://www.hfm.com/",
     "affiliate_link": "",
     "logo_bg": "white",

@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://deriv.com/. Homepage also names Deriv Trader, Deriv Bot and a mobile app. Demo account is offered. cTrader copy trading is described as mirroring other traders. The regulatory footer names the entities above but does not publish licence numbers. The regulatory URL returned 403, so numbers were not taken from that page. No minimum deposit, EURUSD spread, or AED statement was on the homepage."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://deriv.com/. Homepage also names Deriv Trader, Deriv Bot and a mobile app. Demo account is offered. cTrader copy trading is described as mirroring other traders. The regulatory footer names the entities above but does not publish licence numbers. The regulatory URL returned 403, so numbers were not taken from that page. No minimum deposit, EURUSD spread, or AED statement was on the homepage. Trustpilot www.trustpilot.com/review/deriv.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.2 from 73,812 reviews, labelled Great."
   },
   "broker": {
     "id": "deriv",
@@ -53,6 +53,12 @@
     "plans": [],
     "costs": [],
     "leverage": [],
+    "trustpilot": {
+      "rating": 4.2,
+      "review_count": 73812,
+      "url": "https://www.trustpilot.com/review/deriv.com",
+      "label": "Great"
+    },
     "website": "https://deriv.com/",
     "affiliate_link": "",
     "logo_bg": "white",

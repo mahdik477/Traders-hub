@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.fidelity.com/ https://www.fidelity.com/trading/commissions-margin-rates. The commissions page says there are no minimums to open an account. Online US equity trades are USD 0. Online options trades are USD 0 and option contract fees apply. Online ETF trades are USD 0. Fidelity Brokerage Services LLC, Member NYSE, SIPC, 900 Salem Street, Smithfield, RI 02917. The page does not use the words fractional shares. No futures commission was on this page."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.fidelity.com/ https://www.fidelity.com/trading/commissions-margin-rates. The commissions page says there are no minimums to open an account. Online US equity trades are USD 0. Online options trades are USD 0 and option contract fees apply. Online ETF trades are USD 0. Fidelity Brokerage Services LLC, Member NYSE, SIPC, 900 Salem Street, Smithfield, RI 02917. The page does not use the words fractional shares. No futures commission was on this page. Trustpilot www.trustpilot.com/review/fidelity.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.2 from 1,197 reviews, labelled Bad."
   },
   "broker": {
     "id": "fidelity",
@@ -34,6 +34,12 @@
     "plans": [],
     "costs": [],
     "leverage": [],
+    "trustpilot": {
+      "rating": 1.2,
+      "review_count": 1197,
+      "url": "https://www.trustpilot.com/review/fidelity.com",
+      "label": "Bad"
+    },
     "website": "https://www.fidelity.com/",
     "affiliate_link": "",
     "logo_bg": "white",

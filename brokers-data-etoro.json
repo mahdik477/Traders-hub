@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.etoro.com/ https://www.etoro.com/trading/fees/ https://www.etoro.com/customer-service/regulation-license/. Account opening fee and inactivity fee are stated as free. Withdrawal from a USD account to an external account is USD 5; local-currency withdrawals are stated as no fee. Demo account is described as USD 100,000. Homepage says fractional shares can start from USD 10; that is not stated as the minimum account deposit. Crypto: Bronze, Silver and Gold pay a flat 1% per manual crypto position; higher Club tiers are lower. CFD open/close charge stated as 0.15% for stock and ETF CFDs and 1% for crypto"
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.etoro.com/ https://www.etoro.com/trading/fees/ https://www.etoro.com/customer-service/regulation-license/. Account opening fee and inactivity fee are stated as free. Withdrawal from a USD account to an external account is USD 5; local-currency withdrawals are stated as no fee. Demo account is described as USD 100,000. Homepage says fractional shares can start from USD 10; that is not stated as the minimum account deposit. Crypto: Bronze, Silver and Gold pay a flat 1% per manual crypto position; higher Club tiers are lower. CFD open/close charge stated as 0.15% for stock and ETF CFDs and 1% for crypto Trustpilot www.trustpilot.com/review/etoro.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.0 from 32,592 reviews, labelled Great."
   },
   "broker": {
     "id": "etoro",
@@ -92,6 +92,12 @@
     "plans": [],
     "costs": [],
     "leverage": [],
+    "trustpilot": {
+      "rating": 4.0,
+      "review_count": 32592,
+      "url": "https://www.trustpilot.com/review/etoro.com",
+      "label": "Great"
+    },
     "website": "https://www.etoro.com/",
     "affiliate_link": "",
     "logo_bg": "white",

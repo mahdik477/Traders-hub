@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.dukascopy.com/ https://www.dukascopy.com/swiss/english/about/company/ https://www.dukascopy.com/swiss/english/forex/forex-trading-accounts/. Minimum deposit USD 100 for ECN accounts at Dukascopy Bank SA and Dukascopy Europe. FINMA regulates Dukascopy Bank SA as a bank and a securities firm; no licence number is printed. Demo accounts are offered for forex/CFD, MT4, MT5 and binary options. Homepage lists Coin Reward Staking and Euro Reward Staking. Company history records a P2P crypto exchange marketplace. Dukascopy Europe states the client is not required to cover a negative balance; that sentence is not made for Dukascopy Bank SA. N"
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.dukascopy.com/ https://www.dukascopy.com/swiss/english/about/company/ https://www.dukascopy.com/swiss/english/forex/forex-trading-accounts/. Minimum deposit USD 100 for ECN accounts at Dukascopy Bank SA and Dukascopy Europe. FINMA regulates Dukascopy Bank SA as a bank and a securities firm; no licence number is printed. Demo accounts are offered for forex/CFD, MT4, MT5 and binary options. Homepage lists Coin Reward Staking and Euro Reward Staking. Company history records a P2P crypto exchange marketplace. Dukascopy Europe states the client is not required to cover a negative balance; that sentence is not made for Dukascopy Bank SA. N Trustpilot www.trustpilot.com/review/dukascopy.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.1 from 825 reviews, labelled Average."
   },
   "broker": {
     "id": "dukascopy",
@@ -33,6 +33,12 @@
     "plans": [],
     "costs": [],
     "leverage": [],
+    "trustpilot": {
+      "rating": 3.1,
+      "review_count": 825,
+      "url": "https://www.trustpilot.com/review/dukascopy.com",
+      "label": "Average"
+    },
     "website": "https://www.dukascopy.com/",
     "affiliate_link": "",
     "logo_bg": "white",

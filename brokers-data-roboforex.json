@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://roboforex.com/ https://roboforex.com/about/company/regulation/ https://roboforex.com/forex-trading/trading/specifications/ https://roboforex.com/promo/full-swap-free/ https://roboforex.com/clients/services/negative-balance-protection/. FSC Belize registration/licence 9759600 under the Securities Industry Act 2021; company registration 000001272. The specifications page says Prime accounts have no minimum deposit. Negative balance protection is described as a permanent feature. Swap-free accounts exist and may be unavailable in some regions; the page does not call them Islamic. The site says it does not target EU/EEA/UK clients and that the material is not intended for UK or Malaysian residents, and that it does not work in the"
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://roboforex.com/ https://roboforex.com/about/company/regulation/ https://roboforex.com/forex-trading/trading/specifications/ https://roboforex.com/promo/full-swap-free/ https://roboforex.com/clients/services/negative-balance-protection/. FSC Belize registration/licence 9759600 under the Securities Industry Act 2021; company registration 000001272. The specifications page says Prime accounts have no minimum deposit. Negative balance protection is described as a permanent feature. Swap-free accounts exist and may be unavailable in some regions; the page does not call them Islamic. The site says it does not target EU/EEA/UK clients and that the material is not intended for UK or Malaysian residents, and that it does not work in the Trustpilot www.trustpilot.com/review/roboforex.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 2.0 from 781 reviews, labelled Poor."
   },
   "broker": {
     "id": "roboforex",
@@ -27,6 +27,12 @@
     "plans": [],
     "costs": [],
     "leverage": [],
+    "trustpilot": {
+      "rating": 2.0,
+      "review_count": 781,
+      "url": "https://www.trustpilot.com/review/roboforex.com",
+      "label": "Poor"
+    },
     "website": "https://roboforex.com/",
     "affiliate_link": "",
     "logo_bg": "white",
