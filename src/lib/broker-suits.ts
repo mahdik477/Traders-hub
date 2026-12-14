@@ -53,11 +53,14 @@ export function openToUae(broker: BrokerView): CountryCheck {
 }
 
 export function countryCheck(broker: BrokerView, code: string): CountryCheck {
+  if (broker.countriesExcluded?.includes(code)) return "no";
+  if (broker.countryBasis === "restricted-list") return "yes";
+  if (broker.countryBasis === "accepted-list") {
+    return broker.countriesAccepted?.includes(code) ? "yes" : "no";
+  }
+  if (broker.countriesAccepted?.includes(code)) return "yes";
   if (code === "AE" && broker.openToUae === true) return "yes";
   if (code === "AE" && broker.openToUae === false) return "no";
-  if (broker.countriesExcluded?.includes(code)) return "no";
-  if (broker.countriesAccepted?.includes(code)) return "yes";
-  if (broker.countriesAccepted && !broker.countriesAccepted.includes(code)) return "no";
   return "unknown";
 }
 

@@ -208,6 +208,13 @@ export type BrokerView = {
   countriesAccepted: string[] | null;
   /** ISO codes. Null when the broker did not publish a list. */
   countriesExcluded: string[] | null;
+  /**
+   * How the two lists should be read.
+   * restricted-list: the broker published the countries it does not accept, so every other country counts as accepted.
+   * accepted-list: the broker published the countries it does accept, so every other country counts as not accepted.
+   * null: the pages we checked did not publish a list. Unknown is not a yes.
+   */
+  countryBasis: "restricted-list" | "accepted-list" | null;
   demoAccount: boolean | null;
   copyTrading: boolean | null;
   mobileApp: boolean | null;
