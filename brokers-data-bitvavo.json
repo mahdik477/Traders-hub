@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Trustpilot www.trustpilot.com/review/bitvavo.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.9 from 23,265 reviews, labelled Great."
+    "last_verified": "2026-12-14",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Trustpilot www.trustpilot.com/review/bitvavo.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.9 from 23,265 reviews, labelled Great. Bitvavo fee page and the AFM register dated 10 December 2026. Office Keizersgracht 281, Amsterdam. AFM 41000010. EUR maker 0.15% and taker 0.25% at the first tier."
   },
   "broker": {
     "id": "bitvavo",
@@ -11,17 +11,78 @@
     "tagline": null,
     "about": "Bitvavo is a crypto exchange for buying and selling digital assets, from its own website.",
     "founded": null,
-    "headquarters": null,
+    "headquarters": "Keizersgracht 281, 1016 ED Amsterdam, The Netherlands",
     "min_deposit": null,
     "currency": "USD",
     "markets": [
       "crypto"
     ],
-    "regulators": [],
+    "regulators": [
+      {
+        "regulator": "AFM",
+        "country": "NL",
+        "entity": "Bitvavo B.V.",
+        "licence_number": "41000010"
+      }
+    ],
     "platforms": [],
-    "plans": [],
-    "costs": [],
-    "leverage": [],
+    "plans": [
+      {
+        "name": "EUR spot",
+        "price": "Not stated",
+        "billing_note": "Fee page, 14 December 2026: from €0 volume, maker 0.15% and taker 0.25% on EUR markets. USDC markets are 0.05% maker and taker at that tier. SEPA and crypto deposits are free. No account-opening minimum was stated.",
+        "highlight": null
+      }
+    ],
+    "costs": [
+      {
+        "title": "EUR markets, from €0 volume",
+        "rows": [
+          {
+            "label": "Maker",
+            "value": "0.15%",
+            "note": "Fee page, category A. The rate falls with 30-day crypto volume, to 0.00% maker from €10,000,000. Stablecoin-pair volume does not count toward that volume."
+          },
+          {
+            "label": "Taker",
+            "value": "0.25%",
+            "note": "Category A at €0. The taker rate falls with volume, to 0.02% from €100,000,000."
+          }
+        ]
+      },
+      {
+        "title": "USDC markets, from €0 volume",
+        "rows": [
+          {
+            "label": "Maker and taker",
+            "value": "0.05%",
+            "note": "Category B. Maker can fall to 0.00% and taker to 0.01% at the top published tier."
+          }
+        ]
+      },
+      {
+        "title": "Margin",
+        "rows": [
+          {
+            "label": "Trading fee",
+            "value": "Standard spot schedule",
+            "note": "The fee page says margin trades use the regular markets and the standard volume-based fees."
+          },
+          {
+            "label": "Borrowing fee",
+            "value": "Hourly, by asset",
+            "note": "Charged while a margin position is open. The extracted table shows 0.0023% an hour for the assets that were visible, including BTC and ETH. The extract was cut off, so this is not a complete asset list."
+          }
+        ]
+      }
+    ],
+    "leverage": [
+      {
+        "market": "Margin",
+        "value": "Up to 10x",
+        "note": "Homepage: up to 10x long or short on 20 named assets, including BTC, ETH and SOL. The page says leverage amplifies gains and losses and that margin trading can lead to the loss of the initial capital."
+      }
+    ],
     "trustpilot": {
       "rating": 3.9,
       "review_count": 23265,
@@ -30,6 +91,24 @@
     },
     "website": "https://bitvavo.com/",
     "affiliate_link": "",
-    "logo_bg": "white"
+    "logo_bg": "white",
+    "other_fees": [
+      {
+        "label": "SEPA deposit",
+        "value": "Free",
+        "note": "The fee page says SEPA transfers are free and that other deposit fees vary by country and are shown before the deposit."
+      },
+      {
+        "label": "Crypto deposit",
+        "value": "Free",
+        "note": "Withdrawal fees vary with the network. A recovery attempt for a wrong-network or unsupported deposit, where Bitvavo can help, may cost a €50 administration fee."
+      }
+    ],
+    "leverage_summary": "Up to 10x",
+    "leverage_note": "Leverage increases losses as well as gains, and you can lose more than you deposit. The cap depends on the product and where you live.",
+    "countries_accepted": [
+      "NL"
+    ],
+    "regulators_note": "AFM crypto register dated 10 December 2026: Bitvavo B.V., authorisation 41000010. The same row lists cross-border services to other EEA countries. Those countries are not copied into the accepted list, because this pass only records the home licence."
   }
 }

@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://whitebit.com/ https://whitebit.com/trading-data/trading-fees. Trading-fees page: standard spot maker 0.1% and taker 0.1%, and the page says fees can vary for some pairs. Futures maker 0.01% and taker 0.055%, and the futures fee never exceeds 0.055%. The homepage lists spot, margin and futures, and says regulated activities may be provided by eligible third-party partners and may be limited by country. It also lists WhiteBIT Earn. An app download is linked. No licence number, UAE permission or proof-of-reserves URL was on the pages opened. A direct download Trustpilot's page for whitebit.com says the rating is unavailable because of a breach of Trustpilot's guidelines. Review count on the page was 473. No score stored. Trading fees structured on 14 December 2026 from https://whitebit.com/trading-data/trading-fees. Spot 0.1% maker and taker. Futures 0.01% maker and 0.055% taker. No licence number was on the pages opened."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://whitebit.com/ https://whitebit.com/trading-data/trading-fees. Trading-fees page: standard spot maker 0.1% and taker 0.1%, and the page says fees can vary for some pairs. Futures maker 0.01% and taker 0.055%, and the futures fee never exceeds 0.055%. The homepage lists spot, margin and futures, and says regulated activities may be provided by eligible third-party partners and may be limited by country. It also lists WhiteBIT Earn. An app download is linked. No licence number, UAE permission or proof-of-reserves URL was on the pages opened. A direct download Trustpilot's page for whitebit.com says the rating is unavailable because of a breach of Trustpilot's guidelines. Review count on the page was 473. No score stored. Trading fees structured on 14 December 2026 from https://whitebit.com/trading-data/trading-fees. Spot 0.1% maker and taker. Futures 0.01% maker and 0.055% taker. No licence number was on the pages opened. AFM crypto register dated 10 December 2026: WhiteBit EU, WB-Shield Innovations GmbH, Austria. Authorisation number N/A."
   },
   "broker": {
     "id": "whitebit",
@@ -54,6 +54,7 @@
     "mobile_app": true,
     "futures_offered": true,
     "spot_maker_fee": "0.1%",
-    "spot_taker_fee": "0.1%"
+    "spot_taker_fee": "0.1%",
+    "regulators_note": "AFM register dated 10 December 2026: commercial name WhiteBit EU, entity WB-Shield Innovations GmbH, home state Austria, cross-border CASP under article 65 of MiCA. The AFM authorisation number cell is N/A, so no licence number is stored."
   }
 }

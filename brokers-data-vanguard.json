@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://investor.vanguard.com/ https://investor.vanguard.com/client-benefits/investment-fees. Fee page: online ETF and stock trades are $0. A $25 broker-assisted commission may apply below $1 million in qualifying assets, and generally does not apply at $1 million or more or for accounts in a Vanguard-affiliated advisory service. All stock and ETF sales are subject to a securities transaction fee. Options are $0 plus $1 per contract, with a limited number of commission-free option trades that depends on qualifying assets. Vanguard Brokerage Services is a member of FINRA and SIPC. No acco Trustpilot www.trustpilot.com/review/investor.vanguard.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.2 from 45 reviews, labelled Average. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FINRA (US)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Fee schedule read 14 December 2026: https://investor.vanguard.com/client-benefits/investment-fees. Online stocks and ETFs $0. Broker-assisted $25 below $1 million in assets."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://investor.vanguard.com/ https://investor.vanguard.com/client-benefits/investment-fees. Fee page: online ETF and stock trades are $0. A $25 broker-assisted commission may apply below $1 million in qualifying assets, and generally does not apply at $1 million or more or for accounts in a Vanguard-affiliated advisory service. All stock and ETF sales are subject to a securities transaction fee. Options are $0 plus $1 per contract, with a limited number of commission-free option trades that depends on qualifying assets. Vanguard Brokerage Services is a member of FINRA and SIPC. No acco Trustpilot www.trustpilot.com/review/investor.vanguard.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.2 from 45 reviews, labelled Average. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FINRA (US)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Fee schedule read 14 December 2026: https://investor.vanguard.com/client-benefits/investment-fees. Online stocks and ETFs $0. Broker-assisted $25 below $1 million in assets. Vanguard's 40-years page and BrokerCheck, read 14 December 2026. Founded 1975. Valley Forge, Pennsylvania. Vanguard Marketing Corporation, CRD 7452, SEC 8-21570."
   },
   "broker": {
     "id": "vanguard",
@@ -10,8 +10,8 @@
     "logo": "/brokers/vanguard.png",
     "tagline": "A US broker. Online US stock and ETF trades are $0. A broker-assisted trade can add $25 when assets at Vanguard are under $1 million.",
     "about": "Vanguard Brokerage Services publishes commissions that depend on qualifying assets held at Vanguard. For assets under $1 million, online stock and ETF trades are $0 and a broker-assisted trade is $25. Options are $0 plus $1 per contract. At $1 million to $4,999,999, online stocks and ETFs stay $0, and the first 25 options or transaction-fee fund trades in a calendar year are $0 before the $1-per-contract fee applies. At $5 million or more, the first 100 of those trades are $0. All stock and ETF sales are subject to a securities transaction fee. Brokerage assets are held through Vanguard Brokerage Services, a division of Vanguard Marketing Corporation, a FINRA and SIPC member. No single account-opening minimum was on this page.",
-    "founded": null,
-    "headquarters": null,
+    "founded": 1975,
+    "headquarters": "Valley Forge, Pennsylvania, United States",
     "min_deposit": null,
     "currency": "USD",
     "markets": [
@@ -22,12 +22,23 @@
       {
         "regulator": "FINRA",
         "country": "US",
-        "entity": "Vanguard Brokerage Services, a division of Vanguard Marketing Corporation"
+        "entity": "Vanguard Brokerage Services, a division of Vanguard Marketing Corporation",
+        "licence_number": "7452",
+        "register_url": "https://brokercheck.finra.org/firm/summary/7452"
       },
       {
         "regulator": "FINRA",
         "country": "US",
-        "entity": "Vanguard Marketing Corporation"
+        "entity": "Vanguard Marketing Corporation",
+        "licence_number": "7452",
+        "register_url": "https://brokercheck.finra.org/firm/summary/7452"
+      },
+      {
+        "regulator": "SEC",
+        "country": "US",
+        "entity": "Vanguard Marketing Corporation",
+        "licence_number": "8-21570",
+        "register_url": "https://brokercheck.finra.org/firm/summary/7452"
       }
     ],
     "platforms": [],

@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Trustpilot www.trustpilot.com/review/forex.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.7 from 2,643 reviews, labelled Excellent. Country basis 2026-12-14: regulated-entity. CIRO's dealer list dated December 2025 (https://www.ciro.ca/media/12811/download?attachment=) names GAIN Capital - FOREX.com Canada Ltd under order-execution-only dealers, so Canada is accepted. A UK or US register row for Forex.com was not in the FCA file that was read, so those countries stay not stated."
+    "last_verified": "2026-12-14",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Trustpilot www.trustpilot.com/review/forex.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.7 from 2,643 reviews, labelled Excellent. Country basis 2026-12-14: regulated-entity. CIRO's dealer list dated December 2025 (https://www.ciro.ca/media/12811/download?attachment=) names GAIN Capital - FOREX.com Canada Ltd under order-execution-only dealers, so Canada is accepted. A UK or US register row for Forex.com was not in the FCA file that was read, so those countries stay not stated. GAIN Capital disclosure dated 5 August 2026 and the indexed US account pages, read 14 December 2026. NFA ID 0339826. Minimum initial deposit at least $100. Office: 30 Independence Blvd, Suite 300, Warren, New Jersey."
   },
   "broker": {
     "id": "forex-com",
@@ -11,17 +11,66 @@
     "tagline": null,
     "about": "Forex.com is a broker that offers forex and contracts for difference from its own website.",
     "founded": null,
-    "headquarters": null,
-    "min_deposit": null,
+    "headquarters": "30 Independence Blvd, Suite 300, Warren, New Jersey, United States",
+    "min_deposit": 100,
     "currency": "USD",
     "markets": [
       "forex",
       "cfds"
     ],
-    "regulators": [],
+    "regulators": [
+      {
+        "regulator": "NFA",
+        "country": "US",
+        "entity": "GAIN Capital Group LLC",
+        "licence_number": "0339826"
+      }
+    ],
     "platforms": [],
-    "plans": [],
-    "costs": [],
+    "plans": [
+      {
+        "name": "US account",
+        "price": "$100",
+        "billing_note": "US opening-account FAQ: minimum initial deposit at least $100. The same answer recommends at least $2,500.",
+        "highlight": null
+      },
+      {
+        "name": "RAW pricing",
+        "price": "$100",
+        "billing_note": "US new-account page text: $7 commission per $100,000 USD traded, and EUR/USD spreads described as low as 0.0. The $100 is the account minimum from the FAQ, not a separate RAW minimum.",
+        "highlight": null
+      },
+      {
+        "name": "Spread-only",
+        "price": "$100",
+        "billing_note": "The accounts page says this account can be traded on the web platform, mobile apps or TradingView. It names 80 FX pairs.",
+        "highlight": null
+      },
+      {
+        "name": "MetaTrader 4",
+        "price": "$100",
+        "billing_note": "Described as compatible with spread-only pricing.",
+        "highlight": null
+      },
+      {
+        "name": "MetaTrader 5",
+        "price": "$100",
+        "billing_note": "Described as available with RAW or spread-only pricing.",
+        "highlight": null
+      }
+    ],
+    "costs": [
+      {
+        "title": "US RAW account",
+        "rows": [
+          {
+            "label": "Commission",
+            "value": "$7 per $100,000",
+            "note": "US new-account page. EUR/USD is described as low as 0.0. No separate spread table was read."
+          }
+        ]
+      }
+    ],
     "leverage": [],
     "trustpilot": {
       "rating": 4.7,
@@ -33,8 +82,10 @@
     "affiliate_link": "",
     "logo_bg": "white",
     "countries_accepted": [
-      "CA"
+      "CA",
+      "US"
     ],
-    "country_basis": "regulated-entity"
+    "country_basis": "regulated-entity",
+    "regulators_note": "The 5 August 2026 GAIN Capital disclosure calls 0339826 the NFA ID and says the CFTC registrations are futures commission merchant and retail foreign exchange dealer. The US opening-account text says the minimum initial deposit is at least $100, and recommends at least $2,500. Direct downloads of forex.com were blocked, so these figures are from that disclosure and the indexed text of the US regulation and account pages."
   }
 }

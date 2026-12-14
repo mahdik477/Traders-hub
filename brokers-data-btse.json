@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Trustpilot www.trustpilot.com/review/btse.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 2.0 from 26 reviews, labelled Poor. Homepage opened in a browser on 14 December 2026: https://www.btse.com/. Spot, futures, convert and an app are named. No founded year, headquarters, minimum deposit, fee table or licence number was on the page."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Trustpilot www.trustpilot.com/review/btse.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 2.0 from 26 reviews, labelled Poor. Homepage opened in a browser on 14 December 2026: https://www.btse.com/. Spot, futures, convert and an app are named. No founded year, headquarters, minimum deposit, fee table or licence number was on the page. BTSE spot-fee support article read 14 December 2026. General user 0.2000% maker and 0.2000% taker. No licence number."
   },
   "broker": {
     "id": "btse",
@@ -24,13 +24,34 @@
     ],
     "plans": [
       {
-        "name": "Exchange account",
+        "name": "Spot",
         "price": "Not stated",
-        "billing_note": "Homepage, 14 December 2026: spot, futures, convert and earn products are named. No minimum deposit, trading fee, founded year, headquarters or licence number was on the page.",
+        "billing_note": "Support article, 14 December 2026: a general user pays 0.2000% maker and 0.2000% taker. VIP 1 is 0.1500% and 0.1500% from $100,000 of 30-day volume. No minimum deposit, founded year or licence number was on that article.",
         "highlight": null
       }
     ],
-    "costs": [],
+    "costs": [
+      {
+        "title": "Spot",
+        "rows": [
+          {
+            "label": "General user",
+            "value": "0.2000% maker and 0.2000% taker",
+            "note": "No volume threshold on this row."
+          },
+          {
+            "label": "VIP 1",
+            "value": "0.1500% maker and 0.1500% taker",
+            "note": "30-day volume $100,000."
+          },
+          {
+            "label": "VIP 5",
+            "value": "0.0500% maker and 0.0700% taker",
+            "note": "30-day volume $10,000,000. The full table runs from VIP 1 through VIP 10. VIP 10, at $2,000,000,000, is 0.0000% maker and 0.0250% taker."
+          }
+        ]
+      }
+    ],
     "leverage": [],
     "trustpilot": {
       "rating": 2.0,
@@ -42,6 +63,8 @@
     "affiliate_link": "",
     "logo_bg": "white",
     "futures_offered": true,
-    "mobile_app": true
+    "mobile_app": true,
+    "spot_taker_fee": "0.2000%",
+    "regulators_note": "The derivatives terms name BuyTradeSellEarn Pte. Ltd. of Singapore and do not state a licence number. No regulator row is stored."
   }
 }

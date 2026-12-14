@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.vantagemarkets.com/. Homepage FAQ: VIG Group, brand Vantage Markets, is a full-service investment dealer excluding underwriting, licensed by the Mauritius FSC, licence GB20026165. Platforms named: Vantage App, Vantage Web Trading, MetaTrader 4, MetaTrader 5 and TradingView. Standard STP is commission-free with spreads from 1.1 pips. RAW ECN spreads from 0.0 pips with commissions from USD 3.00 per standard lot per side. PRO ECN spreads from 0.0 pips with commissions from USD 1.50 per standard lot per side. Cent and s Trustpilot www.trustpilot.com/review/vantagemarkets.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.4 from 16,642 reviews, labelled Excellent. Country basis 2026-12-14: regulated-entity. The same FCA file lists Vantage Global Prime LLP, FRN 590299, status Authorised. Vantage Capital Markets LLP, FRN 416697, is a different firm and was not used. An ASIC number was not confirmed on a register in this pass, so Australia stays not stated. Homepage account types structured on 14 December 2026 from https://www.vantagemarkets.com/. Mauritius FSC licence GB20026165. No minimum deposit in the extract."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.vantagemarkets.com/. Homepage FAQ: VIG Group, brand Vantage Markets, is a full-service investment dealer excluding underwriting, licensed by the Mauritius FSC, licence GB20026165. Platforms named: Vantage App, Vantage Web Trading, MetaTrader 4, MetaTrader 5 and TradingView. Standard STP is commission-free with spreads from 1.1 pips. RAW ECN spreads from 0.0 pips with commissions from USD 3.00 per standard lot per side. PRO ECN spreads from 0.0 pips with commissions from USD 1.50 per standard lot per side. Cent and s Trustpilot www.trustpilot.com/review/vantagemarkets.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.4 from 16,642 reviews, labelled Excellent. Country basis 2026-12-14: regulated-entity. The same FCA file lists Vantage Global Prime LLP, FRN 590299, status Authorised. Vantage Capital Markets LLP, FRN 416697, is a different firm and was not used. An ASIC number was not confirmed on a register in this pass, so Australia stays not stated. Homepage account types structured on 14 December 2026 from https://www.vantagemarkets.com/. Mauritius FSC licence GB20026165. No minimum deposit in the extract. Vantage help articles and the FCA firm file dated 13 December 2026. Founded 2009. AFSL 428901, FSCA 51268, VFSC 700271, FCA 590299. FRN 416697 was not added."
   },
   "broker": {
     "id": "vantage",
@@ -10,7 +10,7 @@
     "logo": "/brokers/vantage.svg",
     "tagline": "A CFD broker. Standard STP is commission-free from 1.1 pips. RAW ECN commission starts at 3 USD per lot per side.",
     "about": "Vantage's homepage FAQ says VIG Group, under the brand Vantage Markets, is licensed by the Mauritius Financial Services Commission as a full-service investment dealer excluding underwriting, licence GB20026165. Standard STP is commission-free with spreads from 1.1 pips. RAW ECN lists spreads from 0.0 pips and commission from 3.00 USD per standard lot per side. PRO ECN lists spreads from 0.0 pips and commission from 1.50 USD per standard lot per side. Platforms named are the Vantage app, Vantage web trading, MetaTrader 4, MetaTrader 5 and TradingView. A minimum deposit was not in the extract. The Cent line was cut off, so no Cent terms are stored.",
-    "founded": null,
+    "founded": 2009,
     "headquarters": null,
     "min_deposit": null,
     "currency": "USD",
@@ -24,6 +24,30 @@
         "country": "MU",
         "entity": "VIG Group",
         "licence_number": "GB20026165"
+      },
+      {
+        "regulator": "ASIC",
+        "country": "AU",
+        "entity": "Vantage Global Prime Pty Ltd",
+        "licence_number": "428901"
+      },
+      {
+        "regulator": "FSCA",
+        "country": "ZA",
+        "entity": "Vantage Markets (Pty) Ltd",
+        "licence_number": "51268"
+      },
+      {
+        "regulator": "VFSC",
+        "country": "VU",
+        "entity": "Vantage Global Limited",
+        "licence_number": "700271"
+      },
+      {
+        "regulator": "FCA",
+        "country": "GB",
+        "entity": "Vantage Global Prime LLP",
+        "licence_number": "590299"
       }
     ],
     "platforms": [
@@ -87,9 +111,11 @@
     "logo_bg": "white",
     "mobile_app": true,
     "countries_accepted": [
-      "GB"
+      "AU",
+      "GB",
+      "ZA"
     ],
     "country_basis": "regulated-entity",
-    "regulators_note": "Homepage FAQ, 14 December 2026: VIG Group, brand Vantage Markets, Mauritius FSC licence GB20026165, described as a full-service investment dealer excluding underwriting. This is the name the FAQ uses."
+    "regulators_note": "Homepage FAQ, 14 December 2026: VIG Group, brand Vantage Markets, Mauritius FSC licence GB20026165, described as a full-service investment dealer excluding underwriting. This is the name the FAQ uses.  Australia help article, 14 December 2026: Vantage Global Prime Pty Ltd, AFSL 428901. South Africa: Vantage Markets (Pty) Ltd, FSCA 51268. Vanuatu: Vantage Global Limited, VFSC 700271. That Vanuatu licence is not treated as acceptance of Vanuatu residents. FCA file dated 13 December 2026: Vantage Global Prime LLP, FRN 590299. Vantage Capital Markets LLP, FRN 416697, is a different firm and is not listed. The help articles read today do not mention the UK LLP."
   }
 }
