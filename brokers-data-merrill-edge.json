@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+    "last_verified": "2026-12-14",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.merrilledge.com/pricing. Pricing page says no trade or balance minimum for those $0 online stock, ETF and option trades. Merrill Lynch, Pierce, Fenner & Smith Incorporated states it is a registered broker-dealer, a registered investment adviser and a SIPC member. The page does not name FINRA or give a licence number. Fractional shares were not mentioned on this page."
   },
   "broker": {
     "id": "merrill-edge",
@@ -12,7 +12,7 @@
     "about": "Merrill Edge is a US brokerage for stocks and funds, from its own website.",
     "founded": null,
     "headquarters": null,
-    "min_deposit": null,
+    "min_deposit": 0,
     "currency": "USD",
     "markets": [
       "stocks",
@@ -25,6 +25,7 @@
     "leverage": [],
     "website": "https://www.merrilledge.com/",
     "affiliate_link": "",
-    "logo_bg": "white"
+    "logo_bg": "white",
+    "stock_commission": "0 USD for online stock and ETF trades in a Merrill Edge Self-Directed account. Other fees can apply. Online option trades are 0 USD commission plus 0.65 USD per contract."
   }
 }

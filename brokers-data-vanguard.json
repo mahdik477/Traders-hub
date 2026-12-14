@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+    "last_verified": "2026-12-14",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://investor.vanguard.com/ https://investor.vanguard.com/client-benefits/investment-fees. Fee page: online ETF and stock trades are $0. A $25 broker-assisted commission may apply below $1 million in qualifying assets, and generally does not apply at $1 million or more or for accounts in a Vanguard-affiliated advisory service. All stock and ETF sales are subject to a securities transaction fee. Options are $0 plus $1 per contract, with a limited number of commission-free option trades that depends on qualifying assets. Vanguard Brokerage Services is a member of FINRA and SIPC. No acco"
   },
   "broker": {
     "id": "vanguard",
@@ -18,13 +18,20 @@
       "stocks",
       "funds"
     ],
-    "regulators": [],
+    "regulators": [
+      {
+        "regulator": "FINRA",
+        "country": "US",
+        "entity": "Vanguard Brokerage Services, a division of Vanguard Marketing Corporation"
+      }
+    ],
     "platforms": [],
     "plans": [],
     "costs": [],
     "leverage": [],
     "website": "https://investor.vanguard.com/",
     "affiliate_link": "",
-    "logo_bg": "white"
+    "logo_bg": "white",
+    "stock_commission": "$0 online for ETFs and stocks; $25 broker-assisted if qualifying assets are under $1 million"
   }
 }

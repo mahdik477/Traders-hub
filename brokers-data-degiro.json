@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+    "last_verified": "2026-12-14",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.degiro.com/ https://www.degiro.ie/fees. Ireland page states minimum deposit and withdrawal EUR 0.01, and deposit, withdrawal, custody and inactivity fees of EUR 0. Futures and options commission EUR 0.75 per contract. Auto FX 0.25%. Connectivity fee up to EUR 2.50 per exchange per year, or EUR 5 per month for US options and US futures. flatexDEGIRO Bank SE is supervised by BaFin; the Dutch branch (Chamber of Commerce 82510245) is registered with DNB and supervised by AFM and DNB. Homepage links to iOS and Android apps. Fees last updat"
   },
   "broker": {
     "id": "degiro",
@@ -12,18 +12,40 @@
     "about": "DEGIRO is a European brokerage for stocks, from its own website.",
     "founded": null,
     "headquarters": null,
-    "min_deposit": null,
-    "currency": "USD",
+    "min_deposit": 0.01,
+    "currency": "EUR",
     "markets": [
       "stocks"
     ],
-    "regulators": [],
+    "regulators": [
+      {
+        "regulator": "BaFin",
+        "country": "DE",
+        "entity": "flatexDEGIRO Bank SE",
+        "licence_number": "HRB 141330"
+      },
+      {
+        "regulator": "AFM",
+        "country": "NL",
+        "entity": "flatexDEGIRO Bank Dutch Branch",
+        "licence_number": "82510245"
+      },
+      {
+        "regulator": "DNB",
+        "country": "NL",
+        "entity": "flatexDEGIRO Bank Dutch Branch",
+        "licence_number": "82510245"
+      }
+    ],
     "platforms": [],
     "plans": [],
     "costs": [],
     "leverage": [],
     "website": "https://www.degiro.com/",
     "affiliate_link": "",
-    "logo_bg": "white"
+    "logo_bg": "white",
+    "mobile_app": true,
+    "futures_offered": true,
+    "stock_commission": "Ireland fee page: Euronext Dublin EUR 2 commission plus EUR 1 handling; US exchanges EUR 1 plus EUR 1; ETF Core Selection EUR 0 commission plus EUR 1 handling."
   }
 }

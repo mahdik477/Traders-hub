@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+    "last_verified": "2026-12-14",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.ic.com/en/ https://www.ic.com/en/trading-accounts/overview https://www.ic.com/en/trading-accounts/raw-spread-account https://www.ic.com/en/trading-accounts/standard-account https://www.ic.com/en/trading-accounts/swap-free-account https://www.ic.com/en/trading-accounts/funding https://www.ic.com/en/trading-pricing/spreads. Trading name of Raw Trading Ltd, Seychelles registration 8419879-1. Raw Spread, cTrader Raw and Standard minimum deposit is $0; Cent is $1; Raw Pro is $5,000; Raw Pro+ is $100,000. Raw Spread MetaTrader commission is 3.50 USD per lot per side. Standard and Cent commission is $0. Raw Pro is $1.50 and Raw Pro+ is $1.00 per lot per side. cTrader and TradingView commission is 3 USD per 100,000 USD per side. Spreads table: EURUSD raw minimum 0, raw average 0.01, standard minimum 0.8, standard average"
   },
   "broker": {
     "id": "ic",
@@ -12,19 +12,74 @@
     "about": "IC is a forex and CFD broker. Its public website is ic.com.",
     "founded": null,
     "headquarters": null,
-    "min_deposit": null,
+    "min_deposit": 0,
     "currency": "USD",
     "markets": [
       "forex",
       "cfds"
     ],
-    "regulators": [],
-    "platforms": [],
+    "regulators": [
+      {
+        "regulator": "FSA",
+        "country": "SC",
+        "entity": "Raw Trading Ltd",
+        "licence_number": "SD018"
+      }
+    ],
+    "platforms": [
+      "MetaTrader 4",
+      "MetaTrader 5",
+      "cTrader",
+      "TradingView"
+    ],
     "plans": [],
-    "costs": [],
+    "costs": [
+      {
+        "title": "EUR/USD",
+        "rows": [
+          {
+            "label": "EUR/USD spread",
+            "value": "From 0.0 pips",
+            "note": "Taken from the broker's published table. A from figure is a minimum, not a usual cost."
+          },
+          {
+            "label": "Commission",
+            "value": "$3.5 per standard lot, per side",
+            "note": "Round trip counts this twice. One pip on one standard EUR/USD lot is treated as $10."
+          }
+        ]
+      }
+    ],
     "leverage": [],
     "website": "https://www.ic.com/",
     "affiliate_link": "",
-    "logo_bg": "white"
+    "logo_bg": "white",
+    "base_currencies": [
+      "USD",
+      "AUD",
+      "EUR",
+      "GBP",
+      "SGD",
+      "NZD",
+      "JPY",
+      "CHF",
+      "HKD",
+      "CAD"
+    ],
+    "demo_account": true,
+    "copy_trading": true,
+    "mobile_app": true,
+    "islamic_account": true,
+    "negative_balance_protection": false,
+    "islamic_conditions": "Swap-free option on Raw Spread and Standard accounts on MetaTrader 4, MetaTrader 5 and cTrader, for clients who cannot pay or earn interest because of religious beliefs. A flat holding fee applies after a grace period. The page lists EURUSD at 13 USD per lot.",
+    "countries_excluded": [
+      "US",
+      "CA",
+      "IR",
+      "KP"
+    ],
+    "eurusd_spread_pips": 0.0,
+    "eurusd_spread_kind": "from",
+    "commission_per_lot_side_usd": 3.5
   }
 }

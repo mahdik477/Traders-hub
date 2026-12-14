@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-12-05",
-    "source": "https://www.kraken.com/why-kraken read on 2026-12-05 (the /about address opened this page). It says Kraken launched more than 14 years ago and that someone can start trading with as little as $10. It does not state a founded year, a headquarters address or a licence number."
+    "last_verified": "2026-12-14",
+    "source": "https://www.kraken.com/why-kraken read on 2026-12-05 (the /about address opened this page). It says Kraken launched more than 14 years ago and that someone can start trading with as little as $10. It does not state a founded year, a headquarters address or a licence number. Checked 2026-12-14: https://www.kraken.com/ https://www.kraken.com/pro/fees https://www.kraken.com/proof-of-reserves https://www.kraken.com/legal. Tier 1 ($0+ 30-day spot volume) spot maker 0.40% and taker 0.80%. Futures at that tier are maker 0.02% and taker 0.05%. Higher tiers are lower. Legal page says residents of the UAE are on separate UAE terms, which means the service is offered there. No UAE entity or UAE licence number was on the pages opened. No exchange licence number was on the legal page text that was read. Proof-of-reserves page describes the review method, including futures wallet balances."
   },
   "broker": {
     "id": "kraken",
@@ -18,12 +18,21 @@
       "crypto"
     ],
     "regulators": [],
-    "platforms": [],
+    "platforms": [
+      "TradingView"
+    ],
     "plans": [],
     "costs": [],
     "leverage": [],
     "website": "https://www.kraken.com/",
     "affiliate_link": "",
-    "logo_bg": "white"
+    "logo_bg": "white",
+    "mobile_app": true,
+    "open_to_uae": true,
+    "futures_offered": true,
+    "staking": true,
+    "spot_maker_fee": "0.40%",
+    "spot_taker_fee": "0.80%",
+    "proof_of_reserves_url": "https://www.kraken.com/proof-of-reserves"
   }
 }

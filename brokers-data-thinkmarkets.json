@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+    "last_verified": "2026-12-14",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.thinkmarkets.com/ https://www.thinkmarkets.com/uk/uk-broker/ https://www.thinkmarkets.com/au/au-broker/ https://www.thinkmarkets.com/ae/uae-broker/. Minimum deposit depends on the entity: £10 for the UK firm, $10 for the UAE firm, and no minimum deposit for the Australian firm. Account currencies above are entity-specific, not one combined account. UK and Australia pages state negative balance protection for retail clients. The global homepage says gold spreads from $0.19; the UAE page says gold spreads from $0.10. The Australia page names MT4 and TradingView; the UK and UAE pages also name MT5. DIFC company registration 7113 is stated along"
   },
   "broker": {
     "id": "thinkmarkets",
@@ -18,13 +18,57 @@
       "forex",
       "cfds"
     ],
-    "regulators": [],
-    "platforms": [],
+    "regulators": [
+      {
+        "regulator": "FCA",
+        "country": "GB",
+        "entity": "TF Global Markets (UK) Limited",
+        "licence_number": "629628"
+      },
+      {
+        "regulator": "ASIC",
+        "country": "AU",
+        "entity": "TF Global Markets (Aust) Pty Ltd",
+        "licence_number": "AFSL 424700"
+      },
+      {
+        "regulator": "DFSA",
+        "country": "AE",
+        "entity": "TF Global Markets (UK) Limited",
+        "licence_number": "F004173"
+      }
+    ],
+    "platforms": [
+      "MetaTrader 4",
+      "MetaTrader 5",
+      "TradingView",
+      "ThinkTrader"
+    ],
     "plans": [],
     "costs": [],
     "leverage": [],
     "website": "https://www.thinkmarkets.com/",
     "affiliate_link": "",
-    "logo_bg": "white"
+    "logo_bg": "white",
+    "base_currencies": [
+      "GBP",
+      "USD",
+      "EUR",
+      "AUD",
+      "AED"
+    ],
+    "aed_available": true,
+    "mobile_app": true,
+    "islamic_account": true,
+    "negative_balance_protection": true,
+    "open_to_uae": true,
+    "islamic_conditions": "On the UAE page, Islamic (swap-free) accounts are available to eligible clients, with no overnight swap charges on eligible positions.",
+    "uae_entity": "TF Global Markets (UK) Limited, ThinkMarkets DIFC Branch",
+    "uae_licence": "DFSA",
+    "gold_spread": {
+      "value": 0.19,
+      "unit": "usd",
+      "kind": "from"
+    }
   }
 }

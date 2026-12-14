@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+    "last_verified": "2026-12-14",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://libertex.com/. Homepage says the broker is authorised and regulated by CySEC and does not show a licence number. Copyright line is Indication Investments Ltd. A demo section refers to 50K in the demo account, without a currency. The page offers CFDs and also refers to real shares. A /company/regulation URL returned 404."
   },
   "broker": {
     "id": "libertex",
@@ -17,13 +17,20 @@
     "markets": [
       "cfds"
     ],
-    "regulators": [],
+    "regulators": [
+      {
+        "regulator": "CySEC",
+        "country": "CY",
+        "entity": "Indication Investments Ltd"
+      }
+    ],
     "platforms": [],
     "plans": [],
     "costs": [],
     "leverage": [],
     "website": "https://libertex.com/",
     "affiliate_link": "",
-    "logo_bg": "white"
+    "logo_bg": "white",
+    "demo_account": true
   }
 }

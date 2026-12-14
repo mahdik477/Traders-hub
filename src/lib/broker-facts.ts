@@ -44,12 +44,26 @@ export function marketLine(broker: BrokerView): string {
   return broker.markets.map((market) => BROKER_MARKET_LABELS[market]).join(", ");
 }
 
+/** Up to four facts that were actually published. Missing figures are left off. */
 export function cardFacts(broker: BrokerView): { label: string; value: string }[] {
-  return [
-    { label: "Regulation", value: regulatorLine(broker) },
-    { label: "Min. deposit", value: depositLine(broker) },
-    { label: "Platforms", value: platformLine(broker) },
-    { label: "Accounts", value: accountLine(broker) },
-    { label: "Leverage", value: leverageLabel(broker) },
-  ];
+  const facts: { label: string; value: string }[] = [];
+  const deposit = broker.depositLabel ?? (broker.minDeposit != null ? depositLine(broker) : null);
+  if (deposit && deposit !== "Not listed" && deposit !== "Varies") facts.push({ label: "Min. deposit", value: deposit });
+  if (broker.regulators.length) facts.push({ label: "Regulators", value: regulatorLine(broker) });
+  if (broker.platforms.length) facts.push({ label: "Platforms", value: platformLine(broker) });
+  if (broker.allInEurusd != null) {
+    facts.push({ label: "EUR/USD round trip", value: `$${broker.allInEurusd.toLocaleString("en-US")} per lot` });
+  } else if (broker.leverageSummary || broker.leverage.length) {
+    const leverage = leverageLabel(broker);
+    if (leverage !== "Not listed") facts.push({ label: "Leverage", value: leverage });
+  }
+  if (broker.spotMakerFee || broker.spotTakerFee) {
+    facts.push({
+      label: "Spot fee",
+      value: [broker.spotMakerFee && `maker ${broker.spotMakerFee}`, broker.spotTakerFee && `taker ${broker.spotTakerFee}`]
+        .filter(Boolean)
+        .join(", "),
+    });
+  }
+  return facts.slice(0, 4);
 }

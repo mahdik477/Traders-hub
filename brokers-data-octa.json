@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-12-05",
-    "source": "On 2026-12-05 https://octa.com/ was a shop selling tablet stands, not the broker. The broker's own site is https://www.octabroker.com/. Fees, regulators and account terms were not copied onto this listing."
+    "last_verified": "2026-12-14",
+    "source": "On 2026-12-05 https://octa.com/ was a shop selling tablet stands, not the broker. The broker's own site is https://www.octabroker.com/. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.octabroker.com/ https://www.octabroker.com/company/legal-documents/. Homepage and its structured-data description say a demo or real account, more than 260 instruments, no trading commissions, and OctaTrader on desktop and mobile. The legal-documents page returned no licence text. No regulator, minimum deposit, spread or MetaTrader claim was on the pages that rendered."
   },
   "broker": {
     "id": "octa",
@@ -26,6 +26,9 @@
     "leverage": [],
     "website": "https://www.octabroker.com/",
     "affiliate_link": "",
-    "logo_bg": "white"
+    "logo_bg": "white",
+    "demo_account": true,
+    "mobile_app": true,
+    "commission_per_lot_side_usd": 0
   }
 }

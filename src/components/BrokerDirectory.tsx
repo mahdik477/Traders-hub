@@ -14,6 +14,8 @@ import {
   shownDeposit,
   type BrokerView,
 } from "@/lib/broker-types";
+import { cardFacts } from "@/lib/broker-facts";
+import { COUNTRY_FILTERS, PLATFORM_FILTERS, brokerSuits } from "@/lib/broker-suits";
 import {
   EMPTY_FILTERS,
   compareFromQuery,
@@ -167,6 +169,44 @@ function Directory({ brokers, initialQuery }: { brokers: BrokerView[]; initialQu
             ["rating", "Trustpilot score"],
           ]}
         />
+        <Select
+          label="Regulator tier"
+          anyLabel="Any"
+          value={filters.tier}
+          onChange={(v) => updateFilters({ tier: v })}
+          options={[
+            ["tier-1", "Tier-1"],
+            ["offshore", "Offshore"],
+          ]}
+        />
+        <Select
+          label="Platform"
+          anyLabel="Any"
+          value={filters.platform}
+          onChange={(v) => updateFilters({ platform: v })}
+          options={PLATFORM_FILTERS.map((item) => [item.id, item.label])}
+        />
+        <Select
+          label="Islamic account"
+          anyLabel="Any"
+          value={filters.islamic}
+          onChange={(v) => updateFilters({ islamic: v })}
+          options={[["yes", "Published as available"]]}
+        />
+        <Select
+          label="AED"
+          anyLabel="Any"
+          value={filters.aed}
+          onChange={(v) => updateFilters({ aed: v })}
+          options={[["yes", "AED listed"]]}
+        />
+        <Select
+          label="Country"
+          anyLabel="Any"
+          value={filters.country}
+          onChange={(v) => updateFilters({ country: v })}
+          options={COUNTRY_FILTERS.map((item) => [item.code, item.label])}
+        />
       </form>
 
       <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -198,9 +238,9 @@ function Directory({ brokers, initialQuery }: { brokers: BrokerView[]; initialQu
         )}
       </div>
       <p className="meta mt-2 max-w-2xl">
-        Trustpilot figures are that site&apos;s review scores. They are not a measure of trading results.
-        Leverage on a card is the highest figure the broker advertises. It increases losses, and the cap
-        you get depends on where you live.
+        A country, Islamic account or AED filter only keeps brokers whose own page states that fact. Brokers
+        with no published answer are hidden. That is not a yes or a no. Trustpilot figures are that
+        site&apos;s review scores, not trading results. Default order is the name.
       </p>
 
       {compared.length > 0 && (
@@ -250,6 +290,42 @@ function Directory({ brokers, initialQuery }: { brokers: BrokerView[]; initialQu
   );
 }
 
+function BrokerSuits({ broker }: { broker: BrokerView }) {
+  const suits = brokerSuits(broker);
+  if (!suits.length) return null;
+  return (
+    <ul className="mt-3 flex flex-wrap gap-1.5">
+      {suits.map((suit) => (
+        <li key={suit.id}>
+          <span className="inline-flex items-center rounded-full border border-border bg-surface-2 px-2 py-0.5 text-[11px] font-medium text-muted">
+            {suit.label}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function BrokerFactList({ broker }: { broker: BrokerView }) {
+  const facts = cardFacts(broker);
+  if (!facts.length) {
+    return <p className="meta mt-4">Not published on the pages we checked.</p>;
+  }
+  return (
+    <>
+      <dl className="mt-4 grid grid-cols-2 gap-3 border-t border-border pt-3">
+        {facts.map((fact) => (
+          <div key={fact.label}>
+            <dt className="eyebrow">{fact.label}</dt>
+            <dd className="mt-1 text-sm font-semibold text-foreground">{fact.value}</dd>
+          </div>
+        ))}
+      </dl>
+      {facts.length < 3 ? <p className="meta mt-3">Other figures were not published on the pages we checked.</p> : null}
+    </>
+  );
+}
+
 function BrokerCard({
   broker,
   index,
@@ -263,8 +339,6 @@ function BrokerCard({
   listingQuery: string;
   onToggleCompare: () => void;
 }) {
-  const deposit = shownDeposit(broker);
-
   return (
     <li
       className="broker-card lift-card group relative flex cursor-pointer flex-col rounded-xl border border-border bg-surface p-4 sm:p-5"
@@ -306,16 +380,8 @@ function BrokerCard({
         <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted">{broker.tagline}</p>
       )}
 
-      <dl className="mt-4 grid grid-cols-2 gap-3 border-t border-border pt-3">
-        <div>
-          <dt className="eyebrow">Min. deposit</dt>
-          <dd className="mt-1 text-sm font-semibold text-foreground">{deposit}</dd>
-        </div>
-        <div>
-          <dt className="eyebrow">Leverage</dt>
-          <dd className="mt-1 text-sm font-semibold text-foreground">{leverageLabel(broker)}</dd>
-        </div>
-      </dl>
+      <BrokerSuits broker={broker} />
+      <BrokerFactList broker={broker} />
 
       <div className="mt-auto flex items-center justify-between gap-3 pt-4">
         <button
@@ -412,7 +478,13 @@ function ComparePanel({
               </tr>
             </thead>
             <tbody className="divide-y divide-border">
-              <CompareRow label="Min. deposit" values={brokers.map((b) => shownDeposit(b))} />
+              <CompareRow label="Min. deposit" values={brokers.map((b) => (b.minDeposit == null && !b.depositLabel ? "Not published" : shownDeposit(b)))} />
+              <CompareRow
+                label="EUR/USD round trip"
+                values={brokers.map((b) =>
+                  b.allInEurusd == null ? "Not published" : `$${b.allInEurusd.toLocaleString("en-US")} per standard lot`,
+                )}
+              />
               <CompareRow label="Leverage" values={brokers.map((b) => leverageLabel(b))} />
               <CompareRow
                 label="Regulators"
@@ -422,7 +494,7 @@ function ComparePanel({
               />
               <CompareRow
                 label="Platforms"
-                values={brokers.map((b) => (b.platforms.length ? b.platforms.join(", ") : "Not listed"))}
+                values={brokers.map((b) => (b.platforms.length ? b.platforms.join(", ") : "Not published"))}
               />
               <CompareRow
                 label="Markets"
@@ -449,7 +521,11 @@ function ComparePanel({
       )}
       <p className="meta border-t border-border px-4 py-3 sm:px-5">
         Offers change often and depend on where you live. Check the broker&apos;s site before you rely on one.
-        Trustpilot figures are review scores, not trading results.
+        Trustpilot figures are review scores, not trading results.{" "}
+        <Link href={`/brokers/compare?ids=${brokers.map((broker) => broker.id).join(",")}`} className="underline underline-offset-2 hover:text-foreground">
+          Open this comparison
+        </Link>
+        .
       </p>
     </section>
   );
@@ -481,6 +557,11 @@ function activeFilterChips(f: Filters): { key: keyof Filters; label: string }[] 
   if (f.regulator) chips.push({ key: "regulator", label: f.regulator });
   if (f.maxDeposit) chips.push({ key: "maxDeposit", label: `Deposit up to ${f.maxDeposit}` });
   if (f.minRating) chips.push({ key: "minRating", label: `${f.minRating}+ stars` });
+  if (f.tier) chips.push({ key: "tier", label: f.tier === "tier-1" ? "Tier-1 regulated" : "Offshore regulator" });
+  if (f.platform) chips.push({ key: "platform", label: f.platform });
+  if (f.islamic) chips.push({ key: "islamic", label: "Islamic account" });
+  if (f.aed) chips.push({ key: "aed", label: "AED" });
+  if (f.country) chips.push({ key: "country", label: f.country });
   return chips;
 }
 

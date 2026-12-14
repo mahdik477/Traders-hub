@@ -11,6 +11,7 @@ import TrackView from "@/components/TrackView";
 import StickyVisitBar from "@/components/StickyVisitBar";
 import VisitSiteLink from "@/components/VisitSiteLink";
 import { depositLine, marketLine } from "@/lib/broker-facts";
+import { brokerSuits } from "@/lib/broker-suits";
 import { leverageLabel } from "@/lib/broker-filters";
 import {
   BROKER_CATEGORY_LABELS,
@@ -64,11 +65,7 @@ export default function BrokerProfile({ broker }: { broker: BrokerView }) {
           </div>
         </div>
 
-        <dl className="mt-10 grid grid-cols-3 border-y border-border">
-          <Stat label="Min. deposit" value={deposit} />
-          <Stat label="Leverage" value={leverage} ruled />
-          <Stat label="Regulators" value={broker.regulators.length ? String(broker.regulators.length) : "None listed"} ruled />
-        </dl>
+        <KeyFacts broker={broker} deposit={deposit} leverage={leverage} />
       </header>
 
       {broker.about && (
@@ -133,7 +130,16 @@ export default function BrokerProfile({ broker }: { broker: BrokerView }) {
                       {regulator.regulator}
                       <span className="ml-2 font-normal text-subtle">{regulator.country}</span>
                     </p>
-                    {regulator.entity && <p className="text-sm leading-6 text-muted">{regulator.entity}</p>}
+                    <div className="text-sm leading-6 text-muted">
+                      {regulator.entity && <p>{regulator.entity}</p>}
+                      {regulator.licenceNumber && <p>Licence {regulator.licenceNumber}</p>}
+                      {regulator.tier && <p>{regulator.tier === "tier-1" ? "Tier-1 list" : "Offshore list"}</p>}
+                      {regulator.registerUrl && (
+                        <a href={regulator.registerUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-foreground">
+                          Regulator register
+                        </a>
+                      )}
+                    </div>
                   </li>
                 ))}
               </ul>
@@ -237,6 +243,46 @@ export default function BrokerProfile({ broker }: { broker: BrokerView }) {
         </ScrollReveal>
       )}
 
+      {(broker.uaeEntity || broker.countriesExcluded || broker.countriesAccepted || broker.islamicConditions) && (
+        <ScrollReveal className="mt-24 sm:mt-32">
+          <section aria-labelledby="where-heading" className="max-w-2xl scroll-mt-28">
+            <h2 id="where-heading" className="broker-heading text-xl font-semibold tracking-tight">
+              Where the account is offered
+            </h2>
+            {broker.uaeEntity && (
+              <p className="mt-6 text-sm leading-6 text-muted">
+                <span className="font-medium text-foreground">UAE entity named by the broker. </span>
+                {broker.uaeEntity}
+              </p>
+            )}
+            {broker.uaeLicence && (
+              <p className="mt-3 text-sm leading-6 text-muted">
+                <span className="font-medium text-foreground">UAE licence named. </span>
+                {broker.uaeLicence}
+              </p>
+            )}
+            {broker.countriesAccepted && broker.countriesAccepted.length > 0 && (
+              <p className="mt-3 text-sm leading-6 text-muted">
+                <span className="font-medium text-foreground">Countries the page accepts. </span>
+                {broker.countriesAccepted.join(", ")}
+              </p>
+            )}
+            {broker.countriesExcluded && broker.countriesExcluded.length > 0 && (
+              <p className="mt-3 text-sm leading-6 text-muted">
+                <span className="font-medium text-foreground">Countries the page excludes. </span>
+                {broker.countriesExcluded.join(", ")}
+              </p>
+            )}
+            {broker.islamicConditions && (
+              <p className="mt-3 text-sm leading-6 text-muted">
+                <span className="font-medium text-foreground">Islamic account. </span>
+                {broker.islamicConditions}
+              </p>
+            )}
+          </section>
+        </ScrollReveal>
+      )}
+
       <ScrollReveal className="mt-24 sm:mt-32">
         <p className="max-w-2xl text-sm leading-6 text-muted">
           Fees, leverage and offers change often and can depend on where you live. We last checked these figures
@@ -245,6 +291,7 @@ export default function BrokerProfile({ broker }: { broker: BrokerView }) {
             ? "Confirm them there before you send any crypto."
             : "Confirm them there before you open an account."}
         </p>
+        <p className="mt-4 max-w-2xl text-sm leading-6 text-muted">This page is not financial advice.</p>
       </ScrollReveal>
 
       <StickyVisitBar
@@ -259,6 +306,39 @@ export default function BrokerProfile({ broker }: { broker: BrokerView }) {
         quiet
       />
     </article>
+  );
+}
+
+function KeyFacts({ broker, deposit, leverage }: { broker: BrokerView; deposit: string; leverage: string }) {
+  const facts = [
+    broker.minDeposit != null || broker.depositLabel ? { label: "Min. deposit", value: deposit } : null,
+    leverage !== "Not listed" ? { label: "Leverage", value: leverage } : null,
+    broker.regulators.length ? { label: "Regulators", value: broker.regulators.map((r) => r.regulator).join(", ") } : null,
+    broker.allInEurusd != null ? { label: "EUR/USD round trip", value: `$${broker.allInEurusd.toLocaleString("en-US")}` } : null,
+  ].filter((fact): fact is { label: string; value: string } => Boolean(fact));
+  const suits = brokerSuits(broker);
+  if (!facts.length) {
+    return <p className="meta mt-10">Not published on the pages we checked.</p>;
+  }
+  return (
+    <>
+      {suits.length > 0 && (
+        <ul className="mt-8 flex flex-wrap gap-1.5">
+          {suits.map((suit) => (
+            <li key={suit.id}>
+              <span className="inline-flex items-center rounded-full border border-border bg-surface-2 px-2 py-0.5 text-[11px] font-medium text-muted">
+                {suit.label}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+      <dl className="mt-6 grid grid-cols-2 border-y border-border sm:grid-cols-3">
+        {facts.slice(0, 3).map((fact, index) => (
+          <Stat key={fact.label} label={fact.label} value={fact.value} ruled={index > 0} />
+        ))}
+      </dl>
+    </>
   );
 }
 

@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+    "last_verified": "2026-12-14",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.adss.com/ https://www.adss.com/en/trade/accounts/ https://www.adss.com/en/trade/copy-trading-with-adss/ https://www.adss.com/wp-content/uploads/2026/10/ADSS_Terms_of_Business_06OCT2026.pdf https://www.adss.com/wp-content/uploads/2026/09/ADSS-Digital-Brochure-Brokerage-SEP-2026-EN.pdf. Classic account is a $100 deposit with no commission; Elite is $1,000 with no commission and spreads from 0.8 pips; Pro is $5,000 with a low commission. The homepage says CFD trading has no commission, which does not match the Pro account, so no single commission figure is recorded. EUR/USD spreads from zero are described as minimum indicative spreads and not the full raw spread. Terms also cite CMA category 5 introduction licence 20200000217. TradingView is listed for Elite and Pro. No negative"
   },
   "broker": {
     "id": "adss",
@@ -12,19 +12,55 @@
     "about": "ADSS is a broker that offers forex and contracts for difference from its own website.",
     "founded": null,
     "headquarters": null,
-    "min_deposit": null,
+    "min_deposit": 100,
     "currency": "USD",
     "markets": [
       "forex",
       "cfds"
     ],
-    "regulators": [],
-    "platforms": [],
+    "regulators": [
+      {
+        "regulator": "CMA",
+        "country": "AE",
+        "entity": "ADS Securities L.L.C. - S.P.C",
+        "licence_number": "305027"
+      }
+    ],
+    "platforms": [
+      "MetaTrader 4",
+      "MetaTrader 5",
+      "TradingView",
+      "ADSS Platform"
+    ],
     "plans": [],
-    "costs": [],
+    "costs": [
+      {
+        "title": "EUR/USD",
+        "rows": [
+          {
+            "label": "EUR/USD spread",
+            "value": "From 0 pips",
+            "note": "Taken from the broker's published table. A from figure is a minimum, not a usual cost."
+          }
+        ]
+      }
+    ],
     "leverage": [],
     "website": "https://www.adss.com/",
     "affiliate_link": "",
-    "logo_bg": "dark"
+    "logo_bg": "dark",
+    "aed_available": true,
+    "demo_account": true,
+    "copy_trading": true,
+    "mobile_app": true,
+    "islamic_account": true,
+    "open_to_uae": true,
+    "fractional_shares": true,
+    "futures_offered": true,
+    "islamic_conditions": "Swap-free account options for eligible clients; swap-free index trading is also offered.",
+    "uae_entity": "ADS Securities L.L.C. - S.P.C",
+    "eurusd_spread_pips": 0,
+    "eurusd_spread_kind": "from",
+    "stock_commission": "No commission on U.S. stocks and ETFs on the ADSS platform, with positions from $1."
   }
 }

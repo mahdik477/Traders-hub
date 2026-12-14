@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-12-05",
-    "source": "https://www.home.saxo/about-us read on 2026-12-05. The page says Saxo was founded in Copenhagen in 1992 and is headquartered in Denmark, and that it is part of J. Safra Sarasin Group. It does not name a licence number, a minimum deposit or the platform names on this page."
+    "last_verified": "2026-12-14",
+    "source": "https://www.home.saxo/about-us read on 2026-12-05. The page says Saxo was founded in Copenhagen in 1992 and is headquartered in Denmark, and that it is part of J. Safra Sarasin Group. It does not name a licence number, a minimum deposit or the platform names on this page. Checked 2026-12-14: https://www.home.saxo/ https://www.home.saxo/legal/saxo-bank-licenses/saxo-bank-license-details https://www.home.saxo/en-mena https://www.home.saxo/rates-and-conditions/pricing-overview https://www.home.saxo/rates-and-conditions/stocks/commissions. Saxo Bank A/S company registration 15731249, Danish FSA licence 1149, banking licence received in 2001. The licence page also says the group holds a banking licence in Switzerland and financial licences in the United Kingdom, Singapore, Italy and Japan, without numbers on that page. The international homepage says there is no minimum initial funding and offers a 20-day demo. The UAE site is the Dubai representative office of Saxo Bank A/S, licensed by the CBUAE only for representative-office act"
   },
   "broker": {
     "id": "saxo",
@@ -12,7 +12,7 @@
     "about": "Saxo's about page says the firm was founded in Copenhagen in 1992 and is headquartered in Denmark. It says Saxo is part of J. Safra Sarasin Group. The page does not name a licence number, a minimum deposit or the platform names.",
     "founded": 1992,
     "headquarters": "Copenhagen, Denmark",
-    "min_deposit": null,
+    "min_deposit": 0,
     "currency": "USD",
     "markets": [
       "forex",
@@ -21,12 +21,20 @@
       "bonds"
     ],
     "regulators": [],
-    "platforms": [],
+    "platforms": [
+      "SaxoInvestor",
+      "SaxoTrader",
+      "TradingView"
+    ],
     "plans": [],
     "costs": [],
     "leverage": [],
     "website": "https://www.home.saxo/",
     "affiliate_link": "",
-    "logo_bg": "white"
+    "logo_bg": "white",
+    "demo_account": true,
+    "mobile_app": true,
+    "uae_entity": "Saxo Bank Representative Office",
+    "stock_commission": "from EUR 2 on Euronext Amsterdam, Lisbon and Paris"
   }
 }

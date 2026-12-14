@@ -13,11 +13,17 @@
     "deposit_label": "No account deposit",
     "spot_swap": true,
     "currency": "USD",
-    "markets": ["crypto"],
+    "markets": [
+      "crypto"
+    ],
     "regulators": [],
     "regulators_note": "The company line above is the registration on ChangeNOW's about page. CHN Group LLC's terms do not name a conduct licence for that company. They say users in the Kyrgyz Republic may be served through CJSC AimTech, which the terms describe as a licensed virtual asset service provider. We have not checked that licence on a public register.",
     "company_registration": "CHN Group LLC, company no. 3010 LLC 2023, Euro House, Richmond Hill Road, Kingstown, Saint Vincent and the Grenadines.",
-    "platforms": ["Web", "iOS", "Android"],
+    "platforms": [
+      "Web",
+      "iOS",
+      "Android"
+    ],
     "plans": [],
     "costs": [
       {
@@ -46,15 +52,19 @@
     "leverage_summary": "Not offered",
     "leverage_note": "This is a crypto swap, not a leveraged account. A floating rate can finish higher or lower than the estimate, and sending coins to the wrong address can mean they cannot be recovered.",
     "website": "https://changenow.io/",
-    "affiliate_link": "https://changenow.app.link/referral?link_id=55c0f2642d4f19"
+    "affiliate_link": "https://changenow.app.link/referral?link_id=55c0f2642d4f19",
+    "mobile_app": true,
+    "futures_offered": false,
+    "staking": true
   },
   "_notes": {
-    "last_verified": "2026-11-27",
+    "last_verified": "2026-12-14",
     "affiliate_partner_id": "55c0f2642d4f19",
     "sources": [
       "https://changenow.io/about",
       "https://changenow.io/terms-of-use/changenow-terms",
       "https://changenow.io/faq/what-fees-are-there-during-an-exchange"
-    ]
+    ],
+    "source": "Checked 2026-12-14: https://changenow.io/ https://changenow.io/about. ChangeNOW offers instant crypto swaps and a wallet app that can store, buy, exchange and stake crypto. Perpetuals are marked as coming soon, so futures are not offered now. No numeric fee, licence or country list was in the text that rendered."
   }
 }

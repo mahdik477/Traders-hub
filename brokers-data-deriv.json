@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+    "last_verified": "2026-12-14",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://deriv.com/. Homepage also names Deriv Trader, Deriv Bot and a mobile app. Demo account is offered. cTrader copy trading is described as mirroring other traders. The regulatory footer names the entities above but does not publish licence numbers. The regulatory URL returned 403, so numbers were not taken from that page. No minimum deposit, EURUSD spread, or AED statement was on the homepage."
   },
   "broker": {
     "id": "deriv",
@@ -18,13 +18,48 @@
       "forex",
       "cfds"
     ],
-    "regulators": [],
-    "platforms": [],
+    "regulators": [
+      {
+        "regulator": "FSA",
+        "country": "MY",
+        "entity": "Deriv Investment Bank (Labuan) Ltd."
+      },
+      {
+        "regulator": "FSC",
+        "country": "VG",
+        "entity": "Deriv (BVI) Ltd"
+      },
+      {
+        "regulator": "CIMA",
+        "country": "KY",
+        "entity": "Deriv Investments (Cayman) Limited"
+      },
+      {
+        "regulator": "FSC",
+        "country": "MU",
+        "entity": "Deriv (Mauritius) Ltd"
+      },
+      {
+        "regulator": "VFSC",
+        "country": "VU",
+        "entity": "Deriv (V) Ltd"
+      }
+    ],
+    "platforms": [
+      "MetaTrader 5",
+      "cTrader",
+      "TradingView"
+    ],
     "plans": [],
     "costs": [],
     "leverage": [],
     "website": "https://deriv.com/",
     "affiliate_link": "",
-    "logo_bg": "white"
+    "logo_bg": "white",
+    "demo_account": true,
+    "copy_trading": true,
+    "mobile_app": true,
+    "islamic_account": true,
+    "islamic_conditions": "Deriv MT5 is described as offering swap-free trading."
   }
 }

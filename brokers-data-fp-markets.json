@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+    "last_verified": "2026-12-14",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.fpmarkets.com/. Spreads from 0.0 pips on major FX pairs; EURUSD and gold were not given their own figures. Platforms are stated as available on desktop, web and mobile. Copy trading: verified strategies can be allocated from USD 100. The prose also says the brand is authorised by CySEC and the Kenya CMA, but those licence numbers and entities are not in the footer. The site operator named on the page is FP Markets Ltd, Saint Lucia company 2025-00853. ASIC entity ABN 16 112 600 281. Founded 2005 in Sydney, as st"
   },
   "broker": {
     "id": "fp-markets",
@@ -18,13 +18,49 @@
       "forex",
       "cfds"
     ],
-    "regulators": [],
-    "platforms": [],
+    "regulators": [
+      {
+        "regulator": "FSA",
+        "country": "SC",
+        "entity": "First Prudential Markets Limited",
+        "licence_number": "SD130"
+      },
+      {
+        "regulator": "ASIC",
+        "country": "AU",
+        "entity": "First Prudential Markets Pty Ltd",
+        "licence_number": "286354"
+      },
+      {
+        "regulator": "FSCA",
+        "country": "ZA",
+        "entity": "FP Markets (Pty) Ltd",
+        "licence_number": "50926"
+      }
+    ],
+    "platforms": [
+      "MetaTrader 4",
+      "MetaTrader 5",
+      "cTrader",
+      "TradingView"
+    ],
     "plans": [],
     "costs": [],
     "leverage": [],
     "website": "https://www.fpmarkets.com/",
     "affiliate_link": "",
-    "logo_bg": "white"
+    "logo_bg": "white",
+    "copy_trading": true,
+    "mobile_app": true,
+    "countries_excluded": [
+      "AF",
+      "CU",
+      "IQ",
+      "IR",
+      "LR",
+      "LY",
+      "RU",
+      "US"
+    ]
   }
 }

@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+    "last_verified": "2026-12-14",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.tickmill.com/ https://www.tickmill.com/about/licences-and-regulation https://www.tickmill.com/trading/accounts-overview https://www.tickmill.com/trading/classic-account https://www.tickmill.com/trading/raw-account https://www.tickmill.com/trading/islamic-account https://www.tickmill.com/trading/demo-account. Classic and Raw minimum deposit is $100 and may vary by base currency. Futures accounts require a $1,000 minimum deposit. Classic commission is zero. Raw commission is $3 per lot per side on FX and precious-metals CFDs; the page's EURUSD example is $3 per side and $6 round turn. The DFSA reference F007663 is for a representative office of Tickmill UK Ltd in the DIFC, not described as a brokerage licence. The spreads page did not publish a single EURUSD figure in the text extracted."
   },
   "broker": {
     "id": "tickmill",
@@ -12,19 +12,49 @@
     "about": "Tickmill is a broker that offers forex and contracts for difference from its own website.",
     "founded": null,
     "headquarters": null,
-    "min_deposit": null,
+    "min_deposit": 100,
     "currency": "USD",
     "markets": [
       "forex",
       "cfds"
     ],
-    "regulators": [],
-    "platforms": [],
+    "regulators": [
+      {
+        "regulator": "FCA",
+        "country": "GB",
+        "entity": "Tickmill UK Ltd",
+        "licence_number": "717270",
+        "register_url": "https://register.fca.org.uk/s/firm?id=001b000001HjJatAAF"
+      },
+      {
+        "regulator": "DFSA",
+        "country": "AE",
+        "entity": "Tickmill UK Ltd",
+        "licence_number": "F007663"
+      },
+      {
+        "regulator": "CySEC",
+        "country": "CY",
+        "entity": "Tickmill Europe Ltd",
+        "licence_number": "278/15",
+        "register_url": "https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/74706/"
+      }
+    ],
+    "platforms": [
+      "MetaTrader 4",
+      "MetaTrader 5",
+      "TradingView"
+    ],
     "plans": [],
     "costs": [],
     "leverage": [],
     "website": "https://www.tickmill.com/",
     "affiliate_link": "",
-    "logo_bg": "white"
+    "logo_bg": "white",
+    "demo_account": true,
+    "mobile_app": true,
+    "islamic_account": true,
+    "islamic_conditions": "Swap-free Islamic accounts are for clients who cannot receive or pay interest for religious reasons. Classic or Raw accounts can be converted. A yearly 10% swap charge applies to long cryptocurrency CFDs after a 5-day swap-free period. Handling fees can apply after a stated numbe",
+    "uae_entity": "Tickmill UK Ltd representative office"
   }
 }

@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+    "last_verified": "2026-12-14",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.trading212.com/. Homepage says commission-free investing and that other fees may apply, and that fractional shares allow investing from £1. It names 12 account currencies and displays GBP, EUR, USD, HUF, PLN, CZK, RON, DKK, NOK and SEK. UK entity: England and Wales company 08590005, FCA firm reference 609146. Bulgarian entity company 201659500, Financial Supervision Commission licence RG-03-0237. Cyprus entity HE 409763, CySEC licence 398/21. FSCS protection up to £120,000 is stated for the UK firm. A direct dow"
   },
   "broker": {
     "id": "trading-212",
@@ -18,13 +18,41 @@
       "stocks",
       "cfds"
     ],
-    "regulators": [],
+    "regulators": [
+      {
+        "regulator": "FCA",
+        "country": "GB",
+        "entity": "Trading 212 UK Ltd",
+        "licence_number": "609146"
+      },
+      {
+        "regulator": "CySEC",
+        "country": "CY",
+        "entity": "Trading 212 Markets Ltd",
+        "licence_number": "398/21"
+      }
+    ],
     "platforms": [],
     "plans": [],
     "costs": [],
     "leverage": [],
     "website": "https://www.trading212.com/",
     "affiliate_link": "",
-    "logo_bg": "white"
+    "logo_bg": "white",
+    "base_currencies": [
+      "GBP",
+      "EUR",
+      "USD",
+      "HUF",
+      "PLN",
+      "CZK",
+      "RON",
+      "DKK",
+      "NOK",
+      "SEK"
+    ],
+    "mobile_app": true,
+    "fractional_shares": true,
+    "stock_commission": "commission-free; other fees may apply"
   }
 }

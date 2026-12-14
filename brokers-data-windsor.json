@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+    "last_verified": "2026-12-14",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://windsorbrokers.com/ https://windsorbrokers.com/products/trading-with-wb/account-types/ https://windsorbrokers.com/products/wb-copy-trading/. Casual account: spreads from 1.0 pips, minimum deposit $50, FX commission $0 per lot round turn. ZERO account: forex spreads from 0.0 pips. VIP FX commission is $5 per lot round turn. The pro-account comparison cell showed both $1,000 and $50, and both $8 and $7, so those two cells are not recorded. Cent accounts start at $1 in US cents, are region-specific, use MT5 and have zero commissions. Negative balance protection and swap-free are listed account features; the page does not use the word Is"
   },
   "broker": {
     "id": "windsor",
@@ -12,19 +12,33 @@
     "about": "Windsor Brokers is a broker that offers forex and contracts for difference from its own website.",
     "founded": null,
     "headquarters": null,
-    "min_deposit": null,
+    "min_deposit": 50,
     "currency": "USD",
     "markets": [
       "forex",
       "cfds"
     ],
-    "regulators": [],
-    "platforms": [],
+    "regulators": [
+      {
+        "regulator": "JSC",
+        "country": "JO",
+        "entity": "Seldon Investments Limited"
+      }
+    ],
+    "platforms": [
+      "MetaTrader 4",
+      "MetaTrader 5"
+    ],
     "plans": [],
     "costs": [],
     "leverage": [],
     "website": "https://windsorbrokers.com/",
     "affiliate_link": "",
-    "logo_bg": "white"
+    "logo_bg": "white",
+    "demo_account": true,
+    "copy_trading": true,
+    "mobile_app": true,
+    "negative_balance_protection": true,
+    "stock_commission": "commission-free stock trading, as stated on the account-types page"
   }
 }

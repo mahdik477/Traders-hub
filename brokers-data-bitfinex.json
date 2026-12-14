@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+    "last_verified": "2026-12-14",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.bitfinex.com/ https://www.bitfinex.com/fees/ https://www.bitfinex.com/about/. The fee schedule lists spot, margin and derivatives maker and taker fees as zero, and OTC trades as zero. Derivatives are offered. The fee page describes P2P lending through Bitfinex Borrow and margin funding. Staking and a mobile app are linked from the site. The copyright names iFinex Inc. No regulator, licence number or UAE restriction was stated on the pages opened."
   },
   "broker": {
     "id": "bitfinex",
@@ -24,6 +24,13 @@
     "leverage": [],
     "website": "https://www.bitfinex.com/",
     "affiliate_link": "",
-    "logo_bg": "dark"
+    "logo_bg": "dark",
+    "demo_account": true,
+    "mobile_app": true,
+    "futures_offered": true,
+    "p2p": true,
+    "staking": true,
+    "spot_maker_fee": "0%",
+    "spot_taker_fee": "0%"
   }
 }

@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+    "last_verified": "2026-12-14",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.gemini.com/ https://www.gemini.com/fees https://www.gemini.com/fees/trading. Homepage says commission-free trading of 4,000+ stocks and ETFs, and lists perpetuals and staking. Staking rewards are advertised up to 8% on ETH, SOL, MON and HYPE. The fees pages did not render a maker or taker schedule. Footer entities are Gemini Trust Company, LLC and Gemini Moonbase, LLC, with the NMLS numbers above, and copyright Gemini Space Station, LLC. User reviews on the page call it an app. No minimum deposit or proof-of-reserves URL was on these pages."
   },
   "broker": {
     "id": "gemini",
@@ -17,13 +17,30 @@
     "markets": [
       "crypto"
     ],
-    "regulators": [],
+    "regulators": [
+      {
+        "regulator": "NMLS",
+        "country": "US",
+        "entity": "Gemini Trust Company, LLC",
+        "licence_number": "1518126"
+      },
+      {
+        "regulator": "NMLS",
+        "country": "US",
+        "entity": "Gemini Moonbase, LLC",
+        "licence_number": "2403509"
+      }
+    ],
     "platforms": [],
     "plans": [],
     "costs": [],
     "leverage": [],
     "website": "https://www.gemini.com/",
     "affiliate_link": "",
-    "logo_bg": "white"
+    "logo_bg": "white",
+    "mobile_app": true,
+    "futures_offered": true,
+    "staking": true,
+    "stock_commission": "Commission-free stock trading."
   }
 }
