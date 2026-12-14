@@ -1,0 +1,39 @@
+{
+  "group": {
+    "slug": "reddit-shitcoinmoonshots",
+    "name": "shitcoinmoonshots",
+    "platform": "reddit",
+    "kind": "calls",
+    "description": "A public subreddit where people post very small crypto projects, including meme coins, for others to look at.",
+    "chains": [
+      "multi"
+    ],
+    "coins": [],
+    "price": "free",
+    "price_label": "Free",
+    "member_count": "163,291 subscribers",
+    "member_count_as_of": "2026-12-14",
+    "language": "English",
+    "posts_per_day": "under 1",
+    "red_flags": [],
+    "url": "https://www.reddit.com/r/shitcoinmoonshots/",
+    "logo": null,
+    "rank": 100
+  },
+  "_notes": {
+    "last_verified": "2026-12-14",
+    "member_count_exact": 163291,
+    "member_count_type": "subscribers",
+    "member_count_source": "https://www.reddit.com/r/shitcoinmoonshots/about.json",
+    "price_seen": null,
+    "language_seen": "en",
+    "last_public_post_utc": "2026-12-14T01:56:03+00:00",
+    "title_seen": "shitcoinmoonshots",
+    "source_urls": [
+      "https://www.reddit.com/r/shitcoinmoonshots/",
+      "https://www.reddit.com/r/shitcoinmoonshots/about.json",
+      "https://www.reddit.com/r/shitcoinmoonshots/new.json?limit=12"
+    ],
+    "research_notes": "The community description says low market-cap projects are welcome. Posting rate uses 8 public posts from 2026-09-09 to 2026-12-14. about.json subscribers field, read 2026-12-14. Weekly visitors were not in that response."
+  }
+}

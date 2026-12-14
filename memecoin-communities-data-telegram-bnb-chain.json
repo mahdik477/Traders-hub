@@ -1,0 +1,41 @@
+{
+  "group": {
+    "slug": "telegram-bnb-chain",
+    "name": "BNB Chain",
+    "platform": "telegram",
+    "kind": "chain-community",
+    "description": "The public Telegram channel linked from bnbchain.org. It posts network updates for BNB Chain.",
+    "chains": [
+      "bnb"
+    ],
+    "coins": [
+      "BNB"
+    ],
+    "price": "free",
+    "price_label": "Free",
+    "member_count": "69.3K subscribers",
+    "member_count_as_of": "2026-12-14",
+    "language": "English",
+    "posts_per_day": "under 1",
+    "red_flags": [],
+    "url": "https://t.me/bnbchain",
+    "logo": null,
+    "rank": 100
+  },
+  "_notes": {
+    "last_verified": "2026-12-14",
+    "member_count_exact": null,
+    "member_count_type": "subscribers",
+    "member_count_source": "https://t.me/s/bnbchain",
+    "price_seen": null,
+    "language_seen": "English",
+    "last_public_post_utc": "2026-12-09T13:04:59+00:00",
+    "title_seen": "BNB Chain",
+    "source_urls": [
+      "https://t.me/bnbchain",
+      "https://t.me/s/bnbchain",
+      "https://www.bnbchain.org/"
+    ],
+    "research_notes": "t.me/BNBchain is the same channel. t.me/binance_announcements is the exchange's product feed and was not listed. t.me/BNBchaincommunity is a group with no public post preview. Posting rate uses 18 public posts from 2026-09-01 to 2026-12-09. Member text read on the public preview: 69.3K subscribers."
+  }
+}

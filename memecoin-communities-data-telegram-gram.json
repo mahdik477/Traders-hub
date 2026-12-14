@@ -1,0 +1,41 @@
+{
+  "group": {
+    "slug": "telegram-gram",
+    "name": "Gram of TON",
+    "platform": "telegram",
+    "kind": "chain-community",
+    "description": "A public Telegram channel for TON's token. ton.org links this channel. Recent posts talk about a rename from Toncoin to Gram.",
+    "chains": [
+      "ton"
+    ],
+    "coins": [
+      "GRAM"
+    ],
+    "price": "free",
+    "price_label": "Free",
+    "member_count": "5.98M subscribers",
+    "member_count_as_of": "2026-12-14",
+    "language": "English",
+    "posts_per_day": "under 1",
+    "red_flags": [],
+    "url": "https://t.me/gram",
+    "logo": null,
+    "rank": 100
+  },
+  "_notes": {
+    "last_verified": "2026-12-14",
+    "member_count_exact": null,
+    "member_count_type": "subscribers",
+    "member_count_source": "https://t.me/s/gram",
+    "price_seen": null,
+    "language_seen": "English",
+    "last_public_post_utc": "2026-12-09T18:23:32+00:00",
+    "title_seen": "Gram of TON",
+    "source_urls": [
+      "https://t.me/gram",
+      "https://t.me/s/gram",
+      "https://ton.org/"
+    ],
+    "research_notes": "t.me/toncoin shows the same channel title, creation time and posts, so it is listed once, under the link ton.org publishes. Posting rate uses 19 public posts from 2026-04-08 to 2026-12-09. Member text read on the public preview: 5.98M subscribers."
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "group": {
+    "slug": "telegram-bonk",
+    "name": "BONK!!!",
+    "platform": "telegram",
+    "kind": "discussion",
+    "description": "A public Telegram channel about BONK. It links the project's X account, and recent posts mention Solana events. It is not the group linked from bonkcoin.com.",
+    "chains": [
+      "solana"
+    ],
+    "coins": [
+      "BONK"
+    ],
+    "price": "free",
+    "price_label": "Free",
+    "member_count": "3.29K subscribers",
+    "member_count_as_of": "2026-12-14",
+    "language": "English",
+    "posts_per_day": "under 1",
+    "red_flags": [],
+    "url": "https://t.me/bonk",
+    "logo": null,
+    "rank": 100
+  },
+  "_notes": {
+    "last_verified": "2026-12-14",
+    "member_count_exact": null,
+    "member_count_type": "subscribers",
+    "member_count_source": "https://t.me/s/bonk",
+    "price_seen": null,
+    "language_seen": "English",
+    "last_public_post_utc": "2026-11-17T20:08:11+00:00",
+    "title_seen": "BONK!!!",
+    "source_urls": [
+      "https://t.me/bonk",
+      "https://t.me/s/bonk",
+      "https://www.bonkcoin.com/",
+      "https://x.com/bonk_inu"
+    ],
+    "research_notes": "bonkcoin.com links t.me/Official_Bonk_Inu, a group with no public post preview, so that group is not listed. t.me/BONK_official was titled $PEPE OFFICIALS and was left out as a mismatched name. Posting rate uses 18 public posts from 2026-06-03 to 2026-11-17. Member text read on the public preview: 3.29K subscribers."
+  }
+}

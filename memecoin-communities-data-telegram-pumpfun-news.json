@@ -1,0 +1,36 @@
+{
+  "group": {
+    "slug": "telegram-pumpfun-news",
+    "name": "پامپ فان نیوز",
+    "platform": "telegram",
+    "kind": "news",
+    "description": "A small public Telegram channel, written in Persian, that posts news about Pump.fun and meme coins.",
+    "chains": [],
+    "coins": [],
+    "price": "free",
+    "price_label": "Free",
+    "member_count": "249 subscribers",
+    "member_count_as_of": "2026-12-14",
+    "language": "Persian",
+    "posts_per_day": "about 2",
+    "red_flags": [],
+    "url": "https://t.me/pumpfun_news",
+    "logo": null,
+    "rank": 100
+  },
+  "_notes": {
+    "last_verified": "2026-12-14",
+    "member_count_exact": 249,
+    "member_count_type": "subscribers",
+    "member_count_source": "https://t.me/s/pumpfun_news",
+    "price_seen": null,
+    "language_seen": "Persian",
+    "last_public_post_utc": "2026-12-14T09:48:58+00:00",
+    "title_seen": "پامپ فان نیوز",
+    "source_urls": [
+      "https://t.me/pumpfun_news",
+      "https://t.me/s/pumpfun_news"
+    ],
+    "research_notes": "The channel title and the preview posts are in Persian and discuss Pump.fun. The preview text we read did not name a chain, so no chain is stored. Posting rate uses 19 public posts from 2026-12-02 to 2026-12-14. Member text read on the public preview: 249 subscribers."
+  }
+}

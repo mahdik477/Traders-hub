@@ -42,6 +42,7 @@ const KIND_TINT: Record<CatalogKind, string> = {
   broker: "bg-surface-2 text-foreground",
   tool: "bg-surface-2 text-foreground",
   signal: "bg-warning/12 text-warning",
+  community: "bg-warning/12 text-warning",
   strategy: "bg-accent/12 text-accent",
   learn: "bg-success/12 text-success",
   glossary: "bg-surface-2 text-muted",

@@ -571,6 +571,7 @@ function fallbackHref(kind: string, id: string): string {
     broker: "/brokers",
     tool: "/tools",
     signal: "/signal-groups",
+    community: "/crypto/communities",
     strategy: "/strategies",
     learn: "/learn",
   };

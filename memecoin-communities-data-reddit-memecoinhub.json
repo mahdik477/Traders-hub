@@ -1,0 +1,39 @@
+{
+  "group": {
+    "slug": "reddit-memecoinhub",
+    "name": "Memecoinhub",
+    "platform": "reddit",
+    "kind": "discussion",
+    "description": "A public subreddit for meme-coin chatter, charts and coins people want to show. This directory does not rank it against other communities.",
+    "chains": [
+      "multi"
+    ],
+    "coins": [],
+    "price": "free",
+    "price_label": "Free",
+    "member_count": "96,109 subscribers",
+    "member_count_as_of": "2026-12-14",
+    "language": "English",
+    "posts_per_day": "8 in the newest 37 hours",
+    "red_flags": [],
+    "url": "https://www.reddit.com/r/Memecoinhub/",
+    "logo": null,
+    "rank": 100
+  },
+  "_notes": {
+    "last_verified": "2026-12-14",
+    "member_count_exact": 96109,
+    "member_count_type": "subscribers",
+    "member_count_source": "https://www.reddit.com/r/Memecoinhub/about.json",
+    "price_seen": null,
+    "language_seen": "en",
+    "last_public_post_utc": "2026-12-14T05:15:59+00:00",
+    "title_seen": "Memecoinhub",
+    "source_urls": [
+      "https://www.reddit.com/r/Memecoinhub/",
+      "https://www.reddit.com/r/Memecoinhub/about.json",
+      "https://www.reddit.com/r/Memecoinhub/new.json?limit=12"
+    ],
+    "research_notes": "The community description calls itself a top place for meme coins. That claim is not repeated as a ranking. Posting rate uses 8 public posts from 2026-12-12 to 2026-12-14. about.json subscribers field, read 2026-12-14. Weekly visitors were not in that response."
+  }
+}

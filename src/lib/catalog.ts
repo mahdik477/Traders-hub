@@ -14,6 +14,7 @@ import { providers } from "./providers";
 import { brokers } from "./brokers";
 import { tools } from "./tools";
 import { signalGroups } from "./signal-groups";
+import { memeCommunities } from "./memecoin-communities";
 import { strategies } from "./strategies";
 import { LEARN_TOPICS } from "./learn-topics";
 import { GLOSSARY } from "./glossary";
@@ -21,6 +22,7 @@ import { MARKET_LABELS as COURSE_MARKET_LABELS } from "./course-types";
 import { BROKER_CATEGORY_ITEM_LABELS } from "./broker-types";
 import { TOOL_CATEGORY_LABELS, toolPriceLabel } from "./tool-types";
 import { SIGNAL_MARKET_LABELS } from "./signal-group-types";
+import { MEME_CHAIN_LABELS, MEME_KIND_LABELS, MEME_PLATFORM_LABELS } from "./memecoin-community-types";
 import { STRATEGY_CATEGORY_LABELS, STRATEGY_TIER_LABELS } from "./strategy-types";
 import { type CatalogItem, type CatalogKind } from "./catalog-types";
 
@@ -126,6 +128,28 @@ function buildCatalog(): CatalogItem[] {
         `/signal-groups/${g.slug}`,
         `Signal group · ${g.priceLabel}`,
         [...g.markets.map((m) => SIGNAL_MARKET_LABELS[m]), g.language, "signal group", "telegram"],
+        g.logo,
+      ),
+    );
+  }
+
+  for (const g of memeCommunities) {
+    out.push(
+      item(
+        "community",
+        g.slug,
+        g.name,
+        `/crypto/communities/${g.slug}`,
+        `Meme community · ${MEME_PLATFORM_LABELS[g.platform]} · ${g.priceLabel}`,
+        [
+          MEME_PLATFORM_LABELS[g.platform],
+          MEME_KIND_LABELS[g.kind],
+          ...g.chains.map((chain) => MEME_CHAIN_LABELS[chain]),
+          ...g.coins,
+          g.language ?? "",
+          "meme",
+          "community",
+        ],
         g.logo,
       ),
     );

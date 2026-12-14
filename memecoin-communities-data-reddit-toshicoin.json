@@ -1,0 +1,39 @@
+{
+  "group": {
+    "slug": "reddit-toshicoin",
+    "name": "toshicoin",
+    "platform": "reddit",
+    "kind": "official-coin",
+    "description": "The public subreddit for TOSHI. The community calls itself the official TOSHI community.",
+    "chains": [],
+    "coins": [
+      "TOSHI"
+    ],
+    "price": "free",
+    "price_label": "Free",
+    "member_count": "8,690 subscribers",
+    "member_count_as_of": "2026-12-14",
+    "language": "English",
+    "posts_per_day": "8 in the newest 24 hours",
+    "red_flags": [],
+    "url": "https://www.reddit.com/r/toshicoin/",
+    "logo": null,
+    "rank": 100
+  },
+  "_notes": {
+    "last_verified": "2026-12-14",
+    "member_count_exact": 8690,
+    "member_count_type": "subscribers",
+    "member_count_source": "https://www.reddit.com/r/toshicoin/about.json",
+    "price_seen": null,
+    "language_seen": "en",
+    "last_public_post_utc": "2026-12-13T14:33:14+00:00",
+    "title_seen": "toshicoin",
+    "source_urls": [
+      "https://www.reddit.com/r/toshicoin/",
+      "https://www.reddit.com/r/toshicoin/about.json",
+      "https://www.reddit.com/r/toshicoin/new.json?limit=12"
+    ],
+    "research_notes": "The about text names $TOSHI and does not name a chain. Posting rate uses 8 public posts from 2026-12-12 to 2026-12-13. about.json subscribers field, read 2026-12-14. Weekly visitors were not in that response."
+  }
+}

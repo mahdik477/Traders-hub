@@ -1,0 +1,40 @@
+{
+  "group": {
+    "slug": "reddit-spx6900",
+    "name": "spx6900",
+    "platform": "reddit",
+    "kind": "official-coin",
+    "description": "The public subreddit linked from the SPX6900 site. People post about that token.",
+    "chains": [],
+    "coins": [
+      "SPX6900"
+    ],
+    "price": "free",
+    "price_label": "Free",
+    "member_count": "9,303 subscribers",
+    "member_count_as_of": "2026-12-14",
+    "language": "English",
+    "posts_per_day": "12 in the newest 11 hours",
+    "red_flags": [],
+    "url": "https://www.reddit.com/r/spx6900/",
+    "logo": null,
+    "rank": 100
+  },
+  "_notes": {
+    "last_verified": "2026-12-14",
+    "member_count_exact": 9303,
+    "member_count_type": "subscribers",
+    "member_count_source": "https://www.reddit.com/r/spx6900/about.json",
+    "price_seen": null,
+    "language_seen": "en",
+    "last_public_post_utc": "2026-12-14T11:37:45+00:00",
+    "title_seen": "spx6900",
+    "source_urls": [
+      "https://www.reddit.com/r/spx6900/",
+      "https://www.reddit.com/r/spx6900/about.json",
+      "https://www.reddit.com/r/spx6900/new.json?limit=12",
+      "https://www.spx6900.com/"
+    ],
+    "research_notes": "The site also links t.me/spx6900portal. That channel's newest public post was 2026-09-30, outside the 30-day window. r/spx is a stock-options community and was not listed. Posting rate uses 12 public posts from 2026-12-14 to 2026-12-14. about.json subscribers field, read 2026-12-14. Weekly visitors were not in that response."
+  }
+}

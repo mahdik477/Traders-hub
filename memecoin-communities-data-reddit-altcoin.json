@@ -1,0 +1,39 @@
+{
+  "group": {
+    "slug": "reddit-altcoin",
+    "name": "/r/Altcoin - One of Reddit's Original Crypto Subreddits. Altcoins, Shitcoins and Rugpulls - OHMY!",
+    "platform": "reddit",
+    "kind": "discussion",
+    "description": "One of the older public subreddits for coins other than Bitcoin. People post news and questions about smaller coins, meme coins included.",
+    "chains": [
+      "multi"
+    ],
+    "coins": [],
+    "price": "free",
+    "price_label": "Free",
+    "member_count": "243,980 subscribers",
+    "member_count_as_of": "2026-12-14",
+    "language": "English",
+    "posts_per_day": "under 1",
+    "red_flags": [],
+    "url": "https://www.reddit.com/r/altcoin/",
+    "logo": null,
+    "rank": 100
+  },
+  "_notes": {
+    "last_verified": "2026-12-14",
+    "member_count_exact": 243980,
+    "member_count_type": "subscribers",
+    "member_count_source": "https://www.reddit.com/r/altcoin/about.json",
+    "price_seen": null,
+    "language_seen": "en",
+    "last_public_post_utc": "2026-12-10T02:14:39+00:00",
+    "title_seen": "/r/Altcoin - One of Reddit's Original Crypto Subreddits. Altcoins, Shitcoins and Rugpulls - OHMY!",
+    "source_urls": [
+      "https://www.reddit.com/r/altcoin/",
+      "https://www.reddit.com/r/altcoin/about.json",
+      "https://www.reddit.com/r/altcoin/new.json?limit=12"
+    ],
+    "research_notes": "A sampled post used the word guaranteed inside a question about revenue, not as a promise from the community. Posting rate uses 12 public posts from 2026-11-08 to 2026-12-10. about.json subscribers field, read 2026-12-14. Weekly visitors were not in that response."
+  }
+}

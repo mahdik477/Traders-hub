@@ -1,0 +1,39 @@
+{
+  "group": {
+    "slug": "reddit-cryptomoonshots2",
+    "name": "CryptoMoonshots2",
+    "platform": "reddit",
+    "kind": "calls",
+    "description": "A smaller public subreddit where people post coins they want others to look at. It is separate from r/CryptoMoonShots, and posts are infrequent.",
+    "chains": [
+      "multi"
+    ],
+    "coins": [],
+    "price": "free",
+    "price_label": "Free",
+    "member_count": "9,295 subscribers",
+    "member_count_as_of": "2026-12-14",
+    "language": "English",
+    "posts_per_day": "under 1",
+    "red_flags": [],
+    "url": "https://www.reddit.com/r/CryptoMoonShots2/",
+    "logo": null,
+    "rank": 100
+  },
+  "_notes": {
+    "last_verified": "2026-12-14",
+    "member_count_exact": 9295,
+    "member_count_type": "subscribers",
+    "member_count_source": "https://www.reddit.com/r/CryptoMoonShots2/about.json",
+    "price_seen": null,
+    "language_seen": "en",
+    "last_public_post_utc": "2026-12-05T04:53:46+00:00",
+    "title_seen": "CryptoMoonshots2",
+    "source_urls": [
+      "https://www.reddit.com/r/CryptoMoonShots2/",
+      "https://www.reddit.com/r/CryptoMoonShots2/about.json",
+      "https://www.reddit.com/r/CryptoMoonShots2/new.json?limit=12"
+    ],
+    "research_notes": "The newest post is inside 30 days. The twelve newest posts span many months. Posting rate uses 12 public posts from 2026-02-02 to 2026-12-05. about.json subscribers field, read 2026-12-14. Weekly visitors were not in that response."
+  }
+}

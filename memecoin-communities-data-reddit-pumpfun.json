@@ -1,0 +1,39 @@
+{
+  "group": {
+    "slug": "reddit-pumpfun",
+    "name": "Pump.Fun 🚀",
+    "platform": "reddit",
+    "kind": "discussion",
+    "description": "A public subreddit about Pump.fun, a site people use to launch meme coins on Solana. Users post coins and, sometimes, sign-up codes.",
+    "chains": [
+      "solana"
+    ],
+    "coins": [],
+    "price": "free",
+    "price_label": "Free",
+    "member_count": "50,984 subscribers",
+    "member_count_as_of": "2026-12-14",
+    "language": "English",
+    "posts_per_day": "8 in the newest 30 hours",
+    "red_flags": [],
+    "url": "https://www.reddit.com/r/pumpfun/",
+    "logo": null,
+    "rank": 100
+  },
+  "_notes": {
+    "last_verified": "2026-12-14",
+    "member_count_exact": 50984,
+    "member_count_type": "subscribers",
+    "member_count_source": "https://www.reddit.com/r/pumpfun/about.json",
+    "price_seen": null,
+    "language_seen": "en",
+    "last_public_post_utc": "2026-12-13T05:26:42+00:00",
+    "title_seen": "Pump.Fun 🚀",
+    "source_urls": [
+      "https://www.reddit.com/r/pumpfun/",
+      "https://www.reddit.com/r/pumpfun/about.json",
+      "https://www.reddit.com/r/pumpfun/new.json?limit=12"
+    ],
+    "research_notes": "One of the newest titles offered a sign-up code. That was a single post, so the community is not marked referral-heavy. Posting rate uses 8 public posts from 2026-12-11 to 2026-12-13. about.json subscribers field, read 2026-12-14. Weekly visitors were not in that response."
+  }
+}

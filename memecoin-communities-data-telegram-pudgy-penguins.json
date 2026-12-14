@@ -1,0 +1,39 @@
+{
+  "group": {
+    "slug": "telegram-pudgy-penguins",
+    "name": "Pudgy Penguins 🐧",
+    "platform": "telegram",
+    "kind": "official-coin",
+    "description": "The public Telegram channel for Pudgy Penguins. It links pudgypenguins.com and posts project updates, including a Pengu card campaign.",
+    "chains": [],
+    "coins": [
+      "PENGU"
+    ],
+    "price": "free",
+    "price_label": "Free",
+    "member_count": "144K subscribers",
+    "member_count_as_of": "2026-12-14",
+    "language": "English",
+    "posts_per_day": "under 1",
+    "red_flags": [],
+    "url": "https://t.me/pudgypenguins",
+    "logo": null,
+    "rank": 100
+  },
+  "_notes": {
+    "last_verified": "2026-12-14",
+    "member_count_exact": null,
+    "member_count_type": "subscribers",
+    "member_count_source": "https://t.me/s/pudgypenguins",
+    "price_seen": null,
+    "language_seen": "English",
+    "last_public_post_utc": "2026-12-12T19:06:35+00:00",
+    "title_seen": "Pudgy Penguins 🐧",
+    "source_urls": [
+      "https://t.me/pudgypenguins",
+      "https://t.me/s/pudgypenguins",
+      "https://pudgypenguins.com/"
+    ],
+    "research_notes": "The channel about text says Join the Huddle and links the project site. Posting rate uses 20 public posts from 2026-11-16 to 2026-12-12. Member text read on the public preview: 144K subscribers."
+  }
+}

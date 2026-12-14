@@ -1,0 +1,40 @@
+{
+  "group": {
+    "slug": "reddit-dogecoin",
+    "name": "Dogecoin",
+    "platform": "reddit",
+    "kind": "official-coin",
+    "description": "A public subreddit for Dogecoin. People post news, jokes and questions about the coin. The Dogecoin site links to this community.",
+    "chains": [],
+    "coins": [
+      "DOGE"
+    ],
+    "price": "free",
+    "price_label": "Free",
+    "member_count": "2,569,911 subscribers",
+    "member_count_as_of": "2026-12-14",
+    "language": "English",
+    "posts_per_day": "12 in the newest 46 hours",
+    "red_flags": [],
+    "url": "https://www.reddit.com/r/dogecoin/",
+    "logo": null,
+    "rank": 100
+  },
+  "_notes": {
+    "last_verified": "2026-12-14",
+    "member_count_exact": 2569911,
+    "member_count_type": "subscribers",
+    "member_count_source": "https://www.reddit.com/r/dogecoin/about.json",
+    "price_seen": null,
+    "language_seen": "en",
+    "last_public_post_utc": "2026-12-14T09:02:20+00:00",
+    "title_seen": "Dogecoin",
+    "source_urls": [
+      "https://www.reddit.com/r/dogecoin/",
+      "https://www.reddit.com/r/dogecoin/about.json",
+      "https://www.reddit.com/r/dogecoin/new.json?limit=12",
+      "https://dogecoin.com/"
+    ],
+    "research_notes": "dogecoin.com links this subreddit. No public Telegram channel with a post in the last 30 days was found; t.me/dogecoin_official did not show a post preview. Posting rate uses 12 public posts from 2026-12-12 to 2026-12-14. about.json subscribers field, read 2026-12-14. Weekly visitors were not in that response."
+  }
+}

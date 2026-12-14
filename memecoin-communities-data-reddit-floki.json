@@ -1,0 +1,40 @@
+{
+  "group": {
+    "slug": "reddit-floki",
+    "name": "Floki",
+    "platform": "reddit",
+    "kind": "official-coin",
+    "description": "The public Floki subreddit linked from floki.com. People post updates and questions about the token.",
+    "chains": [],
+    "coins": [
+      "FLOKI"
+    ],
+    "price": "free",
+    "price_label": "Free",
+    "member_count": "16,666 subscribers",
+    "member_count_as_of": "2026-12-14",
+    "language": "English",
+    "posts_per_day": "under 1",
+    "red_flags": [],
+    "url": "https://www.reddit.com/r/Floki/",
+    "logo": null,
+    "rank": 100
+  },
+  "_notes": {
+    "last_verified": "2026-12-14",
+    "member_count_exact": 16666,
+    "member_count_type": "subscribers",
+    "member_count_source": "https://www.reddit.com/r/Floki/about.json",
+    "price_seen": null,
+    "language_seen": "en",
+    "last_public_post_utc": "2026-12-11T14:34:19+00:00",
+    "title_seen": "Floki",
+    "source_urls": [
+      "https://www.reddit.com/r/Floki/",
+      "https://www.reddit.com/r/Floki/about.json",
+      "https://www.reddit.com/r/Floki/new.json?limit=12",
+      "https://floki.com/"
+    ],
+    "research_notes": "floki.com also links t.me/flokiinutoken and t.me/flokiupdates. The updates channel's newest public post was 2022-03-03, so it is not listed. A Floki GIF post mentioned WhatsApp stickers, not a move of the community onto WhatsApp. r/OfficialFlokiInu says its new home is r/Floki. Posting rate uses 12 public posts from 2026-10-30 to 2026-12-11. about.json subscribers field, read 2026-12-14. Weekly visitors were not in that response."
+  }
+}

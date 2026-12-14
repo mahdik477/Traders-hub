@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Checks every listing data file (propfirms-data-*.json, courses-data-*.json,
 // providers-data-*.json, brokers-data-*.json, tools-data-*.json,
-// signal-groups-data-*.json) for mistakes
+// signal-groups-data-*.json, memecoin-communities-data-*.json) for mistakes
 // before they reach the live site.
 //
 //   npm run check:data            -> check all files, print a report
@@ -20,6 +20,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { signalFiltersFromSearch, signalGroupMatchesFilters } from "../src/lib/signal-group-filters.mjs";
+import { memeCommunityFiltersFromSearch, memeCommunityMatchesFilters } from "../src/lib/memecoin-community-filters.mjs";
 
 const ROOT =
   process.env.CLAUDE_PROJECT_DIR ||
@@ -33,6 +34,7 @@ const PROVIDER_PATTERN = /^providers-data-.+\.json$/i;
 const BROKER_PATTERN = /^brokers-data-.+\.json$/i;
 const TOOL_PATTERN = /^tools-data-.+\.json$/i;
 const SIGNAL_PATTERN = /^signal-groups-data-.+\.json$/i;
+const MEME_PATTERN = /^memecoin-communities-data-.+\.json$/i;
 const STALE_AFTER_DAYS = 30;
 
 // Keep in sync with BrokerMarket in src/lib/broker-types.ts.
@@ -58,6 +60,12 @@ const KNOWN_SIGNAL_MARKETS = new Set([
 const KNOWN_SIGNAL_STYLES = new Set(["scalping", "day-trading", "swing"]);
 const KNOWN_SIGNAL_PRICES = new Set(["free", "paid", "free-and-vip"]);
 const KNOWN_SIGNAL_EXTRAS = new Set(["education", "copy-trading", "prop-firm"]);
+const KNOWN_MEME_PLATFORMS = new Set(["telegram", "reddit"]);
+const KNOWN_MEME_KINDS = new Set(["discussion", "calls", "official-coin", "chain-community", "news"]);
+const KNOWN_MEME_CHAINS = new Set(["solana", "ethereum", "base", "bnb", "ton", "multi"]);
+const KNOWN_MEME_PRICES = new Set(["free", "paid", "free-and-vip"]);
+const KNOWN_MEME_FLAGS = new Set(["paid-promotions", "pump-language", "dm-admin", "referral-heavy", "new-account"]);
+const KNOWN_MEME_COUNT_TYPES = new Set(["members", "subscribers", "weekly visitors"]);
 
 // Keep in sync with ToolCategory in src/lib/tool-types.ts.
 const KNOWN_TOOL_CATEGORIES = new Set([
@@ -662,6 +670,140 @@ function checkSignalGroup(file, data) {
   }
 }
 
+function checkMemeCommunity(file, data) {
+  const g = data?.group;
+  const notes = data?._notes;
+  if (!g) return err(file, `missing top-level "group"`);
+  if (!/^[a-z0-9-]+$/.test(g.slug ?? ""))
+    err(file, `group.slug must be lowercase letters, numbers and dashes (got "${g.slug}")`);
+  const expected = file.replace(/^memecoin-communities-data-/i, "").replace(/\.json$/i, "");
+  if (g.slug && g.slug !== expected) err(file, `group.slug "${g.slug}" should match the file name (${expected})`);
+  if (!g.name) err(file, `group.name is missing`);
+  if (!g.description || typeof g.description !== "string")
+    err(file, `group.description is empty - add 1 to 3 sentences in our own words`);
+  else if (g.description.length > 600)
+    err(file, `group.description is too long - keep it to a few sentences`);
+  if (!KNOWN_MEME_PLATFORMS.has(g.platform))
+    err(file, `group.platform "${g.platform}" must be telegram or reddit`);
+  if (!KNOWN_MEME_KINDS.has(g.kind))
+    err(file, `group.kind "${g.kind}" must be one of ${[...KNOWN_MEME_KINDS].join(", ")}`);
+  if (!Array.isArray(g.chains)) err(file, `group.chains must be a list (use [] when the page did not name a chain)`);
+  else {
+    for (const chain of g.chains) {
+      if (!KNOWN_MEME_CHAINS.has(chain))
+        err(file, `group.chains has "${chain}" - must be one of ${[...KNOWN_MEME_CHAINS].join(", ")}`);
+    }
+  }
+  if (!Array.isArray(g.coins)) err(file, `group.coins must be a list (use [] when no ticker was shown)`);
+  else {
+    for (const coin of g.coins) {
+      if (typeof coin !== "string" || !coin.trim()) err(file, `group.coins has an empty ticker`);
+    }
+  }
+  if (!KNOWN_MEME_PRICES.has(g.price))
+    err(file, `group.price "${g.price}" must be one of ${[...KNOWN_MEME_PRICES].join(", ")}`);
+  if (!g.price_label || typeof g.price_label !== "string") err(file, `group.price_label is missing`);
+  if (g.member_count != null && typeof g.member_count !== "string")
+    err(file, `group.member_count must be text or null`);
+  if (g.member_count) {
+    if (typeof g.member_count_as_of !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(g.member_count_as_of))
+      err(file, `group.member_count_as_of must be YYYY-MM-DD when a member count is set`);
+  } else if (g.member_count_as_of != null) {
+    err(file, `group.member_count_as_of should be null when there is no member count`);
+  }
+  if (g.language != null && (typeof g.language !== "string" || !g.language.trim()))
+    err(file, `group.language must be text or null`);
+  if (g.posts_per_day != null && typeof g.posts_per_day !== "string")
+    err(file, `group.posts_per_day must be text or null`);
+  if (!Array.isArray(g.red_flags)) err(file, `group.red_flags must be a list (use [] when there are none)`);
+  else {
+    const seen = new Set();
+    for (const flag of g.red_flags) {
+      if (!KNOWN_MEME_FLAGS.has(flag))
+        err(file, `group.red_flags has "${flag}" - must be one of ${[...KNOWN_MEME_FLAGS].join(", ")}`);
+      if (seen.has(flag)) err(file, `group.red_flags lists "${flag}" more than once`);
+      seen.add(flag);
+    }
+  }
+  if (!g.url) err(file, `group.url is missing - Join needs the community's public link`);
+  else {
+    checkLink(file, "group.url", g.url);
+    checkMemeUrl(file, g.platform, g.url);
+  }
+  if (!Number.isInteger(g.rank) || g.rank < 1) err(file, `group.rank must be a whole number from 1 up`);
+  if (g.logo != null) {
+    if (typeof g.logo !== "string" || !g.logo.startsWith("/crypto/communities/"))
+      err(file, `group.logo must be null or a path under /crypto/communities/`);
+    else if (!existsSync(path.join(ROOT, "public", g.logo)))
+      warn(file, `group.logo "${g.logo}" is not in public/`);
+  }
+  for (const key of ["affiliate_link", "sponsored", "partner", "telegram_url"]) {
+    if (key in g) err(file, `group.${key} is not a meme-community field, and these listings have no affiliate link`);
+  }
+  if (!notes || typeof notes !== "object") return err(file, `missing "_notes"`);
+  if (typeof notes.last_verified !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(notes.last_verified))
+    err(file, `"_notes.last_verified" must be YYYY-MM-DD`);
+  if (!Array.isArray(notes.source_urls) || notes.source_urls.length === 0)
+    err(file, `"_notes.source_urls" must list the pages that were read`);
+  else {
+    notes.source_urls.forEach((url, i) => checkLink(file, `_notes.source_urls[${i}]`, url));
+  }
+  if (typeof notes.title_seen !== "string" || !notes.title_seen.trim())
+    err(file, `"_notes.title_seen" must be the title on the platform`);
+  if (typeof notes.last_public_post_utc !== "string" || Number.isNaN(Date.parse(notes.last_public_post_utc)))
+    err(file, `"_notes.last_public_post_utc" must be an ISO date-time`);
+  else if (/^\d{4}-\d{2}-\d{2}$/.test(notes.last_verified ?? "")) {
+    const postDay = notes.last_public_post_utc.slice(0, 10);
+    const verified = new Date(`${notes.last_verified}T00:00:00Z`);
+    const oldest = new Date(verified.getTime() - 30 * 86_400_000).toISOString().slice(0, 10);
+    if (postDay > notes.last_verified)
+      err(file, `last public post ${postDay} is after last_verified ${notes.last_verified}`);
+    else if (postDay < oldest)
+      err(file, `last public post ${postDay} is more than 30 days before last_verified ${notes.last_verified}`);
+  }
+  const exact = notes.member_count_exact;
+  if (exact != null && (!Number.isInteger(exact) || exact < 0))
+    err(file, `"_notes.member_count_exact" must be a whole number or null`);
+  if (!g.member_count) {
+    if (exact != null) err(file, `"_notes.member_count_exact" should be null when there is no member count`);
+    if (notes.member_count_type != null)
+      err(file, `"_notes.member_count_type" should be null when there is no member count`);
+  } else {
+    if (!KNOWN_MEME_COUNT_TYPES.has(notes.member_count_type))
+      err(file, `"_notes.member_count_type" must be members, subscribers or "weekly visitors"`);
+    if (!notes.member_count_source) err(file, `"_notes.member_count_source" is missing`);
+    else checkLink(file, "_notes.member_count_source", notes.member_count_source);
+    const abbreviated = /\d(?:\.\d+)?\s*[KMB]\b/i.test(g.member_count);
+    if (abbreviated && exact != null)
+      err(file, `"_notes.member_count_exact" must be null when the platform only showed an abbreviation such as 144K`);
+    if (!abbreviated && exact == null)
+      err(file, `"_notes.member_count_exact" is required when the platform showed a full number`);
+  }
+}
+
+function checkMemeUrl(file, platform, url) {
+  let parsed;
+  try {
+    parsed = new URL(url);
+  } catch {
+    return;
+  }
+  if (platform === "telegram") {
+    if (!["t.me", "www.t.me", "telegram.me"].includes(parsed.hostname))
+      err(file, `group.url for a Telegram community must be on t.me (got "${url}")`);
+    if (parsed.pathname.includes("+") || parsed.pathname.includes("joinchat"))
+      err(file, `group.url looks like a private invite link: "${url}"`);
+    if (!/^\/(?:s\/)?[A-Za-z0-9_]{3,}\/?$/.test(parsed.pathname))
+      err(file, `group.url is not a public Telegram username link: "${url}"`);
+  }
+  if (platform === "reddit") {
+    if (!["www.reddit.com", "reddit.com"].includes(parsed.hostname))
+      err(file, `group.url for a Reddit community must be on www.reddit.com (got "${url}")`);
+    if (!/^\/r\/[A-Za-z0-9_]+\/?$/.test(parsed.pathname))
+      err(file, `group.url is not a subreddit link: "${url}"`);
+  }
+}
+
 function checkStrategies(file, data) {
   const list = data?.strategies;
   if (!Array.isArray(list) || list.length === 0) return err(file, `missing or empty top-level "strategies" array`);
@@ -760,8 +902,79 @@ function checkSignalFilterRules() {
   assert(mixedPaid.prices.join(",") === "free", "paid is dropped from an older price list");
 }
 
+function checkMemeFilterRules() {
+  const discussion = {
+    platform: "reddit",
+    kind: "discussion",
+    chains: ["solana"],
+    price: "free",
+    language: "English",
+    redFlags: [],
+  };
+  const calls = {
+    platform: "telegram",
+    kind: "calls",
+    chains: ["ethereum", "base"],
+    price: "free-and-vip",
+    language: "Persian",
+    redFlags: ["pump-language"],
+  };
+  const none = { platforms: [], kinds: [], chains: [], prices: [], languages: [], hideRedFlags: false };
+  const assert = (condition, message) => {
+    if (!condition) err("meme-community-filter-rules", message);
+  };
+  assert(memeCommunityMatchesFilters(discussion, none), "nothing ticked should match every community");
+  assert(
+    memeCommunityMatchesFilters(discussion, { ...none, platforms: ["reddit", "telegram"] }),
+    "Reddit OR Telegram should include a Reddit community",
+  );
+  assert(
+    !memeCommunityMatchesFilters(calls, { ...none, platforms: ["reddit"] }),
+    "Reddit alone should exclude a Telegram community",
+  );
+  assert(
+    memeCommunityMatchesFilters(discussion, { ...none, kinds: ["discussion", "calls"], chains: ["solana"] }),
+    "(Discussion OR Calls) AND Solana should include a Solana discussion",
+  );
+  assert(
+    !memeCommunityMatchesFilters(calls, { ...none, kinds: ["discussion", "calls"], chains: ["solana"] }),
+    "(Discussion OR Calls) AND Solana should exclude an Ethereum calls channel",
+  );
+  assert(
+    memeCommunityMatchesFilters(calls, { ...none, chains: ["base"] }),
+    "a chain tick matches a community that lists that chain among others",
+  );
+  assert(
+    !memeCommunityMatchesFilters(discussion, { ...none, languages: ["Persian"] }),
+    "Persian alone should exclude an English community",
+  );
+  assert(
+    !memeCommunityMatchesFilters(calls, { ...none, hideRedFlags: true }),
+    "hiding red flags should exclude a flagged community",
+  );
+  assert(
+    memeCommunityMatchesFilters(discussion, { ...none, hideRedFlags: true }),
+    "hiding red flags should keep a community with none",
+  );
+  const parsed = memeCommunityFiltersFromSearch(
+    "platform=reddit,telegram&kind=calls&chain=solana,base&price=free&language=any&flags=hide&sort=members&page=2",
+  );
+  assert(parsed.platforms.join(",") === "telegram,reddit", "platform ticks keep the directory order");
+  assert(parsed.kinds.join(",") === "calls", "a kind query lists the ticked kind");
+  assert(parsed.chains.join(",") === "solana,base", "a chain query can list more than one chain");
+  assert(parsed.prices.join(",") === "free", "a price query lists prices");
+  assert(parsed.languages.length === 0, "language=any means no language filter");
+  assert(parsed.hideRedFlags === true, "flags=hide turns the red-flag filter on");
+  assert(parsed.sort === "members", "sort=members is kept for the shared link");
+  assert(parsed.page === 2, "page is kept for the shared link");
+  const dropped = memeCommunityFiltersFromSearch("platform=discord&kind=calls&sort=score");
+  assert(dropped.platforms.length === 0, "an unknown platform is ignored");
+  assert(dropped.sort === "name", "an unknown sort falls back to name");
+}
+
 function checkAll() {
   checkSignalFilterRules();
+  checkMemeFilterRules();
   const files = readdirSync(ROOT)
     .filter(
       (f) =>
@@ -771,6 +984,7 @@ function checkAll() {
         BROKER_PATTERN.test(f) ||
         TOOL_PATTERN.test(f) ||
         SIGNAL_PATTERN.test(f) ||
+        MEME_PATTERN.test(f) ||
         f === STRATEGY_FILE,
     )
     .sort();
@@ -793,6 +1007,7 @@ function checkAll() {
     const isBroker = BROKER_PATTERN.test(file);
     const isTool = TOOL_PATTERN.test(file);
     const isSignal = SIGNAL_PATTERN.test(file);
+    const isMeme = MEME_PATTERN.test(file);
     const kind = isProp
       ? "firm"
       : isProvider
@@ -803,7 +1018,9 @@ function checkAll() {
             ? "tool"
             : isSignal
               ? "signal-group"
-              : "course";
+              : isMeme
+                ? "community"
+                : "course";
     const entity = isProp
       ? data.firm
       : isProvider
@@ -812,7 +1029,7 @@ function checkAll() {
           ? data.broker
           : isTool
             ? data.tool
-            : isSignal
+            : isSignal || isMeme
               ? data.group
               : data.course;
     if (isProp) checkPropFirm(file, data);
@@ -820,10 +1037,11 @@ function checkAll() {
     else if (isBroker) checkBroker(file, data);
     else if (isTool) checkTool(file, data);
     else if (isSignal) checkSignalGroup(file, data);
+    else if (isMeme) checkMemeCommunity(file, data);
     else checkCourse(file, data);
     checkVerified(file, data._notes);
     scanWording(file, entity);
-    const id = `${kind}:${isTool || isSignal ? entity?.slug : entity?.id}`;
+    const id = `${kind}:${isTool || isSignal || isMeme ? entity?.slug : entity?.id}`;
     if (ids.has(id)) err(file, `uses the same id as ${ids.get(id)}`);
     ids.set(id, file);
   }
@@ -968,6 +1186,7 @@ async function main() {
       !BROKER_PATTERN.test(name) &&
       !TOOL_PATTERN.test(name) &&
       !SIGNAL_PATTERN.test(name) &&
+      !MEME_PATTERN.test(name) &&
       name !== STRATEGY_FILE
     )
       process.exit(0);
