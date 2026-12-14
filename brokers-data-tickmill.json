@@ -1,15 +1,15 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.tickmill.com/ https://www.tickmill.com/about/licences-and-regulation https://www.tickmill.com/trading/accounts-overview https://www.tickmill.com/trading/classic-account https://www.tickmill.com/trading/raw-account https://www.tickmill.com/trading/islamic-account https://www.tickmill.com/trading/demo-account. Classic and Raw minimum deposit is $100 and may vary by base currency. Futures accounts require a $1,000 minimum deposit. Classic commission is zero. Raw commission is $3 per lot per side on FX and precious-metals CFDs; the page's EURUSD example is $3 per side and $6 round turn. The DFSA reference F007663 is for a representative office of Tickmill UK Ltd in the DIFC, not described as a brokerage licence. The spreads page did not publish a single EURUSD figure in the text extracted. Trustpilot www.trustpilot.com/review/tickmill.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.4 from 1,590 reviews, labelled Average. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (CySEC (CY), DFSA (AE), FCA (GB)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.tickmill.com/ https://www.tickmill.com/about/licences-and-regulation https://www.tickmill.com/trading/accounts-overview https://www.tickmill.com/trading/classic-account https://www.tickmill.com/trading/raw-account https://www.tickmill.com/trading/islamic-account https://www.tickmill.com/trading/demo-account. Classic and Raw minimum deposit is $100 and may vary by base currency. Futures accounts require a $1,000 minimum deposit. Classic commission is zero. Raw commission is $3 per lot per side on FX and precious-metals CFDs; the page's EURUSD example is $3 per side and $6 round turn. The DFSA reference F007663 is for a representative office of Tickmill UK Ltd in the DIFC, not described as a brokerage licence. The spreads page did not publish a single EURUSD figure in the text extracted. Trustpilot www.trustpilot.com/review/tickmill.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.4 from 1,590 reviews, labelled Average. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (CySEC (CY), DFSA (AE), FCA (GB)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Account pages structured on 14 December 2026 from https://www.tickmill.com/trading/accounts-overview, the Classic and Raw pages, and the licences page. Founded year and headquarters were not on those pages."
   },
   "broker": {
     "id": "tickmill",
     "name": "Tickmill",
     "category": "cfd",
     "logo": "/brokers/tickmill.png",
-    "tagline": null,
-    "about": "Tickmill is a broker that offers forex and contracts for difference from its own website.",
+    "tagline": "A CFD broker. Classic and Raw accounts list a $100 minimum. Raw commission on FX is $3 per lot per side.",
+    "about": "Tickmill's account pages list a Classic account and a Raw account with a minimum deposit of $100, and the page says that amount may change with the account currency. A futures account lists a $1,000 minimum. Classic commission is zero. Raw commission is $3 per lot per side on FX and precious-metals CFDs. The page's EUR/USD example is $3 per side and $6 round turn. The spreads page did not publish one EUR/USD spread in the text that was read. The DFSA reference F007663 is described as a representative office of Tickmill UK Ltd in the DIFC, not as a brokerage licence. Which company holds the account depends on where the client lives.",
     "founded": null,
     "headquarters": null,
     "min_deposit": 100,
@@ -45,8 +45,43 @@
       "MetaTrader 5",
       "TradingView"
     ],
-    "plans": [],
-    "costs": [],
+    "plans": [
+      {
+        "name": "Classic",
+        "price": "$100",
+        "billing_note": "Accounts pages, 14 December 2026: minimum deposit $100, which may vary by base currency. Commission is zero. A single EUR/USD spread was not in the text read.",
+        "highlight": null
+      },
+      {
+        "name": "Raw",
+        "price": "$100",
+        "billing_note": "Same pages: minimum deposit $100. Commission $3 per lot per side on FX and precious-metals CFDs. The EUR/USD example is $3 per side and $6 round turn.",
+        "highlight": null
+      },
+      {
+        "name": "Futures",
+        "price": "$1,000",
+        "billing_note": "The accounts overview says futures accounts require a $1,000 minimum deposit.",
+        "highlight": null
+      }
+    ],
+    "costs": [
+      {
+        "title": "FX and metals",
+        "rows": [
+          {
+            "label": "Classic commission",
+            "value": "Zero",
+            "note": "Account pages, 14 December 2026."
+          },
+          {
+            "label": "Raw commission",
+            "value": "$3 per lot per side",
+            "note": "EUR/USD example: $6 round turn. A spread figure was not published in the text read."
+          }
+        ]
+      }
+    ],
     "leverage": [],
     "trustpilot": {
       "rating": 3.4,
@@ -94,6 +129,8 @@
       "SK"
     ],
     "countries_excluded": null,
-    "country_basis": "regulated-entity"
+    "country_basis": "regulated-entity",
+    "commission_per_lot_side_usd": 3,
+    "regulators_note": "DFSA reference F007663, on Tickmill's licences page, is a representative office of Tickmill UK Ltd in the DIFC. The page does not describe it as a brokerage licence. FCA 717270 is Tickmill UK Ltd. CySEC 278/15 is Tickmill Europe Ltd."
   }
 }

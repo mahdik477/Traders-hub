@@ -1,15 +1,15 @@
 {
   "_notes": {
-    "last_verified": "2026-12-05",
-    "source": "https://www.binance.com/en/about read on 2026-12-05. The page says Changpeng Zhao launched Binance in July 2017, and that Binance Exchange is regulated by the ADGM Financial Services Regulatory Authority. It does not give a licence number, a headquarters address, a minimum deposit or a fee table. Trustpilot's page for binance.com says the rating is unavailable because of a breach of Trustpilot's guidelines. Review count on the page was 6274. No score stored. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (ADGM FSRA (AE)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
+    "last_verified": "2026-12-14",
+    "source": "https://www.binance.com/en/about read on 2026-12-05. The page says Changpeng Zhao launched Binance in July 2017, and that Binance Exchange is regulated by the ADGM Financial Services Regulatory Authority. It does not give a licence number, a headquarters address, a minimum deposit or a fee table. Trustpilot's page for binance.com says the rating is unavailable because of a breach of Trustpilot's guidelines. Review count on the page was 6274. No score stored. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (ADGM FSRA (AE)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Fee schedule read in a browser on 14 December 2026: https://www.binance.com/en/fee/schedule. Regular spot 0.100% maker and taker, 0.075% with BNB. ADGM entities named: Nest Exchange Limited, Nest Clearing and Custody Limited, Nest Trading Limited. No licence number and no headquarters on that page."
   },
   "broker": {
     "id": "binance",
     "name": "Binance",
     "category": "crypto",
     "logo": "/brokers/binance.svg",
-    "tagline": "A crypto exchange launched in July 2017. Its about page says the exchange is regulated by the ADGM FSRA.",
-    "about": "Binance's about page says Changpeng Zhao launched the exchange in July 2017. It says Binance Exchange is regulated by the ADGM Financial Services Regulatory Authority. The page does not give a licence number, a headquarters address or a fee table.",
+    "tagline": "A crypto exchange launched in July 2017. The fee page names three ADGM companies and a regular spot fee of 0.100%.",
+    "about": "Binance's about page says Changpeng Zhao launched Binance in July 2017. It does not give a headquarters address or a licence number. The spot fee schedule shows a regular user at 0.100% maker and 0.100% taker when 30-day volume is under 1,000,000 USD. Paying the fee in BNB is shown at 0.075% maker and 0.075% taker on that row. The same page says three Abu Dhabi companies are regulated by the ADGM FSRA: Nest Exchange Limited, Nest Clearing and Custody Limited, and Nest Trading Limited. It describes what each is allowed to do and does not print a licence number.",
     "founded": 2017,
     "headquarters": null,
     "min_deposit": null,
@@ -21,13 +21,46 @@
       {
         "regulator": "ADGM FSRA",
         "country": "AE",
-        "entity": "Binance Exchange"
+        "entity": "Nest Exchange Limited"
+      },
+      {
+        "regulator": "ADGM FSRA",
+        "country": "AE",
+        "entity": "Nest Clearing and Custody Limited"
+      },
+      {
+        "regulator": "ADGM FSRA",
+        "country": "AE",
+        "entity": "Nest Trading Limited"
       }
     ],
-    "regulators_note": "The about page says Binance Exchange is regulated by the ADGM Financial Services Regulatory Authority. It does not publish a licence number on that page.",
+    "regulators_note": "Fee schedule, 14 December 2026: Nest Exchange Limited is described as a recognised investment exchange for derivatives, with a stipulation to operate a multilateral trading facility. Nest Clearing and Custody Limited is described as a recognised clearing house, with custody and a central securities depository. Nest Trading Limited is described as authorised for dealing as principal and as agent, arranging deals, managing assets, providing money services and arranging custody. No licence number is printed. The about page says Binance Exchange is regulated by the ADGM FSRA and does not name these three companies.",
     "platforms": [],
-    "plans": [],
-    "costs": [],
+    "plans": [
+      {
+        "name": "Regular spot",
+        "price": "Not stated",
+        "billing_note": "Fee schedule, 14 December 2026: maker 0.100% and taker 0.100% when 30-day trade volume is under 1,000,000 USD. With the BNB discount shown on that row, 0.075% maker and 0.075% taker. A minimum deposit is not on this page.",
+        "highlight": null
+      }
+    ],
+    "costs": [
+      {
+        "title": "Spot, regular user",
+        "rows": [
+          {
+            "label": "Maker / taker",
+            "value": "0.100% / 0.100%",
+            "note": "30-day volume under 1,000,000 USD. Fee schedule, 14 December 2026."
+          },
+          {
+            "label": "With BNB",
+            "value": "0.075% / 0.075%",
+            "note": "The page labels this a 25% BNB discount on that row."
+          }
+        ]
+      }
+    ],
     "leverage": [],
     "trustpilot": null,
     "website": "https://www.binance.com/",

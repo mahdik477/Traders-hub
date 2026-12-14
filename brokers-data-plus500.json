@@ -1,15 +1,15 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.plus500.com/ https://www.plus500.com/en/Help/FeesCharges https://www.plus500.com/en/AboutUs https://www.plus500.ae/. plus500.com, the About page and plus500.ae all returned a US futures page: deposit as little as 10 USD, demo, zero platform and market-data fees, and Plus500US Financial Services LLC as a registered futures commission merchant and full CME Group and NFA member. No NFA ID number was printed. Plus500 Ltd is described as listed on the London Stock Exchange. The CFD fees page says Plus500 does not charge dealing commissions and is paid through the spread, gives a EUR/USD spread of 0.6 pips only as a Trustpilot www.trustpilot.com/review/plus500.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.2 from 20,494 reviews, labelled Great. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (NFA (US)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.plus500.com/ https://www.plus500.com/en/Help/FeesCharges https://www.plus500.com/en/AboutUs https://www.plus500.ae/. plus500.com, the About page and plus500.ae all returned a US futures page: deposit as little as 10 USD, demo, zero platform and market-data fees, and Plus500US Financial Services LLC as a registered futures commission merchant and full CME Group and NFA member. No NFA ID number was printed. Plus500 Ltd is described as listed on the London Stock Exchange. The CFD fees page says Plus500 does not charge dealing commissions and is paid through the spread, gives a EUR/USD spread of 0.6 pips only as a Trustpilot www.trustpilot.com/review/plus500.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.2 from 20,494 reviews, labelled Great. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (NFA (US)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Structured on 14 December 2026 from the US futures page that plus500.com and the About page returned, and from https://www.plus500.com/en/Help/FeesCharges. The 0.6 pip example was incomplete in the extract, so it was left out. Founded year and headquarters were not on the text read."
   },
   "broker": {
     "id": "plus500",
     "name": "Plus500",
     "category": "cfd",
     "logo": "/brokers/plus500.svg",
-    "tagline": null,
-    "about": "Plus500 is a broker that offers contracts for difference from its own website.",
+    "tagline": "The US site describes a futures account from 10 USD. The CFD fees page says Plus500 is paid through the spread.",
+    "about": "On 14 December 2026 the main Plus500 site and the About page opened a US futures page. That page says a client can deposit as little as 10 USD, that a demo is available, and that platform fees and market-data fees are zero. It names Plus500US Financial Services LLC as a registered futures commission merchant and a full CME Group and NFA member. It does not print an NFA ID number. Plus500 Ltd is described as listed on the London Stock Exchange. The CFD fees page says Plus500 does not charge a dealing commission and is paid through the spread. A spread example on that page was cut off in the text we could read, so no EUR/USD figure is stored.",
     "founded": null,
     "headquarters": null,
     "min_deposit": 10,
@@ -25,8 +25,32 @@
       }
     ],
     "platforms": [],
-    "plans": [],
-    "costs": [],
+    "plans": [
+      {
+        "name": "US futures",
+        "price": "From 10 USD",
+        "billing_note": "US page opened from plus500.com on 14 December 2026: deposit as little as 10 USD. Platform fees and market-data fees are stated as zero. This is the futures company, Plus500US Financial Services LLC.",
+        "highlight": null
+      },
+      {
+        "name": "CFD",
+        "price": "Not stated on the fees page",
+        "billing_note": "CFD fees page, 14 December 2026: no dealing commission. Plus500 says it is paid through the spread. A numeric EUR/USD example on that page was incomplete in the text we could read, so it is not stored.",
+        "highlight": null
+      }
+    ],
+    "costs": [
+      {
+        "title": "CFD",
+        "rows": [
+          {
+            "label": "Dealing commission",
+            "value": "None",
+            "note": "The fees page says Plus500 is paid through the spread. No complete EUR/USD number was readable."
+          }
+        ]
+      }
+    ],
     "leverage": [],
     "trustpilot": {
       "rating": 4.2,
@@ -44,6 +68,18 @@
       "US"
     ],
     "countries_excluded": null,
-    "country_basis": "regulated-entity"
+    "country_basis": "regulated-entity",
+    "other_fees": [
+      {
+        "label": "Platform fee",
+        "value": "Zero",
+        "note": "US futures page, 14 December 2026."
+      },
+      {
+        "label": "Market data",
+        "value": "Zero",
+        "note": "Same US futures page."
+      }
+    ]
   }
 }
