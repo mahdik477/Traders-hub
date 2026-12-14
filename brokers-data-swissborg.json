@@ -1,15 +1,15 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://swissborg.com/ https://swissborg.com/about https://swissborg.com/legal/pricing-policy https://swissborg.com/legal/mica-transparency-hub https://swissborg.com/earn-crypto https://swissborg.com/payment-methods. Footer: the SwissBorg app is operated under MiCA licence A2026-011 in France by BlockNodes SAS, 29 rue Blanche, 75009 Paris. The about page also refers to an earlier Estonia virtual-currency licence and a French PSAN registration. The pricing policy lists a minimum deposit amount of €10 on every loyalty rank, next to percentage execution fees, so this is the stated minimum deposit amount rather than a separate order-book maker/taker rate. Bank-transfer deposits are free; fiat withdrawals are 0.1 Trustpilot www.trustpilot.com/review/swissborg.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.4 from 1,936 reviews, labelled Average."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://swissborg.com/ https://swissborg.com/about https://swissborg.com/legal/pricing-policy https://swissborg.com/legal/mica-transparency-hub https://swissborg.com/earn-crypto https://swissborg.com/payment-methods. Footer: the SwissBorg app is operated under MiCA licence A2026-011 in France by BlockNodes SAS, 29 rue Blanche, 75009 Paris. The about page also refers to an earlier Estonia virtual-currency licence and a French PSAN registration. The pricing policy lists a minimum deposit amount of €10 on every loyalty rank, next to percentage execution fees, so this is the stated minimum deposit amount rather than a separate order-book maker/taker rate. Bank-transfer deposits are free; fiat withdrawals are 0.1 Trustpilot www.trustpilot.com/review/swissborg.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.4 from 1,936 reviews, labelled Average. Homepage opened in a browser on 14 December 2026: https://swissborg.com/. No fee percentage and no licence number were printed."
   },
   "broker": {
     "id": "swissborg",
     "name": "SwissBorg",
     "category": "crypto",
     "logo": "/brokers/swissborg.png",
-    "tagline": null,
-    "about": "SwissBorg is a crypto app for buying and selling digital assets, from its own website.",
+    "tagline": "A crypto app. The homepage says it is engineered in Switzerland and describes the service as MiCA compliant. It does not print a trading-fee percentage or a licence number.",
+    "about": "SwissBorg's homepage, opened on 14 December 2026, says the app is engineered in Switzerland and describes the service as licensed in Europe and MiCA compliant. It does not print a licence number or a company name next to that claim, so no regulator row is added. It does not print a maker, taker or swap fee. The app is described as able to buy, sell and exchange crypto, with trigger orders and automatic investing. A card product is named. No minimum deposit was on the page.",
     "founded": null,
     "headquarters": null,
     "min_deposit": 10,
@@ -18,8 +18,17 @@
       "crypto"
     ],
     "regulators": [],
-    "platforms": [],
-    "plans": [],
+    "platforms": [
+      "SwissBorg app"
+    ],
+    "plans": [
+      {
+        "name": "App account",
+        "price": "Not stated",
+        "billing_note": "Homepage, 14 December 2026: no trading-fee percentage and no minimum deposit were printed.",
+        "highlight": null
+      }
+    ],
     "costs": [],
     "leverage": [],
     "trustpilot": {
@@ -32,6 +41,7 @@
     "affiliate_link": "",
     "logo_bg": "white",
     "mobile_app": true,
-    "staking": true
+    "staking": true,
+    "regulators_note": "The homepage says the service is licensed in Europe and MiCA compliant. It does not print a licence number or the legal entity, so no regulator row is added."
   }
 }
