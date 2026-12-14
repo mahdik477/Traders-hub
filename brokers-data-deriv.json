@@ -1,16 +1,16 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://deriv.com/. Homepage also names Deriv Trader, Deriv Bot and a mobile app. Demo account is offered. cTrader copy trading is described as mirroring other traders. The regulatory footer names the entities above but does not publish licence numbers. The regulatory URL returned 403, so numbers were not taken from that page. No minimum deposit, EURUSD spread, or AED statement was on the homepage. Trustpilot www.trustpilot.com/review/deriv.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.2 from 73,812 reviews, labelled Great."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://deriv.com/. Homepage also names Deriv Trader, Deriv Bot and a mobile app. Demo account is offered. cTrader copy trading is described as mirroring other traders. The regulatory footer names the entities above but does not publish licence numbers. The regulatory URL returned 403, so numbers were not taken from that page. No minimum deposit, EURUSD spread, or AED statement was on the homepage. Trustpilot www.trustpilot.com/review/deriv.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.2 from 73,812 reviews, labelled Great. Homepage read in a browser on 14 December 2026: https://deriv.com/. Established 1999. MT5 described as zero commission and swap-free. No minimum deposit or licence number on that page."
   },
   "broker": {
     "id": "deriv",
     "name": "Deriv",
     "category": "cfd",
     "logo": "/brokers/deriv.png",
-    "tagline": null,
-    "about": "Deriv is a broker that offers forex and contracts for difference from its own website.",
-    "founded": null,
+    "tagline": "A CFD broker. The homepage says the group was established in 1999. It names MetaTrader 5, TradingView and cTrader, and does not print a minimum deposit.",
+    "about": "Deriv's homepage says the group was established in 1999. It names forex, derived indices, stocks, commodities, crypto and stock indices. MetaTrader 5 is described with zero commission and swap-free trading. TradingView is named for charts. cTrader is described as a way to copy other traders. Deriv Trader's page says the loss on that product is limited to the amount put in. No spread figure, minimum deposit or licence number was on the homepage text.",
+    "founded": 1999,
     "headquarters": null,
     "min_deposit": null,
     "currency": "USD",
@@ -47,11 +47,30 @@
     ],
     "platforms": [
       "MetaTrader 5",
+      "TradingView",
       "cTrader",
-      "TradingView"
+      "Deriv Trader"
     ],
-    "plans": [],
-    "costs": [],
+    "plans": [
+      {
+        "name": "Deriv MT5",
+        "price": "Not stated",
+        "billing_note": "Homepage, 14 December 2026: zero commission and swap-free trading are stated for MetaTrader 5. No minimum deposit and no spread figure were on the page.",
+        "highlight": null
+      }
+    ],
+    "costs": [
+      {
+        "title": "MetaTrader 5",
+        "rows": [
+          {
+            "label": "Commission",
+            "value": "Zero",
+            "note": "Homepage wording for Deriv MT5. A spread figure was not printed."
+          }
+        ]
+      }
+    ],
     "leverage": [],
     "trustpilot": {
       "rating": 4.2,
@@ -66,6 +85,6 @@
     "copy_trading": true,
     "mobile_app": true,
     "islamic_account": true,
-    "islamic_conditions": "Deriv MT5 is described as offering swap-free trading."
+    "islamic_conditions": "The homepage says Deriv MT5 includes swap-free trading. It does not state an admin fee or which products are included."
   }
 }

@@ -1,15 +1,15 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Trustpilot www.trustpilot.com/review/upbit.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.7 from 25 reviews, labelled Bad."
+    "last_verified": "2026-12-14",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Trustpilot www.trustpilot.com/review/upbit.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.7 from 25 reviews, labelled Bad. Homepage opened in a browser on 14 December 2026: https://upbit.com/. No fee table, minimum deposit or licence number was on the page."
   },
   "broker": {
     "id": "upbit",
     "name": "Upbit",
     "category": "crypto",
     "logo": "/brokers/upbit.svg",
-    "tagline": null,
-    "about": "Upbit is a crypto exchange for buying and selling digital assets, from its own website.",
+    "tagline": "A Korean crypto exchange. The homepage opened on 14 December 2026 and did not show a fee table or a licence number.",
+    "about": "Upbit's homepage opened in a browser on 14 December 2026. The visible text is a market board. It does not show a maker or taker fee, a minimum deposit, a headquarters address or a licence number. Those fields stay empty.",
     "founded": null,
     "headquarters": null,
     "min_deposit": null,
@@ -19,7 +19,14 @@
     ],
     "regulators": [],
     "platforms": [],
-    "plans": [],
+    "plans": [
+      {
+        "name": "Exchange account",
+        "price": "Not stated",
+        "billing_note": "Homepage, 14 December 2026, did not show a fee or a minimum deposit.",
+        "highlight": null
+      }
+    ],
     "costs": [],
     "leverage": [],
     "trustpilot": {
