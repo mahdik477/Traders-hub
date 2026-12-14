@@ -1,0 +1,39 @@
+{
+  "group": {
+    "slug": "telegram-ton-status",
+    "name": "TON Status",
+    "platform": "telegram",
+    "kind": "news",
+    "description": "A public Telegram channel of technical notices for TON validators and developers. It is not a price chat.",
+    "chains": [
+      "ton"
+    ],
+    "coins": [],
+    "price": "free",
+    "price_label": "Free",
+    "member_count": "148K subscribers",
+    "member_count_as_of": "2026-12-14",
+    "language": "English",
+    "posts_per_day": "under 1",
+    "red_flags": [],
+    "url": "https://t.me/tonstatus",
+    "logo": null,
+    "rank": 100
+  },
+  "_notes": {
+    "last_verified": "2026-12-14",
+    "member_count_exact": null,
+    "member_count_type": "subscribers",
+    "member_count_source": "https://t.me/s/tonstatus",
+    "price_seen": null,
+    "language_seen": "English",
+    "last_public_post_utc": "2026-12-12T17:52:39+00:00",
+    "title_seen": "TON Status",
+    "source_urls": [
+      "https://t.me/tonstatus",
+      "https://t.me/s/tonstatus",
+      "https://ton.org/"
+    ],
+    "research_notes": "ton.org links t.me/tonstatus. The handle t.me/ton_blockchain showed a channel titled Howard's Channel and was left out. Posting rate uses 20 public posts from 2026-10-11 to 2026-12-12. Member text read on the public preview: 148K subscribers."
+  }
+}

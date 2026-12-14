@@ -1,0 +1,39 @@
+{
+  "group": {
+    "slug": "reddit-altstreetbets",
+    "name": "AltStreetBets",
+    "platform": "reddit",
+    "kind": "discussion",
+    "description": "A public subreddit for talk about smaller crypto coins and trades. It is not limited to one chain, and posts are infrequent.",
+    "chains": [
+      "multi"
+    ],
+    "coins": [],
+    "price": "free",
+    "price_label": "Free",
+    "member_count": "69,302 subscribers",
+    "member_count_as_of": "2026-12-14",
+    "language": "English",
+    "posts_per_day": "under 1",
+    "red_flags": [],
+    "url": "https://www.reddit.com/r/AltStreetBets/",
+    "logo": null,
+    "rank": 100
+  },
+  "_notes": {
+    "last_verified": "2026-12-14",
+    "member_count_exact": 69302,
+    "member_count_type": "subscribers",
+    "member_count_source": "https://www.reddit.com/r/AltStreetBets/about.json",
+    "price_seen": null,
+    "language_seen": "en",
+    "last_public_post_utc": "2026-11-20T16:42:55+00:00",
+    "title_seen": "AltStreetBets",
+    "source_urls": [
+      "https://www.reddit.com/r/AltStreetBets/",
+      "https://www.reddit.com/r/AltStreetBets/about.json",
+      "https://www.reddit.com/r/AltStreetBets/new.json?limit=12"
+    ],
+    "research_notes": "The community description mentions leverage. That wording is not repeated here. Posting rate uses 8 public posts from 2026-09-27 to 2026-11-20. about.json subscribers field, read 2026-12-14. Weekly visitors were not in that response."
+  }
+}

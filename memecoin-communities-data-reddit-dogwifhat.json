@@ -1,0 +1,39 @@
+{
+  "group": {
+    "slug": "reddit-dogwifhat",
+    "name": "dogwifhat",
+    "platform": "reddit",
+    "kind": "official-coin",
+    "description": "A public subreddit that calls itself the official dogwifhat community for the WIF token. Posts are infrequent.",
+    "chains": [],
+    "coins": [
+      "WIF"
+    ],
+    "price": "free",
+    "price_label": "Free",
+    "member_count": "6,123 subscribers",
+    "member_count_as_of": "2026-12-14",
+    "language": "English",
+    "posts_per_day": "under 1",
+    "red_flags": [],
+    "url": "https://www.reddit.com/r/dogwifhat/",
+    "logo": null,
+    "rank": 100
+  },
+  "_notes": {
+    "last_verified": "2026-12-14",
+    "member_count_exact": 6123,
+    "member_count_type": "subscribers",
+    "member_count_source": "https://www.reddit.com/r/dogwifhat/about.json",
+    "price_seen": null,
+    "language_seen": "en",
+    "last_public_post_utc": "2026-11-25T11:57:27+00:00",
+    "title_seen": "dogwifhat",
+    "source_urls": [
+      "https://www.reddit.com/r/dogwifhat/",
+      "https://www.reddit.com/r/dogwifhat/about.json",
+      "https://www.reddit.com/r/dogwifhat/new.json?limit=12"
+    ],
+    "research_notes": "r/wifhat shows the same description, subscriber count and posts, so it is the same community and is not listed twice. t.me/dogwifcoin is a group with no public post preview. Posting rate uses 12 public posts from 2026-06-05 to 2026-11-25. about.json subscribers field, read 2026-12-14. Weekly visitors were not in that response."
+  }
+}

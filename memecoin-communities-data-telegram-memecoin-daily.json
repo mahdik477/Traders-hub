@@ -1,0 +1,40 @@
+{
+  "group": {
+    "slug": "telegram-memecoin-daily",
+    "name": "Memecoin daily",
+    "platform": "telegram",
+    "kind": "news",
+    "description": "A public Telegram channel that posts meme-coin headlines and wider crypto news. The channel description lists advertisement contacts, so paid posts are marked.",
+    "chains": [
+      "multi"
+    ],
+    "coins": [],
+    "price": "free",
+    "price_label": "Free",
+    "member_count": "770K subscribers",
+    "member_count_as_of": "2026-12-14",
+    "language": "English",
+    "posts_per_day": "about 2",
+    "red_flags": [
+      "paid-promotions"
+    ],
+    "url": "https://t.me/memecoin_daily",
+    "logo": null,
+    "rank": 100
+  },
+  "_notes": {
+    "last_verified": "2026-12-14",
+    "member_count_exact": null,
+    "member_count_type": "subscribers",
+    "member_count_source": "https://t.me/s/memecoin_daily",
+    "price_seen": null,
+    "language_seen": "English",
+    "last_public_post_utc": "2026-12-14T10:00:09+00:00",
+    "title_seen": "Memecoin daily",
+    "source_urls": [
+      "https://t.me/memecoin_daily",
+      "https://t.me/s/memecoin_daily"
+    ],
+    "research_notes": "The about text includes Advertisement: @TGowner999, @topovik_999. Recent posts in the preview were news items, not a call to buy one coin together. Posting rate uses 20 public posts from 2026-12-02 to 2026-12-14. Member text read on the public preview: 770K subscribers."
+  }
+}

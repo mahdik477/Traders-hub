@@ -1,0 +1,41 @@
+{
+  "group": {
+    "slug": "telegram-dogs",
+    "name": "DOGS Community",
+    "platform": "telegram",
+    "kind": "official-coin",
+    "description": "A public Telegram channel for the DOGS meme coin on TON. The channel describes itself as that coin's home and links dogs.dev.",
+    "chains": [
+      "ton"
+    ],
+    "coins": [
+      "DOGS"
+    ],
+    "price": "free",
+    "price_label": "Free",
+    "member_count": "6.1M subscribers",
+    "member_count_as_of": "2026-12-14",
+    "language": "English",
+    "posts_per_day": "under 1",
+    "red_flags": [],
+    "url": "https://t.me/dogs_community",
+    "logo": null,
+    "rank": 100
+  },
+  "_notes": {
+    "last_verified": "2026-12-14",
+    "member_count_exact": null,
+    "member_count_type": "subscribers",
+    "member_count_source": "https://t.me/s/dogs_community",
+    "price_seen": null,
+    "language_seen": "English",
+    "last_public_post_utc": "2026-12-02T18:58:43+00:00",
+    "title_seen": "DOGS Community",
+    "source_urls": [
+      "https://t.me/dogs_community",
+      "https://t.me/s/dogs_community",
+      "https://dogs.dev/links"
+    ],
+    "research_notes": "The about text says the king of memecoins on TON. That claim is not repeated. r/DOGS is a subreddit about pet dogs and was not listed. Posting rate uses 20 public posts from 2026-07-02 to 2026-12-02. Member text read on the public preview: 6.1M subscribers."
+  }
+}

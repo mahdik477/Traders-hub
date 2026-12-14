@@ -1,0 +1,41 @@
+{
+  "group": {
+    "slug": "reddit-shibarmy",
+    "name": "SHIBArmy",
+    "platform": "reddit",
+    "kind": "discussion",
+    "description": "A public subreddit where people talk about Shiba Inu. The community's own description names three coins: SHIB, LEASH and BONE.",
+    "chains": [],
+    "coins": [
+      "SHIB",
+      "LEASH",
+      "BONE"
+    ],
+    "price": "free",
+    "price_label": "Free",
+    "member_count": "552,350 subscribers",
+    "member_count_as_of": "2026-12-14",
+    "language": "English",
+    "posts_per_day": "about 2",
+    "red_flags": [],
+    "url": "https://www.reddit.com/r/SHIBArmy/",
+    "logo": null,
+    "rank": 100
+  },
+  "_notes": {
+    "last_verified": "2026-12-14",
+    "member_count_exact": 552350,
+    "member_count_type": "subscribers",
+    "member_count_source": "https://www.reddit.com/r/SHIBArmy/about.json",
+    "price_seen": null,
+    "language_seen": "en",
+    "last_public_post_utc": "2026-12-11T15:04:38+00:00",
+    "title_seen": "SHIBArmy",
+    "source_urls": [
+      "https://www.reddit.com/r/SHIBArmy/",
+      "https://www.reddit.com/r/SHIBArmy/about.json",
+      "https://www.reddit.com/r/SHIBArmy/new.json?limit=12"
+    ],
+    "research_notes": "shib.io links a private t.me/+ invite, which was left out. t.me/shiba last showed a public post on 2025-11-04, outside the 30-day window. Posting rate uses 12 public posts from 2026-12-05 to 2026-12-11. about.json subscribers field, read 2026-12-14. Weekly visitors were not in that response."
+  }
+}

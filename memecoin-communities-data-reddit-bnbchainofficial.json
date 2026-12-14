@@ -1,0 +1,42 @@
+{
+  "group": {
+    "slug": "reddit-bnbchainofficial",
+    "name": "BNB Chain",
+    "platform": "reddit",
+    "kind": "chain-community",
+    "description": "The public subreddit that calls itself the official BNB Chain community. People post news and questions about that chain.",
+    "chains": [
+      "bnb"
+    ],
+    "coins": [
+      "BNB"
+    ],
+    "price": "free",
+    "price_label": "Free",
+    "member_count": "75,816 subscribers",
+    "member_count_as_of": "2026-12-14",
+    "language": "English",
+    "posts_per_day": "under 1",
+    "red_flags": [],
+    "url": "https://www.reddit.com/r/BNBchainofficial/",
+    "logo": null,
+    "rank": 100
+  },
+  "_notes": {
+    "last_verified": "2026-12-14",
+    "member_count_exact": 75816,
+    "member_count_type": "subscribers",
+    "member_count_source": "https://www.reddit.com/r/BNBchainofficial/about.json",
+    "price_seen": null,
+    "language_seen": "en",
+    "last_public_post_utc": "2026-12-10T08:01:41+00:00",
+    "title_seen": "BNB Chain",
+    "source_urls": [
+      "https://www.reddit.com/r/BNBchainofficial/",
+      "https://www.reddit.com/r/BNBchainofficial/about.json",
+      "https://www.reddit.com/r/BNBchainofficial/new.json?limit=12",
+      "https://www.bnbchain.org/"
+    ],
+    "research_notes": "bnbchain.org links t.me/bnbchain, which is listed separately. Recent titles match that channel's posts about the chain. Posting rate uses 8 public posts from 2026-10-27 to 2026-12-10. about.json subscribers field, read 2026-12-14. Weekly visitors were not in that response."
+  }
+}

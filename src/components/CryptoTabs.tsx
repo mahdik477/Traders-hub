@@ -3,9 +3,10 @@ import Link from "next/link";
 const TABS = [
   { href: "/crypto", id: "mainstream", label: "Mainstream" },
   { href: "/crypto/memes", id: "memes", label: "Meme coins" },
+  { href: "/crypto/communities", id: "communities", label: "Communities" },
 ] as const;
 
-export default function CryptoTabs({ active }: { active: "mainstream" | "memes" }) {
+export default function CryptoTabs({ active }: { active: "mainstream" | "memes" | "communities" }) {
   return (
     <nav aria-label="Crypto topics" className="mt-8 border-b border-border">
       <ul className="nav-scroll -mb-px flex gap-6 overflow-x-auto">

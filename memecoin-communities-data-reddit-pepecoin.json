@@ -1,0 +1,39 @@
+{
+  "group": {
+    "slug": "reddit-pepecoin",
+    "name": "Pepecoin",
+    "platform": "reddit",
+    "kind": "official-coin",
+    "description": "The public subreddit for Pepecoin, ticker PEP. The community describes it as its own chain. It is not the Ethereum token PEPE.",
+    "chains": [],
+    "coins": [
+      "PEP"
+    ],
+    "price": "free",
+    "price_label": "Free",
+    "member_count": "31,239 subscribers",
+    "member_count_as_of": "2026-12-14",
+    "language": "English",
+    "posts_per_day": "12 in the newest 18 hours",
+    "red_flags": [],
+    "url": "https://www.reddit.com/r/pepecoin/",
+    "logo": null,
+    "rank": 100
+  },
+  "_notes": {
+    "last_verified": "2026-12-14",
+    "member_count_exact": 31239,
+    "member_count_type": "subscribers",
+    "member_count_source": "https://www.reddit.com/r/pepecoin/about.json",
+    "price_seen": null,
+    "language_seen": "en",
+    "last_public_post_utc": "2026-12-14T11:33:54+00:00",
+    "title_seen": "Pepecoin",
+    "source_urls": [
+      "https://www.reddit.com/r/pepecoin/",
+      "https://www.reddit.com/r/pepecoin/about.json",
+      "https://www.reddit.com/r/pepecoin/new.json?limit=12"
+    ],
+    "research_notes": "A sampled title urged people to get in before a price. That is one user post, not the community's description, so it is not marked as a red flag. t.me/pepe last showed a public post on 2026-02-14. Posting rate uses 12 public posts from 2026-12-13 to 2026-12-14. about.json subscribers field, read 2026-12-14. Weekly visitors were not in that response."
+  }
+}

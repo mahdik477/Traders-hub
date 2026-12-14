@@ -1,0 +1,39 @@
+{
+  "group": {
+    "slug": "reddit-shib",
+    "name": "$SHIB Community Subreddit",
+    "platform": "reddit",
+    "kind": "discussion",
+    "description": "A smaller public subreddit for people who want to talk about SHIB. It is a separate community from r/SHIBArmy, and posts there are infrequent.",
+    "chains": [],
+    "coins": [
+      "SHIB"
+    ],
+    "price": "free",
+    "price_label": "Free",
+    "member_count": "94,245 subscribers",
+    "member_count_as_of": "2026-12-14",
+    "language": "English",
+    "posts_per_day": "under 1",
+    "red_flags": [],
+    "url": "https://www.reddit.com/r/shib/",
+    "logo": null,
+    "rank": 100
+  },
+  "_notes": {
+    "last_verified": "2026-12-14",
+    "member_count_exact": 94245,
+    "member_count_type": "subscribers",
+    "member_count_source": "https://www.reddit.com/r/shib/about.json",
+    "price_seen": null,
+    "language_seen": "en",
+    "last_public_post_utc": "2026-11-27T01:09:14+00:00",
+    "title_seen": "$SHIB Community Subreddit",
+    "source_urls": [
+      "https://www.reddit.com/r/shib/",
+      "https://www.reddit.com/r/shib/about.json",
+      "https://www.reddit.com/r/shib/new.json?limit=12"
+    ],
+    "research_notes": "Newest 12 posts span a long stretch. Included because the latest one is still inside 30 days. Posting rate uses 12 public posts from 2026-02-04 to 2026-11-27. about.json subscribers field, read 2026-12-14. Weekly visitors were not in that response."
+  }
+}

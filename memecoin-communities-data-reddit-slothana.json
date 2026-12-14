@@ -1,0 +1,39 @@
+{
+  "group": {
+    "slug": "reddit-slothana",
+    "name": "Slothana",
+    "platform": "reddit",
+    "kind": "discussion",
+    "description": "A public subreddit for the Slothana token. Recent posts are from people who say they still follow the coin.",
+    "chains": [],
+    "coins": [
+      "SLOTHANA"
+    ],
+    "price": "free",
+    "price_label": "Free",
+    "member_count": "12,793 subscribers",
+    "member_count_as_of": "2026-12-14",
+    "language": "English",
+    "posts_per_day": "8 in the newest 14 hours",
+    "red_flags": [],
+    "url": "https://www.reddit.com/r/Slothana/",
+    "logo": null,
+    "rank": 100
+  },
+  "_notes": {
+    "last_verified": "2026-12-14",
+    "member_count_exact": 12793,
+    "member_count_type": "subscribers",
+    "member_count_source": "https://www.reddit.com/r/Slothana/about.json",
+    "price_seen": null,
+    "language_seen": "en",
+    "last_public_post_utc": "2026-12-14T08:43:46+00:00",
+    "title_seen": "Slothana",
+    "source_urls": [
+      "https://www.reddit.com/r/Slothana/",
+      "https://www.reddit.com/r/Slothana/about.json",
+      "https://www.reddit.com/r/Slothana/new.json?limit=12"
+    ],
+    "research_notes": "The community calls itself the Slothana headquarters. The chain was not stated on the about text we read. Posting rate uses 8 public posts from 2026-12-13 to 2026-12-14. about.json subscribers field, read 2026-12-14. Weekly visitors were not in that response."
+  }
+}

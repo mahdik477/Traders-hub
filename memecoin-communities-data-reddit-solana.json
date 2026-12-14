@@ -1,0 +1,39 @@
+{
+  "group": {
+    "slug": "reddit-solana",
+    "name": "Solana",
+    "platform": "reddit",
+    "kind": "chain-community",
+    "description": "The public Solana subreddit. The community says it is for news and questions about the Solana chain.",
+    "chains": [
+      "solana"
+    ],
+    "coins": [],
+    "price": "free",
+    "price_label": "Free",
+    "member_count": "533,365 subscribers",
+    "member_count_as_of": "2026-12-14",
+    "language": "English",
+    "posts_per_day": "about 6",
+    "red_flags": [],
+    "url": "https://www.reddit.com/r/solana/",
+    "logo": null,
+    "rank": 100
+  },
+  "_notes": {
+    "last_verified": "2026-12-14",
+    "member_count_exact": 533365,
+    "member_count_type": "subscribers",
+    "member_count_source": "https://www.reddit.com/r/solana/about.json",
+    "price_seen": null,
+    "language_seen": "en",
+    "last_public_post_utc": "2026-12-14T09:50:07+00:00",
+    "title_seen": "Solana",
+    "source_urls": [
+      "https://www.reddit.com/r/solana/",
+      "https://www.reddit.com/r/solana/about.json",
+      "https://www.reddit.com/r/solana/new.json?limit=12"
+    ],
+    "research_notes": "The description says the subreddit is operated with Solana. A news roundup and a request for a data endpoint were in the sample; they are not the community asking for a seed phrase. Posting rate uses 12 public posts from 2026-12-12 to 2026-12-14. about.json subscribers field, read 2026-12-14. Weekly visitors were not in that response."
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "group": {
+    "slug": "telegram-pnut",
+    "name": "PNUT",
+    "platform": "telegram",
+    "kind": "official-coin",
+    "description": "A public Telegram channel about PNUT on Solana. It links the pnutsolana account on X and has posted a statement in the project's voice.",
+    "chains": [
+      "solana"
+    ],
+    "coins": [
+      "PNUT"
+    ],
+    "price": "free",
+    "price_label": "Free",
+    "member_count": "957 subscribers",
+    "member_count_as_of": "2026-12-14",
+    "language": "English",
+    "posts_per_day": "under 1",
+    "red_flags": [],
+    "url": "https://t.me/pnutsol",
+    "logo": null,
+    "rank": 100
+  },
+  "_notes": {
+    "last_verified": "2026-12-14",
+    "member_count_exact": 957,
+    "member_count_type": "subscribers",
+    "member_count_source": "https://t.me/s/pnutsol",
+    "price_seen": null,
+    "language_seen": "English",
+    "last_public_post_utc": "2026-12-12T19:46:31+00:00",
+    "title_seen": "PNUT",
+    "source_urls": [
+      "https://t.me/pnutsol",
+      "https://t.me/s/pnutsol",
+      "https://x.com/pnutsolana"
+    ],
+    "research_notes": "The about text says the coin is in memory of Peanut, living on Solana. Posting rate uses 20 public posts from 2025-10-26 to 2026-12-12. Member text read on the public preview: 957 subscribers."
+  }
+}

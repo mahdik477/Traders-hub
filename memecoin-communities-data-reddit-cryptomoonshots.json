@@ -1,0 +1,39 @@
+{
+  "group": {
+    "slug": "reddit-cryptomoonshots",
+    "name": "The OG Home of Memecoins and Low-Cap Moonshots 🚀",
+    "platform": "reddit",
+    "kind": "calls",
+    "description": "A large public subreddit where people post low-cap coins and meme coins for others to look at. A post there is not a check of the coin.",
+    "chains": [
+      "multi"
+    ],
+    "coins": [],
+    "price": "free",
+    "price_label": "Free",
+    "member_count": "2,298,165 subscribers",
+    "member_count_as_of": "2026-12-14",
+    "language": "English",
+    "posts_per_day": "under 1",
+    "red_flags": [],
+    "url": "https://www.reddit.com/r/CryptoMoonShots/",
+    "logo": null,
+    "rank": 100
+  },
+  "_notes": {
+    "last_verified": "2026-12-14",
+    "member_count_exact": 2298165,
+    "member_count_type": "subscribers",
+    "member_count_source": "https://www.reddit.com/r/CryptoMoonShots/about.json",
+    "price_seen": null,
+    "language_seen": "en",
+    "last_public_post_utc": "2026-12-12T22:17:49+00:00",
+    "title_seen": "The OG Home of Memecoins and Low-Cap Moonshots 🚀",
+    "source_urls": [
+      "https://www.reddit.com/r/CryptoMoonShots/",
+      "https://www.reddit.com/r/CryptoMoonShots/about.json",
+      "https://www.reddit.com/r/CryptoMoonShots/new.json?limit=12"
+    ],
+    "research_notes": "The community description talks about low market caps and meme coins. One sampled title mentioned a price level, not a promise of a fixed return. Posting rate uses 12 public posts from 2026-11-17 to 2026-12-12. about.json subscribers field, read 2026-12-14. Weekly visitors were not in that response."
+  }
+}

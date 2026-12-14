@@ -1,0 +1,39 @@
+{
+  "group": {
+    "slug": "telegram-baby-doge",
+    "name": "Baby Doge Announcements",
+    "platform": "telegram",
+    "kind": "official-coin",
+    "description": "A public Telegram channel of Baby Doge announcements. Recent posts are notices of new exchange markets for the token.",
+    "chains": [],
+    "coins": [
+      "BABYDOGE"
+    ],
+    "price": "free",
+    "price_label": "Free",
+    "member_count": "898K subscribers",
+    "member_count_as_of": "2026-12-14",
+    "language": "English",
+    "posts_per_day": "under 1",
+    "red_flags": [],
+    "url": "https://t.me/babydogecoin",
+    "logo": null,
+    "rank": 100
+  },
+  "_notes": {
+    "last_verified": "2026-12-14",
+    "member_count_exact": null,
+    "member_count_type": "subscribers",
+    "member_count_source": "https://t.me/s/babydogecoin",
+    "price_seen": null,
+    "language_seen": "English",
+    "last_public_post_utc": "2026-11-30T02:40:51+00:00",
+    "title_seen": "Baby Doge Announcements",
+    "source_urls": [
+      "https://t.me/babydogecoin",
+      "https://t.me/s/babydogecoin",
+      "https://linktr.ee/babydogecoin"
+    ],
+    "research_notes": "One listing link in the preview included an invite code. The other listing posts did not, so the channel is not marked referral-heavy. The about text also links a game bot with a promo parameter. Posting rate uses 20 public posts from 2026-08-28 to 2026-11-30. Member text read on the public preview: 898K subscribers."
+  }
+}

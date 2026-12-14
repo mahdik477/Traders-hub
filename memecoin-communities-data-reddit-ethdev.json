@@ -1,0 +1,39 @@
+{
+  "group": {
+    "slug": "reddit-ethdev",
+    "name": "Ethereum Development and DApps",
+    "platform": "reddit",
+    "kind": "chain-community",
+    "description": "A public subreddit for people building on Ethereum: contracts, apps and tools.",
+    "chains": [
+      "ethereum"
+    ],
+    "coins": [],
+    "price": "free",
+    "price_label": "Free",
+    "member_count": "125,900 subscribers",
+    "member_count_as_of": "2026-12-14",
+    "language": "English",
+    "posts_per_day": "about 1",
+    "red_flags": [],
+    "url": "https://www.reddit.com/r/ethdev/",
+    "logo": null,
+    "rank": 100
+  },
+  "_notes": {
+    "last_verified": "2026-12-14",
+    "member_count_exact": 125900,
+    "member_count_type": "subscribers",
+    "member_count_source": "https://www.reddit.com/r/ethdev/about.json",
+    "price_seen": null,
+    "language_seen": "en",
+    "last_public_post_utc": "2026-12-13T17:15:26+00:00",
+    "title_seen": "Ethereum Development and DApps",
+    "source_urls": [
+      "https://www.reddit.com/r/ethdev/",
+      "https://www.reddit.com/r/ethdev/about.json",
+      "https://www.reddit.com/r/ethdev/new.json?limit=12"
+    ],
+    "research_notes": "This is the developer community, separate from r/ethereum. Posting rate uses 8 public posts from 2026-12-07 to 2026-12-13. about.json subscribers field, read 2026-12-14. Weekly visitors were not in that response."
+  }
+}

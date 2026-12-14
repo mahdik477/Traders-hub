@@ -1,0 +1,40 @@
+{
+  "group": {
+    "slug": "reddit-base",
+    "name": "Base",
+    "platform": "reddit",
+    "kind": "chain-community",
+    "description": "The public Base subreddit linked from base.org. People post about apps and tokens on that network.",
+    "chains": [
+      "base"
+    ],
+    "coins": [],
+    "price": "free",
+    "price_label": "Free",
+    "member_count": "99,228 subscribers",
+    "member_count_as_of": "2026-12-14",
+    "language": "English",
+    "posts_per_day": "about 2",
+    "red_flags": [],
+    "url": "https://www.reddit.com/r/base/",
+    "logo": null,
+    "rank": 100
+  },
+  "_notes": {
+    "last_verified": "2026-12-14",
+    "member_count_exact": 99228,
+    "member_count_type": "subscribers",
+    "member_count_source": "https://www.reddit.com/r/base/about.json",
+    "price_seen": null,
+    "language_seen": "en",
+    "last_public_post_utc": "2026-12-14T02:06:17+00:00",
+    "title_seen": "Base",
+    "source_urls": [
+      "https://www.reddit.com/r/base/",
+      "https://www.reddit.com/r/base/about.json",
+      "https://www.reddit.com/r/base/new.json?limit=12",
+      "https://www.base.org/"
+    ],
+    "research_notes": "base.org links reddit.com/r/base. A user post asked someone to collaborate; that is not the community telling people to message an admin. Posting rate uses 12 public posts from 2026-12-06 to 2026-12-14. about.json subscribers field, read 2026-12-14. Weekly visitors were not in that response."
+  }
+}

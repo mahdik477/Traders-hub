@@ -1,0 +1,39 @@
+{
+  "group": {
+    "slug": "reddit-lowcapcrypto",
+    "name": "lowcapcrypto",
+    "platform": "reddit",
+    "kind": "discussion",
+    "description": "A small public subreddit for low-cap crypto talk. The newest posts are a weekly discussion thread. Reddit marks posting as restricted, but the page can be read.",
+    "chains": [
+      "multi"
+    ],
+    "coins": [],
+    "price": "free",
+    "price_label": "Free",
+    "member_count": "427 subscribers",
+    "member_count_as_of": "2026-12-14",
+    "language": "English",
+    "posts_per_day": "under 1",
+    "red_flags": [],
+    "url": "https://www.reddit.com/r/lowcapcrypto/",
+    "logo": null,
+    "rank": 100
+  },
+  "_notes": {
+    "last_verified": "2026-12-14",
+    "member_count_exact": 427,
+    "member_count_type": "subscribers",
+    "member_count_source": "https://www.reddit.com/r/lowcapcrypto/about.json",
+    "price_seen": null,
+    "language_seen": "en",
+    "last_public_post_utc": "2026-12-08T14:16:10+00:00",
+    "title_seen": "lowcapcrypto",
+    "source_urls": [
+      "https://www.reddit.com/r/lowcapcrypto/",
+      "https://www.reddit.com/r/lowcapcrypto/about.json",
+      "https://www.reddit.com/r/lowcapcrypto/new.json?limit=12"
+    ],
+    "research_notes": "subreddit_type was restricted on 2026-12-14. The about page was readable, and the newest post was inside 30 days. Posting rate uses 8 public posts from 2026-10-20 to 2026-12-08. about.json subscribers field, read 2026-12-14. Weekly visitors were not in that response."
+  }
+}

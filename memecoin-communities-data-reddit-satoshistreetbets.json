@@ -1,0 +1,39 @@
+{
+  "group": {
+    "slug": "reddit-satoshistreetbets",
+    "name": "SatoshiStreetBets",
+    "platform": "reddit",
+    "kind": "discussion",
+    "description": "A public subreddit for informal talk about smaller crypto coins, including meme coins. Posts come in bursts, then the page can go quiet.",
+    "chains": [
+      "multi"
+    ],
+    "coins": [],
+    "price": "free",
+    "price_label": "Free",
+    "member_count": "759,704 subscribers",
+    "member_count_as_of": "2026-12-14",
+    "language": "English",
+    "posts_per_day": "under 1",
+    "red_flags": [],
+    "url": "https://www.reddit.com/r/SatoshiStreetBets/",
+    "logo": null,
+    "rank": 100
+  },
+  "_notes": {
+    "last_verified": "2026-12-14",
+    "member_count_exact": 759704,
+    "member_count_type": "subscribers",
+    "member_count_source": "https://www.reddit.com/r/SatoshiStreetBets/about.json",
+    "price_seen": null,
+    "language_seen": "en",
+    "last_public_post_utc": "2026-12-05T21:48:18+00:00",
+    "title_seen": "SatoshiStreetBets",
+    "source_urls": [
+      "https://www.reddit.com/r/SatoshiStreetBets/",
+      "https://www.reddit.com/r/SatoshiStreetBets/about.json",
+      "https://www.reddit.com/r/SatoshiStreetBets/new.json?limit=12"
+    ],
+    "research_notes": "The community's tagline is a joke. Recent titles are individual project posts, not a single instruction to buy together. Posting rate uses 12 public posts from 2026-03-09 to 2026-12-05. about.json subscribers field, read 2026-12-14. Weekly visitors were not in that response."
+  }
+}
