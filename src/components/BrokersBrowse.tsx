@@ -46,9 +46,6 @@ export default function BrokersBrowse({ category }: { category: BrokerCategory }
         <Link href="/brokers/find-my-broker" className="inline-flex min-h-11 items-center text-sm font-medium text-foreground underline decoration-border-strong underline-offset-4 hover:text-accent">
           Find my broker
         </Link>
-        <Link href="/brokers/cost-calculator" className="inline-flex min-h-11 items-center text-sm font-medium text-foreground underline decoration-border-strong underline-offset-4 hover:text-accent">
-          Cost calculator
-        </Link>
       </div>
 
       <BrokerCategoryNav active={category} />
