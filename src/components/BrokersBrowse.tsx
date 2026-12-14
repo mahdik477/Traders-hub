@@ -12,9 +12,6 @@ import Link from "next/link";
 
 const DIRECTORY_RISK = `${SITE_NAME} is a discovery and comparison platform for informational purposes only. We do not verify trading performance, accuracy or results, and nothing on this site is financial advice.`;
 
-const CFD_RISK =
-  "We do not score trading results. Trustpilot figures are that site's review scores, not a measure of trading results. Leverage on a card is the highest figure the broker advertises. It increases losses, and the cap you get depends on where you live.";
-
 const faqs = [
   {
     q: "Why do fees for the same broker differ?",
@@ -39,9 +36,11 @@ export default function BrokersBrowse({ category }: { category: BrokerCategory }
     <div className="pb-8">
       <PageIntro eyebrow="Trade your own money" title={section.title} lede={BROKER_CATEGORY_DESCRIPTIONS[category]} />
 
-      <div className="mt-8 rounded-lg bg-surface-2 px-4 py-4 sm:px-5">
-        <p className="text-[13px] leading-6 text-muted">{category === "cfd" ? CFD_RISK : DIRECTORY_RISK}</p>
-      </div>
+      {category !== "cfd" && (
+        <div className="mt-8 rounded-lg bg-surface-2 px-4 py-4 sm:px-5">
+          <p className="text-[13px] leading-6 text-muted">{DIRECTORY_RISK}</p>
+        </div>
+      )}
 
       <div className="mt-6 flex flex-wrap gap-x-4 gap-y-2">
         <Link href="/brokers/find-my-broker" className="inline-flex min-h-11 items-center text-sm font-medium text-foreground underline decoration-border-strong underline-offset-4 hover:text-accent">
