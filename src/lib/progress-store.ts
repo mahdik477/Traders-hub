@@ -6,13 +6,16 @@
 
 import { createListStore } from "./local-store";
 
-export type ProgressKind = "learn" | "quiz";
+export type ProgressKind = "learn" | "quiz" | "guide";
 
 export type ProgressEntry = { kind: ProgressKind; id: string; doneAt: string };
 
 export const progressStore = createListStore<ProgressEntry>("tradox:progress", (e) => `${e.kind}:${e.id}`, {
   isValid: (e): e is ProgressEntry =>
-    !!e && typeof e === "object" && ((e as ProgressEntry).kind === "learn" || (e as ProgressEntry).kind === "quiz") && typeof (e as ProgressEntry).id === "string",
+    !!e &&
+    typeof e === "object" &&
+    ((e as ProgressEntry).kind === "learn" || (e as ProgressEntry).kind === "quiz" || (e as ProgressEntry).kind === "guide") &&
+    typeof (e as ProgressEntry).id === "string",
 });
 
 export function getProgress(): ProgressEntry[] {

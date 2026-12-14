@@ -6,7 +6,8 @@ const UA =
 
 /** Fresh enough for a directory. CoinGecko's public API is strict about rate limits. */
 const FRESH_MS = 45_000;
-const STALE_MS = 15 * 60_000;
+/** Keep the last good figures for hours, so a rate limit does not blank the page. */
+const STALE_MS = 6 * 60 * 60_000;
 const MOVER_LIMIT = 5;
 const CATEGORY_POOL = 20;
 
@@ -22,6 +23,13 @@ const YAHOO: Record<string, string> = {
   bonk: "BONK-USD",
   dogwifcoin: "WIF-USD",
   floki: "FLOKI-USD",
+  tether: "USDT-USD",
+  "usd-coin": "USDC-USD",
+  tron: "TRX-USD",
+  chainlink: "LINK-USD",
+  stellar: "XLM-USD",
+  monero: "XMR-USD",
+  zcash: "ZEC-USD",
   // Pepe, Popcat and Brett have no Yahoo listing. GOAT-USD is a different
   // coin (Goatcoin), so it is left out rather than showing the wrong price.
 };
@@ -34,8 +42,14 @@ type CacheEntry = {
   body: CryptoPricePayload;
 };
 
-let cache: CacheEntry | null = null;
+const memory = globalThis as typeof globalThis & { __tolaCryptoCache?: CacheEntry | null };
+let cache: CacheEntry | null = memory.__tolaCryptoCache ?? null;
 let pending: Promise<CryptoPricePayload> | null = null;
+
+function remember(entry: CacheEntry) {
+  cache = entry;
+  memory.__tolaCryptoCache = entry;
+}
 
 export function getCryptoPrices(): Promise<CryptoPricePayload> {
   const now = Date.now();
@@ -51,29 +65,40 @@ export function getCryptoPrices(): Promise<CryptoPricePayload> {
 async function load(now: number): Promise<CryptoPricePayload> {
   try {
     const body = await fromCoinGecko();
-    cache = { fetchedAt: now, nextTry: now + FRESH_MS, body };
+    remember({ fetchedAt: now, nextTry: now + FRESH_MS, body });
     return body;
   } catch {
     if (cache && now - cache.fetchedAt < STALE_MS) {
       const body = markDelayed(cache.body);
-      cache = { fetchedAt: cache.fetchedAt, nextTry: now + FRESH_MS, body };
+      remember({ fetchedAt: cache.fetchedAt, nextTry: now + 60_000, body });
       return body;
     }
     try {
-      const body = await fromYahoo();
-      cache = { fetchedAt: now, nextTry: now + FRESH_MS, body };
-      return body;
+      const yahoo = await fromYahoo();
+      const merged = cache ? mergeQuotes(markDelayed(cache.body), yahoo) : yahoo;
+      remember({ fetchedAt: now, nextTry: now + FRESH_MS, body: merged });
+      return merged;
     } catch {
       if (cache) {
         const body = markDelayed(cache.body);
-        cache = { fetchedAt: cache.fetchedAt, nextTry: now + FRESH_MS, body };
+        remember({ fetchedAt: cache.fetchedAt, nextTry: now + 60_000, body });
         return body;
       }
       const empty = emptyPayload();
-      cache = { fetchedAt: now, nextTry: now + FRESH_MS, body: empty };
+      remember({ fetchedAt: now, nextTry: now + 15_000, body: empty });
       return empty;
     }
   }
+}
+
+/** Keep any coin the backup source missed, so a meme card does not go blank. */
+function mergeQuotes(previous: CryptoPricePayload, next: CryptoPricePayload): CryptoPricePayload {
+  return {
+    ...next,
+    quotes: { ...previous.quotes, ...next.quotes },
+    movers: next.movers.length ? next.movers : previous.movers,
+    updatedAt: next.updatedAt ?? previous.updatedAt,
+  };
 }
 
 function markDelayed(body: CryptoPricePayload): CryptoPricePayload {
@@ -89,12 +114,12 @@ function markDelayed(body: CryptoPricePayload): CryptoPricePayload {
 
 async function fromCoinGecko(): Promise<CryptoPricePayload> {
   const ids = CURATED_IDS.join(",");
-  const [listed, category] = await Promise.all([
-    geckoMarkets(`ids=${encodeURIComponent(ids)}&sparkline=true`),
-    geckoMarkets(
-      `category=meme-token&order=market_cap_desc&per_page=${CATEGORY_POOL}&page=1&sparkline=true`,
-    ).catch(() => [] as GeckoRow[]),
-  ]);
+  // One call at a time. Two at once was enough to hit CoinGecko's public limit
+  // and leave the meme cards with no price.
+  const listed = await geckoMarkets(`ids=${encodeURIComponent(ids)}&sparkline=true`);
+  const category = await geckoMarkets(
+    `category=meme-token&order=market_cap_desc&per_page=${CATEGORY_POOL}&page=1&sparkline=true`,
+  ).catch(() => [] as GeckoRow[]);
   if (listed.length === 0) throw new Error("coingecko empty");
 
   const quotes: Record<string, CryptoQuote> = {};

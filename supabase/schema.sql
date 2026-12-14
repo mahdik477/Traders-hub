@@ -31,7 +31,7 @@ create table if not exists public.profiles (
 -- ---------------------------------------------------------------------------
 create table if not exists public.saved_items (
   user_id    uuid not null references auth.users (id) on delete cascade,
-  kind       text not null check (kind in ('firm','course','broker','tool','signal','community','strategy')),
+  kind       text not null check (kind in ('firm','course','broker','tool','signal','community','strategy','coin')),
   item_id    text not null check (char_length(item_id) between 1 and 120),
   saved_at   timestamptz not null default now(),
   primary key (user_id, kind, item_id)
@@ -56,7 +56,7 @@ create table if not exists public.saved_comparisons (
 -- ---------------------------------------------------------------------------
 create table if not exists public.recently_viewed (
   user_id    uuid not null references auth.users (id) on delete cascade,
-  kind       text not null check (kind in ('firm','course','broker','tool','signal','community','strategy','learn')),
+  kind       text not null check (kind in ('firm','course','broker','tool','signal','community','strategy','coin','learn')),
   item_id    text not null check (char_length(item_id) between 1 and 120),
   viewed_at  timestamptz not null default now(),
   primary key (user_id, kind, item_id)
@@ -67,7 +67,7 @@ create table if not exists public.recently_viewed (
 -- ---------------------------------------------------------------------------
 create table if not exists public.learning_progress (
   user_id      uuid not null references auth.users (id) on delete cascade,
-  kind         text not null check (kind in ('learn','quiz')),
+  kind         text not null check (kind in ('learn','quiz','guide')),
   item_id      text not null check (char_length(item_id) between 1 and 120),
   completed_at timestamptz not null default now(),
   primary key (user_id, kind, item_id)
@@ -103,11 +103,15 @@ create table if not exists public.my_stack (
 -- Safe to re-run: drop the check, then add it back with meme communities included.
 alter table public.saved_items drop constraint if exists saved_items_kind_check;
 alter table public.saved_items add constraint saved_items_kind_check
-  check (kind in ('firm','course','broker','tool','signal','community','strategy'));
+  check (kind in ('firm','course','broker','tool','signal','community','strategy','coin'));
 
 alter table public.recently_viewed drop constraint if exists recently_viewed_kind_check;
 alter table public.recently_viewed add constraint recently_viewed_kind_check
-  check (kind in ('firm','course','broker','tool','signal','community','strategy','learn'));
+  check (kind in ('firm','course','broker','tool','signal','community','strategy','coin','learn'));
+
+alter table public.learning_progress drop constraint if exists learning_progress_kind_check;
+alter table public.learning_progress add constraint learning_progress_kind_check
+  check (kind in ('learn','quiz','guide'));
 
 -- ---------------------------------------------------------------------------
 -- Row-level security: own rows only, on every table

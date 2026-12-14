@@ -118,10 +118,10 @@ function isRecord(e: unknown): e is Record<string, unknown> {
 
 // ---- Saved listings ---------------------------------------------------------
 
-export type SavedKind = "firm" | "course" | "broker" | "tool" | "signal" | "community" | "strategy";
+export type SavedKind = "firm" | "course" | "broker" | "tool" | "signal" | "community" | "strategy" | "coin";
 export type SavedItem = { kind: SavedKind; id: string; savedAt: string };
 
-export const SAVED_KINDS: SavedKind[] = ["firm", "course", "broker", "tool", "signal", "community", "strategy"];
+export const SAVED_KINDS: SavedKind[] = ["firm", "course", "broker", "tool", "signal", "community", "strategy", "coin"];
 
 export const savedStore = createListStore<SavedItem>("tradox:saved", (e) => `${e.kind}:${e.id}`, {
   isValid: (e): e is SavedItem => isRecord(e) && SAVED_KINDS.includes(e.kind as SavedKind) && typeof e.id === "string",

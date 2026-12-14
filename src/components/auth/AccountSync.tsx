@@ -86,7 +86,9 @@ const SPECS: Spec<unknown>[] = [
     toRow: (e, user_id) => ({ user_id, kind: e.kind, item_id: e.id, completed_at: e.doneAt }),
     fromRow: (r) => {
       const kind = str(r.kind), item_id = str(r.item_id);
-      return (kind === "learn" || kind === "quiz") && item_id ? { kind, id: item_id, doneAt: str(r.completed_at) ?? new Date().toISOString() } : null;
+      return (kind === "learn" || kind === "quiz" || kind === "guide") && item_id
+        ? { kind, id: item_id, doneAt: str(r.completed_at) ?? new Date().toISOString() }
+        : null;
     },
     conflict: "user_id,kind,item_id",
   }),
