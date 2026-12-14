@@ -12,6 +12,7 @@ import {
   type StrategyCategory,
   type StrategyView,
 } from "@/lib/strategy-types";
+import FilterPanel from "@/components/FilterPanel";
 import {
   EMPTY_FILTERS,
   filtersFromQuery,
@@ -122,9 +123,10 @@ function Directory({
         />
       </label>
 
+      <FilterPanel activeCount={chips.filter((chip) => chip.key !== "search").length}>
       <form
         aria-label="Filter strategies"
-        className="kit-panel mt-3 grid grid-cols-1 gap-3 p-3 sm:grid-cols-2 sm:p-4 lg:grid-cols-4"
+        className="kit-panel grid grid-cols-1 gap-3 p-3 sm:grid-cols-2 sm:p-4 lg:grid-cols-4"
         onSubmit={(e) => e.preventDefault()}
       >
         <Select
@@ -153,6 +155,7 @@ function Directory({
           options={[["hide", "Hide controversial"]]}
         />
       </form>
+      </FilterPanel>
 
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <p aria-live="polite" className="meta mr-1">

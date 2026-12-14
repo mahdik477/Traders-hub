@@ -6,6 +6,7 @@ import { ChevronLeft, ChevronRight, Search, Users, X } from "lucide-react";
 import { QuoteLine, TileChart, useMarketQuotes } from "@/components/MarketPrice";
 import EdgeFade from "@/components/EdgeFade";
 import Picker from "@/components/Picker";
+import FilterPanel from "@/components/FilterPanel";
 import SaveButton from "@/components/SaveButton";
 import { signalGroupSummary } from "@/lib/signal-group-summary";
 import { signalFiltersFromSearch, signalGroupMatchesFilters } from "@/lib/signal-group-filters";
@@ -480,8 +481,16 @@ function Filters({
   languages: string[];
   onChange: (patch: Partial<Room>) => void;
 }) {
+  const activeCount =
+    room.prices.length +
+    room.styles.length +
+    room.extras.length +
+    room.languages.length +
+    (room.savedOnly ? 1 : 0) +
+    (room.sort === "listed" ? 0 : 1);
   return (
-    <div className="mt-3 flex flex-col gap-3">
+    <FilterPanel activeCount={activeCount}>
+    <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center gap-3">
         <PriceRail prices={room.prices} onChange={(prices) => onChange({ prices })} />
         {/* Visible "Sort" word for sighted visitors; screen readers get it
@@ -565,6 +574,7 @@ function Filters({
         </div>
       </details>
     </div>
+    </FilterPanel>
   );
 }
 

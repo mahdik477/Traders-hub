@@ -17,6 +17,7 @@ import {
   type Listing,
 } from "@/lib/course-filters";
 import TrustpilotStars from "@/components/TrustpilotStars";
+import FilterPanel from "@/components/FilterPanel";
 import OurChoiceBadge from "@/components/OurChoiceBadge";
 import SaveButton from "@/components/SaveButton";
 import Picker from "@/components/Picker";
@@ -168,10 +169,10 @@ function Directory({
         />
       </label>
 
-      {/* Filter bar */}
+      <FilterPanel activeCount={chips.filter((chip) => chip.key !== "search").length}>
       <form
         aria-label="Filter courses"
-        className="kit-panel mt-3 grid grid-cols-2 gap-3 p-3 sm:p-4 lg:grid-cols-5"
+        className="kit-panel grid grid-cols-2 gap-3 p-3 sm:p-4 lg:grid-cols-5"
         onSubmit={(e) => e.preventDefault()}
       >
         <Select
@@ -214,6 +215,7 @@ function Directory({
           options={[["yes", "Yes"]]}
         />
       </form>
+      </FilterPanel>
 
       {/* Result count + active filters as removable chips */}
       <div className="mt-3 flex flex-wrap items-center gap-2">

@@ -7,6 +7,7 @@ import BrokerLogo from "@/components/BrokerLogo";
 import OurChoiceBadge from "@/components/OurChoiceBadge";
 import SaveButton from "@/components/SaveButton";
 import Picker from "@/components/Picker";
+import FilterPanel from "@/components/FilterPanel";
 import TrustpilotStars from "@/components/TrustpilotStars";
 import {
   BROKER_MARKET_LABELS,
@@ -133,6 +134,7 @@ function Directory({ brokers, initialQuery }: { brokers: BrokerView[]; initialQu
 
   return (
     <div>
+      <FilterPanel activeCount={chips.length}>
       <form
         aria-label="Filter brokers"
         className="grid grid-cols-1 gap-3 border-b border-border pb-5 sm:grid-cols-2 lg:grid-cols-5"
@@ -229,6 +231,7 @@ function Directory({ brokers, initialQuery }: { brokers: BrokerView[]; initialQu
           ]}
         />
       </form>
+      </FilterPanel>
 
       <div className="mt-4 flex flex-wrap items-center gap-2">
         <p aria-live="polite" className="meta mr-1">
