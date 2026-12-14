@@ -1,15 +1,15 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://backpack.exchange/ https://backpack.exchange/reserves https://backpack.exchange/fees. The homepage offers crypto spot, perpetuals, real U.S. stocks and a wallet, and says stocks start from $1. The fees page describes spot and perpetual maker/taker tiers but the tier percentages did not render; it does say USDT/USDC is 0%. USD wires have a $100 minimum. The reserves page title loaded, without reserve figures in the HTML. No regulator or UAE licence was on the pages that rendered. Geographic restrictions are mentioned without a country list. Trustpilot www.trustpilot.com/review/backpack.exchange page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.3 from 2 reviews, labelled Average."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://backpack.exchange/ https://backpack.exchange/reserves https://backpack.exchange/fees. The homepage offers crypto spot, perpetuals, real U.S. stocks and a wallet, and says stocks start from $1. The fees page describes spot and perpetual maker/taker tiers but the tier percentages did not render; it does say USDT/USDC is 0%. USD wires have a $100 minimum. The reserves page title loaded, without reserve figures in the HTML. No regulator or UAE licence was on the pages that rendered. Geographic restrictions are mentioned without a country list. Trustpilot www.trustpilot.com/review/backpack.exchange page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.3 from 2 reviews, labelled Average. Profile fields filled on 14 December 2026 from official pages. Opened on 14 December 2026: https://backpack.exchange/ (crypto and dollars, perps up to 75x, USD yield up to 6.37%, wire or debit card, self-custody wallet, iOS app link), https://backpack.exchange/fees (USDT/USDC at 0%; other maker and taker tier rates did not render), https://backpack.exchange/reserves (page title only in the download)."
   },
   "broker": {
     "id": "backpack",
     "name": "Backpack",
     "category": "crypto",
     "logo": "/brokers/backpack.png",
-    "tagline": null,
-    "about": "Backpack is a crypto exchange for buying and selling digital assets, from its own website.",
+    "tagline": "An app for crypto spot and perpetual trading. The fees page says the USDT/USDC pair is charged 0%. Other tier rates did not load.",
+    "about": "Backpack's homepage offers spot crypto, perpetual contracts, and a wallet. It also says US stocks can start from $1. That figure is not stored as an account-opening deposit. Dollars can be added by wire or by debit card. The fees page says a USD wire has a $100 minimum. Maker and taker tier percentages did not appear on the page that loaded. The same page says the USDT/USDC pair is charged 0%. No regulator or licence number was on the pages that loaded.",
     "founded": null,
     "headquarters": null,
     "min_deposit": null,
@@ -18,10 +18,37 @@
       "crypto"
     ],
     "regulators": [],
-    "platforms": [],
-    "plans": [],
-    "costs": [],
-    "leverage": [],
+    "platforms": [
+      "Backpack app",
+      "Backpack web"
+    ],
+    "plans": [
+      {
+        "name": "Exchange account",
+        "price": "Not stated",
+        "billing_note": "Fees page, 14 December 2026: USDT/USDC is 0%. Other maker and taker tier rates did not load. A USD wire has a $100 minimum. The homepage says US stocks can start from $1. That is not stored as an account-opening deposit.",
+        "highlight": null
+      }
+    ],
+    "costs": [
+      {
+        "title": "Spot",
+        "rows": [
+          {
+            "label": "USDT/USDC",
+            "value": "0%",
+            "note": "The fees page says trades on this pair do not count toward 30-day volume. Other tier percentages did not render."
+          }
+        ]
+      }
+    ],
+    "leverage": [
+      {
+        "market": "Perpetual contracts",
+        "value": "Up to 75x",
+        "note": "Homepage figure. No other cap was printed."
+      }
+    ],
     "trustpilot": {
       "rating": 3.3,
       "review_count": 2,
@@ -33,8 +60,17 @@
     "logo_bg": "white",
     "mobile_app": true,
     "futures_offered": true,
-    "staking": true,
+    "other_fees": [
+      {
+        "label": "USD wire",
+        "value": "$100 minimum",
+        "note": "Fees page, 14 December 2026. A wire fee amount was not stated."
+      }
+    ],
     "stock_commission": "No commission on real U.S. stocks.",
-    "proof_of_reserves_url": "https://backpack.exchange/reserves"
+    "proof_of_reserves_url": "https://backpack.exchange/reserves",
+    "leverage_summary": "Up to 75x on perps",
+    "regulators_note": "The homepage, fees page and reserves page that loaded did not name a regulator, a legal entity or a licence number. The reserves page title loaded without reserve figures in the text.",
+    "leverage_note": "Leverage increases losses as well as gains, and you can lose more than you deposit. The cap depends on the product and where you live."
   }
 }

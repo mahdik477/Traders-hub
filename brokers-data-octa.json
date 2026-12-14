@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "On 2026-12-05 https://octa.com/ was a shop selling tablet stands, not the broker. The broker's own site is https://www.octabroker.com/. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.octabroker.com/ https://www.octabroker.com/company/legal-documents/. Homepage and its structured-data description say a demo or real account, more than 260 instruments, no trading commissions, and OctaTrader on desktop and mobile. The legal-documents page returned no licence text. No regulator, minimum deposit, spread or MetaTrader claim was on the pages that rendered. Trustpilot www.trustpilot.com/review/octabroker.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.7 from 10,056 reviews, labelled Average."
+    "source": "On 2026-12-05 https://octa.com/ was a shop selling tablet stands, not the broker. The broker's own site is https://www.octabroker.com/. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.octabroker.com/ https://www.octabroker.com/company/legal-documents/. Homepage and its structured-data description say a demo or real account, more than 260 instruments, no trading commissions, and OctaTrader on desktop and mobile. The legal-documents page returned no licence text. No regulator, minimum deposit, spread or MetaTrader claim was on the pages that rendered. Trustpilot www.trustpilot.com/review/octabroker.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.7 from 10,056 reviews, labelled Average. Profile fields filled on 14 December 2026 from official pages. Read on 14 December 2026 from octabroker.com and octabroker.com/company/legal-documents. The homepage opened. A separate about URL was not required after the legal page named the company."
   },
   "broker": {
     "id": "octa",
@@ -9,7 +9,7 @@
     "category": "cfd",
     "logo": "/brokers/octa.svg",
     "tagline": "The broker site is run by Versustrategy Inc. in Saint Lucia.",
-    "about": "Octa's broker site, octabroker.com, says it is operated by Versustrategy Inc., registered in Saint Lucia under business number 2025-00917. The registered address on the site is the offices of Ace Corporate Services, Ground Floor, Rodney Court Building, Rodney Bay, Gros Islet, and the business address is the top floor of the same building. The site says that company does not serve residents of a list of places, including the United Kingdom, the European Union and the United States. The about page itself returned a missing-page notice. Fees, a minimum deposit and a licence number were not on the pages we could read.",
+    "about": "Octa’s legal-documents page says the site is operated by Versustrategy Inc., registration number 2025-00917. The registered address is the offices of Ace Corporate Services, Ground Floor, Rodney Court Building, Rodney Bay, Gros Islet, Saint Lucia. The business address is the top floor of the same building. The homepage says there are no trading commissions, more than 260 instruments, and that charts and orders can be used on desktop or mobile through OctaTrader. It also says the brand has been on the market for 15 years. It does not state a founding year, a minimum deposit, a spread, or a conduct-licence number. No regulator with an entity and a licence number was on the pages that opened.",
     "founded": null,
     "headquarters": "Top Floor, Rodney Court Building, Rodney Bay, Gros Islet, Saint Lucia",
     "company_registration": "Versustrategy Inc., Saint Lucia business registration 2025-00917",
@@ -20,9 +20,23 @@
       "cfds"
     ],
     "regulators": [],
-    "platforms": [],
+    "platforms": [
+      "OctaTrader",
+      "Octa mobile app"
+    ],
     "plans": [],
-    "costs": [],
+    "costs": [
+      {
+        "title": "Commission",
+        "rows": [
+          {
+            "label": "Trading commission",
+            "value": "None stated",
+            "note": "Homepage wording is no trading commissions. No spread figure was on the homepage or the legal-documents page."
+          }
+        ]
+      }
+    ],
     "leverage": [],
     "trustpilot": {
       "rating": 3.7,
@@ -35,6 +49,7 @@
     "logo_bg": "white",
     "demo_account": true,
     "mobile_app": true,
-    "commission_per_lot_side_usd": 0
+    "commission_per_lot_side_usd": 0,
+    "regulators_note": "The legal-documents page lists Versustrategy Inc., Saint Lucia registration 2025-00917, and links to customer terms. It does not name a financial-conduct licence or a licence number. That company number is a business registration, not stored as a regulator."
   }
 }

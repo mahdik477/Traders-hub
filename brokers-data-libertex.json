@@ -1,19 +1,19 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://libertex.com/. Homepage says the broker is authorised and regulated by CySEC and does not show a licence number. Copyright line is Indication Investments Ltd. A demo section refers to 50K in the demo account, without a currency. The page offers CFDs and also refers to real shares. A /company/regulation URL returned 404. Trustpilot www.trustpilot.com/review/libertex.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.0 from 9,550 reviews, labelled Great. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (CySEC (CY)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://libertex.com/. Homepage says the broker is authorised and regulated by CySEC and does not show a licence number. Copyright line is Indication Investments Ltd. A demo section refers to 50K in the demo account, without a currency. The page offers CFDs and also refers to real shares. A /company/regulation URL returned 404. Trustpilot www.trustpilot.com/review/libertex.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.0 from 9,550 reviews, labelled Great. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (CySEC (CY)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Profile fields filled on 14 December 2026 from official pages. Read on 14 December 2026 from libertex.com/imprint, libertex.com/terms-fees, CySEC’s investment-firm list, and Indication Investments Ltd’s April 2026 disclosures report."
   },
   "broker": {
     "id": "libertex",
     "name": "Libertex",
     "category": "cfd",
     "logo": "/brokers/libertex.svg",
-    "tagline": null,
-    "about": "Libertex is a broker that offers contracts for difference from its own website.",
+    "tagline": "A Cyprus CFD broker, Indication Investments Ltd, licensed by CySEC as 164/12.",
+    "about": "Libertex’s imprint names Indication Investments Ltd and gives its company headquarters as 10 Agiou Athanasiou, Ksenos building, 6th and 7th floor, 4105, Limassol, Cyprus. CySEC’s register lists the same company, licence 164/12, dated 31 January 2012, company number 290930. An April 2026 disclosures report says the company was incorporated in Cyprus on 26 July 2011. The terms page quotes a minimum first deposit of 100 EUR for both the CFD section and the invest section. It names the Libertex platform and a MetaTrader platform. Major currency-pair margin is shown as 3.33%, which the same table pairs with leverage of 1:30.",
     "founded": null,
-    "headquarters": null,
-    "min_deposit": null,
-    "currency": "USD",
+    "headquarters": "10 Agiou Athanasiou, Ksenos building, 6th and 7th floor, 4105, Limassol, Cyprus",
+    "min_deposit": 100,
+    "currency": "EUR",
     "markets": [
       "cfds"
     ],
@@ -22,12 +22,91 @@
         "regulator": "CySEC",
         "country": "CY",
         "entity": "Indication Investments Ltd"
+      },
+      {
+        "regulator": "CySEC",
+        "country": "CY",
+        "entity": "Indication Investments Ltd",
+        "licence_number": "164/12"
       }
     ],
-    "platforms": [],
-    "plans": [],
-    "costs": [],
-    "leverage": [],
+    "platforms": [
+      "Libertex platform",
+      "MetaTrader"
+    ],
+    "plans": [
+      {
+        "name": "CFD",
+        "price": "100 EUR",
+        "billing_note": "Minimum first deposit on the terms page. Commission from 0.0% depending on the asset. Minimum trade 20 EUR on the Libertex platform and 0.01 lot on MetaTrader.",
+        "highlight": null
+      },
+      {
+        "name": "Invest",
+        "price": "100 EUR",
+        "billing_note": "Same terms page. Commission free, variable market spread, minimum investment 1 share. A forex fee applies when the invest account currency differs from the instrument currency.",
+        "highlight": null
+      }
+    ],
+    "costs": [
+      {
+        "title": "CFD",
+        "rows": [
+          {
+            "label": "Commission",
+            "value": "From 0.0%",
+            "note": "Depends on the underlying asset. Spreads are described as variable, with no average pip figure on this page."
+          },
+          {
+            "label": "Margin adjustment",
+            "value": "Up to 0.3%",
+            "note": "Libertex platform only, when the account currency differs from the quoted currency."
+          }
+        ]
+      }
+    ],
+    "leverage": [
+      {
+        "market": "Major currency pairs",
+        "value": "1:30",
+        "note": "Margin 3.33% on the terms page."
+      },
+      {
+        "market": "Minor and exotic currency pairs",
+        "value": "1:20",
+        "note": "Margin 5%."
+      },
+      {
+        "market": "Gold",
+        "value": "1:20",
+        "note": "Margin 5%."
+      },
+      {
+        "market": "Other commodities",
+        "value": "1:10",
+        "note": "Margin 10%."
+      },
+      {
+        "market": "Stocks and ETFs",
+        "value": "1:5",
+        "note": "Margin 20%."
+      },
+      {
+        "market": "Major indices",
+        "value": "1:20",
+        "note": "Margin 5%."
+      },
+      {
+        "market": "Minor indices",
+        "value": "1:10",
+        "note": "Margin 10%."
+      },
+      {
+        "market": "Crypto",
+        "value": "1:2",
+        "note": "Margin 50%."
+      }
+    ],
     "trustpilot": {
       "rating": 4.0,
       "review_count": 9550,
@@ -68,6 +147,46 @@
       "SK"
     ],
     "countries_excluded": null,
-    "country_basis": "regulated-entity"
+    "country_basis": "regulated-entity",
+    "other_fees": [
+      {
+        "label": "Deposits",
+        "value": "Free",
+        "note": "Terms page."
+      },
+      {
+        "label": "Withdrawal by PayPal",
+        "value": "Free",
+        "note": "Minimum withdrawal 10 EUR."
+      },
+      {
+        "label": "Withdrawal by Skrill or Neteller",
+        "value": "1%",
+        "note": "Minimum withdrawal 10 EUR."
+      },
+      {
+        "label": "Withdrawal by card",
+        "value": "1 EUR",
+        "note": "Minimum withdrawal 10 EUR."
+      },
+      {
+        "label": "SEPA or international wire withdrawal",
+        "value": "0.5%",
+        "note": "Minimum 2 EUR, maximum 10 EUR. Bank-transfer minimum withdrawal is 0 EUR."
+      },
+      {
+        "label": "Inactivity fee",
+        "value": "0 EUR",
+        "note": "The terms page read on 14 December 2026 shows 0 euros. An older search snippet of the same URL described 10 EUR; the fetched page is the one recorded."
+      },
+      {
+        "label": "Maintenance fee after account closure",
+        "value": "10 EUR per month",
+        "note": "Or 10 GBP, 10 CHF or 50 PLN, if the remaining balance is not withdrawn within two months of termination. Trading statements and account closure are marked free."
+      }
+    ],
+    "leverage_summary": "1:30 on major currency pairs",
+    "regulators_note": "The imprint also says the firm is registered with BaFin, BaFin ID 10161686 / Bak No. 161686, and lists a separate cross-border Germany registration, BaFin ID 10128281 / Bak Nr. 128281. Both numbers are on the imprint, so neither is stored as the only BaFin licence. A Munich representative-office address is printed: Maximilianstrasse 2, 80539 Munich.",
+    "leverage_note": "Leverage increases losses as well as gains, and you can lose more than you deposit. The cap depends on the product and where you live."
   }
 }

@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://multibank.com/ https://multibank.com/about/regulation. Standard account: minimum initial deposit 50 USD and spreads from 1.5 pips. Another tier shows 1,000 USD and spreads from 0.8 pips, and another 10,000 USD. The pair for those spreads is not named. Standard benefits include Social Trading. Licence numbers were not on the homepage. The regulation URL returned a 404. UAE phone 600-575-250 is shown. Group headquarters is listed in the United Arab Emirates. Trustpilot's page for multibank.com has no reviews yet, so there is no TrustScore. Left null. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (ASIC (AU), BaFin (DE), CMA (AE), CySEC (CY), FMA (AT), MAS (SG), VARA (AE)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Homepage tiers structured on 14 December 2026 from https://multibank.com/. The regulation URL returned a 404, so no licence number was added. Headquarters line: United Arab Emirates."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://multibank.com/ https://multibank.com/about/regulation. Standard account: minimum initial deposit 50 USD and spreads from 1.5 pips. Another tier shows 1,000 USD and spreads from 0.8 pips, and another 10,000 USD. The pair for those spreads is not named. Standard benefits include Social Trading. Licence numbers were not on the homepage. The regulation URL returned a 404. UAE phone 600-575-250 is shown. Group headquarters is listed in the United Arab Emirates. Trustpilot's page for multibank.com has no reviews yet, so there is no TrustScore. Left null. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (ASIC (AU), BaFin (DE), CMA (AE), CySEC (CY), FMA (AT), MAS (SG), VARA (AE)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Homepage tiers structured on 14 December 2026 from https://multibank.com/. The regulation URL returned a 404, so no licence number was added. Headquarters line: United Arab Emirates. Profile fields filled on 14 December 2026 from official pages. Read on 14 December 2026 from the MultiBank Exchange regulations page, CySEC’s investment-firm list, and VARA’s Arabic register page for MEX Digital FZE."
   },
   "broker": {
     "id": "multibank",
@@ -88,6 +88,24 @@
         "regulator": "FIU",
         "country": "IN",
         "entity": "MEXD Worldwide"
+      },
+      {
+        "regulator": "ASIC",
+        "country": "AU",
+        "entity": "MEX Australia Pty Ltd",
+        "licence_number": "416279"
+      },
+      {
+        "regulator": "CySEC",
+        "country": "CY",
+        "entity": "MEX Europe Ltd",
+        "licence_number": "430/23"
+      },
+      {
+        "regulator": "CMA",
+        "country": "AE",
+        "entity": "MEX Digital FZE",
+        "licence_number": "CMA-VASP-1100000-0022"
       }
     ],
     "platforms": [

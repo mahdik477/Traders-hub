@@ -1,31 +1,88 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://fbs.com/ https://fbs.com/about https://fbs.com/legal-documents. Homepage offers a demo account, the FBS app, MetaTrader 4 and MetaTrader 5. The about page says FBS operates under multiple local licences and marked a 15-year anniversary in 2024, but it does not name a regulator or licence number. The legal-documents page did not list those licences. A live price widget showed EURUSD at 0.00 and is not recorded as a published spread. An award title mentions an Islamic account; the pages did not state current Islamic or swap-free terms. Trustpilot www.trustpilot.com/review/fbs.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.3 from 10,666 reviews, labelled Excellent."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://fbs.com/ https://fbs.com/about https://fbs.com/legal-documents. Homepage offers a demo account, the FBS app, MetaTrader 4 and MetaTrader 5. The about page says FBS operates under multiple local licences and marked a 15-year anniversary in 2024, but it does not name a regulator or licence number. The legal-documents page did not list those licences. A live price widget showed EURUSD at 0.00 and is not recorded as a published spread. An award title mentions an Islamic account; the pages did not state current Islamic or swap-free terms. Trustpilot www.trustpilot.com/review/fbs.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.3 from 10,666 reviews, labelled Excellent. Profile fields filled on 14 December 2026 from official pages. Read on 14 December 2026 from https://fbs.com/, https://fbs.com/about, https://fbs.com/trading/conditions, https://fbs.com/legal-documents, https://fbs.com/trading/platforms/mt4 and the FBS trading-conditions PDF revised January 2026."
   },
   "broker": {
     "id": "fbs",
     "name": "FBS",
     "category": "cfd",
     "logo": "/brokers/fbs.svg",
-    "tagline": null,
-    "about": "FBS is a broker that offers forex and contracts for difference from its own website.",
+    "tagline": "A forex and CFD broker whose client agreement names one Belize company and a minimum deposit that is not the same on every account.",
+    "about": "The public trading-conditions page says the initial deposit starts at $5, spreads float from 0.7 pips, there is no trading commission, leverage is up to 1:3000, and swap-free trading is available. The January 2026 trading-conditions document is with FBS Markets Inc., incorporated in Belize (certificate 000001317) at The Bentley, #16 Cor A Street and Princess Margaret Drive, Belize City. That document says a Cent account can be opened only through a partner referral link, with an initial deposit from $1. The about page says the firm marked a 15-year anniversary in 2024 and operates under multiple local licences, but it does not name those licences. The legal-documents page did not list them either. The same trading-conditions document says negative-balance protection applies to all accounts, with a margin call at 40% and a stop-out at 20% on the public conditions page.",
     "founded": null,
-    "headquarters": null,
+    "headquarters": "The Bentley, #16 Cor A Street and Princess Margaret Drive, Belize City, Belize",
     "min_deposit": null,
     "currency": "USD",
     "markets": [
       "forex",
       "cfds"
     ],
-    "regulators": [],
+    "regulators": [
+      {
+        "regulator": "FSC",
+        "country": "BZ",
+        "entity": "FBS Markets Inc.",
+        "licence_number": "4077102"
+      }
+    ],
     "platforms": [
       "MetaTrader 4",
       "MetaTrader 5"
     ],
-    "plans": [],
-    "costs": [],
-    "leverage": [],
+    "plans": [
+      {
+        "name": "Standard",
+        "price": "From $5",
+        "billing_note": "Public trading-conditions page, read 14 December 2026: initial deposit from $5. Trading commission is described as not charged. Floating spreads from 0.7 pips.",
+        "highlight": null
+      },
+      {
+        "name": "Cent",
+        "price": "From $1",
+        "billing_note": "Trading-conditions document revised January 2026: a Cent account can be opened only through a partner referral link. Initial deposit from $1, floating spread from 0.7 pips, commission from 0%. Amounts in MetaTrader are shown in cents, so a $10 deposit displays as 1000.",
+        "highlight": null
+      }
+    ],
+    "costs": [
+      {
+        "title": "Forex spreads",
+        "rows": [
+          {
+            "label": "Floating spread",
+            "value": "From 0.7 pips",
+            "note": "Stated on the trading-conditions page for forex. The page says spreads can change with the market."
+          }
+        ]
+      }
+    ],
+    "leverage": [
+      {
+        "market": "Forex",
+        "value": "Up to 1:3000",
+        "note": "Conditions page: forex leverage can be chosen on the account. The January 2026 document says the maximum can be lower if the client's country requires it, and it lists 1:3000 on a Standard account when equity is 0 to 199 USD or EUR. Later equity bands in that table did not render in a reliable row order, so they are not copied here."
+      },
+      {
+        "market": "Metals",
+        "value": "1:500",
+        "note": "Conditions page and clause 8.5.1 of the January 2026 trading conditions."
+      },
+      {
+        "market": "Indices and energies",
+        "value": "1:200",
+        "note": "Conditions page. The trading-conditions document sets US30, US100 and US500 at 1:500 instead."
+      },
+      {
+        "market": "Crypto CFDs",
+        "value": "1:500",
+        "note": "Clause 8.5.4 of the January 2026 trading conditions."
+      },
+      {
+        "market": "Stock CFDs",
+        "value": "Up to 1:100",
+        "note": "Conditions page says stock leverage is set at 1:100. The trading-conditions document says up to 1:100, and it allows a lower leverage on new stock-CFD positions in the two hours before the underlying exchange closes."
+      }
+    ],
     "trustpilot": {
       "rating": 4.3,
       "review_count": 10666,
@@ -36,6 +93,18 @@
     "affiliate_link": "",
     "logo_bg": "white",
     "demo_account": true,
-    "mobile_app": true
+    "mobile_app": true,
+    "other_fees": [
+      {
+        "label": "Trading commission",
+        "value": "Not charged by FBS",
+        "note": "Stated on the trading-conditions page. Deposit and withdrawal commissions are said to be shown in the Trader Area, and no figure was printed on the pages read."
+      }
+    ],
+    "leverage_summary": "Up to 1:3000",
+    "islamic_account": true,
+    "islamic_conditions": "The trading-conditions page says swap-free is available. The January 2026 document says a swap-free account can be charged a fixed weekly commission on exotic instruments from the second Sunday if the order is still open. The document says that charge is not interest and depends on whether the trade is a buy or a sell. It also says the firm can remove swap-free status.",
+    "regulators_note": "Named in the client terms revised November 2026 and the trading conditions revised January 2026. Some page footers in that PDF spell the company 'FBS Market Inc'. Payment transactions are described as managed by HDC Technologies Ltd, registration HE 370778. The about page says there are multiple local licences and does not name them.",
+    "leverage_note": "Leverage increases losses as well as gains, and you can lose more than you deposit. The cap depends on the product and where you live."
   }
 }

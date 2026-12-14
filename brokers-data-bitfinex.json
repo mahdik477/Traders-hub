@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.bitfinex.com/ https://www.bitfinex.com/fees/ https://www.bitfinex.com/about/. The fee schedule lists spot, margin and derivatives maker and taker fees as zero, and OTC trades as zero. Derivatives are offered. The fee page describes P2P lending through Bitfinex Borrow and margin funding. Staking and a mobile app are linked from the site. The copyright names iFinex Inc. No regulator, licence number or UAE restriction was stated on the pages opened. Trustpilot www.trustpilot.com/review/bitfinex.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.7 from 336 reviews, labelled Bad. Fee schedule structured on 14 December 2026 from https://www.bitfinex.com/fees/. Spot, margin and derivatives maker and taker fees are zero. No licence number was stated."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.bitfinex.com/ https://www.bitfinex.com/fees/ https://www.bitfinex.com/about/. The fee schedule lists spot, margin and derivatives maker and taker fees as zero, and OTC trades as zero. Derivatives are offered. The fee page describes P2P lending through Bitfinex Borrow and margin funding. Staking and a mobile app are linked from the site. The copyright names iFinex Inc. No regulator, licence number or UAE restriction was stated on the pages opened. Trustpilot www.trustpilot.com/review/bitfinex.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.7 from 336 reviews, labelled Bad. Fee schedule structured on 14 December 2026 from https://www.bitfinex.com/fees/. Spot, margin and derivatives maker and taker fees are zero. No licence number was stated. Profile fields filled on 14 December 2026 from official pages. Opened on 14 December 2026: https://www.bitfinex.com/fees/ (zero spot, margin, derivatives and OTC trading fees; deposit and withdrawal tables) and https://www.bitfinex.com/about/ (paper trading link and iFinex Inc. copyright)."
   },
   "broker": {
     "id": "bitfinex",
@@ -61,6 +61,33 @@
     "staking": true,
     "spot_maker_fee": "0%",
     "spot_taker_fee": "0",
-    "regulators_note": "The copyright line names iFinex Inc. No regulator or licence number was stated on the pages opened."
+    "regulators_note": "The copyright line names iFinex Inc. No regulator or licence number was stated on the pages opened.",
+    "other_fees": [
+      {
+        "label": "Crypto, stablecoin and securities deposits",
+        "value": "Free",
+        "note": "Deposit table on the fees page."
+      },
+      {
+        "label": "Bank wire deposit",
+        "value": "0.100% (minimum 60 USD or euro)",
+        "note": "OpenPayd deposits of 10,000 EUR or GBP or less are 5 EUR or GBP. Larger OpenPayd transfers are 0.100%. OpenPayd USD is 0.100% with a $30 minimum."
+      },
+      {
+        "label": "Bank wire withdrawal",
+        "value": "0.100% (minimum 100 USD or euro)",
+        "note": "Express bank wire is 1.000% with a minimum of 125 USD or euro. OpenPayd withdrawal pricing matches the deposit OpenPayd lines, including 0.100% with a $30 minimum in USD."
+      },
+      {
+        "label": "Internal digital-asset withdrawal",
+        "value": "Free",
+        "note": "Transfers to another Bitfinex user’s address."
+      },
+      {
+        "label": "Token recovery after a bad deposit",
+        "value": "$150.00",
+        "note": "Charged when recovery is needed because a tag, memo or payment id was missing or wrong. Not the standard deposit fee."
+      }
+    ]
   }
 }

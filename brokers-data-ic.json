@@ -1,17 +1,17 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.ic.com/en/ https://www.ic.com/en/trading-accounts/overview https://www.ic.com/en/trading-accounts/raw-spread-account https://www.ic.com/en/trading-accounts/standard-account https://www.ic.com/en/trading-accounts/swap-free-account https://www.ic.com/en/trading-accounts/funding https://www.ic.com/en/trading-pricing/spreads. Trading name of Raw Trading Ltd, Seychelles registration 8419879-1. Raw Spread, cTrader Raw and Standard minimum deposit is $0; Cent is $1; Raw Pro is $5,000; Raw Pro+ is $100,000. Raw Spread MetaTrader commission is 3.50 USD per lot per side. Standard and Cent commission is $0. Raw Pro is $1.50 and Raw Pro+ is $1.00 per lot per side. cTrader and TradingView commission is 3 USD per 100,000 USD per side. Spreads table: EURUSD raw minimum 0, raw average 0.01, standard minimum 0.8, standard average The Trustpilot page for ic.com is a US marketing agency named IC, not this broker. Left null."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.ic.com/en/ https://www.ic.com/en/trading-accounts/overview https://www.ic.com/en/trading-accounts/raw-spread-account https://www.ic.com/en/trading-accounts/standard-account https://www.ic.com/en/trading-accounts/swap-free-account https://www.ic.com/en/trading-accounts/funding https://www.ic.com/en/trading-pricing/spreads. Trading name of Raw Trading Ltd, Seychelles registration 8419879-1. Raw Spread, cTrader Raw and Standard minimum deposit is $0; Cent is $1; Raw Pro is $5,000; Raw Pro+ is $100,000. Raw Spread MetaTrader commission is 3.50 USD per lot per side. Standard and Cent commission is $0. Raw Pro is $1.50 and Raw Pro+ is $1.00 per lot per side. cTrader and TradingView commission is 3 USD per 100,000 USD per side. Spreads table: EURUSD raw minimum 0, raw average 0.01, standard minimum 0.8, standard average The Trustpilot page for ic.com is a US marketing agency named IC, not this broker. Left null. Profile fields filled on 14 December 2026 from official pages. Read on 14 December 2026 from https://www.ic.com/en/, https://www.ic.com/en/trading-accounts/overview, https://www.ic.com/en/company/regulation and the IC privacy policy."
   },
   "broker": {
     "id": "ic",
     "name": "IC",
     "category": "cfd",
     "logo": "/brokers/ic.png",
-    "tagline": null,
-    "about": "IC is a forex and CFD broker. Its public website is ic.com.",
+    "tagline": "A forex and CFD broker trading as IC, licensed in Seychelles, with Raw Spread and Standard accounts shown at a $0 minimum deposit.",
+    "about": "IC's regulation page says Raw Trading Ltd, trading as IC, is authorised by the Seychelles Financial Services Authority as a securities dealer under licence SD018. The privacy policy, last updated July 2026, says the company number is 8419879-1 and the head office is B11, First Floor, Providence Complex, Providence, Mahe, Seychelles. The contact page lists a Seychelles office at Eden House, Floor 1, Eden Island, Mahe, and an affiliate agreement uses company number 8419879-2 for the same licence. The accounts overview shows Raw Spread and Standard minimum deposits of $0, Raw Pro of $5,000 and Raw Pro+ of $100,000. The homepage says transfer fees are zero. A demo is linked from the Raw Spread and Standard rows.",
     "founded": null,
-    "headquarters": null,
+    "headquarters": "B11, First Floor, Providence Complex, Providence, Mahe, Seychelles",
     "min_deposit": 0,
     "currency": "USD",
     "markets": [
@@ -32,7 +32,38 @@
       "cTrader",
       "TradingView"
     ],
-    "plans": [],
+    "plans": [
+      {
+        "name": "Raw Spread",
+        "price": "$0",
+        "billing_note": "Accounts overview read 14 December 2026. MetaTrader. Commission 3.5 USD per lot per side, written as 7.0 USD round turn. Spreads from 0.0 pips. Leverage 1:5000. Stop-out 50%. Swap-free marked All. The same page says the average EUR/USD spread is 0.1 pips.",
+        "highlight": null
+      },
+      {
+        "name": "Standard",
+        "price": "$0",
+        "billing_note": "MetaTrader. Commission $0. Spreads from 0.8 pips. Leverage 1:5000. Stop-out 50%. Swap-free marked All.",
+        "highlight": null
+      },
+      {
+        "name": "Raw Pro",
+        "price": "$5,000",
+        "billing_note": "MetaTrader. Commission 1.5 USD per lot per side, written as 3.0 USD round turn. Spreads from 0.0 pips. Leverage 1:5000.",
+        "highlight": null
+      },
+      {
+        "name": "Raw Pro+",
+        "price": "$100,000",
+        "billing_note": "MetaTrader. Commission 1.0 USD per lot per side, written as 2.0 USD round turn. Spreads from 0.0 pips. Leverage 1:5000.",
+        "highlight": null
+      },
+      {
+        "name": "cTrader Raw",
+        "price": "$3 per 100,000 USD",
+        "billing_note": "Overview card: cTrader and TradingView, commission 3.0 USD per 100,000 USD, spreads from 0 pips. A minimum deposit was not printed on that card.",
+        "highlight": null
+      }
+    ],
     "costs": [
       {
         "title": "EUR/USD",
@@ -50,7 +81,13 @@
         ]
       }
     ],
-    "leverage": [],
+    "leverage": [
+      {
+        "market": "Raw Pro+, Raw Pro, Raw Spread and Standard",
+        "value": "1:5000",
+        "note": "Accounts overview. The homepage also prints 1:5000. The Cent row on the comparison table did not render, so its leverage is not copied."
+      }
+    ],
     "trustpilot": null,
     "website": "https://www.ic.com/",
     "affiliate_link": "",
@@ -82,6 +119,16 @@
     "eurusd_spread_pips": 0.0,
     "eurusd_spread_kind": "from",
     "commission_per_lot_side_usd": 3.5,
-    "countries_accepted": null
+    "countries_accepted": null,
+    "other_fees": [
+      {
+        "label": "Transfer fee",
+        "value": "Zero",
+        "note": "Homepage wording. It does not list a fee for every payment method."
+      }
+    ],
+    "leverage_summary": "Up to 1:5000",
+    "regulators_note": "Regulation page and privacy policy read 14 December 2026. The privacy policy says company number 8419879-1 and the Providence Complex head office. The contact page lists Eden House, Floor 1, Eden Island, Mahe, Seychelles, for Raw Trading Ltd and the same licence SD018. An affiliate agreement says the incorporation number is 8419879-2. Both company numbers are recorded because the pages do not match.",
+    "leverage_note": "Leverage increases losses as well as gains, and you can lose more than you deposit. The cap depends on the product and where you live."
   }
 }

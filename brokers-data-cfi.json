@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://cfi.trade/ https://cfi.trade/en/uae/company/regulations https://cfi.trade/en/uae/accounts. The UAE accounts page says the minimum deposit is none. The Zero Commission account is $0 commission with an EUR/USD spread between 0.4 and 1.1 pips. Dynamic Trader quotes EUR/USD from 0.0 pips with a volume-based commission that is not given as a number. Base currencies are USD, EUR, GBP and unnamed others, so AED is not recorded. The Bahrain number published is the commercial registration. Egypt is described by a Financial Regulatory Authority authorisation and company registration 101 of 1995 Trustpilot www.trustpilot.com/review/cfi.trade page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.5 from 2,093 reviews, labelled Excellent. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (CBB (BH), CMA (AE), CySEC (CY), FCA (GB), FRA (EG), FSCA (ZA), JSC (JO)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. UAE accounts structured on 14 December 2026 from https://cfi.trade/en/uae/accounts. Founded year and headquarters were not in the extract."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://cfi.trade/ https://cfi.trade/en/uae/company/regulations https://cfi.trade/en/uae/accounts. The UAE accounts page says the minimum deposit is none. The Zero Commission account is $0 commission with an EUR/USD spread between 0.4 and 1.1 pips. Dynamic Trader quotes EUR/USD from 0.0 pips with a volume-based commission that is not given as a number. Base currencies are USD, EUR, GBP and unnamed others, so AED is not recorded. The Bahrain number published is the commercial registration. Egypt is described by a Financial Regulatory Authority authorisation and company registration 101 of 1995 Trustpilot www.trustpilot.com/review/cfi.trade page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.5 from 2,093 reviews, labelled Excellent. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (CBB (BH), CMA (AE), CySEC (CY), FCA (GB), FRA (EG), FSCA (ZA), JSC (JO)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. UAE accounts structured on 14 December 2026 from https://cfi.trade/en/uae/accounts. Founded year and headquarters were not in the extract. Profile fields filled on 14 December 2026 from official pages. Opened on 14 December 2026: https://cfi.trade/en/uae/company/regulations (licence list and Dubai, Abu Dhabi and Sharjah offices) and https://cfi.trade/en/uae/accounts (no minimum deposit, EUR/USD spreads, leverage up to 1:500, swap-free, MT5)."
   },
   "broker": {
     "id": "cfi",
@@ -139,7 +139,13 @@
         ]
       }
     ],
-    "leverage": [],
+    "leverage": [
+      {
+        "market": "UAE Zero Commission and Dynamic Trader",
+        "value": "Up to 1:500",
+        "note": "Printed on both account types. The page does not split the cap by market."
+      }
+    ],
     "trustpilot": {
       "rating": 4.5,
       "review_count": 2093,
@@ -199,6 +205,8 @@
     ],
     "countries_excluded": null,
     "country_basis": "regulated-entity",
-    "deposit_label": "No minimum on the UAE accounts page."
+    "deposit_label": "No minimum on the UAE accounts page.",
+    "leverage_summary": "Up to 1:500 on the UAE account types",
+    "leverage_note": "Leverage increases losses as well as gains, and you can lose more than you deposit. The cap depends on the product and where you live."
   }
 }

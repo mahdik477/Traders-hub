@@ -1,15 +1,15 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.moomoo.com/us https://www.moomoo.com/us/pricing https://www.moomoo.com/us/about. Moomoo Financial Inc. is described as an SEC-registered broker-dealer and FINRA/SIPC member. Futu Clearing Inc. is also a FINRA/SIPC member and provides clearing. Address: 185 Hudson St Ste. 2600, Jersey City, NJ 07302. The app is offered by Moomoo Technologies Inc., which says it is not a broker-dealer. Pricing navigation lists Fractional Shares and Paper Trade. A futures-trading commission was not on the pricing page. Trustpilot www.trustpilot.com/review/moomoo.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.0 from 729 reviews, labelled Great. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FINRA (US), SEC (US)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.moomoo.com/us https://www.moomoo.com/us/pricing https://www.moomoo.com/us/about. Moomoo Financial Inc. is described as an SEC-registered broker-dealer and FINRA/SIPC member. Futu Clearing Inc. is also a FINRA/SIPC member and provides clearing. Address: 185 Hudson St Ste. 2600, Jersey City, NJ 07302. The app is offered by Moomoo Technologies Inc., which says it is not a broker-dealer. Pricing navigation lists Fractional Shares and Paper Trade. A futures-trading commission was not on the pricing page. Trustpilot www.trustpilot.com/review/moomoo.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.0 from 729 reviews, labelled Great. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FINRA (US), SEC (US)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Profile fields filled on 14 December 2026 from official pages. Read on 14 December 2026 from FINRA BrokerCheck firm 283078 and Moomoo Financial Inc.’s October 2026 Form CRS. www.moomoo.com/us/pricing refused the fetch with status 403."
   },
   "broker": {
     "id": "moomoo",
     "name": "moomoo",
     "category": "stocks",
     "logo": "/brokers/moomoo.png",
-    "tagline": null,
-    "about": "moomoo is a brokerage for stocks and options, from its own website.",
+    "tagline": "A US self-directed broker-dealer, Moomoo Financial Inc., with no required minimum balance on its Form CRS.",
+    "about": "Moomoo Financial Inc.’s October 2026 Form CRS says it is an SEC-registered broker-dealer and a CFTC-registered futures commission merchant, and a member of FINRA, SIPC and the NFA. It offers a mobile and desktop app for self-directed trading in stocks, ETFs, options, fractional shares, new issues, certain event contracts and certain digital-asset securities. It says it does not require customers to maintain a minimum balance, and that it does not give investment advice or monitor accounts. BrokerCheck lists CRD 283078, SEC number 8-69739, main office 185 Hudson St, 5 Harborside, Suite 2603, Jersey City, NJ 07311, and says the firm was formed in Delaware on 17 December 2015. The US pricing page returned a 403, so commission figures were not taken from it.",
     "founded": null,
     "headquarters": null,
     "min_deposit": null,
@@ -28,9 +28,24 @@
         "regulator": "FINRA",
         "country": "US",
         "entity": "Moomoo Financial Inc."
+      },
+      {
+        "regulator": "FINRA",
+        "country": "US",
+        "entity": "Moomoo Financial Inc.",
+        "licence_number": "283078"
+      },
+      {
+        "regulator": "SEC",
+        "country": "US",
+        "entity": "Moomoo Financial Inc.",
+        "licence_number": "8-69739"
       }
     ],
-    "platforms": [],
+    "platforms": [
+      "moomoo mobile app",
+      "moomoo desktop app"
+    ],
     "plans": [],
     "costs": [],
     "leverage": [],
@@ -51,6 +66,7 @@
       "US"
     ],
     "countries_excluded": null,
-    "country_basis": "regulated-entity"
+    "country_basis": "regulated-entity",
+    "regulators_note": "CRD 283078 and SEC 8-69739 are from FINRA BrokerCheck. The October 2026 Form CRS says the firm is an NFA member and a CFTC-registered futures commission merchant, and does not print an NFA ID, so no NFA row is included. The CRS says there is no required minimum balance. That is not stored as a 0 USD deposit because the pricing page could not be opened."
   }
 }

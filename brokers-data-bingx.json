@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://bingx.com/ https://bingx.com/en/about https://bingx.com/en/balance-reserve. The site offers perpetual futures, TradFi CFDs, copy trading, a demo, TradingView and a P2P merchant section. The reserves page names Mazars and Hacken reports. Spot fee rates and any licence or UAE restriction did not appear in the pages that rendered. Trustpilot www.trustpilot.com/review/bingx.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.5 from 780 reviews, labelled Bad. About and reserves pages structured on 14 December 2026. Perpetual futures, copy trading, a demo and TradingView are listed. Spot fees and a licence number did not render."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://bingx.com/ https://bingx.com/en/about https://bingx.com/en/balance-reserve. The site offers perpetual futures, TradFi CFDs, copy trading, a demo, TradingView and a P2P merchant section. The reserves page names Mazars and Hacken reports. Spot fee rates and any licence or UAE restriction did not appear in the pages that rendered. Trustpilot www.trustpilot.com/review/bingx.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.5 from 780 reviews, labelled Bad. About and reserves pages structured on 14 December 2026. Perpetual futures, copy trading, a demo and TradingView are listed. Spot fees and a licence number did not render. Profile fields filled on 14 December 2026 from official pages. Opened on 14 December 2026: https://bingx.com/en/about (founded 2018, spot, futures, TradFi, copy trading, demo), https://bingx.com/en (same product menu, TradingView, iOS and Android, TradFi leverage up to 1000x), https://bingx.com/en/support/articles/11257126921369 (page opened without a fee table)."
   },
   "broker": {
     "id": "bingx",
@@ -10,7 +10,7 @@
     "logo": "/brokers/bingx.svg",
     "tagline": "A crypto exchange. The site lists perpetual futures, copy trading and a demo. Spot fee rates did not appear on the pages that rendered.",
     "about": "BingX lists perpetual futures, TradFi CFDs, copy trading, a demo, TradingView and a P2P merchant section. The reserves page names Mazars and Hacken reports. It does not give reserve ratios in the text we kept. Spot fee rates and any licence or UAE restriction did not appear in the pages that rendered.",
-    "founded": null,
+    "founded": 2018,
     "headquarters": null,
     "min_deposit": null,
     "currency": "USD",
@@ -30,7 +30,13 @@
       }
     ],
     "costs": [],
-    "leverage": [],
+    "leverage": [
+      {
+        "market": "TradFi perpetual futures",
+        "value": "Up to 1000x",
+        "note": "Printed on the TradFi menu as leverage on global assets. No separate crypto perpetual cap was on the pages that loaded."
+      }
+    ],
     "trustpilot": {
       "rating": 1.5,
       "review_count": 780,
@@ -45,6 +51,8 @@
     "mobile_app": true,
     "futures_offered": true,
     "p2p": true,
-    "proof_of_reserves_url": "https://bingx.com/en/balance-reserve"
+    "proof_of_reserves_url": "https://bingx.com/en/balance-reserve",
+    "leverage_summary": "Up to 1000x on TradFi perpetual futures",
+    "leverage_note": "Leverage increases losses as well as gains, and you can lose more than you deposit. The cap depends on the product and where you live."
   }
 }

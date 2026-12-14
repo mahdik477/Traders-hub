@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.bitget.com/ https://www.bitget.com/fee https://www.bitget.com/promotion/regulatory-license https://www.bitget.com/promotion/proof-of-reserves https://www.bitget.com/promotion/aboutus. The published base spot tier is 0.1% maker and 0.1% taker before VIP discounts. Futures, copy trading and TradingView are linked on the site. The licence page names registrations but does not give legal entity names or licence numbers, and it points prohibited countries to the terms rather than listing them. The UK line is an approval by an authorised person for financial promotions, not an FCA authorisation of Bitget, so FCA is not listed. A FINMA-recognised Swiss AML SRO membership is also des Trustpilot www.trustpilot.com/review/bitget.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.5 from 1,695 reviews, labelled Bad. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FSCA (ZA)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Base spot fee structured on 14 December 2026 from https://www.bitget.com/fee. 0.1% maker and 0.1% taker before VIP discounts. No licence number was on the licence page."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.bitget.com/ https://www.bitget.com/fee https://www.bitget.com/promotion/regulatory-license https://www.bitget.com/promotion/proof-of-reserves https://www.bitget.com/promotion/aboutus. The published base spot tier is 0.1% maker and 0.1% taker before VIP discounts. Futures, copy trading and TradingView are linked on the site. The licence page names registrations but does not give legal entity names or licence numbers, and it points prohibited countries to the terms rather than listing them. The UK line is an approval by an authorised person for financial promotions, not an FCA authorisation of Bitget, so FCA is not listed. A FINMA-recognised Swiss AML SRO membership is also des Trustpilot www.trustpilot.com/review/bitget.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.5 from 1,695 reviews, labelled Bad. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FSCA (ZA)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Base spot fee structured on 14 December 2026 from https://www.bitget.com/fee. 0.1% maker and 0.1% taker before VIP discounts. No licence number was on the licence page. Profile fields filled on 14 December 2026 from official pages. Opened on 14 December 2026: https://www.bitget.com/promotion/aboutus (launched 2018, copy trading, 150x BTC and ETH futures, 10x margin, TradingView), https://www.bitget.com/promotion/regulatory-license (regulator table without entity names or numbers), https://www.bitget.com/fee (page loaded without a readable fee table)."
   },
   "broker": {
     "id": "bitget",
@@ -10,7 +10,7 @@
     "logo": "/brokers/bitget.svg",
     "tagline": "A crypto exchange. The base spot tier is 0.1% maker and 0.1% taker, before VIP discounts.",
     "about": "Bitget's fee page shows a base spot tier of 0.1% maker and 0.1% taker, before VIP discounts. The site links futures, copy trading and TradingView. The licence page names registrations and does not give legal entity names or licence numbers. It points prohibited countries to the terms rather than listing them. A UK line is an approval by an authorised person for financial promotions. That is not an FCA authorisation of Bitget, so no FCA row is added. A FINMA-recognised Swiss AML self-regulatory membership is also described. The extract was cut off before a membership number, so no Swiss licence row is added.",
-    "founded": null,
+    "founded": 2018,
     "headquarters": null,
     "min_deposit": null,
     "currency": "USD",
@@ -72,7 +72,18 @@
         ]
       }
     ],
-    "leverage": [],
+    "leverage": [
+      {
+        "market": "TradFi futures, BTC and ETH",
+        "value": "Up to 150x",
+        "note": "About page. It also says there are over 200 futures pairs."
+      },
+      {
+        "market": "Margin",
+        "value": "Up to 10x",
+        "note": "About page. It says this applies across over 200 trading pairs."
+      }
+    ],
     "trustpilot": {
       "rating": 1.5,
       "review_count": 1695,
@@ -94,6 +105,8 @@
     ],
     "countries_excluded": null,
     "country_basis": "regulated-entity",
-    "regulators_note": "The licence page names registrations without legal entity names or licence numbers, so no new licence row is added. The UK line is an approval by an authorised person for financial promotions, not an FCA authorisation of Bitget. A FINMA-recognised Swiss AML membership is described. The extract does not give its number."
+    "regulators_note": "The licence page names registrations without legal entity names or licence numbers, so no new licence row is added. The UK line is an approval by an authorised person for financial promotions, not an FCA authorisation of Bitget. A FINMA-recognised Swiss AML membership is described. The extract does not give its number.",
+    "leverage_summary": "Up to 150x on BTC and ETH futures; up to 10x on margin",
+    "leverage_note": "Leverage increases losses as well as gains, and you can lose more than you deposit. The cap depends on the product and where you live."
   }
 }

@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.gemini.com/ https://www.gemini.com/fees https://www.gemini.com/fees/trading. Homepage says commission-free trading of 4,000+ stocks and ETFs, and lists perpetuals and staking. Staking rewards are advertised up to 8% on ETH, SOL, MON and HYPE. The fees pages did not render a maker or taker schedule. Footer entities are Gemini Trust Company, LLC and Gemini Moonbase, LLC, with the NMLS numbers above, and copyright Gemini Space Station, LLC. User reviews on the page call it an app. No minimum deposit or proof-of-reserves URL was on these pages. Trustpilot www.trustpilot.com/review/gemini.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.3 from 1,497 reviews, labelled Bad. Country basis 2026-12-14: regulated-entity. Licence already on this listing: NMLS state licence (US). That licence is treated as accepting residents of that country. Homepage structured on 14 December 2026 from https://www.gemini.com/. Stock and ETF commission described as none. Crypto fee table did not render. Staking reward advertisement is the exchange's figure."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.gemini.com/ https://www.gemini.com/fees https://www.gemini.com/fees/trading. Homepage says commission-free trading of 4,000+ stocks and ETFs, and lists perpetuals and staking. Staking rewards are advertised up to 8% on ETH, SOL, MON and HYPE. The fees pages did not render a maker or taker schedule. Footer entities are Gemini Trust Company, LLC and Gemini Moonbase, LLC, with the NMLS numbers above, and copyright Gemini Space Station, LLC. User reviews on the page call it an app. No minimum deposit or proof-of-reserves URL was on these pages. Trustpilot www.trustpilot.com/review/gemini.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.3 from 1,497 reviews, labelled Bad. Country basis 2026-12-14: regulated-entity. Licence already on this listing: NMLS state licence (US). That licence is treated as accepting residents of that country. Homepage structured on 14 December 2026 from https://www.gemini.com/. Stock and ETF commission described as none. Crypto fee table did not render. Staking reward advertisement is the exchange's figure. Profile fields filled on 14 December 2026 from official pages. Read on 14 December 2026 from Gemini's Form 10-K filed 31 March 2026, https://www.gemini.com/about, https://www.gemini.com/fees/activetrader-fee-schedule, the Gemini Trust user agreement dated 7 December 2026 and the custody agreement."
   },
   "broker": {
     "id": "gemini",
@@ -10,8 +10,8 @@
     "logo": "/brokers/gemini.png",
     "tagline": "A crypto exchange that also lists stocks. The homepage says stock and ETF trading is commission-free. A maker and taker table did not render.",
     "about": "Gemini's homepage says trading of more than 4,000 stocks and ETFs is commission-free, and it lists perpetuals and staking. The homepage advertises staking rewards of up to 8% on ETH, SOL, MON and HYPE. That figure is the exchange's advertisement, not a result we measured. The fees pages did not render a maker or taker schedule, so no crypto trading fee is stored. The footer names Gemini Trust Company, LLC and Gemini Moonbase, LLC. The extract says NMLS numbers are on the page, but those digits were not in the text we kept, so no NMLS number is added. The copyright line names Gemini Space Station, LLC. No minimum deposit was on these pages.",
-    "founded": null,
-    "headquarters": null,
+    "founded": 2014,
+    "headquarters": "New York, New York, United States",
     "min_deposit": null,
     "currency": "USD",
     "markets": [
@@ -71,6 +71,23 @@
     ],
     "country_basis": "regulated-entity",
     "fractional_shares": null,
-    "regulators_note": "Footer names Gemini Trust Company, LLC and Gemini Moonbase, LLC. NMLS digits were not in the text we kept. Copyright names Gemini Space Station, LLC. No licence number is stored from this read."
+    "regulators_note": "Footer names Gemini Trust Company, LLC and Gemini Moonbase, LLC. NMLS digits were not in the text we kept. Copyright names Gemini Space Station, LLC. No licence number is stored from this read.",
+    "other_fees": [
+      {
+        "label": "USD margin interest",
+        "value": "0.003% per hour",
+        "note": "ActiveTrader schedule. The page also writes this as 26.3% APR, with a minimum of $0.01 per hour."
+      },
+      {
+        "label": "Liquidation",
+        "value": "0.5%",
+        "note": "ActiveTrader liquidation orders. No other fee on those orders."
+      },
+      {
+        "label": "GUSD negative balance",
+        "value": "0.0175% per 12 hours",
+        "note": "Maximum negative balance $5,000. The fee threshold is $200."
+      }
+    ]
   }
 }

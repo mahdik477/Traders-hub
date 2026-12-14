@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.markets.com/ https://www.markets.com/about/legal-trading-regulation/ https://www.markets.com/about/our-group/ https://www.markets.com/about/global-offering/ https://www.markets.com/ae/. Group page also lists Markets International Ltd, Saint Vincent and the Grenadines registration 27030 BC 2023, described as registered rather than as holding a named licence. The /ae/ page still cites CySEC and FSCA and does not state a UAE licence. Safecap company number HE186196. Negative balance protection is stated for the FSCA, CySEC and SVG descriptions, and again on the /ae/ page for eligible retail accounts. Trustpilot www.trustpilot.com/review/markets.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.2 from 1,265 reviews, labelled Average. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (CySEC (CY), FSCA (ZA)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Group and UAE pages structured on 14 December 2026. No minimum deposit or spread was in the text we kept. No UAE licence is stated on the UAE page."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.markets.com/ https://www.markets.com/about/legal-trading-regulation/ https://www.markets.com/about/our-group/ https://www.markets.com/about/global-offering/ https://www.markets.com/ae/. Group page also lists Markets International Ltd, Saint Vincent and the Grenadines registration 27030 BC 2023, described as registered rather than as holding a named licence. The /ae/ page still cites CySEC and FSCA and does not state a UAE licence. Safecap company number HE186196. Negative balance protection is stated for the FSCA, CySEC and SVG descriptions, and again on the /ae/ page for eligible retail accounts. Trustpilot www.trustpilot.com/review/markets.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.2 from 1,265 reviews, labelled Average. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (CySEC (CY), FSCA (ZA)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Group and UAE pages structured on 14 December 2026. No minimum deposit or spread was in the text we kept. No UAE licence is stated on the UAE page. Profile fields filled on 14 December 2026 from official pages. Read on 14 December 2026 from the markets.com group page and FAQ, the account-type and CFD pages, and CySEC’s register entry for Safecap Investments Ltd."
   },
   "broker": {
     "id": "markets-com",
@@ -44,7 +44,23 @@
       }
     ],
     "costs": [],
-    "leverage": [],
+    "leverage": [
+      {
+        "market": "Retail clients, FAQ",
+        "value": "1:300",
+        "note": "FAQ: maximum leverage for retail clients is 1:300, and some instruments have their own cap."
+      },
+      {
+        "market": "Standard, Raw and Micro table",
+        "value": "Up to 1:500",
+        "note": "Account-type page."
+      },
+      {
+        "market": "Forex on the CFD page",
+        "value": "1:1000",
+        "note": "CFD trading page. Indices on the same table are 1:200, share and ETF CFDs 1:10, commodities and crypto CFDs 1:1000, bond CFDs 1:100."
+      }
+    ],
     "trustpilot": {
       "rating": 3.2,
       "review_count": 1265,
@@ -91,6 +107,25 @@
     ],
     "countries_excluded": null,
     "country_basis": "regulated-entity",
-    "regulators_note": "Markets International Ltd, Saint Vincent and the Grenadines registration 27030 BC 2023, is described as registered rather than as holding a named licence, so it is not added as a regulator row. The UAE page does not state a UAE licence. Safecap company number HE186196."
+    "regulators_note": "Markets International Ltd, Saint Vincent and the Grenadines registration 27030 BC 2023, is described as registered rather than as holding a named licence, so it is not added as a regulator row. The UAE page does not state a UAE licence. Safecap company number HE186196.",
+    "other_fees": [
+      {
+        "label": "Inactive account",
+        "value": "10 USD a month",
+        "note": "FAQ. Charged when there is no trade, no opened or closed position, and no deposit for 90 days or more. No fee if there is no available balance."
+      },
+      {
+        "label": "Deposit methods",
+        "value": "Card, wire, Skrill, Neteller, Zotapay",
+        "note": "FAQ. Funding currencies named: USD, EUR, GBP, DKK, NOK, SEK, PLN, CZK and AED."
+      },
+      {
+        "label": "Minimum card withdrawal",
+        "value": "10 USD, EUR or GBP",
+        "note": "Wire minimum withdrawal 100. Skrill or Neteller minimum withdrawal 5."
+      }
+    ],
+    "leverage_summary": "1:300 in the retail FAQ; higher caps on other pages",
+    "leverage_note": "Leverage increases losses as well as gains, and you can lose more than you deposit. The cap depends on the product and where you live."
   }
 }

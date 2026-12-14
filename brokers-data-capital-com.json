@@ -1,16 +1,16 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://capital.com/ https://capital.com/en-int/ways-to-trade/fees-and-charges https://capital.com/en-int/about-us https://capital.com/en-int/about-us/our-offices. On the international site, the card and Apple Pay minimum deposit is 10 USD, EUR or GBP, and a wire minimum is 50 EUR. The trading-commission row on the fees page had no figure, so commission is not recorded as zero. The international pages name only the Bahamas entity. A Dubai office is listed at Emirates Towers, but the page does not say UAE clients are accepted or which company they contract with. Trustpilot www.trustpilot.com/review/capital.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.6 from 15,349 reviews, labelled Excellent."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://capital.com/ https://capital.com/en-int/ways-to-trade/fees-and-charges https://capital.com/en-int/about-us https://capital.com/en-int/about-us/our-offices. On the international site, the card and Apple Pay minimum deposit is 10 USD, EUR or GBP, and a wire minimum is 50 EUR. The trading-commission row on the fees page had no figure, so commission is not recorded as zero. The international pages name only the Bahamas entity. A Dubai office is listed at Emirates Towers, but the page does not say UAE clients are accepted or which company they contract with. Trustpilot www.trustpilot.com/review/capital.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.6 from 15,349 reviews, labelled Excellent. Profile fields filled on 14 December 2026 from official pages. Opened on 14 December 2026: https://capital.com/en-int/about-us (operating since 2016), https://capital.com/en-int/about-us/our-offices (office addresses), https://capital.com/en-int/ways-to-trade/fees-and-charges (deposit minimums, no commission, no deposit or withdrawal fee, SCB licence SIA-F245, MT4, MT5, TradingView, demo), https://capital.com/en-int/ways-to-trade/cfd-trading (leverage described without a numeric cap)."
   },
   "broker": {
     "id": "capital-com",
     "name": "Capital.com",
     "category": "cfd",
     "logo": "/brokers/capital-com.png",
-    "tagline": null,
-    "about": "Capital.com is a broker that offers contracts for difference from its own website.",
-    "founded": null,
+    "tagline": "A CFD broker, operating since 2016, whose international site quotes a Bahamas licence and card deposits from 10.",
+    "about": "Capital.com’s international about page says the company has operated since 2016. The international fees page is issued by Capital Com Online Investments Ltd, registered in the Bahamas and authorised by the Securities Commission of The Bahamas. Clients can trade CFDs on the web platform, the mobile app, TradingView, MetaTrader 4 and MetaTrader 5, and a demo account is offered. The fees page says trading commission is not charged and that spreads are dynamic. An offices page lists addresses in several cities, including Dubai, London, Melbourne, Limassol and Nassau. The registered office on the fees page is in Nassau. No single leverage cap was printed on the pages that opened.",
+    "founded": 2016,
     "headquarters": null,
     "min_deposit": 10,
     "currency": "USD",
@@ -31,8 +31,36 @@
       "TradingView",
       "Capital.com Web"
     ],
-    "plans": [],
-    "costs": [],
+    "plans": [
+      {
+        "name": "CFD account",
+        "price": "No trading commission",
+        "billing_note": "Card and Apple Pay deposits from 10 USD, EUR or GBP. A wire minimum is 50 EUR or the equivalent in the account currency.",
+        "highlight": "Demo account is also listed at no fee."
+      }
+    ],
+    "costs": [
+      {
+        "title": "International CFD account",
+        "rows": [
+          {
+            "label": "Trading commission",
+            "value": "No fee",
+            "note": "The cost of a trade is the spread, which the page says moves with the market."
+          },
+          {
+            "label": "Currency conversion, retail",
+            "value": "0.7% of the spot forex rate",
+            "note": "Pro clients are listed at 0.5%."
+          },
+          {
+            "label": "Overnight funding",
+            "value": "Charged or paid by position direction",
+            "note": "The page says 1:1 unleveraged CFD positions are not subject to overnight funding except on a limited number of markets. No overnight percentage was in the summary."
+          }
+        ]
+      }
+    ],
     "leverage": [],
     "trustpilot": {
       "rating": 4.6,
@@ -49,6 +77,24 @@
       "GBP"
     ],
     "demo_account": true,
-    "mobile_app": true
+    "mobile_app": true,
+    "other_fees": [
+      {
+        "label": "Deposit fee",
+        "value": "No fee",
+        "note": "Card and Apple Pay minimum is 10 USD, EUR or GBP. Wire transfers minimum is 50 EUR or the equivalent in the account currency."
+      },
+      {
+        "label": "Withdrawal fee",
+        "value": "No fee",
+        "note": "Card minimum withdrawal is 20 USD, EUR or GBP. If the balance is below the minimum, only a full withdrawal is available."
+      },
+      {
+        "label": "Opening, closing and demo",
+        "value": "No fee",
+        "note": "Listed as account fees."
+      }
+    ],
+    "regulators_note": "The international pages name this Bahamas company, company number 209236B, with its registered office at #3 Bayside Executive Park, Nassau. They do not name an FCA, CySEC or ASIC licence. A Dubai office address is listed, and the page does not say which company a UAE client would contract with. A leverage-and-margin URL returned 404, so no leverage cap is recorded."
   }
 }

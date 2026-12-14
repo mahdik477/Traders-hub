@@ -1,15 +1,15 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://bitso.com/ https://bitso.com/fees. On the USD schedule the entry tier, under $1,000 of 30-day volume, is 0.300% maker and 0.360% taker, and the rates fall as volume rises. Bitso’s own fee on each perpetuals trade is 0.05%, with a separate Hyperliquid fee. The homepage also offers an app and says clients can invest in more than 5,000 international stocks and ETFs. No stock commission, regulator or UAE rule was in the text that rendered. Trustpilot www.trustpilot.com/review/bitso.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 2.6 from 56 reviews, labelled Poor."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://bitso.com/ https://bitso.com/fees. On the USD schedule the entry tier, under $1,000 of 30-day volume, is 0.300% maker and 0.360% taker, and the rates fall as volume rises. Bitso’s own fee on each perpetuals trade is 0.05%, with a separate Hyperliquid fee. The homepage also offers an app and says clients can invest in more than 5,000 international stocks and ETFs. No stock commission, regulator or UAE rule was in the text that rendered. Trustpilot www.trustpilot.com/review/bitso.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 2.6 from 56 reviews, labelled Poor. Profile fields filled on 14 December 2026 from official pages. Opened on 14 December 2026: https://bitso.com/ (app, more than 5,000 stocks and ETFs, Spain restriction), https://bitso.com/fees (USD, USDT, MXN and perps fee tables), https://bitso.com/legal (Gibraltar FSC1348B, Argentina PSAV 164, Mexico P022/2020)."
   },
   "broker": {
     "id": "bitso",
     "name": "Bitso",
     "category": "crypto",
     "logo": "/brokers/bitso.png",
-    "tagline": null,
-    "about": "Bitso is a crypto exchange for buying and selling digital assets, from its own website.",
+    "tagline": "A crypto exchange with country-based fee schedules, stock investing in the app, and named licences in Gibraltar, Argentina and Mexico.",
+    "about": "Bitso’s site offers crypto trading and says the app can also hold more than 5,000 international stocks and ETFs. Perpetual contracts are offered, and the fees page says Bitso’s own fee on each perps trade is 0.05% maker and 0.05% taker, with a separate Hyperliquid fee shown in the order form. Spot fees depend on the quote currency and on 30-day volume. The legal page names a Gibraltar DLT licence, an Argentine virtual-asset provider registration, and a Mexican electronic-payments licence held by Nvio Pagos México. The homepage says the platform is not authorised to provide crypto-asset services in Spain.",
     "founded": null,
     "headquarters": null,
     "min_deposit": null,
@@ -17,10 +17,73 @@
     "markets": [
       "crypto"
     ],
-    "regulators": [],
-    "platforms": [],
+    "regulators": [
+      {
+        "regulator": "GFSC",
+        "country": "GI",
+        "entity": "The Badger Technology Company Limited",
+        "licence_number": "FSC1348B"
+      },
+      {
+        "regulator": "CNV",
+        "country": "AR",
+        "entity": "Bitso Argentina",
+        "licence_number": "164"
+      },
+      {
+        "regulator": "Mexico financial authorities",
+        "country": "MX",
+        "entity": "Nvio Pagos México, S.A.P.I. de C.V.",
+        "licence_number": "P022/2020"
+      }
+    ],
+    "platforms": [
+      "Bitso app",
+      "Bitso Alpha"
+    ],
     "plans": [],
-    "costs": [],
+    "costs": [
+      {
+        "title": "Spot vs USD or USDT, entry tier",
+        "rows": [
+          {
+            "label": "Maker, 30-day volume under 1,000",
+            "value": "0.300%",
+            "note": "Same entry tier is printed for USD and for USDT. Higher volume tiers are lower."
+          },
+          {
+            "label": "Taker, 30-day volume under 1,000",
+            "value": "0.360%",
+            "note": "Same entry tier for USD and USDT."
+          }
+        ]
+      },
+      {
+        "title": "Spot vs Mexican pesos, entry tier",
+        "rows": [
+          {
+            "label": "Maker, volume under 20,000 MXN",
+            "value": "0.600%",
+            "note": "Higher MXN volume tiers are lower."
+          },
+          {
+            "label": "Taker, volume under 20,000 MXN",
+            "value": "0.780%",
+            "note": "Entry tier only."
+          }
+        ]
+      },
+      {
+        "title": "Perpetuals",
+        "rows": [
+          {
+            "label": "Bitso maker and taker",
+            "value": "0.05%",
+            "note": "Hyperliquid also charges a fee, shown before the trade. The table does not split a different maker and taker rate."
+          }
+        ]
+      }
+    ],
     "leverage": [],
     "trustpilot": {
       "rating": 2.6,
@@ -34,6 +97,7 @@
     "mobile_app": true,
     "futures_offered": true,
     "spot_maker_fee": "0.30%",
-    "spot_taker_fee": "0.36%"
+    "spot_taker_fee": "0.36%",
+    "regulators_note": "The Gibraltar line is a DLT provider licence under the Investment and Financial Fiduciary Services Act. The company number printed beside it is 117775. The Argentine line is registration number 164 on the CNV virtual-asset service provider register. The Mexican line is an electronic payment institution licence published in the Official Gazette on 22 January 2020. The legal page does not use a short regulator name for Mexico, so the wording from the page is kept. A copyright line of 2014–2026 is not treated as a founding year."
   }
 }

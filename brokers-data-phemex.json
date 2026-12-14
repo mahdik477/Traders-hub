@@ -1,16 +1,16 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://phemex.com/ https://phemex.com/about https://phemex.com/fees-conditions https://phemex.com/proof-of-reserves. About page says spot and derivatives, copy trading, and mock trading with zero risk. Earn section says stake to earn. Fee page showed maker and taker as dashes, so no rate is recorded. Proof-of-reserves URL is linked from the site; the fetch returned a browser-support notice rather than reserve figures. No licence was on the about page. Trustpilot www.trustpilot.com/review/phemex.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 2.0 from 276 reviews, labelled Poor."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://phemex.com/ https://phemex.com/about https://phemex.com/fees-conditions https://phemex.com/proof-of-reserves. About page says spot and derivatives, copy trading, and mock trading with zero risk. Earn section says stake to earn. Fee page showed maker and taker as dashes, so no rate is recorded. Proof-of-reserves URL is linked from the site; the fetch returned a browser-support notice rather than reserve figures. No licence was on the about page. Trustpilot www.trustpilot.com/review/phemex.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 2.0 from 276 reviews, labelled Poor. Profile fields filled on 14 December 2026 from official pages. Read on 14 December 2026 from phemex.com/about and phemex.com/fees-conditions. The fee table opened with maker and taker shown as dashes."
   },
   "broker": {
     "id": "phemex",
     "name": "Phemex",
     "category": "crypto",
     "logo": "/brokers/phemex.png",
-    "tagline": null,
-    "about": "Phemex is a crypto exchange for buying and selling digital assets, from its own website.",
-    "founded": null,
+    "tagline": "A crypto exchange that says it was founded in 2019 and lists leverage up to 150x.",
+    "about": "Phemex's about page says the exchange was founded in 2019. It lists spot, futures, copy trading and earn products, and a feature line that includes leverage up to 150x. It does not state a headquarters or a licence. The fees page explains maker and taker discounts and VIP levels. The maker and taker cells rendered as dashes, so no percentage is recorded. A note on that page says the displayed rates do not apply to a few currencies during promotions.",
+    "founded": 2019,
     "headquarters": null,
     "min_deposit": null,
     "currency": "USD",
@@ -23,7 +23,13 @@
     ],
     "plans": [],
     "costs": [],
-    "leverage": [],
+    "leverage": [
+      {
+        "market": "Feature list on the about page",
+        "value": "Up to 150x",
+        "note": "Listed alongside multi-assets mode, grid and martingale bots, copy trading and other order types. The page does not say this cap applies to every contract or every country."
+      }
+    ],
     "trustpilot": {
       "rating": 2.0,
       "review_count": 276,
@@ -38,6 +44,9 @@
     "mobile_app": true,
     "futures_offered": true,
     "staking": true,
-    "proof_of_reserves_url": "https://phemex.com/proof-of-reserves"
+    "proof_of_reserves_url": "https://phemex.com/proof-of-reserves",
+    "leverage_summary": "Up to 150x",
+    "regulators_note": "The about page and the fees page did not name a regulator, a legal entity or a licence number.",
+    "leverage_note": "Leverage increases losses as well as gains, and you can lose more than you deposit. The cap depends on the product and where you live."
   }
 }

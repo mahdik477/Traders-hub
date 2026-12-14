@@ -1,15 +1,15 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.hycm.com/. Account card also says spread from 0.1 and spread type fixed/variable, without naming the pair or the unit. A regulation URL redirected to the homepage, so no licence number was read. HYCM Trader is offered on Android and iOS. A live EUR/USD quote was on the page; that is a snapshot, not a published spread. Trustpilot www.trustpilot.com/review/hycm.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.5 from 145 reviews, labelled Average. Country basis 2026-12-14: regulated-entity. The same FCA file lists Hantec Markets Limited, FRN 502635, status Authorised."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.hycm.com/. Account card also says spread from 0.1 and spread type fixed/variable, without naming the pair or the unit. A regulation URL redirected to the homepage, so no licence number was read. HYCM Trader is offered on Android and iOS. A live EUR/USD quote was on the page; that is a snapshot, not a published spread. Trustpilot www.trustpilot.com/review/hycm.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.5 from 145 reviews, labelled Average. Country basis 2026-12-14: regulated-entity. The same FCA file lists Hantec Markets Limited, FRN 502635, status Authorised. Profile fields filled on 14 December 2026 from official pages. Read on 14 December 2026 from https://www.hycm.com/, https://hycm.com/en/license-and-regulation and the FCA authorised-firm file dated 13 December 2026."
   },
   "broker": {
     "id": "hycm",
     "name": "Hantec Markets",
     "category": "cfd",
     "logo": "/brokers/hycm.svg",
-    "tagline": null,
-    "about": "Hantec Markets is a broker that offers forex and contracts for difference from its own website.",
+    "tagline": "A forex and CFD site that names a UK FCA firm and a Dubai DFSA firm, with a card showing a 20 US dollar minimum deposit.",
+    "about": "The HYCM homepage shows one account card: minimum deposit 20 US dollars, maximum leverage 1:500, spread from 0.1, spread type fixed or variable, and swap-free marked yes only for certain products. It also says negative-balance protection is offered. Platforms named are the HYCM Trader app on Android and iOS, a web terminal for MetaTrader 4 and 5, MetaTrader 4 and MetaTrader 5. The regulation page says the group has regulated entities in the UK and the UAE, and it lists a Costa Rica company as registered rather than as a regulator. The homepage calls the group multi-regulated and says it has more than 40 years of cumulative group experience. It does not state a founding year or a headquarters address. The FCA authorisation file dated 13 December 2026 also lists a separate firm, Hantec Markets Limited, which the HYCM regulation page does not mention.",
     "founded": null,
     "headquarters": null,
     "min_deposit": 20,
@@ -18,14 +18,51 @@
       "forex",
       "cfds"
     ],
-    "regulators": [],
+    "regulators": [
+      {
+        "regulator": "FCA",
+        "country": "GB",
+        "entity": "HYCM Capital Markets (UK) Limited",
+        "licence_number": "186171"
+      },
+      {
+        "regulator": "DFSA",
+        "country": "AE",
+        "entity": "HYCM Capital Markets (DIFC) Limited",
+        "licence_number": "F000048"
+      }
+    ],
     "platforms": [
       "MetaTrader 4",
       "MetaTrader 5"
     ],
-    "plans": [],
-    "costs": [],
-    "leverage": [],
+    "plans": [
+      {
+        "name": "Account card on the homepage",
+        "price": "$20",
+        "billing_note": "Homepage read 14 December 2026. Maximum leverage 1:500. Spread from 0.1. The card does not name the pair. Spread type is fixed or variable. Swap-free is yes, only for certain products.",
+        "highlight": null
+      }
+    ],
+    "costs": [
+      {
+        "title": "Homepage account card",
+        "rows": [
+          {
+            "label": "Spread",
+            "value": "From 0.1",
+            "note": "The card does not say whether this is pips or which instrument it refers to. A live EUR/USD quote on the same page is a price, not a published spread."
+          }
+        ]
+      }
+    ],
+    "leverage": [
+      {
+        "market": "Account card",
+        "value": "Up to 1:500",
+        "note": "Homepage. No per-market table was on the pages opened."
+      }
+    ],
     "trustpilot": {
       "rating": 3.5,
       "review_count": 145,
@@ -40,8 +77,12 @@
     "negative_balance_protection": true,
     "islamic_conditions": "Account card says swap free is yes, only for certain products.",
     "countries_accepted": [
+      "AE",
       "GB"
     ],
-    "country_basis": "regulated-entity"
+    "country_basis": "regulated-entity",
+    "leverage_summary": "Up to 1:500",
+    "regulators_note": "The first two rows are on https://hycm.com/en/license-and-regulation, read 14 December 2026. The FCA firm-status file as at the close of business on 13 December 2026 lists HYCM Capital Markets (UK) Limited, FRN 186171, LEI 213800VXEUCGD61KDH27, authorised, first authorisation 1 December 2001. The same file lists Hantec Markets Limited, FRN 502635, LEI 213800BKZJJXCMAN9Z43, authorised, first authorisation 16 June 2010. The HYCM regulation page does not mention Hantec Markets Limited, so the two FCA rows are not described here as the same company. HYCM Capital Markets S.R.L., Costa Rica registration 3-102-883933, is described as an incorporated company, not as a licensed firm. The FCA website search screen for 502635 did not render.",
+    "leverage_note": "Leverage increases losses as well as gains, and you can lose more than you deposit. The cap depends on the product and where you live."
   }
 }

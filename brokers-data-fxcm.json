@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.fxcm.com/ https://www.fxcm.com/markets/legal/. The markets legal page says products are traded on leverage and you could lose more than your deposits. That page covers www.fxcm.com/markets/, provided by Stratos Global LLC, St Vincent and the Grenadines company 1776 LLC 2022, which says it is not required to hold a financial-services licence there. The listed exclusion applies to information on that markets site. Stratos Markets Limited company number 04072877. Stratos Europe Limited company HE 405643. Stratos Trading Pty. Limited ABN 31 121 Trustpilot www.trustpilot.com/review/fxcm.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.6 from 988 reviews, labelled Excellent. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (ASIC (AU), CySEC (CY), FCA (GB), FSCA (ZA), ISA (IL)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Markets legal page structured on 14 December 2026 from https://www.fxcm.com/markets/legal/. No fee figures were in the text we kept. Saint Vincent is described as not requiring a licence, so none is added."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.fxcm.com/ https://www.fxcm.com/markets/legal/. The markets legal page says products are traded on leverage and you could lose more than your deposits. That page covers www.fxcm.com/markets/, provided by Stratos Global LLC, St Vincent and the Grenadines company 1776 LLC 2022, which says it is not required to hold a financial-services licence there. The listed exclusion applies to information on that markets site. Stratos Markets Limited company number 04072877. Stratos Europe Limited company HE 405643. Stratos Trading Pty. Limited ABN 31 121 Trustpilot www.trustpilot.com/review/fxcm.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.6 from 988 reviews, labelled Excellent. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (ASIC (AU), CySEC (CY), FCA (GB), FSCA (ZA), ISA (IL)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Markets legal page structured on 14 December 2026 from https://www.fxcm.com/markets/legal/. No fee figures were in the text we kept. Saint Vincent is described as not requiring a licence, so none is added. Profile fields filled on 14 December 2026 from official pages. Read on 14 December 2026 from https://www.fxcm.com/uk/, https://www.fxcm.com/uk/trading/metatrader4/, https://www.fxcm.com/markets/help/new-accounts-is-fxcm-markets-regulated/ and https://www.fxcm.com/markets/trading-details/forex-cfd-leverage/."
   },
   "broker": {
     "id": "fxcm",
@@ -11,7 +11,7 @@
     "tagline": "A forex and CFD brand. The markets legal page says products are traded on leverage and that losses can exceed deposits.",
     "about": "FXCM's markets legal page says the products are traded on leverage and that a client could lose more than the amount deposited. That page covers www.fxcm.com/markets/, provided by Stratos Global LLC, a Saint Vincent and the Grenadines company, 1776 LLC 2022. The page says that company is not required to hold a financial-services licence there, so no Saint Vincent licence is stored. Other company numbers in the extract are Stratos Markets Limited 04072877, Stratos Europe Limited HE 405643, and an Australian company number that was cut off. No minimum deposit, spread or commission was in the text we kept.",
     "founded": null,
-    "headquarters": null,
+    "headquarters": "110 Bishopsgate, 17th Floor, London EC2N 4AY, United Kingdom",
     "min_deposit": null,
     "currency": "USD",
     "markets": [
@@ -64,7 +64,23 @@
       }
     ],
     "costs": [],
-    "leverage": [],
+    "leverage": [
+      {
+        "market": "FX, equity under 10,000",
+        "value": "Up to 1000:1",
+        "note": "FXCM Markets leverage page. New accounts default to this, or 400:1 for cryptocurrency CFDs. MetaTrader 4 accounts with equity under 10,000 follow the 10,000 to 50,000 column instead. Trading Station uses the under-10,000 column."
+      },
+      {
+        "market": "FX, equity 10,000 to 50,000",
+        "value": "Up to 400:1",
+        "note": "Same Markets page. CFDs in this band are up to 400:1. Above 50,000, FX is up to 100:1 and CFDs up to 200:1."
+      },
+      {
+        "market": "BTC/USD, BCH/USD and ETH/USD",
+        "value": "400:1, 100:1 or 50:1",
+        "note": "Those three bands match equity under 10,000, 10,000 to 50,000, and above 50,000 on the Markets page."
+      }
+    ],
     "trustpilot": {
       "rating": 4.6,
       "review_count": 988,
@@ -116,6 +132,7 @@
     ],
     "country_basis": "regulated-entity",
     "regulators_note": "Stratos Global LLC, Saint Vincent and the Grenadines company 1776 LLC 2022, says it is not required to hold a financial-services licence there. Stratos Markets Limited company number 04072877. Stratos Europe Limited company number HE 405643. The Australian company number was cut off in the extract and is not stored.",
-    "leverage_note": "Leverage increases losses as well as gains, and you can lose more than you deposit. The cap depends on the product and where you live."
+    "leverage_note": "Leverage increases losses as well as gains, and you can lose more than you deposit. The cap depends on the product and where you live.",
+    "leverage_summary": "Up to 1000:1"
   }
 }

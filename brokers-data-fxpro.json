@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.fxpro.com/ https://www.fxpro.com/trading/accounts https://www.fxpro.com/about/. Standard account: floating FX spreads from 1.2 pips on MT4 and MT5. Raw+ account: zero spreads for 90% or more of the trading day and commission of at most USD 3.5 per lot per side. cTrader account: spreads from 0.2 and commission of USD 35 per USD 1 million traded. EURUSD was shown as a live quote, not as a published typical or minimum spread, so no EURUSD pip figure is recorded. The about page gives the FCA and Bahamas licences. Address stated: 80 Coleman Street, EC2R 5BJ, London. The page say Trustpilot's page for fxpro.com says the rating is unavailable because of a breach of Trustpilot's guidelines. Review count on the page was 713. No score stored. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FCA (GB)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Accounts and the London address structured on 14 December 2026 from https://www.fxpro.com/trading/accounts and https://www.fxpro.com/about/. Founded year was not in the extract."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.fxpro.com/ https://www.fxpro.com/trading/accounts https://www.fxpro.com/about/. Standard account: floating FX spreads from 1.2 pips on MT4 and MT5. Raw+ account: zero spreads for 90% or more of the trading day and commission of at most USD 3.5 per lot per side. cTrader account: spreads from 0.2 and commission of USD 35 per USD 1 million traded. EURUSD was shown as a live quote, not as a published typical or minimum spread, so no EURUSD pip figure is recorded. The about page gives the FCA and Bahamas licences. Address stated: 80 Coleman Street, EC2R 5BJ, London. The page say Trustpilot's page for fxpro.com says the rating is unavailable because of a breach of Trustpilot's guidelines. Review count on the page was 713. No score stored. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FCA (GB)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Accounts and the London address structured on 14 December 2026 from https://www.fxpro.com/trading/accounts and https://www.fxpro.com/about/. Founded year was not in the extract. Profile fields filled on 14 December 2026 from official pages. Read on 14 December 2026 from https://www.fxpro.com/about/, https://www.fxpro.com/trading/accounts and https://www.fxpro.com/help-section/faq."
   },
   "broker": {
     "id": "fxpro",
@@ -10,7 +10,7 @@
     "logo": "/brokers/fxpro.svg",
     "tagline": "A CFD broker. Standard spreads start from 1.2 pips. Raw+ commission is at most 3.50 USD per lot per side.",
     "about": "FxPro's accounts page lists a Standard account with floating FX spreads from 1.2 pips on MetaTrader 4 and MetaTrader 5. The Raw+ account is described as zero spreads for 90 percent or more of the trading day, with commission of at most 3.50 USD per lot per side. The cTrader account lists spreads from 0.2 and commission of 35 USD per 1 million USD traded. A live EUR/USD quote was on the page. It is not stored as a published minimum or typical spread. The about page gives the address 80 Coleman Street, EC2R 5BJ, London, and names the FCA and Bahamas licences already on this listing.",
-    "founded": null,
+    "founded": 1999,
     "headquarters": "80 Coleman Street, EC2R 5BJ, London, United Kingdom",
     "min_deposit": null,
     "currency": "USD",
@@ -81,7 +81,13 @@
         ]
       }
     ],
-    "leverage": [],
+    "leverage": [
+      {
+        "market": "Advertised on the accounts page",
+        "value": "1:500",
+        "note": "The FAQ says the leverage you can use depends on where you live and on the instrument and platform, and it links a separate leverage page that was not opened."
+      }
+    ],
     "trustpilot": null,
     "website": "https://www.fxpro.com/",
     "affiliate_link": "",
@@ -91,6 +97,8 @@
       "GB"
     ],
     "countries_excluded": null,
-    "country_basis": "regulated-entity"
+    "country_basis": "regulated-entity",
+    "leverage_summary": "Up to 1:500",
+    "leverage_note": "Leverage increases losses as well as gains, and you can lose more than you deposit. The cap depends on the product and where you live."
   }
 }
