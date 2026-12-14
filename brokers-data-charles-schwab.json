@@ -1,15 +1,15 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.schwab.com/ https://www.schwab.com/legal/schwab-pricing-guide-for-individual-investors https://www.schwab.com/trading/thinkorswim/compare-platforms https://www.schwab.com/fractional-shares. The April 2026 pricing guide sets a $0 minimum for Schwab One, IRA and Schwab One International accounts. Organisation accounts have a minimum that is not published and must be requested. Online options are $0 plus $0.65 per contract. Futures and futures options are $2.25 per contract per side through Charles Schwab Futures and Forex LLC, plus NFA and exchange fees. Forex trades are $0 commission with the cost in the spread. Fractional shares cover more than 7,000 U.S. stocks and ETFs from $1. t Trustpilot www.trustpilot.com/review/schwab.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.5 from 794 reviews, labelled Bad. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FINRA (US)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.schwab.com/ https://www.schwab.com/legal/schwab-pricing-guide-for-individual-investors https://www.schwab.com/trading/thinkorswim/compare-platforms https://www.schwab.com/fractional-shares. The April 2026 pricing guide sets a $0 minimum for Schwab One, IRA and Schwab One International accounts. Organisation accounts have a minimum that is not published and must be requested. Online options are $0 plus $0.65 per contract. Futures and futures options are $2.25 per contract per side through Charles Schwab Futures and Forex LLC, plus NFA and exchange fees. Forex trades are $0 commission with the cost in the spread. Fractional shares cover more than 7,000 U.S. stocks and ETFs from $1. t Trustpilot www.trustpilot.com/review/schwab.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.5 from 794 reviews, labelled Bad. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FINRA (US)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Pricing guide structured on 14 December 2026 from https://www.schwab.com/legal/schwab-pricing-guide-for-individual-investors. $0 minimum on Schwab One and IRA. Options $0.65 per contract."
   },
   "broker": {
     "id": "charles-schwab",
     "name": "Charles Schwab",
     "category": "stocks",
     "logo": "/brokers/charles-schwab.png",
-    "tagline": null,
-    "about": "Charles Schwab is a US brokerage for stocks and funds, from its own website.",
+    "tagline": "A US broker. The April 2026 pricing guide sets a $0 minimum for Schwab One and IRA accounts. Online listed options add $0.65 per contract.",
+    "about": "Charles Schwab's April 2026 pricing guide for individual investors sets a $0 minimum for Schwab One, IRA and Schwab One International accounts. Organisation accounts have a minimum that is not published and must be requested. Online options are $0 plus $0.65 per contract. Futures and futures options are $2.25 per contract per side through Charles Schwab Futures and Forex LLC, plus NFA and exchange fees. Forex trades are $0 commission, with the cost in the spread. Fractional shares cover more than 7,000 US stocks and ETFs, from $1. thinkorswim is named as a platform.",
     "founded": null,
     "headquarters": null,
     "min_deposit": 0,
@@ -29,8 +29,41 @@
     "platforms": [
       "thinkorswim"
     ],
-    "plans": [],
-    "costs": [],
+    "plans": [
+      {
+        "name": "Schwab One and IRA",
+        "price": "$0",
+        "billing_note": "April 2026 pricing guide, read 14 December 2026. Schwab One International is also $0. Organisation accounts have an unpublished minimum.",
+        "highlight": null
+      }
+    ],
+    "costs": [
+      {
+        "title": "Pricing guide",
+        "rows": [
+          {
+            "label": "Online options",
+            "value": "$0 plus $0.65 per contract",
+            "note": "April 2026 pricing guide."
+          },
+          {
+            "label": "Futures",
+            "value": "$2.25 per contract per side",
+            "note": "Through Charles Schwab Futures and Forex LLC, plus NFA and exchange fees."
+          },
+          {
+            "label": "Forex commission",
+            "value": "$0",
+            "note": "The cost is in the spread."
+          },
+          {
+            "label": "Fractional shares",
+            "value": "From $1",
+            "note": "More than 7,000 US stocks and ETFs."
+          }
+        ]
+      }
+    ],
     "leverage": [],
     "trustpilot": {
       "rating": 1.5,

@@ -1,15 +1,15 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://public.com/ https://public.com/about-us https://public.com/disclosures/fee-schedule. Fee schedule of Open to the Public Investing, Inc. (Public Investing), a FINRA and SIPC member. Regular-hours and extended-hours US-listed stock and ETF trades are $0, and OTC stocks are $0. Self-selected Smart Order and Lit Exchanges Only routes are $0.003 per share. Stock and ETF options are $0; index options are $0.35 per contract. The about page says Public offers fractional shares and that they are illiquid outside Public. No account-opening minimum was stated. Trustpilot www.trustpilot.com/review/public.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.8 from 30 reviews, labelled Poor. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FINRA (US)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://public.com/ https://public.com/about-us https://public.com/disclosures/fee-schedule. Fee schedule of Open to the Public Investing, Inc. (Public Investing), a FINRA and SIPC member. Regular-hours and extended-hours US-listed stock and ETF trades are $0, and OTC stocks are $0. Self-selected Smart Order and Lit Exchanges Only routes are $0.003 per share. Stock and ETF options are $0; index options are $0.35 per contract. The about page says Public offers fractional shares and that they are illiquid outside Public. No account-opening minimum was stated. Trustpilot www.trustpilot.com/review/public.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.8 from 30 reviews, labelled Poor. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FINRA (US)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Fee schedule structured on 14 December 2026 from https://public.com/disclosures/fee-schedule. US stocks and ETFs $0. Index options $0.35 per contract. No opening minimum stated."
   },
   "broker": {
     "id": "public-com",
     "name": "Public",
     "category": "stocks",
     "logo": "/brokers/public-com.png",
-    "tagline": null,
-    "about": "Public is a US brokerage for stocks, from its own website.",
+    "tagline": "A US broker. Regular-hours US stock and ETF trades are $0. Index options are $0.35 per contract.",
+    "about": "Public's fee schedule is for Open to the Public Investing, Inc., described as a FINRA and SIPC member. Regular-hours and extended-hours US-listed stock and ETF trades are $0, and OTC stocks are $0. Self-selected Smart Order and Lit Exchanges Only routes are $0.003 per share. Stock and ETF options are $0. Index options are $0.35 per contract. The about page says Public offers fractional shares and that they are illiquid outside Public. No account-opening minimum was stated.",
     "founded": null,
     "headquarters": null,
     "min_deposit": null,
@@ -23,11 +23,44 @@
         "regulator": "FINRA",
         "country": "US",
         "entity": "Open to the Public Investing, Inc."
+      },
+      {
+        "regulator": "FINRA",
+        "country": "US",
+        "entity": "Open to the Public Investing, Inc."
       }
     ],
     "platforms": [],
-    "plans": [],
-    "costs": [],
+    "plans": [
+      {
+        "name": "Investing",
+        "price": "Not stated",
+        "billing_note": "Fee schedule, 14 December 2026: no account-opening minimum was stated. US-listed stocks and ETFs are $0 in regular and extended hours.",
+        "highlight": null
+      }
+    ],
+    "costs": [
+      {
+        "title": "Fee schedule",
+        "rows": [
+          {
+            "label": "US stocks and ETFs",
+            "value": "$0",
+            "note": "Regular hours, extended hours and OTC. 14 December 2026."
+          },
+          {
+            "label": "Selected routes",
+            "value": "$0.003 per share",
+            "note": "Smart Order and Lit Exchanges Only, when the client selects that route."
+          },
+          {
+            "label": "Stock and ETF options",
+            "value": "$0",
+            "note": "Index options are $0.35 per contract."
+          }
+        ]
+      }
+    ],
     "leverage": [],
     "trustpilot": {
       "rating": 1.8,
@@ -45,6 +78,7 @@
       "US"
     ],
     "countries_excluded": null,
-    "country_basis": "regulated-entity"
+    "country_basis": "regulated-entity",
+    "regulators_note": "The fee schedule names Open to the Public Investing, Inc. as a FINRA and SIPC member. No CRD number was printed."
   }
 }

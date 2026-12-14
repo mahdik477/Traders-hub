@@ -1,15 +1,15 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://hellostake.com/ https://hellostake.com/au https://hellostake.com/au/pricing https://hellostake.com/nz. Australia pricing page. US fractional shares from US$10. Stake is Authorised Representative No. 1241398 of Stakeshop AFSL Pty Ltd. New Zealand page: Stakeshop Pty Ltd, NZBN 9429047452152, Financial Service Provider No. FSP774414, and a Financial Markets Authority licence to provide a financial advice service. The NZ page also says US brokerage of US$3 and fractional US shares from US$10. The homepage is a region selector. Trustpilot www.trustpilot.com/review/hellostake.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 2.2 from 157 reviews, labelled Poor. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (ASIC (AU)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://hellostake.com/ https://hellostake.com/au https://hellostake.com/au/pricing https://hellostake.com/nz. Australia pricing page. US fractional shares from US$10. Stake is Authorised Representative No. 1241398 of Stakeshop AFSL Pty Ltd. New Zealand page: Stakeshop Pty Ltd, NZBN 9429047452152, Financial Service Provider No. FSP774414, and a Financial Markets Authority licence to provide a financial advice service. The NZ page also says US brokerage of US$3 and fractional US shares from US$10. The homepage is a region selector. Trustpilot www.trustpilot.com/review/hellostake.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 2.2 from 157 reviews, labelled Poor. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (ASIC (AU)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Australia and New Zealand pages structured on 14 December 2026. Fractional US shares from 10 USD. New Zealand US brokerage 3 USD. Representative number 1241398 is not an AFSL number."
   },
   "broker": {
     "id": "stake",
     "name": "Stake",
     "category": "stocks",
     "logo": "/brokers/stake.png",
-    "tagline": null,
-    "about": "Stake is a brokerage for US and Australian stocks, from its own website.",
+    "tagline": "A broker for US shares. Australia and New Zealand pages both say fractional US shares from 10 US dollars. New Zealand states a US brokerage of 3 US dollars.",
+    "about": "Stake's Australia pricing page says US fractional shares start from 10 US dollars. Stake is Authorised Representative number 1241398 of Stakeshop AFSL Pty Ltd. The New Zealand page names Stakeshop Pty Ltd, NZBN 9429047452152, Financial Service Provider number FSP774414, and a Financial Markets Authority licence to provide a financial advice service. That page also says US brokerage is 3 US dollars and fractional US shares start from 10 US dollars. The homepage is a region selector. No single account-opening deposit is stored.",
     "founded": null,
     "headquarters": null,
     "min_deposit": null,
@@ -23,11 +23,46 @@
         "country": "AU",
         "entity": "Stakeshop AFSL Pty Ltd",
         "licence_number": "AFSL 548196"
+      },
+      {
+        "regulator": "FMA",
+        "country": "NZ",
+        "entity": "Stakeshop Pty Ltd",
+        "licence_number": "FSP774414"
       }
     ],
     "platforms": [],
-    "plans": [],
-    "costs": [],
+    "plans": [
+      {
+        "name": "Australia",
+        "price": "US fractional shares from 10 USD",
+        "billing_note": "Australia pricing page, 14 December 2026. Authorised Representative 1241398 of Stakeshop AFSL Pty Ltd. This is not stored as an account-opening deposit.",
+        "highlight": null
+      },
+      {
+        "name": "New Zealand",
+        "price": "US fractional shares from 10 USD",
+        "billing_note": "New Zealand page: US brokerage 3 USD. Same 10 USD fractional minimum.",
+        "highlight": null
+      }
+    ],
+    "costs": [
+      {
+        "title": "US shares",
+        "rows": [
+          {
+            "label": "Fractional minimum",
+            "value": "10 USD",
+            "note": "Australia and New Zealand pages, 14 December 2026."
+          },
+          {
+            "label": "New Zealand brokerage",
+            "value": "3 USD",
+            "note": "New Zealand page. The Australia page extract does not repeat this 3 USD figure."
+          }
+        ]
+      }
+    ],
     "leverage": [],
     "trustpilot": {
       "rating": 2.2,
@@ -45,6 +80,7 @@
       "AU"
     ],
     "countries_excluded": null,
-    "country_basis": "regulated-entity"
+    "country_basis": "regulated-entity",
+    "regulators_note": "Australia pricing page: Stake is Authorised Representative No. 1241398 of Stakeshop AFSL Pty Ltd. That number is a representative number. The AFSL number itself was not in the extract, so no ASIC licence row is added. New Zealand: Stakeshop Pty Ltd, NZBN 9429047452152, Financial Service Provider No. FSP774414, and a Financial Markets Authority licence to provide a financial advice service."
   }
 }

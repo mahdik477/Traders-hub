@@ -1,15 +1,15 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.wealthsimple.com/en-ca https://www.wealthsimple.com/en-ca/pricing https://www.wealthsimple.com/en-ca/trade https://www.wealthsimple.com/en-ca/trade/crypto. Pricing and trade pages: $0 commission stock trading on the Core tier, which is described at $1 in assets. Fractional shares of stocks and ETFs are offered. Crypto trades are a flat 0.5% fee plus spread, and the crypto page says users can stake coins. Crypto is offered by Wealthsimple Investments Inc., a CIRO member, through the Wealthsimple app. USD accounts are offered. No licence number was stated. The $1 figure is the Core asset tier, not recorded as a deposit minimum. Trustpilot's page for wealthsimple.com says the rating is unavailable because of a breach of Trustpilot's guidelines. Review count on the page was 707. No score stored. Country basis 2026-12-14: regulated-entity. https://www.wealthsimple.com/en-ca/legal/relationship-disclosure says Wealthsimple Investments Inc. is a CIRO member and an investment dealer registered in each Canadian province and territory. CIRO lists it at https://www.ciro.ca/investors/choosing-investment-advisor/dealers-we-regulate/wealthsimple-investments-inc."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.wealthsimple.com/en-ca https://www.wealthsimple.com/en-ca/pricing https://www.wealthsimple.com/en-ca/trade https://www.wealthsimple.com/en-ca/trade/crypto. Pricing and trade pages: $0 commission stock trading on the Core tier, which is described at $1 in assets. Fractional shares of stocks and ETFs are offered. Crypto trades are a flat 0.5% fee plus spread, and the crypto page says users can stake coins. Crypto is offered by Wealthsimple Investments Inc., a CIRO member, through the Wealthsimple app. USD accounts are offered. No licence number was stated. The $1 figure is the Core asset tier, not recorded as a deposit minimum. Trustpilot's page for wealthsimple.com says the rating is unavailable because of a breach of Trustpilot's guidelines. Review count on the page was 707. No score stored. Country basis 2026-12-14: regulated-entity. https://www.wealthsimple.com/en-ca/legal/relationship-disclosure says Wealthsimple Investments Inc. is a CIRO member and an investment dealer registered in each Canadian province and territory. CIRO lists it at https://www.ciro.ca/investors/choosing-investment-advisor/dealers-we-regulate/wealthsimple-investments-inc. Pricing structured on 14 December 2026 from the Wealthsimple pricing and crypto pages. Core stock commission $0. Crypto 0.5% plus the spread. The $1 Core tier is not stored as a deposit minimum."
   },
   "broker": {
     "id": "wealthsimple",
     "name": "Wealthsimple",
     "category": "stocks",
     "logo": "/brokers/wealthsimple.png",
-    "tagline": null,
-    "about": "Wealthsimple is a Canadian brokerage for stocks, from its own website.",
+    "tagline": "A Canadian broker. Core stock trading is $0 commission. Crypto trades are a flat 0.5% plus the spread.",
+    "about": "Wealthsimple's pricing and trade pages describe $0 commission stock trading on the Core tier, which is described at $1 in assets. That $1 figure is the Core asset tier, not a deposit minimum, so no minimum deposit is stored. Fractional shares of stocks and ETFs are offered. Crypto trades are a flat 0.5% fee plus the spread. The crypto page says users can stake coins. Crypto is offered by Wealthsimple Investments Inc., described as a CIRO member, through the Wealthsimple app. USD accounts are offered. No licence number was stated.",
     "founded": null,
     "headquarters": null,
     "min_deposit": null,
@@ -18,10 +18,41 @@
       "stocks",
       "crypto"
     ],
-    "regulators": [],
-    "platforms": [],
-    "plans": [],
-    "costs": [],
+    "regulators": [
+      {
+        "regulator": "CIRO",
+        "country": "CA",
+        "entity": "Wealthsimple Investments Inc."
+      }
+    ],
+    "platforms": [
+      "Wealthsimple app"
+    ],
+    "plans": [
+      {
+        "name": "Core",
+        "price": "$1 in assets on the tier",
+        "billing_note": "Pricing page, 14 December 2026: $0 commission stock trading. The $1 is the Core asset tier, not stored as a deposit minimum.",
+        "highlight": null
+      }
+    ],
+    "costs": [
+      {
+        "title": "Trade pages",
+        "rows": [
+          {
+            "label": "Stocks, Core",
+            "value": "$0 commission",
+            "note": "14 December 2026."
+          },
+          {
+            "label": "Crypto",
+            "value": "0.5% plus the spread",
+            "note": "Flat fee on the crypto page."
+          }
+        ]
+      }
+    ],
     "leverage": [],
     "trustpilot": null,
     "website": "https://www.wealthsimple.com/",
@@ -38,6 +69,7 @@
     "countries_accepted": [
       "CA"
     ],
-    "country_basis": "regulated-entity"
+    "country_basis": "regulated-entity",
+    "regulators_note": "Crypto is offered by Wealthsimple Investments Inc., described as a CIRO member, through the Wealthsimple app. No licence number was stated on the pages read."
   }
 }

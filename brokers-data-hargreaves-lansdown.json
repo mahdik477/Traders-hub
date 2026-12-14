@@ -1,17 +1,17 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.hl.co.uk/ https://www.hl.co.uk/charges. Hargreaves Lansdown is a trading name of Hargreaves Lansdown Asset Management Limited, company 01896481, FCA register number 115248. Registered office: Welcome Building, Avon Street, Bristol, BS2 0TR. Opening, closing and transferring an account is free; that is not stated as a zero minimum investment. Annual account charge is up to 0.35% of investments, billed monthly. Regular monthly Direct Debit investing has no dealing charge. Junior ISA has no account charge and no online dealing charge. iO Trustpilot www.trustpilot.com/review/hl.co.uk page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.1 from 21,623 reviews, labelled Great. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FCA (GB)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.hl.co.uk/ https://www.hl.co.uk/charges. Hargreaves Lansdown is a trading name of Hargreaves Lansdown Asset Management Limited, company 01896481, FCA register number 115248. Registered office: Welcome Building, Avon Street, Bristol, BS2 0TR. Opening, closing and transferring an account is free; that is not stated as a zero minimum investment. Annual account charge is up to 0.35% of investments, billed monthly. Regular monthly Direct Debit investing has no dealing charge. Junior ISA has no account charge and no online dealing charge. iO Trustpilot www.trustpilot.com/review/hl.co.uk page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.1 from 21,623 reviews, labelled Great. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FCA (GB)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Charges and the Bristol office structured on 14 December 2026 from https://www.hl.co.uk/charges. Annual charge up to 0.35%. FCA 115248. No minimum investment was stated."
   },
   "broker": {
     "id": "hargreaves-lansdown",
     "name": "Hargreaves Lansdown",
     "category": "stocks",
     "logo": "/brokers/hargreaves-lansdown.svg",
-    "tagline": null,
-    "about": "Hargreaves Lansdown is a UK brokerage for stocks and funds, from its own website.",
+    "tagline": "A UK broker based in Bristol. Opening, closing and transferring an account is free. The annual account charge is up to 0.35%.",
+    "about": "Hargreaves Lansdown is a trading name of Hargreaves Lansdown Asset Management Limited, company number 01896481, FCA register number 115248. The registered office is Welcome Building, Avon Street, Bristol, BS2 0TR. Opening, closing and transferring an account is free. That is not stated as a zero minimum investment, so no minimum deposit is stored. The annual account charge is up to 0.35% of investments, billed monthly. Regular monthly Direct Debit investing has no dealing charge. A Junior ISA has no account charge and no online dealing charge.",
     "founded": null,
-    "headquarters": null,
+    "headquarters": "Welcome Building, Avon Street, Bristol, BS2 0TR, United Kingdom",
     "min_deposit": null,
     "currency": "USD",
     "markets": [
@@ -27,8 +27,37 @@
       }
     ],
     "platforms": [],
-    "plans": [],
-    "costs": [],
+    "plans": [
+      {
+        "name": "Account",
+        "price": "Opening is free",
+        "billing_note": "Charges page, 14 December 2026: opening, closing and transferring is free. This is not stored as a zero minimum investment. Annual account charge up to 0.35%, billed monthly.",
+        "highlight": null
+      },
+      {
+        "name": "Junior ISA",
+        "price": "No account charge",
+        "billing_note": "No account charge and no online dealing charge, on the same charges page.",
+        "highlight": null
+      }
+    ],
+    "costs": [
+      {
+        "title": "Charges",
+        "rows": [
+          {
+            "label": "Annual account charge",
+            "value": "Up to 0.35%",
+            "note": "Of investments, billed monthly. 14 December 2026."
+          },
+          {
+            "label": "Regular Direct Debit investing",
+            "value": "No dealing charge",
+            "note": "Same page."
+          }
+        ]
+      }
+    ],
     "leverage": [],
     "trustpilot": {
       "rating": 4.1,
@@ -45,6 +74,7 @@
       "GB"
     ],
     "countries_excluded": null,
-    "country_basis": "regulated-entity"
+    "country_basis": "regulated-entity",
+    "regulators_note": "Hargreaves Lansdown Asset Management Limited, company 01896481, FCA 115248. Registered office: Welcome Building, Avon Street, Bristol, BS2 0TR."
   }
 }

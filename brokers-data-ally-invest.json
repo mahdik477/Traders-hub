@@ -1,15 +1,15 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.ally.com/invest/ https://www.ally.com/invest/commissions-and-fees/ https://www.ally.com/about/company-structure/ https://www.ally.com/invest/self-directed-trading/. There is no minimum deposit for a self-directed brokerage cash account. A self-directed margin account requires $2,000, Robo Portfolios require $100, and Personal Advice requires $100,000 in assets under care. Ally Invest Securities LLC is described as a FINRA member and the company-structure page links SIPC membership. No platform name, fractional-share policy, or UAE eligibility was stated on the pages opened. Trustpilot www.trustpilot.com/review/ally.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.6 from 1,748 reviews, labelled Bad. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FINRA (US)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.ally.com/invest/ https://www.ally.com/invest/commissions-and-fees/ https://www.ally.com/about/company-structure/ https://www.ally.com/invest/self-directed-trading/. There is no minimum deposit for a self-directed brokerage cash account. A self-directed margin account requires $2,000, Robo Portfolios require $100, and Personal Advice requires $100,000 in assets under care. Ally Invest Securities LLC is described as a FINRA member and the company-structure page links SIPC membership. No platform name, fractional-share policy, or UAE eligibility was stated on the pages opened. Trustpilot www.trustpilot.com/review/ally.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.6 from 1,748 reviews, labelled Bad. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FINRA (US)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Account minimums structured on 14 December 2026 from https://www.ally.com/invest/commissions-and-fees/ and the self-directed page. Cash account has no minimum. Margin requires $2,000."
   },
   "broker": {
     "id": "ally-invest",
     "name": "Ally Invest",
     "category": "stocks",
     "logo": "/brokers/ally-invest.png",
-    "tagline": null,
-    "about": "Ally Invest is a US brokerage for stocks and options, from its own website.",
+    "tagline": "A US broker. A self-directed cash account has no minimum deposit. A self-directed margin account requires $2,000.",
+    "about": "Ally Invest says there is no minimum deposit for a self-directed brokerage cash account. A self-directed margin account requires $2,000. Robo Portfolios require $100. Personal Advice requires $100,000 in assets under care. Ally Invest Securities LLC is described as a FINRA member, and the company-structure page links SIPC membership. No platform name was stated on the pages opened.",
     "founded": null,
     "headquarters": null,
     "min_deposit": 0,
@@ -26,7 +26,32 @@
       }
     ],
     "platforms": [],
-    "plans": [],
+    "plans": [
+      {
+        "name": "Self-directed cash",
+        "price": "No minimum",
+        "billing_note": "Commissions page, 14 December 2026.",
+        "highlight": null
+      },
+      {
+        "name": "Self-directed margin",
+        "price": "$2,000",
+        "billing_note": "Same pages.",
+        "highlight": null
+      },
+      {
+        "name": "Robo Portfolios",
+        "price": "$100",
+        "billing_note": "Same pages.",
+        "highlight": null
+      },
+      {
+        "name": "Personal Advice",
+        "price": "$100,000",
+        "billing_note": "Stated as assets under care, not a cash deposit.",
+        "highlight": null
+      }
+    ],
     "costs": [],
     "leverage": [],
     "trustpilot": {
@@ -43,6 +68,7 @@
       "US"
     ],
     "countries_excluded": null,
-    "country_basis": "regulated-entity"
+    "country_basis": "regulated-entity",
+    "regulators_note": "Ally Invest Securities LLC is described as a FINRA member. The company-structure page links SIPC membership. No CRD or licence number was printed on the pages opened."
   }
 }

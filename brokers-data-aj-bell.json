@@ -1,15 +1,15 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.ajbell.co.uk/ https://www.ajbell.co.uk/dealing-account/charges https://www.ajbell.co.uk/faq/there-minimum-order-size https://www.ajbell.co.uk/sites/ajbell/files/Terms_and_conditions.pdf https://www.ajbell.co.uk/sites/ajbell/files/DA_charges.pdf. Share orders must be large enough to buy at least one share, so fractional shares are not offered. Regular investing can start from £25 a month and dealing on that service is free; that is not an account-opening minimum. Cash payments are in pounds sterling. A Dealing account cannot be opened by a US or Canadian citizen or tax resident. ISAs and SIPPs require UK tax residence. No page stated a UAE entity. The empty platforms list is omitted below. Trustpilot www.trustpilot.com/review/ajbell.co.uk page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.9 from 18,793 reviews, labelled Excellent. Country check 2026-12-14: the existing AJ Bell source says a Dealing account cannot be opened by a US or Canadian citizen or tax resident, and that ISAs and SIPPs require UK tax residence, so the United Kingdom is recorded as accepted. No full country list was published, so other countries stay not stated. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FCA (GB)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.ajbell.co.uk/ https://www.ajbell.co.uk/dealing-account/charges https://www.ajbell.co.uk/faq/there-minimum-order-size https://www.ajbell.co.uk/sites/ajbell/files/Terms_and_conditions.pdf https://www.ajbell.co.uk/sites/ajbell/files/DA_charges.pdf. Share orders must be large enough to buy at least one share, so fractional shares are not offered. Regular investing can start from £25 a month and dealing on that service is free; that is not an account-opening minimum. Cash payments are in pounds sterling. A Dealing account cannot be opened by a US or Canadian citizen or tax resident. ISAs and SIPPs require UK tax residence. No page stated a UAE entity. The empty platforms list is omitted below. Trustpilot www.trustpilot.com/review/ajbell.co.uk page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.9 from 18,793 reviews, labelled Excellent. Country check 2026-12-14: the existing AJ Bell source says a Dealing account cannot be opened by a US or Canadian citizen or tax resident, and that ISAs and SIPPs require UK tax residence, so the United Kingdom is recorded as accepted. No full country list was published, so other countries stay not stated. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FCA (GB)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Charges structured on 14 December 2026 from the AJ Bell charges and minimum-order pages. No account-opening minimum was stated. US and Canadian citizens cannot open a Dealing account."
   },
   "broker": {
     "id": "aj-bell",
     "name": "AJ Bell",
     "category": "stocks",
     "logo": "/brokers/aj-bell.svg",
-    "tagline": null,
-    "about": "AJ Bell is a UK brokerage for stocks and funds, from its own website.",
+    "tagline": "A UK stockbroker. Share orders must be large enough for at least one share. Regular investing can start from £25 a month.",
+    "about": "AJ Bell's charges pages say a share order must be large enough to buy at least one share, so fractional shares are not offered. Regular investing can start from £25 a month, and dealing on that service is free. That £25 is not described as the minimum to open an account, so no account minimum is stored. Cash payments are in pounds sterling. A Dealing account cannot be opened by a US or Canadian citizen or tax resident. ISAs and SIPPs require UK tax residence. No page stated a UAE company. Platform names were not in the text we kept.",
     "founded": null,
     "headquarters": null,
     "min_deposit": null,
@@ -33,8 +33,31 @@
       }
     ],
     "platforms": [],
-    "plans": [],
-    "costs": [],
+    "plans": [
+      {
+        "name": "Dealing account",
+        "price": "Not stated as an opening minimum",
+        "billing_note": "Charges pages, 14 December 2026: an order must buy at least one share. Regular investing from £25 a month has free dealing. That is not stored as the account-opening minimum.",
+        "highlight": null
+      }
+    ],
+    "costs": [
+      {
+        "title": "Dealing",
+        "rows": [
+          {
+            "label": "Regular investing",
+            "value": "Free dealing",
+            "note": "From £25 a month. 14 December 2026. Not an account-opening minimum."
+          },
+          {
+            "label": "Share order",
+            "value": "At least one share",
+            "note": "Fractional shares are not offered."
+          }
+        ]
+      }
+    ],
     "leverage": [],
     "trustpilot": {
       "rating": 4.9,
@@ -58,6 +81,7 @@
     "countries_accepted": [
       "GB"
     ],
-    "country_basis": "regulated-entity"
+    "country_basis": "regulated-entity",
+    "regulators_note": "A Dealing account cannot be opened by a US or Canadian citizen or tax resident. ISAs and SIPPs require UK tax residence. No UAE company was stated."
   }
 }
