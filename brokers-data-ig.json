@@ -1,18 +1,18 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "https://www.ig.com/uk/about-ig-group read on 2026-12-05. The page says IG was founded in London in 1974, gives the registered address 88 Wood Street, London, EC2V 7QR, and says IG Markets Ltd, IG Trading and Investments Ltd and IG Index Ltd are authorised and regulated by the FCA. It also says other group companies are overseen by FINMA, BaFin, ASIC and MAS, without naming those companies on this page. Share-account cards say no commission or annual fees. No minimum deposit and no platform names were on this page. Checked 2026-12-14: https://www.ig.com/uk https://www.ig.com/uk/about-us https://www.ig.com/uk/about-us/charges https://www.ig.com/ae https://www.ig.com/ae/forex. UAE entity address: 2702 and 2703, Level 27, Tower 2, Al Fattan Currency House, DIFC, Dubai. UAE demo is described with 10,000 USD virtual funds. Negative balance protection is stated for UAE retail CFD clients and not for professional clients. UK page says professional clients can lose more than they deposit. UK charges hub did not publish a numeric EUR/USD spread. IG Digital Assets Limited FRN 1035380 is an FCA anti-money-laundering registration. AE site says it is not directed at residents ou Trustpilot www.trustpilot.com/review/ig.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.7 from 10,549 reviews, labelled Average. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FCA (GB)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
+    "source": "https://www.ig.com/uk/about-ig-group read on 2026-12-05. The page says IG was founded in London in 1974, gives the registered address 88 Wood Street, London, EC2V 7QR, and says IG Markets Ltd, IG Trading and Investments Ltd and IG Index Ltd are authorised and regulated by the FCA. It also says other group companies are overseen by FINMA, BaFin, ASIC and MAS, without naming those companies on this page. Share-account cards say no commission or annual fees. No minimum deposit and no platform names were on this page. Checked 2026-12-14: https://www.ig.com/uk https://www.ig.com/uk/about-us https://www.ig.com/uk/about-us/charges https://www.ig.com/ae https://www.ig.com/ae/forex. UAE entity address: 2702 and 2703, Level 27, Tower 2, Al Fattan Currency House, DIFC, Dubai. UAE demo is described with 10,000 USD virtual funds. Negative balance protection is stated for UAE retail CFD clients and not for professional clients. UK page says professional clients can lose more than they deposit. UK charges hub did not publish a numeric EUR/USD spread. IG Digital Assets Limited FRN 1035380 is an FCA anti-money-laundering registration. AE site says it is not directed at residents ou Trustpilot www.trustpilot.com/review/ig.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.7 from 10,549 reviews, labelled Average. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FCA (GB)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. CFD account details read 14 December 2026: https://www.ig.com/en/cfd-trading/cfd-account-details. No minimum balance. Margin from 0.25% for forex. The UK compare-accounts page did not return a readable page the same day."
   },
   "broker": {
     "id": "ig",
     "name": "IG",
     "category": "cfd",
     "logo": "/brokers/ig.png",
-    "tagline": "A London trading firm, founded in 1974. The UK about page names three FCA-regulated companies.",
-    "about": "IG's UK about page says the firm was founded in London in 1974 by Stuart Wheeler, as IG Index, to trade the gold price without owning the metal. It gives the registered address as 88 Wood Street, London, EC2V 7QR, and says IG Group Holdings plc is listed on the London Stock Exchange. In the UK it says IG Markets Ltd, IG Trading and Investments Ltd and IG Index Ltd are authorised and regulated by the Financial Conduct Authority. The same page says other group companies are overseen by local regulators including FINMA, BaFin, ASIC and MAS, and does not name those companies there. It describes spread betting, CFDs and share accounts. The share-account cards say there is no commission and no annual fee. This page does not state a minimum deposit or name the trading platforms.",
+    "tagline": "A CFD broker. The international CFD account page says there is no minimum balance to open an account.",
+    "about": "IG's international CFD account page says there is no minimum balance to open an account, no setup fee, no annual account fee and no closure fee. It says the main charge is the spread, or a commission on some markets including shares. It says a demo account is available. Margin is described as from 0.25% for forex and 5% for shares. The page says losses on CFDs can be greater than the amount deposited. The company on the account depends on where the client lives.",
     "founded": 1974,
     "headquarters": "88 Wood Street, London, EC2V 7QR, United Kingdom",
-    "min_deposit": null,
+    "min_deposit": 0,
     "currency": "GBP",
     "markets": [
       "forex",
@@ -32,20 +32,38 @@
       "MetaTrader 5",
       "TradingView"
     ],
-    "plans": [],
+    "plans": [
+      {
+        "name": "CFD account",
+        "price": "No minimum balance",
+        "billing_note": "International CFD account page, 14 December 2026: no setup fee, no annual fee and no account-closure fee. The main charge is the spread, or a commission on some markets. The page gives one share example at 0.10% with a minimum of A$8. That example is not stored as the rate for every market. Overnight funding is said to apply. A demo account is offered.",
+        "highlight": null
+      }
+    ],
     "costs": [
       {
-        "title": "UK share accounts",
+        "title": "Account",
         "rows": [
           {
-            "label": "Commission",
-            "value": "None stated",
-            "note": "The UK about page says the ISA, Junior ISA, general investment account and SIPP have no commission and no annual fee. It does not give a CFD or spread-betting commission on this page."
+            "label": "Opening",
+            "value": "No minimum balance",
+            "note": "No setup, annual or closure fee on the international CFD account page, 14 December 2026."
+          },
+          {
+            "label": "Typical charge",
+            "value": "Spread",
+            "note": "A commission applies on some markets, including shares. Overnight funding can apply."
           }
         ]
       }
     ],
-    "leverage": [],
+    "leverage": [
+      {
+        "market": "Forex",
+        "value": "Margin from 0.25%",
+        "note": "International CFD account page, 14 December 2026. The page also says 5% margin for shares, and a margin factor for indices. It does not print a single leverage ratio."
+      }
+    ],
     "trustpilot": {
       "rating": 3.7,
       "review_count": 10549,
@@ -66,6 +84,7 @@
       "GB"
     ],
     "countries_excluded": null,
-    "country_basis": "regulated-entity"
+    "country_basis": "regulated-entity",
+    "leverage_summary": "Margin from 0.25%"
   }
 }

@@ -1,18 +1,18 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://blackbull.com/ https://blackbull.com/en/our-company/account-comparison/ https://blackbull.com/en/about-us/ https://blackbull.com/en/legal/. The main account table shows a US$0 minimum. ECN Standard has no commission and spreads from 0.8 pips; ECN Prime and Prime+ charge US$3 per lot per side on FX and metals, with spreads from 0.0 pips. Those spreads are not labelled as EUR/USD. A second table on the same page, with INR payments, shows minimums of US$50, US$100 and US$500. The footer says applications are not accepted from Canada and the United States, and that the offer is not intended for residents of the EU, the UK, India, or any Trustpilot www.trustpilot.com/review/blackbull.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.6 from 3,543 reviews, labelled Excellent."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://blackbull.com/ https://blackbull.com/en/our-company/account-comparison/ https://blackbull.com/en/about-us/ https://blackbull.com/en/legal/. The main account table shows a US$0 minimum. ECN Standard has no commission and spreads from 0.8 pips; ECN Prime and Prime+ charge US$3 per lot per side on FX and metals, with spreads from 0.0 pips. Those spreads are not labelled as EUR/USD. A second table on the same page, with INR payments, shows minimums of US$50, US$100 and US$500. The footer says applications are not accepted from Canada and the United States, and that the offer is not intended for residents of the EU, the UK, India, or any Trustpilot www.trustpilot.com/review/blackbull.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.6 from 3,543 reviews, labelled Excellent. Account comparison read 14 December 2026: https://blackbull.com/en/our-company/account-comparison/. Two tables on that page give different minimum deposits and different spread figures. Both are kept. No single minimum deposit is stored."
   },
   "broker": {
     "id": "blackbull",
     "name": "BlackBull",
     "category": "cfd",
     "logo": "/brokers/blackbull.svg",
-    "tagline": null,
-    "about": "BlackBull is a broker that offers forex and contracts for difference from its own website.",
+    "tagline": "A CFD broker. Its comparison page shows two different account tables, so the minimum deposit is not taken from one of them.",
+    "about": "BlackBull's account comparison page shows two tables that do not match. One lists ECN Standard, ECN Prime and Prime+, each with a US$0 minimum deposit and leverage up to 1:500. Another lists Standard, Raw and Pro, with minimum deposits of US$50, US$100 and US$500. Both tables say swap-free is available, and a note says an administrative fee can apply. The page says TradingView, MetaTrader 4, MetaTrader 5 and cTrader work with any account type. Because the two tables disagree, this listing does not pick a single minimum deposit.",
     "founded": null,
     "headquarters": null,
-    "min_deposit": 0,
+    "min_deposit": null,
     "currency": "USD",
     "markets": [
       "forex",
@@ -35,12 +35,73 @@
     "platforms": [
       "MetaTrader 4",
       "MetaTrader 5",
-      "cTrader",
-      "TradingView"
+      "TradingView",
+      "cTrader"
     ],
-    "plans": [],
-    "costs": [],
-    "leverage": [],
+    "plans": [
+      {
+        "name": "ECN Standard",
+        "price": "US$0 on one table",
+        "billing_note": "Comparison page, 14 December 2026, first table: spreads from 0.8 pips, no commission, minimum deposit US$0, leverage up to 1:500, swap-free available. A second table on the same page calls a Standard account spreads from 1.4 pips with a US$50 minimum deposit. Both figures are recorded. Neither is treated as the only one.",
+        "highlight": null
+      },
+      {
+        "name": "ECN Prime",
+        "price": "US$0 on one table",
+        "billing_note": "First table: spreads from 0.0 pips, commission US$3.00 per lot per side, minimum deposit US$0, leverage up to 1:500. The FAQ says a 0.01 lot of EUR/USD is US$0.03 per side. A second table lists a Raw account at US$3.00 per side with a US$100 minimum deposit.",
+        "highlight": "Spread from 0.0 pips"
+      },
+      {
+        "name": "Prime+",
+        "price": "US$0 on one table",
+        "billing_note": "First table: spreads from 0.0 pips, commission US$3.00 per lot per side, minimum deposit US$0, leverage up to 1:500, and a commission rebate. A second table lists a Pro account with spreads from 0.6 pips, no commission, and a US$500 minimum deposit.",
+        "highlight": null
+      }
+    ],
+    "costs": [
+      {
+        "title": "First table",
+        "rows": [
+          {
+            "label": "ECN Standard",
+            "value": "From 0.8 pips",
+            "note": "No commission. Minimum deposit US$0."
+          },
+          {
+            "label": "ECN Prime and Prime+",
+            "value": "From 0.0 pips",
+            "note": "US$3.00 per lot per side. The page says that rate is for FX and metals. Other markets may differ."
+          }
+        ]
+      },
+      {
+        "title": "Second table",
+        "rows": [
+          {
+            "label": "Standard",
+            "value": "From 1.4 pips",
+            "note": "No commission. Minimum deposit US$50."
+          },
+          {
+            "label": "Raw",
+            "value": "From 0.0 pips",
+            "note": "US$3.00 per side. Minimum deposit US$100."
+          },
+          {
+            "label": "Pro",
+            "value": "From 0.6 pips",
+            "note": "No commission. Minimum deposit US$500."
+          }
+        ]
+      }
+    ],
+    "leverage": [
+      {
+        "market": "Comparison page",
+        "value": "Up to 1:500",
+        "note": "Both tables on the account comparison page state this maximum, 14 December 2026. The cap a client receives can be lower."
+      }
+    ],
     "trustpilot": {
       "rating": 4.6,
       "review_count": 3543,
@@ -55,12 +116,13 @@
     "mobile_app": true,
     "islamic_account": true,
     "futures_offered": true,
-    "islamic_conditions": "Swap-free is available in select markets and is subject to administrative fees.",
+    "islamic_conditions": "The comparison page says swap-free is available on the listed accounts, in select markets, and that an administrative fee can apply. The FAQ says BlackBull can remove swap-free status.",
     "countries_excluded": [
       "CA",
       "US"
     ],
     "commission_per_lot_side_usd": 3,
-    "countries_accepted": null
+    "countries_accepted": null,
+    "leverage_summary": "Up to 1:500"
   }
 }
