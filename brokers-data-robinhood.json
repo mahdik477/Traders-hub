@@ -1,17 +1,17 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://robinhood.com/us/en/ https://robinhood.com/us/en/about/trading/ https://robinhood.com/us/en/about/futures/ https://robinhood.com/us/en/crypto/ https://robinhood.com/us/en/crypto/staking/. Homepage: start with as little as $1 across stocks, ETFs, crypto, options, futures and prediction markets. Trading page describes stock trading as commission-free and says limitations and risks apply. Stocks and funds are offered through Robinhood Financial; the footer links to FINRA BrokerCheck, but no CRD number was read. Crypto is offered through Robinhood Crypto, LLC, NMLS ID 1702840, licensed by the New York State Department of Financial Services for virtual currency business. Staking and f Trustpilot www.trustpilot.com/review/robinhood.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.8 from 18,577 reviews, labelled Great. Country basis 2026-12-14: regulated-entity. https://robinhood.com/ links FINRA's BrokerCheck and says Robinhood Asset Management is an SEC-registered investment adviser, so the United States is accepted. No sign-up country dropdown was read."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://robinhood.com/us/en/ https://robinhood.com/us/en/about/trading/ https://robinhood.com/us/en/about/futures/ https://robinhood.com/us/en/crypto/ https://robinhood.com/us/en/crypto/staking/. Homepage: start with as little as $1 across stocks, ETFs, crypto, options, futures and prediction markets. Trading page describes stock trading as commission-free and says limitations and risks apply. Stocks and funds are offered through Robinhood Financial; the footer links to FINRA BrokerCheck, but no CRD number was read. Crypto is offered through Robinhood Crypto, LLC, NMLS ID 1702840, licensed by the New York State Department of Financial Services for virtual currency business. Staking and f Trustpilot www.trustpilot.com/review/robinhood.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.8 from 18,577 reviews, labelled Great. Country basis 2026-12-14: regulated-entity. https://robinhood.com/ links FINRA's BrokerCheck and says Robinhood Asset Management is an SEC-registered investment adviser, so the United States is accepted. No sign-up country dropdown was read. Homepage and crypto page structured on 14 December 2026. Start from $1 is not stored as a required deposit. NMLS 1702840 for Robinhood Crypto, LLC. No CRD number was read. Additional figures from the official pages already cited on 14 December 2026 were added where the profile field was still empty. Read on 14 December 2026 from BrokerCheck for CRD 165998, Robinhood's customer relationship summary effective 1 December 2026, the Robinhood Gold Agreement, robinhood.com/us/en/gold, the UK customer agreement, and the FCA authorised-firms file dated 13 December 2026. BrokerCheck CRD 165998 and the FCA authorised-firms file dated 13 December 2026: Robinhood Financial, LLC CRD 165998, Robinhood Securities, LLC CRD 287900, Robinhood U.K. Ltd FCA 823590. Gold is $5 a month on the Gold agreement."
   },
   "broker": {
     "id": "robinhood",
     "name": "Robinhood",
     "category": "stocks",
     "logo": "/brokers/robinhood.png",
-    "tagline": null,
-    "about": "Robinhood is a US brokerage for stocks and options, from its own website.",
-    "founded": null,
-    "headquarters": null,
+    "tagline": "A US broker. The homepage says you can start with as little as $1. Stock trading is described as commission-free.",
+    "about": "Robinhood's homepage says a client can start with as little as $1 across stocks, ETFs, crypto, options, futures and prediction markets. That line is not stored as a required account deposit. The trading page describes stock trading as commission-free and says limitations and risks apply. Stocks and funds are offered through Robinhood Financial. The footer links to FINRA BrokerCheck, and no CRD number was read. Crypto is offered through Robinhood Crypto, LLC, NMLS ID 1702840, licensed by the New York State Department of Financial Services for a virtual currency business. The staking sentence was cut off in the extract, so staking is not marked.",
+    "founded": 2012,
+    "headquarters": "500 Colonial Center Parkway, Suite 100, Lake Mary, FL 32746, USA",
     "min_deposit": null,
     "currency": "USD",
     "markets": [
@@ -19,10 +19,53 @@
       "options",
       "crypto"
     ],
-    "regulators": [],
+    "regulators": [
+      {
+        "regulator": "NY DFS",
+        "country": "US",
+        "entity": "Robinhood Crypto, LLC",
+        "licence_number": "1702840"
+      },
+      {
+        "regulator": "FINRA",
+        "country": "US",
+        "entity": "Robinhood Financial, LLC",
+        "licence_number": "165998"
+      },
+      {
+        "regulator": "FINRA",
+        "country": "US",
+        "entity": "Robinhood Securities, LLC",
+        "licence_number": "287900"
+      },
+      {
+        "regulator": "FCA",
+        "country": "GB",
+        "entity": "Robinhood U.K. Ltd",
+        "licence_number": "823590"
+      }
+    ],
     "platforms": [],
-    "plans": [],
-    "costs": [],
+    "plans": [
+      {
+        "name": "Brokerage",
+        "price": "From $1",
+        "billing_note": "Homepage, 14 December 2026: start with as little as $1. This is not stored as a required opening deposit. Stock trading is described as commission-free.",
+        "highlight": null
+      }
+    ],
+    "costs": [
+      {
+        "title": "Stocks",
+        "rows": [
+          {
+            "label": "Commission",
+            "value": "None",
+            "note": "Trading page, 14 December 2026. The page says limitations and risks apply."
+          }
+        ]
+      }
+    ],
     "leverage": [],
     "trustpilot": {
       "rating": 3.8,
@@ -38,8 +81,22 @@
     "staking": true,
     "stock_commission": "commission-free",
     "countries_accepted": [
+      "GB",
       "US"
     ],
-    "country_basis": "regulated-entity"
+    "country_basis": "regulated-entity",
+    "regulators_note": "Robinhood Crypto, LLC, NMLS ID 1702840, is licensed by the New York State Department of Financial Services for a virtual currency business. Robinhood Financial's footer links to FINRA BrokerCheck. No CRD number was read.",
+    "other_fees": [
+      {
+        "label": "Margin interest",
+        "value": "A percentage of borrowed funds",
+        "note": "The customer relationship summary says Robinhood charges interest on money borrowed to buy securities. With Gold, the agreement says the first $1,000 borrowed from Robinhood Securities is interest-free and interest applies above that. The rate was not printed on the pages opened."
+      },
+      {
+        "label": "Paper copies",
+        "value": "Charged for some documents",
+        "note": "The customer relationship summary says paper copies of some account documents are charged. The dollar amount is in the fee schedule, which was not opened as a separate page."
+      }
+    ]
   }
 }

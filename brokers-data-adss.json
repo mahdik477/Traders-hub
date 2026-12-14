@@ -1,17 +1,17 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.adss.com/ https://www.adss.com/en/trade/accounts/ https://www.adss.com/en/trade/copy-trading-with-adss/ https://www.adss.com/wp-content/uploads/2026/10/ADSS_Terms_of_Business_06OCT2026.pdf https://www.adss.com/wp-content/uploads/2026/09/ADSS-Digital-Brochure-Brokerage-SEP-2026-EN.pdf. Classic account is a $100 deposit with no commission; Elite is $1,000 with no commission and spreads from 0.8 pips; Pro is $5,000 with a low commission. The homepage says CFD trading has no commission, which does not match the Pro account, so no single commission figure is recorded. EUR/USD spreads from zero are described as minimum indicative spreads and not the full raw spread. Terms also cite CMA category 5 introduction licence 20200000217. TradingView is listed for Elite and Pro. No negative Trustpilot www.trustpilot.com/review/adss.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.2 from 22 reviews, labelled Average. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (CMA (AE)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.adss.com/ https://www.adss.com/en/trade/accounts/ https://www.adss.com/en/trade/copy-trading-with-adss/ https://www.adss.com/wp-content/uploads/2026/10/ADSS_Terms_of_Business_06OCT2026.pdf https://www.adss.com/wp-content/uploads/2026/09/ADSS-Digital-Brochure-Brokerage-SEP-2026-EN.pdf. Classic account is a $100 deposit with no commission; Elite is $1,000 with no commission and spreads from 0.8 pips; Pro is $5,000 with a low commission. The homepage says CFD trading has no commission, which does not match the Pro account, so no single commission figure is recorded. EUR/USD spreads from zero are described as minimum indicative spreads and not the full raw spread. Terms also cite CMA category 5 introduction licence 20200000217. TradingView is listed for Elite and Pro. No negative Trustpilot www.trustpilot.com/review/adss.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.2 from 22 reviews, labelled Average. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (CMA (AE)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Accounts structured on 14 December 2026 from https://www.adss.com/en/trade/accounts/ and the terms PDF already cited. CMA introduction licence 20200000217 is named without a company in the extract. Founded year was not stated. Profile fields filled on 14 December 2026 from official pages. Opened on 14 December 2026: https://www.adss.com/ (since 2010, Abu Dhabi, CMA licence 305027, leverage caps, spreads from zero on EUR/USD and 2.3 cents on oil, no CFD commission or deposit or withdrawal fees, MT4, MT5 and ADSS platform, demo), https://www.adss.com/en/company/about/ (headquartered in the UAE, CMA, since 2010), https://www.adss.com/en/legal/regulation/ (ADS Securities LLC, commercial registration 1190047, Abu Dhabi address, CMA), https://www.adss.com/en/company/contact/ (Abu Dhabi headquarters and Dubai office), https://www.adss.com/en/trade/accounts/ (Classic $100, Elite $1,000 from 0.8 pips, Pro $5,000 low commission), https://www.adss.com/en/trade/copy-trading-with-adss/ (copy trading on MT5 with Pelican, swap-free for eligible clients). Fields that were already described in the 14 December 2026 source notes were copied into the profile: demo, copy trading, negative-balance protection, founded year or headquarters, and only where that note stated them."
   },
   "broker": {
     "id": "adss",
     "name": "ADSS",
     "category": "cfd",
     "logo": "/brokers/adss.svg",
-    "tagline": null,
-    "about": "ADSS is a broker that offers forex and contracts for difference from its own website.",
-    "founded": null,
-    "headquarters": null,
+    "tagline": "A CFD broker in Abu Dhabi. Classic starts at $100. Elite starts at $1,000. Pro starts at $5,000.",
+    "about": "ADSS lists three account levels on its accounts page. Classic is a $100 deposit with no commission. Elite is a $1,000 deposit with no commission and spreads from 0.8 pips. Pro is a $5,000 deposit, and the page describes the commission as low without printing the rate. The homepage says CFD trading has no commission, which does not match the Pro description, so this listing does not store one commission figure for every account. EUR/USD spreads from zero are described as minimum indicative spreads, not the full raw spread. TradingView is named for Elite and Pro. The terms cite a UAE CMA category 5 introduction licence, number 20200000217. The terms extract does not name the company on that licence.",
+    "founded": 2010,
+    "headquarters": "Abu Dhabi, United Arab Emirates",
     "min_deposit": 100,
     "currency": "USD",
     "markets": [
@@ -32,20 +32,70 @@
       "TradingView",
       "ADSS Platform"
     ],
-    "plans": [],
+    "plans": [
+      {
+        "name": "Classic",
+        "price": "$100",
+        "billing_note": "Accounts page, 14 December 2026: deposit $100 and no commission.",
+        "highlight": null
+      },
+      {
+        "name": "Elite",
+        "price": "$1,000",
+        "billing_note": "Same page: deposit $1,000, no commission, spreads from 0.8 pips. TradingView is listed for this account.",
+        "highlight": null
+      },
+      {
+        "name": "Pro",
+        "price": "$5,000",
+        "billing_note": "Same page: deposit $5,000 and a low commission. The rate is not printed. The homepage says CFD trading has no commission, so the two pages do not match.",
+        "highlight": null
+      }
+    ],
     "costs": [
       {
-        "title": "EUR/USD",
+        "title": "Accounts page",
         "rows": [
           {
-            "label": "EUR/USD spread",
-            "value": "From 0 pips",
-            "note": "Taken from the broker's published table. A from figure is a minimum, not a usual cost."
+            "label": "Classic and Elite commission",
+            "value": "None",
+            "note": "14 December 2026."
+          },
+          {
+            "label": "Elite spread",
+            "value": "From 0.8 pips",
+            "note": "Pair not named on that line."
+          },
+          {
+            "label": "EUR/USD",
+            "value": "From zero, indicative",
+            "note": "Described as a minimum indicative spread, not the full raw spread."
           }
         ]
       }
     ],
-    "leverage": [],
+    "leverage": [
+      {
+        "market": "FX pairs and major indices",
+        "value": "Up to 500:1",
+        "note": "Homepage figure."
+      },
+      {
+        "market": "Gold",
+        "value": "Up to 500:1",
+        "note": "Homepage figure."
+      },
+      {
+        "market": "Silver",
+        "value": "100:1",
+        "note": "Homepage figure."
+      },
+      {
+        "market": "US crude",
+        "value": "200:1",
+        "note": "Homepage figure."
+      }
+    ],
     "trustpilot": {
       "rating": 3.2,
       "review_count": 22,
@@ -72,6 +122,27 @@
       "AE"
     ],
     "countries_excluded": null,
-    "country_basis": "regulated-entity"
+    "country_basis": "regulated-entity",
+    "costs_note": "The homepage says CFD trading has no commission. The Pro account is described as having a low commission. Both statements are kept. No single commission rate is stored.",
+    "regulators_note": "The terms cite UAE CMA category 5 introduction licence 20200000217. The extract does not name the company on that licence, so the number is not added as a regulator row.",
+    "other_fees": [
+      {
+        "label": "CFD deposit fee",
+        "value": "None",
+        "note": "The homepage says CFD trading is not charged a deposit fee."
+      },
+      {
+        "label": "CFD withdrawal fee",
+        "value": "None",
+        "note": "The homepage says CFD trading is not charged a withdrawal fee."
+      },
+      {
+        "label": "Payment methods named",
+        "value": "Mastercard, Visa, Apple Pay, Samsung Pay, UAEPGS",
+        "note": "UAEPGS is described for UAE bank accounts. No card percentage was printed."
+      }
+    ],
+    "leverage_summary": "Up to 500:1 on FX, major indices and gold",
+    "leverage_note": "Leverage increases losses as well as gains, and you can lose more than you deposit. The cap depends on the product and where you live."
   }
 }

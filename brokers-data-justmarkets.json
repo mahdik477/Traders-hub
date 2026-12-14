@@ -1,15 +1,15 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://justmarkets.com/ https://justmarkets.com/trading/. EURUSD and XAUUSD figures are labelled average spread in pips. The same page also says spreads starting from 0 pips, without giving that minimum for EURUSD. Commission-free wording is for Pro and Standard accounts. No platform name such as MetaTrader was on these pages. GMFT Services Ltd HE 424491 is described as an EU merchant for payments, not as a licensed broker. Seychelles company number 8427198-1; Mauritius 194590 GBC; Cyprus HE 361312; BVI 2139756. Trustpilot's page for justmarkets.com says the rating is unavailable because of a breach of Trustpilot's guidelines. Review count on the page was 4519. No score stored. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (CySEC (CY)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://justmarkets.com/ https://justmarkets.com/trading/. EURUSD and XAUUSD figures are labelled average spread in pips. The same page also says spreads starting from 0 pips, without giving that minimum for EURUSD. Commission-free wording is for Pro and Standard accounts. No platform name such as MetaTrader was on these pages. GMFT Services Ltd HE 424491 is described as an EU merchant for payments, not as a licensed broker. Seychelles company number 8427198-1; Mauritius 194590 GBC; Cyprus HE 361312; BVI 2139756. Trustpilot's page for justmarkets.com says the rating is unavailable because of a breach of Trustpilot's guidelines. Review count on the page was 4519. No score stored. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (CySEC (CY)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Trading page structured on 14 December 2026 from https://justmarkets.com/trading/. Commission-free on Pro and Standard. Average spread numbers were not in the kept text, so they were left out. Profile fields filled on 14 December 2026 from official pages. Read on 14 December 2026 from the JustMarkets regulations, standard-account, professional-account and deposit pages, plus CySEC’s Cypriot investment-firm list."
   },
   "broker": {
     "id": "justmarkets",
     "name": "JustMarkets",
     "category": "cfd",
     "logo": "/brokers/justmarkets.svg",
-    "tagline": null,
-    "about": "JustMarkets is a broker that offers forex and contracts for difference from its own website.",
+    "tagline": "A CFD broker. Pro and Standard are described as commission-free. The page also says spreads start from 0 pips.",
+    "about": "JustMarkets' trading page labels EUR/USD and XAU/USD as average spreads in pips. The numbers themselves were not in the text we kept, so they are not stored. The same page says spreads start from 0 pips, and it does not give that minimum for EUR/USD. Commission-free wording is used for the Pro and Standard accounts. No platform name such as MetaTrader was on these pages. GMFT Services Ltd, HE 424491, is described as an EU merchant for payments, not as a licensed broker. Company numbers in the extract, without a licence number, are Seychelles 8427198-1, Mauritius 194590 GBC, Cyprus HE 361312 and BVI 2139756.",
     "founded": null,
     "headquarters": null,
     "min_deposit": null,
@@ -42,28 +42,53 @@
         "country": "VG",
         "entity": "Just Global Markets (VG) Limited",
         "licence_number": "SIBA/L/24/1177"
+      },
+      {
+        "regulator": "FSCA",
+        "country": "ZA",
+        "entity": "Just Global Markets (PTY) Ltd",
+        "licence_number": "51114"
       }
     ],
     "platforms": [],
-    "plans": [],
+    "plans": [
+      {
+        "name": "Standard",
+        "price": "Not stated",
+        "billing_note": "Trading page, 14 December 2026: described as commission-free. A minimum deposit was not stated.",
+        "highlight": null
+      },
+      {
+        "name": "Pro",
+        "price": "Not stated",
+        "billing_note": "Same page: described as commission-free. Spreads are also described as starting from 0 pips, without an EUR/USD minimum.",
+        "highlight": "Spreads from 0 pips"
+      }
+    ],
     "costs": [
       {
-        "title": "EUR/USD",
+        "title": "Trading page",
         "rows": [
           {
-            "label": "EUR/USD spread",
-            "value": "Typical 0.6 pips",
-            "note": "Taken from the broker's published table. A from figure is a minimum, not a usual cost."
+            "label": "Pro and Standard commission",
+            "value": "None",
+            "note": "14 December 2026."
           },
           {
-            "label": "Commission",
-            "value": "$0 per standard lot, per side",
-            "note": "Round trip counts this twice. One pip on one standard EUR/USD lot is treated as $10."
+            "label": "Spreads",
+            "value": "From 0 pips",
+            "note": "Not given as the EUR/USD minimum. Average EUR/USD and gold figures were labelled on the page but the numbers were not in the text we kept."
           }
         ]
       }
     ],
-    "leverage": [],
+    "leverage": [
+      {
+        "market": "Standard, Standard Cent, Pro and Raw Spread",
+        "value": "Up to 1:3000",
+        "note": "Maximum shown on the account pages. The page does not split that figure by regulator or client type."
+      }
+    ],
     "trustpilot": null,
     "website": "https://justmarkets.com/",
     "affiliate_link": "",
@@ -110,6 +135,16 @@
       "SK"
     ],
     "countries_excluded": null,
-    "country_basis": "regulated-entity"
+    "country_basis": "regulated-entity",
+    "regulators_note": "GMFT Services Ltd, HE 424491, is described as an EU payment merchant, not as a licensed broker. Company numbers without a financial-licence number in the extract: Seychelles 8427198-1, Mauritius 194590 GBC, Cyprus HE 361312, BVI 2139756.",
+    "other_fees": [
+      {
+        "label": "Deposits and withdrawals",
+        "value": "No JustMarkets fee",
+        "note": "Deposit guide, 14 December 2026. Banks and electronic payment systems may charge their own fee. Methods named: e-wallets, bank cards, local payment methods and wire. Third-party deposits are not accepted."
+      }
+    ],
+    "leverage_summary": "Up to 1:3000",
+    "leverage_note": "Leverage increases losses as well as gains, and you can lose more than you deposit. The cap depends on the product and where you live."
   }
 }

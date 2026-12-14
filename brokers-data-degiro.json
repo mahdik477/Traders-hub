@@ -1,15 +1,15 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.degiro.com/ https://www.degiro.ie/fees. Ireland page states minimum deposit and withdrawal EUR 0.01, and deposit, withdrawal, custody and inactivity fees of EUR 0. Futures and options commission EUR 0.75 per contract. Auto FX 0.25%. Connectivity fee up to EUR 2.50 per exchange per year, or EUR 5 per month for US options and US futures. flatexDEGIRO Bank SE is supervised by BaFin; the Dutch branch (Chamber of Commerce 82510245) is registered with DNB and supervised by AFM and DNB. Homepage links to iOS and Android apps. Fees last updat Trustpilot www.trustpilot.com/review/degiro.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 2.2 from 8 reviews, labelled Poor. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (AFM (NL), BaFin (DE), DNB (NL)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.degiro.com/ https://www.degiro.ie/fees. Ireland page states minimum deposit and withdrawal EUR 0.01, and deposit, withdrawal, custody and inactivity fees of EUR 0. Futures and options commission EUR 0.75 per contract. Auto FX 0.25%. Connectivity fee up to EUR 2.50 per exchange per year, or EUR 5 per month for US options and US futures. flatexDEGIRO Bank SE is supervised by BaFin; the Dutch branch (Chamber of Commerce 82510245) is registered with DNB and supervised by AFM and DNB. Homepage links to iOS and Android apps. Fees last updat Trustpilot www.trustpilot.com/review/degiro.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 2.2 from 8 reviews, labelled Poor. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (AFM (NL), BaFin (DE), DNB (NL)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Ireland fees structured on 14 December 2026 from https://www.degiro.ie/fees. Minimum deposit 0.01 EUR. Custody and inactivity 0 EUR. Futures and options 0.75 EUR per contract."
   },
   "broker": {
     "id": "degiro",
     "name": "DEGIRO",
     "category": "stocks",
     "logo": "/brokers/degiro.png",
-    "tagline": null,
-    "about": "DEGIRO is a European brokerage for stocks, from its own website.",
+    "tagline": "A European broker. The Ireland fees page sets the minimum deposit and withdrawal at 0.01 EUR, and those fees at 0 EUR.",
+    "about": "DEGIRO's Ireland fees page states a minimum deposit and a minimum withdrawal of 0.01 EUR. Deposit, withdrawal, custody and inactivity fees are 0 EUR. Futures and options commission is 0.75 EUR per contract. Auto FX is 0.25%. A connectivity fee is up to 2.50 EUR per exchange per year, or 5 EUR per month for US options and US futures. flatexDEGIRO Bank SE is supervised by BaFin. The Dutch branch, Chamber of Commerce 82510245, is registered with DNB and supervised by the AFM and DNB. The homepage links to iOS and Android apps.",
     "founded": null,
     "headquarters": null,
     "min_deposit": 0.01,
@@ -35,11 +35,47 @@
         "country": "NL",
         "entity": "flatexDEGIRO Bank Dutch Branch",
         "licence_number": "82510245"
+      },
+      {
+        "regulator": "AFM",
+        "country": "NL",
+        "entity": "flatexDEGIRO Bank SE, Dutch branch"
       }
     ],
-    "platforms": [],
-    "plans": [],
-    "costs": [],
+    "platforms": [
+      "DEGIRO iOS app",
+      "DEGIRO Android app"
+    ],
+    "plans": [
+      {
+        "name": "Ireland account",
+        "price": "0.01 EUR",
+        "billing_note": "Ireland fees page, 14 December 2026: minimum deposit and withdrawal 0.01 EUR. Deposit, withdrawal, custody and inactivity fees 0 EUR.",
+        "highlight": null
+      }
+    ],
+    "costs": [
+      {
+        "title": "Ireland fees",
+        "rows": [
+          {
+            "label": "Futures and options",
+            "value": "0.75 EUR per contract",
+            "note": "14 December 2026."
+          },
+          {
+            "label": "Auto FX",
+            "value": "0.25%",
+            "note": "Same page."
+          },
+          {
+            "label": "Connectivity",
+            "value": "Up to 2.50 EUR per exchange per year",
+            "note": "Or 5 EUR per month for US options and US futures."
+          }
+        ]
+      }
+    ],
     "leverage": [],
     "trustpilot": {
       "rating": 2.2,
@@ -83,6 +119,29 @@
       "SK"
     ],
     "countries_excluded": null,
-    "country_basis": "regulated-entity"
+    "country_basis": "regulated-entity",
+    "other_fees": [
+      {
+        "label": "Deposit",
+        "value": "0 EUR",
+        "note": "Minimum deposit 0.01 EUR. Ireland fees page."
+      },
+      {
+        "label": "Withdrawal",
+        "value": "0 EUR",
+        "note": "Minimum withdrawal 0.01 EUR."
+      },
+      {
+        "label": "Inactivity",
+        "value": "0 EUR",
+        "note": "Same page."
+      },
+      {
+        "label": "Custody",
+        "value": "0 EUR",
+        "note": "Same page."
+      }
+    ],
+    "regulators_note": "Ireland fees page: flatexDEGIRO Bank SE is supervised by BaFin. The Dutch branch, Chamber of Commerce 82510245, is registered with DNB and supervised by the AFM and DNB. No separate licence number was printed."
   }
 }

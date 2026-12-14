@@ -1,15 +1,15 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.equiti.com/ https://www.equiti.com/sc-en/about-us/. Seychelles site says spreads from 0.0 pips and leverage up to 1:2000. It does not name EURUSD, so no pip figure is recorded. Equiti Brokerage (Seychelles) Limited, company 8428558-1, is described as FSA-regulated; the FSA licence number is not printed. The about page lists the other group entities and regulators above, also without licence numbers. The UAE company is stated as regulated by the SCA. Mobile, tablet and desktop trading is offered. No minimum deposit was stated. Trustpilot www.trustpilot.com/review/equiti.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.4 from 310 reviews, labelled Average. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (CySEC (CY), FCA (GB), JSC (JO), SCA (AE)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.equiti.com/ https://www.equiti.com/sc-en/about-us/. Seychelles site says spreads from 0.0 pips and leverage up to 1:2000. It does not name EURUSD, so no pip figure is recorded. Equiti Brokerage (Seychelles) Limited, company 8428558-1, is described as FSA-regulated; the FSA licence number is not printed. The about page lists the other group entities and regulators above, also without licence numbers. The UAE company is stated as regulated by the SCA. Mobile, tablet and desktop trading is offered. No minimum deposit was stated. Trustpilot www.trustpilot.com/review/equiti.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.4 from 310 reviews, labelled Average. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (CySEC (CY), FCA (GB), JSC (JO), SCA (AE)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Seychelles about page structured on 14 December 2026 from https://www.equiti.com/sc-en/about-us/. Spreads from 0.0 pips and leverage up to 1:2000. No minimum deposit. FCA authorised-firms file dated 13 December 2026: Equiti Capital UK Limited, FRN 528328."
   },
   "broker": {
     "id": "equiti",
     "name": "Equiti",
     "category": "cfd",
     "logo": "/brokers/equiti.svg",
-    "tagline": null,
-    "about": "Equiti is a broker that offers forex and contracts for difference from its own website.",
+    "tagline": "A CFD broker. The Seychelles site says spreads from 0.0 pips and leverage up to 1:2000.",
+    "about": "Equiti's Seychelles site says spreads start from 0.0 pips and leverage goes up to 1:2000. It does not name EUR/USD, so no pip figure is stored. No minimum deposit is stated. Equiti Brokerage (Seychelles) Limited, company number 8428558-1, is described as regulated by the FSA. The FSA licence number is not printed. The about page lists other group companies and regulators, also without licence numbers. The UAE company is described as regulated by the SCA, without a licence number in the extract. Trading is offered on mobile, tablet and desktop.",
     "founded": null,
     "headquarters": null,
     "min_deposit": null,
@@ -27,7 +27,9 @@
       {
         "regulator": "FCA",
         "country": "GB",
-        "entity": "Equiti Capital UK Ltd"
+        "entity": "Equiti Capital UK Ltd",
+        "licence_number": "528328",
+        "register_url": "https://register.fca.org.uk/servlet/servlet.FileDownload?file=0150X000006gbb6"
       },
       {
         "regulator": "JSC",
@@ -55,9 +57,33 @@
       "MetaTrader 5",
       "TradingView"
     ],
-    "plans": [],
-    "costs": [],
-    "leverage": [],
+    "plans": [
+      {
+        "name": "Seychelles site",
+        "price": "Not stated",
+        "billing_note": "Seychelles site, 14 December 2026: spreads from 0.0 pips. No minimum deposit and no EUR/USD figure.",
+        "highlight": "Spreads from 0.0 pips"
+      }
+    ],
+    "costs": [
+      {
+        "title": "Seychelles site",
+        "rows": [
+          {
+            "label": "Spread",
+            "value": "From 0.0 pips",
+            "note": "Pair not named."
+          }
+        ]
+      }
+    ],
+    "leverage": [
+      {
+        "market": "Seychelles site",
+        "value": "Up to 1:2000",
+        "note": "https://www.equiti.com/sc-en/about-us/ on 14 December 2026. The cap a client receives can be lower."
+      }
+    ],
     "trustpilot": {
       "rating": 3.4,
       "review_count": 310,
@@ -103,6 +129,9 @@
       "SK"
     ],
     "countries_excluded": null,
-    "country_basis": "regulated-entity"
+    "country_basis": "regulated-entity",
+    "leverage_summary": "Up to 1:2000",
+    "leverage_note": "Leverage increases losses as well as gains, and you can lose more than you deposit. The cap depends on the product and where you live.",
+    "regulators_note": "Equiti Brokerage (Seychelles) Limited, company number 8428558-1, is described as FSA-regulated. The FSA licence number is not printed. The UAE company is described as regulated by the SCA, without a licence number in the extract. Other group regulators are listed on the about page without numbers."
   }
 }

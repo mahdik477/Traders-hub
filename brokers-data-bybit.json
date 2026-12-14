@@ -1,17 +1,17 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.bybit.com/ https://www.bybit.com/en/help-center/article/Trading-Fee-Structure https://www.bybit.com/en/press/post/bybit-secures-vara-licence-for-exchange-services-in-dubai-bb294dd6a0a381467c8. VIP 0 crypto-to-crypto spot fees are 0.1000% maker and 0.1000% taker; the same page says rates can vary by region. Perpetual and expiry contracts are offered. A 21 October 2026 Bybit press release says Bybit Fintech FZE holds a VARA VASP licence for Exchange Services covering spot trading, and that derivatives in Dubai would need a further approval. The release mentions other 2026 approvals in the EU, Cayman Islands, Indonesia, South Africa and El Salvador without licence numbers. The help centr Trustpilot's page for bybit.com says the rating is unavailable because of a breach of Trustpilot's guidelines. Review count on the page was 7776. No score stored. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (VARA (AE)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Country basis 2026-12-14: https://www.bybit.com/common-static/compliance/legal/BYBIT/865a7c292f3e8f9ef497ea2b75e119bf.pdf (updated 16 October 2026) names excluded jurisdictions including the United States, Chinese Mainland, Hong Kong, Singapore, Canada, France, the United Kingdom, Dubai, North Korea, Cuba, Iran, Uzbekistan, Sudan and Syria. https://announcements.bybit.com/en/article/important-notice-service-changes-for-uk-registered-users--art68a362e9acc7/ (21 September 2026) says new UK registrations stopped. Dubai is named, so the UAE is not treated as accepted despite the VARA record."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.bybit.com/ https://www.bybit.com/en/help-center/article/Trading-Fee-Structure https://www.bybit.com/en/press/post/bybit-secures-vara-licence-for-exchange-services-in-dubai-bb294dd6a0a381467c8. VIP 0 crypto-to-crypto spot fees are 0.1000% maker and 0.1000% taker; the same page says rates can vary by region. Perpetual and expiry contracts are offered. A 21 October 2026 Bybit press release says Bybit Fintech FZE holds a VARA VASP licence for Exchange Services covering spot trading, and that derivatives in Dubai would need a further approval. The release mentions other 2026 approvals in the EU, Cayman Islands, Indonesia, South Africa and El Salvador without licence numbers. The help centr Trustpilot's page for bybit.com says the rating is unavailable because of a breach of Trustpilot's guidelines. Review count on the page was 7776. No score stored. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (VARA (AE)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Country basis 2026-12-14: https://www.bybit.com/common-static/compliance/legal/BYBIT/865a7c292f3e8f9ef497ea2b75e119bf.pdf (updated 16 October 2026) names excluded jurisdictions including the United States, Chinese Mainland, Hong Kong, Singapore, Canada, France, the United Kingdom, Dubai, North Korea, Cuba, Iran, Uzbekistan, Sudan and Syria. https://announcements.bybit.com/en/article/important-notice-service-changes-for-uk-registered-users--art68a362e9acc7/ (21 September 2026) says new UK registrations stopped. Dubai is named, so the UAE is not treated as accepted despite the VARA record. VIP 0 spot fees structured on 14 December 2026 from Bybit's trading-fee article: 0.1000% maker and taker. VARA wording is from the 21 October 2026 press release. No VARA number was printed. Country lists were not changed. Profile fields filled on 14 December 2026 from official pages. Opened on 14 December 2026: https://www.bybit.com/en/help-center/article/Trading-Fee-Structure (VIP 0 spot, perpetual and options rates; copy trading, TradingView and MT5 in the menu) and https://www.bybit.com/en/press/post/bybit-secures-vara-licence-for-exchange-services-in-dubai-bb294dd6a0a381467c8 (Bybit Fintech FZE, VARA spot licence, Dubai headquarters in 2022). Fields that were already described in the 14 December 2026 source notes were copied into the profile: demo, copy trading, negative-balance protection, founded year or headquarters, and only where that note stated them."
   },
   "broker": {
     "id": "bybit",
     "name": "Bybit",
     "category": "crypto",
     "logo": "/brokers/bybit.svg",
-    "tagline": null,
-    "about": "Bybit is a crypto exchange for buying and selling digital assets, from its own website.",
+    "tagline": "A crypto exchange. VIP 0 spot fees are 0.1000% maker and 0.1000% taker, and the page says rates can vary by region.",
+    "about": "Bybit's fee article lists VIP 0 crypto-to-crypto spot fees at 0.1000% maker and 0.1000% taker, and says rates can vary by region. Perpetual and expiry contracts are offered. A 21 October 2026 press release says Bybit Fintech FZE holds a VARA VASP licence for exchange services covering spot trading, and that derivatives in Dubai would need a further approval. The release mentions other 2026 approvals in the EU, the Cayman Islands, Indonesia, South Africa and El Salvador, without licence numbers, so those are not added as rows.",
     "founded": null,
-    "headquarters": null,
+    "headquarters": "Dubai, United Arab Emirates",
     "min_deposit": null,
     "currency": "USD",
     "markets": [
@@ -27,8 +27,26 @@
     "platforms": [
       "TradingView"
     ],
-    "plans": [],
-    "costs": [],
+    "plans": [
+      {
+        "name": "VIP 0 spot",
+        "price": "Not stated",
+        "billing_note": "Fee article, 14 December 2026: 0.1000% maker and 0.1000% taker on crypto-to-crypto spot. Rates can vary by region. No minimum deposit was in the extract.",
+        "highlight": null
+      }
+    ],
+    "costs": [
+      {
+        "title": "VIP 0 spot",
+        "rows": [
+          {
+            "label": "Maker / taker",
+            "value": "0.1000% / 0.1000%",
+            "note": "Crypto-to-crypto. Rates can vary by region. 14 December 2026."
+          }
+        ]
+      }
+    ],
     "leverage": [],
     "trustpilot": null,
     "website": "https://www.bybit.com/",
@@ -61,6 +79,7 @@
       "US",
       "UZ"
     ],
-    "country_basis": "regulated-entity"
+    "country_basis": "regulated-entity",
+    "regulators_note": "Press release of 21 October 2026: Bybit Fintech FZE holds a VARA VASP licence for exchange services covering spot. Derivatives in Dubai need a further approval. No VARA number was in the release. Other 2026 approvals were named without licence numbers."
   }
 }

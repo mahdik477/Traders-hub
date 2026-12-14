@@ -1,18 +1,18 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.sofi.com/invest/ https://www.sofi.com/legal/. Invest page: trade stocks and ETFs with no commissions, and fractional shares are available for some stocks. Legal page: Active Investing and brokerage services are provided by SoFi Securities LLC, member FINRA/SIPC. Crypto is offered by SoFi Bank, N.A., a national bank regulated by the Office of the Comptroller of the Currency; no exchange maker/taker rate was stated. https://www.sofi.com/invest/stock-trading/ did not return product detail. Trustpilot www.trustpilot.com/review/sofi.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.4 from 15,668 reviews, labelled Excellent. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FINRA (US)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.sofi.com/invest/ https://www.sofi.com/legal/. Invest page: trade stocks and ETFs with no commissions, and fractional shares are available for some stocks. Legal page: Active Investing and brokerage services are provided by SoFi Securities LLC, member FINRA/SIPC. Crypto is offered by SoFi Bank, N.A., a national bank regulated by the Office of the Comptroller of the Currency; no exchange maker/taker rate was stated. https://www.sofi.com/invest/stock-trading/ did not return product detail. Trustpilot www.trustpilot.com/review/sofi.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.4 from 15,668 reviews, labelled Excellent. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FINRA (US)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Invest page read in a browser on 14 December 2026: https://www.sofi.com/invest/. Self-directed stocks and ETFs: no commission and no account minimum. SoFi Plus is $10 a month."
   },
   "broker": {
     "id": "sofi",
     "name": "SoFi Invest",
     "category": "stocks",
     "logo": "/brokers/sofi.svg",
-    "tagline": null,
-    "about": "SoFi Invest is a US brokerage for stocks, from its own website.",
+    "tagline": "A US broker. Self-directed stock and ETF trades have no commission and no account minimum. SoFi Plus is $10 a month.",
+    "about": "SoFi Invest's page says self-directed clients can trade stocks and ETFs with no commissions and no account minimum to open. It says other fees may apply. The same page describes an automated investing account and IRAs. SoFi Plus is $10 a month. A stock promotion requires funding of $50 to qualify. That $50 is the promotion rule, not the account minimum, so the minimum stored for self-directed investing is none.",
     "founded": null,
     "headquarters": null,
-    "min_deposit": null,
+    "min_deposit": 0,
     "currency": "USD",
     "markets": [
       "stocks"
@@ -25,8 +25,32 @@
       }
     ],
     "platforms": [],
-    "plans": [],
-    "costs": [],
+    "plans": [
+      {
+        "name": "Self-directed",
+        "price": "No account minimum",
+        "billing_note": "Invest page, 14 December 2026: no commissions on stocks and ETFs. Other fees may apply. A separate promotion asks for $50 of funding. That is not the account minimum.",
+        "highlight": null
+      },
+      {
+        "name": "SoFi Plus",
+        "price": "$10 a month",
+        "billing_note": "The page says a subscription is $10 a month. A 1% match on eligible deposits has a five-year hold. Terms are on SoFi's site.",
+        "highlight": null
+      }
+    ],
+    "costs": [
+      {
+        "title": "Self-directed",
+        "rows": [
+          {
+            "label": "Stocks and ETFs",
+            "value": "No commission",
+            "note": "Invest page, 14 December 2026. Other fees may apply."
+          }
+        ]
+      }
+    ],
     "leverage": [],
     "trustpilot": {
       "rating": 4.4,
@@ -44,6 +68,13 @@
       "US"
     ],
     "countries_excluded": null,
-    "country_basis": "regulated-entity"
+    "country_basis": "regulated-entity",
+    "other_fees": [
+      {
+        "label": "SoFi Plus",
+        "value": "$10 a month",
+        "note": "Optional subscription on the invest page."
+      }
+    ]
   }
 }

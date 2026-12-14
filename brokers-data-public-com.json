@@ -1,17 +1,17 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://public.com/ https://public.com/about-us https://public.com/disclosures/fee-schedule. Fee schedule of Open to the Public Investing, Inc. (Public Investing), a FINRA and SIPC member. Regular-hours and extended-hours US-listed stock and ETF trades are $0, and OTC stocks are $0. Self-selected Smart Order and Lit Exchanges Only routes are $0.003 per share. Stock and ETF options are $0; index options are $0.35 per contract. The about page says Public offers fractional shares and that they are illiquid outside Public. No account-opening minimum was stated. Trustpilot www.trustpilot.com/review/public.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.8 from 30 reviews, labelled Poor. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FINRA (US)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://public.com/ https://public.com/about-us https://public.com/disclosures/fee-schedule. Fee schedule of Open to the Public Investing, Inc. (Public Investing), a FINRA and SIPC member. Regular-hours and extended-hours US-listed stock and ETF trades are $0, and OTC stocks are $0. Self-selected Smart Order and Lit Exchanges Only routes are $0.003 per share. Stock and ETF options are $0; index options are $0.35 per contract. The about page says Public offers fractional shares and that they are illiquid outside Public. No account-opening minimum was stated. Trustpilot www.trustpilot.com/review/public.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.8 from 30 reviews, labelled Poor. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FINRA (US)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Fee schedule structured on 14 December 2026 from https://public.com/disclosures/fee-schedule. US stocks and ETFs $0. Index options $0.35 per contract. No opening minimum stated. Additional figures from the official pages already cited on 14 December 2026 were added where the profile field was still empty. Read on 14 December 2026 from public.com/about-us and public.com/disclosures/fee-schedule, last updated 10 December 2026."
   },
   "broker": {
     "id": "public-com",
     "name": "Public",
     "category": "stocks",
     "logo": "/brokers/public-com.png",
-    "tagline": null,
-    "about": "Public is a US brokerage for stocks, from its own website.",
-    "founded": null,
-    "headquarters": null,
+    "tagline": "A US broker. Regular-hours US stock and ETF trades are $0. Index options are $0.35 per contract.",
+    "about": "Public's fee schedule is for Open to the Public Investing, Inc., described as a FINRA and SIPC member. Regular-hours and extended-hours US-listed stock and ETF trades are $0, and OTC stocks are $0. Self-selected Smart Order and Lit Exchanges Only routes are $0.003 per share. Stock and ETF options are $0. Index options are $0.35 per contract. The about page says Public offers fractional shares and that they are illiquid outside Public. No account-opening minimum was stated.",
+    "founded": 2019,
+    "headquarters": "New York, United States",
     "min_deposit": null,
     "currency": "USD",
     "markets": [
@@ -26,8 +26,36 @@
       }
     ],
     "platforms": [],
-    "plans": [],
-    "costs": [],
+    "plans": [
+      {
+        "name": "Investing",
+        "price": "Not stated",
+        "billing_note": "Fee schedule, 14 December 2026: no account-opening minimum was stated. US-listed stocks and ETFs are $0 in regular and extended hours.",
+        "highlight": null
+      }
+    ],
+    "costs": [
+      {
+        "title": "Fee schedule",
+        "rows": [
+          {
+            "label": "US stocks and ETFs",
+            "value": "$0",
+            "note": "Regular hours, extended hours and OTC. 14 December 2026."
+          },
+          {
+            "label": "Selected routes",
+            "value": "$0.003 per share",
+            "note": "Smart Order and Lit Exchanges Only, when the client selects that route."
+          },
+          {
+            "label": "Stock and ETF options",
+            "value": "$0",
+            "note": "Index options are $0.35 per contract."
+          }
+        ]
+      }
+    ],
     "leverage": [],
     "trustpilot": {
       "rating": 1.8,
@@ -45,6 +73,34 @@
       "US"
     ],
     "countries_excluded": null,
-    "country_basis": "regulated-entity"
+    "country_basis": "regulated-entity",
+    "regulators_note": "The fee schedule names Open to the Public Investing, Inc. as a FINRA and SIPC member. No CRD number was printed.",
+    "other_fees": [
+      {
+        "label": "Margin interest, up to $50,000",
+        "value": "Federal funds target upper limit plus 1.15%",
+        "note": "Shown as 5.40% effective with the federal funds target upper limit at 4.25% on 10 December 2026. Higher balances use a smaller add-on, down to plus 0.20% above $50 million."
+      },
+      {
+        "label": "Generated Assets advisory fee",
+        "value": "0.49% a year",
+        "note": "Charged by Public Advisors. Direct Index accounts are 0.19% a year. Treasury advisory accounts use tiers from 0.29% down to 0.09%."
+      },
+      {
+        "label": "Incoming ACH or wire",
+        "value": "$0",
+        "note": "Outgoing domestic wire is $25. Outgoing ACAT is $100. Instant withdrawals are up to 3.5%, with a minimum of $1."
+      },
+      {
+        "label": "Inactivity",
+        "value": "$3.99 a month",
+        "note": "Charged when the account is under $70 and has had no activity for 6 months."
+      },
+      {
+        "label": "Event contract commission",
+        "value": "$0.01 per contract",
+        "note": "Plus an exchange fee of $0.01 per contract. Commissions are rounded up to the nearest cent on each fill."
+      }
+    ]
   }
 }

@@ -1,15 +1,15 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.xm.com/ https://www.xm.com/regulation https://www.xm.com/account-types https://www.xm.com/platforms. Standard and Ultra Low accounts: minimum deposit $5. Shares account: minimum deposit $10,000. If the deposit is not in USD, the stated amount is the equivalent in the deposit currency. Homepage says zero commission, no swap fees, and spreads as low as 0.8 pips; 0.8 pips is not labelled as EURUSD. Regulation page: XM Global Limited, FSC Belize, licence 8557558, Securities Industry Act 2021. Services are not provided to citizens of the United States, Canada, Israel and Iran, and other sanctioned c Trustpilot's page for xm.com says the rating is unavailable because of a breach of Trustpilot's guidelines. Review count on the page was 3135. No score stored."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.xm.com/ https://www.xm.com/regulation https://www.xm.com/account-types https://www.xm.com/platforms. Standard and Ultra Low accounts: minimum deposit $5. Shares account: minimum deposit $10,000. If the deposit is not in USD, the stated amount is the equivalent in the deposit currency. Homepage says zero commission, no swap fees, and spreads as low as 0.8 pips; 0.8 pips is not labelled as EURUSD. Regulation page: XM Global Limited, FSC Belize, licence 8557558, Securities Industry Act 2021. Services are not provided to citizens of the United States, Canada, Israel and Iran, and other sanctioned c Trustpilot's page for xm.com says the rating is unavailable because of a breach of Trustpilot's guidelines. Review count on the page was 3135. No score stored. Account types and the Belize licence structured on 14 December 2026 from https://www.xm.com/account-types, https://www.xm.com/regulation and the homepage. Founded year and headquarters were not on those pages. Exclusions stored only for the United States, Canada, Israel and Iran."
   },
   "broker": {
     "id": "xm",
     "name": "XM",
     "category": "cfd",
     "logo": "/brokers/xm.png",
-    "tagline": null,
-    "about": "XM is a broker that offers forex and contracts for difference from its own website.",
+    "tagline": "A CFD broker. Standard and Ultra Low accounts list a $5 minimum. The regulation page names an FSC Belize licence.",
+    "about": "XM's account-types page lists Standard and Ultra Low accounts with a minimum deposit of $5, and a Shares account with a minimum deposit of $10,000. If the deposit is not in US dollars, the page says the stated amount is the equivalent in the deposit currency. The homepage says commission is zero, that there are no swap fees, and that spreads are as low as 0.8 pips. It does not say that 0.8 pips is the EUR/USD spread. The regulation page names XM Global Limited, licensed by the FSC in Belize, number 8557558, under the Securities Industry Act 2021. It says services are not provided to citizens of the United States, Canada, Israel and Iran, and it refers to other sanctioned countries without naming the full list in the text we could read.",
     "founded": null,
     "headquarters": null,
     "min_deposit": 5,
@@ -18,12 +18,59 @@
       "forex",
       "cfds"
     ],
-    "regulators": [],
+    "regulators": [
+      {
+        "regulator": "FSC",
+        "country": "BZ",
+        "entity": "XM Global Limited",
+        "licence_number": "8557558"
+      }
+    ],
     "platforms": [
       "MetaTrader 5"
     ],
-    "plans": [],
-    "costs": [],
+    "plans": [
+      {
+        "name": "Standard",
+        "price": "$5",
+        "billing_note": "Account-types page, 14 December 2026: minimum deposit $5, or the equivalent if the deposit currency is not US dollars. Homepage says zero commission.",
+        "highlight": null
+      },
+      {
+        "name": "Ultra Low",
+        "price": "$5",
+        "billing_note": "Same page: minimum deposit $5. Homepage says spreads as low as 0.8 pips and does not name the pair.",
+        "highlight": "Spreads as low as 0.8 pips"
+      },
+      {
+        "name": "Shares",
+        "price": "$10,000",
+        "billing_note": "Same page: minimum deposit $10,000, or the equivalent in the deposit currency.",
+        "highlight": null
+      }
+    ],
+    "costs": [
+      {
+        "title": "Homepage",
+        "rows": [
+          {
+            "label": "Commission",
+            "value": "Zero",
+            "note": "Homepage, 14 December 2026."
+          },
+          {
+            "label": "Spread",
+            "value": "As low as 0.8 pips",
+            "note": "The pair is not named."
+          },
+          {
+            "label": "Swap",
+            "value": "No swap fees",
+            "note": "Stated on the homepage. An admin fee was not stated in the text read."
+          }
+        ]
+      }
+    ],
     "leverage": [],
     "trustpilot": null,
     "website": "https://www.xm.com/",
@@ -35,12 +82,13 @@
     "negative_balance_protection": true,
     "islamic_conditions": "The account-types page says every account offers an Islamic option as standard, together with negative balance protection and hedging.",
     "countries_excluded": [
+      "US",
       "CA",
       "IL",
-      "IR",
-      "US"
+      "IR"
     ],
     "commission_per_lot_side_usd": 0,
-    "countries_accepted": null
+    "countries_accepted": null,
+    "regulators_note": "Regulation page, 14 December 2026: XM Global Limited, FSC Belize licence 8557558, Securities Industry Act 2021. Services are not provided to citizens of the United States, Canada, Israel and Iran. The page also refers to other sanctioned countries. The text we could read does not give the full list, so only the four named countries are recorded as excluded."
   }
 }

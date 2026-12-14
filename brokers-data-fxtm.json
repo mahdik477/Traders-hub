@@ -1,15 +1,15 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.fxtm.com/ https://www.fxtm.com/en/trading/terms/fees/ https://www.fxtm.com/en/trading/accounts/. Lowest stated minimum is the Micro account: 30 USD or EUR, or 110 AED. Rewards Plus minimum is 100 USD/EUR/GBP or 350 AED. Rewards and Advantage Stocks minimum is 200 USD. Advantage minimum is 500 USD/EUR/GBP or 1,800 AED. Micro account currency includes AEC, dirham cents, UAE only. AED account currencies are marked UAE only. Advantage forex commission is USD 3.5 per lot, stated as USD 7 round turn, so 3.5 is per side; Rewards, Rewards Plus, Micro and Advantage Stocks list no commission. Advanta Trustpilot www.trustpilot.com/review/fxtm.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 2.9 from 1,129 reviews, labelled Average. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (CMA (AE), FSCA (ZA)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.fxtm.com/ https://www.fxtm.com/en/trading/terms/fees/ https://www.fxtm.com/en/trading/accounts/. Lowest stated minimum is the Micro account: 30 USD or EUR, or 110 AED. Rewards Plus minimum is 100 USD/EUR/GBP or 350 AED. Rewards and Advantage Stocks minimum is 200 USD. Advantage minimum is 500 USD/EUR/GBP or 1,800 AED. Micro account currency includes AEC, dirham cents, UAE only. AED account currencies are marked UAE only. Advantage forex commission is USD 3.5 per lot, stated as USD 7 round turn, so 3.5 is per side; Rewards, Rewards Plus, Micro and Advantage Stocks list no commission. Advanta Trustpilot www.trustpilot.com/review/fxtm.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 2.9 from 1,129 reviews, labelled Average. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (CMA (AE), FSCA (ZA)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Account minimums structured on 14 December 2026 from https://www.fxtm.com/en/trading/accounts/. Advantage forex commission 3.50 USD per side. Founded year and headquarters were not in the extract. Profile fields filled on 14 December 2026 from official pages. Read on 14 December 2026 from https://www.fxtm.com/en/trading/accounts/."
   },
   "broker": {
     "id": "fxtm",
     "name": "FXTM",
     "category": "cfd",
     "logo": "/brokers/fxtm.svg",
-    "tagline": null,
-    "about": "FXTM is a broker that offers forex and contracts for difference from its own website.",
+    "tagline": "A CFD broker. The lowest stated minimum is the Micro account, at 30 USD, 30 EUR or 110 AED.",
+    "about": "FXTM's account pages list several minimums. Micro is 30 USD or 30 EUR, or 110 AED. Rewards Plus is 100 USD, EUR or GBP, or 350 AED. Rewards and Advantage Stocks are 200 USD. Advantage is 500 USD, EUR or GBP, or 1,800 AED. Advantage forex commission is 3.50 USD per lot per side, stated as 7 USD round turn. Rewards, Rewards Plus, Micro and Advantage Stocks list no commission. Micro can be held in AEC, which the page describes as dirham cents, for the UAE only. AED account currencies are marked UAE only. The card keeps 30 as the lowest stated USD minimum and lists the others on the account rows.",
     "founded": null,
     "headquarters": null,
     "min_deposit": 30,
@@ -48,9 +48,66 @@
       "MetaTrader 4",
       "MetaTrader 5"
     ],
-    "plans": [],
-    "costs": [],
-    "leverage": [],
+    "plans": [
+      {
+        "name": "Micro",
+        "price": "30 USD",
+        "billing_note": "Accounts page, 14 December 2026: 30 USD or 30 EUR, or 110 AED. No commission. AEC, dirham cents, is UAE only.",
+        "highlight": null
+      },
+      {
+        "name": "Rewards Plus",
+        "price": "100 USD",
+        "billing_note": "Same page: 100 USD, EUR or GBP, or 350 AED. No commission.",
+        "highlight": null
+      },
+      {
+        "name": "Rewards",
+        "price": "200 USD",
+        "billing_note": "Same page: 200 USD. No commission. Advantage Stocks is also 200 USD.",
+        "highlight": null
+      },
+      {
+        "name": "Advantage",
+        "price": "500 USD",
+        "billing_note": "Same page: 500 USD, EUR or GBP, or 1,800 AED. Forex commission 3.50 USD per lot per side, 7 USD round turn.",
+        "highlight": null
+      }
+    ],
+    "costs": [
+      {
+        "title": "Advantage forex",
+        "rows": [
+          {
+            "label": "Commission",
+            "value": "3.50 USD per lot per side",
+            "note": "Stated as 7 USD round turn. Accounts page, 14 December 2026."
+          }
+        ]
+      }
+    ],
+    "leverage": [
+      {
+        "market": "Micro",
+        "value": "Up to 1:1000",
+        "note": null
+      },
+      {
+        "market": "Rewards Plus and Rewards",
+        "value": "Up to 1:5000",
+        "note": null
+      },
+      {
+        "market": "Advantage",
+        "value": "Up to 1:3000",
+        "note": null
+      },
+      {
+        "market": "Advantage Stocks",
+        "value": "1:1",
+        "note": null
+      }
+    ],
     "trustpilot": {
       "rating": 2.9,
       "review_count": 1129,
@@ -82,6 +139,21 @@
       "ZA"
     ],
     "countries_excluded": null,
-    "country_basis": "regulated-entity"
+    "country_basis": "regulated-entity",
+    "deposit_label": "Lowest stated minimum is Micro at 30 USD. Other accounts are 100, 200 or 500 USD, with AED amounts on the same page.",
+    "other_fees": [
+      {
+        "label": "Deposits and withdrawals",
+        "value": "No FXTM fee",
+        "note": "The accounts page says a payment provider may add a charge."
+      },
+      {
+        "label": "Swap",
+        "value": "Charged or credited on overnight positions",
+        "note": "Unless the account is swap-free. No swap rate was printed on this page."
+      }
+    ],
+    "leverage_summary": "Up to 1:5000",
+    "leverage_note": "Leverage increases losses as well as gains, and you can lose more than you deposit. The cap depends on the product and where you live."
   }
 }

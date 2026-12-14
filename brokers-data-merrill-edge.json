@@ -1,15 +1,15 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.merrilledge.com/pricing. Pricing page says no trade or balance minimum for those $0 online stock, ETF and option trades. Merrill Lynch, Pierce, Fenner & Smith Incorporated states it is a registered broker-dealer, a registered investment adviser and a SIPC member. The page does not name FINRA or give a licence number. Fractional shares were not mentioned on this page. Trustpilot www.trustpilot.com/review/merrilledge.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.3 from 126 reviews, labelled Bad."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.merrilledge.com/pricing. Pricing page says no trade or balance minimum for those $0 online stock, ETF and option trades. Merrill Lynch, Pierce, Fenner & Smith Incorporated states it is a registered broker-dealer, a registered investment adviser and a SIPC member. The page does not name FINRA or give a licence number. Fractional shares were not mentioned on this page. Trustpilot www.trustpilot.com/review/merrilledge.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.3 from 126 reviews, labelled Bad. Profile fields filled on 14 December 2026 from official pages. Read on 14 December 2026 from merrilledge.com/pricing and the FINRA BrokerCheck report for Merrill Lynch, Pierce, Fenner & Smith Incorporated, CRD 7691."
   },
   "broker": {
     "id": "merrill-edge",
     "name": "Merrill Edge",
     "category": "stocks",
     "logo": "/brokers/merrill-edge.svg",
-    "tagline": null,
-    "about": "Merrill Edge is a US brokerage for stocks and funds, from its own website.",
+    "tagline": "A US self-directed brokerage account from Merrill Lynch, Pierce, Fenner & Smith, with no stated account minimum.",
+    "about": "Merrill Edge’s pricing page says self-directed general investing accounts have no minimum and 0 USD online stock, ETF and option trades, with no trade or balance minimum for those trades. Online option trades add 0.65 USD per contract. BrokerCheck lists the broker-dealer as Merrill Lynch, Pierce, Fenner & Smith Incorporated, CRD 7691, SEC number 8-7221, main office One Bryant Park, New York, NY 10036. The report says the firm was formed in Delaware on 10 November 1958. The pricing page says the firm is a registered broker-dealer and a registered investment adviser, and a SIPC member.",
     "founded": null,
     "headquarters": null,
     "min_deposit": 0,
@@ -18,10 +18,71 @@
       "stocks",
       "funds"
     ],
-    "regulators": [],
+    "regulators": [
+      {
+        "regulator": "FINRA",
+        "country": "US",
+        "entity": "Merrill Lynch, Pierce, Fenner & Smith Incorporated",
+        "licence_number": "7691"
+      },
+      {
+        "regulator": "SEC",
+        "country": "US",
+        "entity": "Merrill Lynch, Pierce, Fenner & Smith Incorporated",
+        "licence_number": "8-7221"
+      }
+    ],
     "platforms": [],
-    "plans": [],
-    "costs": [],
+    "plans": [
+      {
+        "name": "Self-Directed general investing",
+        "price": "0 USD",
+        "billing_note": "Pricing page: no minimum. Online stock, ETF and option trades are 0 USD, with 0.65 USD per option contract. Broker-assisted trades are 29.95 USD.",
+        "highlight": null
+      }
+    ],
+    "costs": [
+      {
+        "title": "Self-Directed online trades",
+        "rows": [
+          {
+            "label": "US stocks and ETFs",
+            "value": "0 USD",
+            "note": "No trade or balance minimum on the pricing page. Other fees can apply."
+          },
+          {
+            "label": "Options",
+            "value": "0 USD plus 0.65 USD per contract",
+            "note": "Exercised or assigned option trades are 0 USD per trade on that page. Broker-assisted option trades are 29.95 USD plus 0.65 USD per contract."
+          },
+          {
+            "label": "Broker-assisted stock or ETF trade",
+            "value": "29.95 USD",
+            "note": "Pricing page."
+          }
+        ]
+      },
+      {
+        "title": "Mutual funds",
+        "rows": [
+          {
+            "label": "Load-waived funds",
+            "value": "0 USD per transaction",
+            "note": "Pricing page."
+          },
+          {
+            "label": "No-load, no-transaction-fee funds",
+            "value": "0 USD online",
+            "note": "A 39.95 USD short-term redemption fee applies if the fund is held for less than 90 days."
+          },
+          {
+            "label": "No-load transaction-fee funds",
+            "value": "19.95 USD online",
+            "note": "29.95 USD if the trade is broker-assisted. Applies to buys, sells and exchanges."
+          }
+        ]
+      }
+    ],
     "leverage": [],
     "trustpilot": {
       "rating": 1.3,
@@ -32,6 +93,29 @@
     "website": "https://www.merrilledge.com/",
     "affiliate_link": "",
     "logo_bg": "white",
-    "stock_commission": "0 USD for online stock and ETF trades in a Merrill Edge Self-Directed account. Other fees can apply. Online option trades are 0 USD commission plus 0.65 USD per contract."
+    "stock_commission": "0 USD for online stock and ETF trades in a Merrill Edge Self-Directed account. Other fees can apply. Online option trades are 0 USD commission plus 0.65 USD per contract.",
+    "other_fees": [
+      {
+        "label": "New-issue bonds and brokered CDs",
+        "value": "0 USD",
+        "note": "Online and broker-assisted, on the pricing page."
+      },
+      {
+        "label": "Treasuries, online",
+        "value": "0 USD",
+        "note": "Broker-assisted treasuries add a 29.95 USD service charge."
+      },
+      {
+        "label": "Other secondary bonds",
+        "value": "1 USD per bond",
+        "note": "Minimum 10 USD, maximum 250 USD online. Broker-assisted adds 29.95 USD. Covers corporate bonds, municipal bonds and government agencies on that page."
+      },
+      {
+        "label": "Margin interest",
+        "value": "Base lending rate plus a spread",
+        "note": "The pricing page says the rate depends on the debit balance and the Bank of America and Merrill relationship, and that the base rate resets weekly. It does not print a single percentage."
+      }
+    ],
+    "regulators_note": "CRD 7691 and SEC 8-7221 are from the FINRA BrokerCheck report read on 14 December 2026. The report says the firm was formed in Delaware on 10 November 1958. The pricing page does not use the word FINRA; the register does."
   }
 }

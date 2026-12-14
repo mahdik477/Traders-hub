@@ -1,29 +1,98 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.okx.com/en-us https://www.okx.com/en-us/about https://www.okx.com/en-us/fees https://www.okx.com/en-us/proof-of-reserves. Pages resolved to OKX United States, 99 South Almaden Blvd, Suite 600, San Jose, CA 95113, NMLS 1767779. About page says spot, margin, expiry, options, perpetual futures, and P2P trading. Proof of reserves page says a 1:1 reserve and monthly reports. The fees page did not render maker or taker percentages. Earn products are listed; the word staking was not used for a rate. No UAE licence was on these US pages. Trustpilot www.trustpilot.com/review/okx.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 2.3 from 1,792 reviews, labelled Poor. Country basis 2026-12-14: https://www.okx.com/en-eu/help/okx-what-can-i-use-in-the-united-kingdom (updated 17 September 2026) says UK customers can use spot trading. https://www.okx.com/en-gb/help/risk-compliance-disclosure (updated 14 November 2026) lists restricted locations that include Afghanistan, Canada, Cuba, Hong Kong, Iran, India, Japan, Malaysia, Nepal, North Korea, Syria and Uzbekistan. The United Kingdom is described there as a partial restriction (derivatives, CeFi and P2P), not a full ban."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.okx.com/en-us https://www.okx.com/en-us/about https://www.okx.com/en-us/fees https://www.okx.com/en-us/proof-of-reserves. Pages resolved to OKX United States, 99 South Almaden Blvd, Suite 600, San Jose, CA 95113, NMLS 1767779. About page says spot, margin, expiry, options, perpetual futures, and P2P trading. Proof of reserves page says a 1:1 reserve and monthly reports. The fees page did not render maker or taker percentages. Earn products are listed; the word staking was not used for a rate. No UAE licence was on these US pages. Trustpilot www.trustpilot.com/review/okx.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 2.3 from 1,792 reviews, labelled Poor. Country basis 2026-12-14: https://www.okx.com/en-eu/help/okx-what-can-i-use-in-the-united-kingdom (updated 17 September 2026) says UK customers can use spot trading. https://www.okx.com/en-gb/help/risk-compliance-disclosure (updated 14 November 2026) lists restricted locations that include Afghanistan, Canada, Cuba, Hong Kong, Iran, India, Japan, Malaysia, Nepal, North Korea, Syria and Uzbekistan. The United Kingdom is described there as a partial restriction (derivatives, CeFi and P2P), not a full ban. US about page structured on 14 December 2026 from https://www.okx.com/en-us/about. Address in San Jose and NMLS 1767779. Fee percentages did not render. Profile fields filled on 14 December 2026 from official pages. Read on 14 December 2026 from the OKX United States fees page, VARA’s register, the UAE help page, the Australian derivatives disclosure, and OKX’s X-Perps article. Additional figures from the official pages already cited on 14 December 2026 were added where the profile field was still empty. Read on 14 December 2026 from the OKX United States fees page, VARA’s register, the UAE help page, the Australian derivatives disclosure, and OKX’s X-Perps article."
   },
   "broker": {
     "id": "okx",
     "name": "OKX",
     "category": "crypto",
     "logo": "/brokers/okx.png",
-    "tagline": null,
-    "about": "OKX is a crypto exchange for buying and selling digital assets, from its own website.",
+    "tagline": "The US pages place OKX United States at 99 South Almaden Blvd, San Jose. The fee table did not show a maker or taker rate.",
+    "about": "OKX's US pages give the address 99 South Almaden Blvd, Suite 600, San Jose, CA 95113, and NMLS 1767779. The about page says the products include spot, margin, expiry, options, perpetual futures and P2P trading. The proof-of-reserves page says reserves are held 1:1 and that reports are monthly. The fees page did not render maker or taker percentages, so no fee is stored. Earn products are listed. The word staking was not used for a rate. No UAE licence was on these US pages.",
     "founded": null,
-    "headquarters": null,
+    "headquarters": "99 South Almaden Blvd, Suite 600, San Jose, CA 95113, United States",
     "min_deposit": null,
     "currency": "USD",
     "markets": [
       "crypto"
     ],
-    "regulators": [],
+    "regulators": [
+      {
+        "regulator": "NMLS",
+        "country": "US",
+        "entity": "OKX United States",
+        "licence_number": "1767779"
+      },
+      {
+        "regulator": "VARA",
+        "country": "AE",
+        "entity": "OKX Middle East Fintech FZE",
+        "licence_number": "VL/23/12/003"
+      },
+      {
+        "regulator": "ASIC",
+        "country": "AU",
+        "entity": "OKX Australia Financial Pty Ltd",
+        "licence_number": "379035"
+      },
+      {
+        "regulator": "MFSA",
+        "country": "MT",
+        "entity": "OKX Europe Markets Ltd",
+        "licence_number": "OEML-15905"
+      }
+    ],
     "platforms": [
       "TradingView"
     ],
-    "plans": [],
-    "costs": [],
-    "leverage": [],
+    "plans": [
+      {
+        "name": "US account",
+        "price": "Not stated",
+        "billing_note": "US fees page, 14 December 2026, did not render maker or taker percentages. No minimum deposit was on these pages.",
+        "highlight": null
+      }
+    ],
+    "costs": [
+      {
+        "title": "OKX United States regular user",
+        "rows": [
+          {
+            "label": "Maker",
+            "value": "0.2000%",
+            "note": "Assets or 30-day volume in the regular-user band."
+          },
+          {
+            "label": "Taker",
+            "value": "0.3500%",
+            "note": "Same band. 24-hour crypto withdrawal limit shown as 10,000,000 USD."
+          }
+        ]
+      }
+    ],
+    "leverage": [
+      {
+        "market": "UAE spot margin",
+        "value": "Up to 5x",
+        "note": "OKX UAE help table, for all users and for qualified retail and institutional investors."
+      },
+      {
+        "market": "UAE derivatives",
+        "value": "Up to 5x, or 50x if qualified",
+        "note": "Same table. All users up to 5x. Qualified retail and institutional investors up to 50x. Perpetual swaps, futures and options are the products named."
+      },
+      {
+        "market": "Australia retail OTC crypto derivatives",
+        "value": "2:1",
+        "note": "OKX Australia Financial Pty Ltd product disclosure dated 29 April 2026. Close-out is described at 25% of notional, which the disclosure calls 50% of initial margin."
+      },
+      {
+        "market": "EEA X-Perps",
+        "value": "Up to 10x",
+        "note": "OKX article on X-Perps offered by OKX Europe Markets Ltd."
+      }
+    ],
     "trustpilot": {
       "rating": 2.3,
       "review_count": 1792,
@@ -54,6 +123,21 @@
     "countries_accepted": [
       "GB"
     ],
-    "country_basis": "regulated-entity"
+    "country_basis": "regulated-entity",
+    "regulators_note": "US about page, 14 December 2026: OKX United States, 99 South Almaden Blvd, Suite 600, San Jose, CA 95113, NMLS 1767779. No UAE licence was on these US pages. Maker and taker rates did not render.",
+    "other_fees": [
+      {
+        "label": "US options exercise fee",
+        "value": "0.02% formula with caps",
+        "note": "United States fees page. The fee is the minimum of 0.02% of the contract terms, the user’s taker tier, and 7% of settlement value. Day options that do not expire on Friday have no exercise fee. Only exercised options are charged."
+      },
+      {
+        "label": "US expiry settlement fee",
+        "value": "0.01%",
+        "note": "Same page, for all users, in the crypto-margined and USDT or USDC perpetual and expiry section."
+      }
+    ],
+    "leverage_summary": "5x to 50x in the UAE table; 2:1 for Australian retail derivatives",
+    "leverage_note": "Leverage increases losses as well as gains, and you can lose more than you deposit. The cap depends on the product and where you live."
   }
 }

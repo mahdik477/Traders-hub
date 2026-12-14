@@ -1,17 +1,17 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.hfm.com/ https://www.hfm.com/ae/en/. Homepage says spreads from 0.0 pips and does not name the pair. Pro account is described as zero commission. Also listed, without a financial-licence number: HF Markets (SV) Ltd company 22747 IBC 2015; HF Markets SA (PTY) Ltd 2015/341406/07; HF Markets (Seychelles) Ltd 8419176-1; HF Markets Fintech Services Ltd HE 348222 (payment services). Browser platform uses TradingView charts; that is not stated as the TradingView brokerage product. The /ae/en/ page showed the same footer. Trustpilot's page for hfm.com says the rating is unavailable because of a breach of Trustpilot's guidelines. Review count on the page was 2979. No score stored. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FCA (GB)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.hfm.com/ https://www.hfm.com/ae/en/. Homepage says spreads from 0.0 pips and does not name the pair. Pro account is described as zero commission. Also listed, without a financial-licence number: HF Markets (SV) Ltd company 22747 IBC 2015; HF Markets SA (PTY) Ltd 2015/341406/07; HF Markets (Seychelles) Ltd 8419176-1; HF Markets Fintech Services Ltd HE 348222 (payment services). Browser platform uses TradingView charts; that is not stated as the TradingView brokerage product. The /ae/en/ page showed the same footer. Trustpilot's page for hfm.com says the rating is unavailable because of a breach of Trustpilot's guidelines. Review count on the page was 2979. No score stored. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FCA (GB)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Homepage facts structured on 14 December 2026 from https://www.hfm.com/. Founded year and headquarters were not on the text read. About page read 14 December 2026: https://www.hfm.com/about. The group timeline starts in 2010. Copy trading is listed in 2017. The footer gives HF Markets (UK) Ltd, FCA 801701, registered office Bloomsbury Building, 10 Bloomsbury Way, London, WC1A 2SL. Other group addresses are in St Vincent, Cape Town, Seychelles and Larnaca. Those company numbers were already noted and are not financial-licence numbers."
   },
   "broker": {
     "id": "hfm",
     "name": "HFM",
     "category": "cfd",
     "logo": "/brokers/hfm.png",
-    "tagline": null,
-    "about": "HFM is a broker that offers forex and contracts for difference from its own website.",
-    "founded": null,
-    "headquarters": null,
+    "tagline": "A CFD broker. The homepage says spreads from 0.0 pips and describes a Pro account with zero commission.",
+    "about": "HFM's homepage says spreads start from 0.0 pips and does not name the pair. It describes a Pro account as zero commission. The minimum deposit already stored is 0. The footer names several companies without a financial-licence number: HF Markets (SV) Ltd, company 22747 IBC 2015; HF Markets SA (PTY) Ltd, 2015/341406/07; HF Markets (Seychelles) Ltd, 8419176-1; and HF Markets Fintech Services Ltd, HE 348222, described for payment services. The browser platform uses TradingView charts. The page does not say that TradingView is offered as a brokerage platform, so TradingView is not added to the platform list. The FCA firm already recorded is HF Markets (UK) Ltd, 801701.",
+    "founded": 2010,
+    "headquarters": "Bloomsbury Building, 10 Bloomsbury Way, Holborn, London, WC1A 2SL, United Kingdom",
     "min_deposit": 0,
     "currency": "USD",
     "markets": [
@@ -30,8 +30,31 @@
       "MetaTrader 4",
       "MetaTrader 5"
     ],
-    "plans": [],
-    "costs": [],
+    "plans": [
+      {
+        "name": "Pro",
+        "price": "Not stated as a separate minimum",
+        "billing_note": "Homepage, 14 December 2026: described as zero commission. Spreads from 0.0 pips, pair not named. The listing minimum deposit is 0 from the same check. Other account names were not in the text read.",
+        "highlight": "Spreads from 0.0 pips"
+      }
+    ],
+    "costs": [
+      {
+        "title": "Homepage",
+        "rows": [
+          {
+            "label": "Spread",
+            "value": "From 0.0 pips",
+            "note": "Pair not named. Homepage, 14 December 2026."
+          },
+          {
+            "label": "Pro commission",
+            "value": "Zero",
+            "note": "As described on the homepage."
+          }
+        ]
+      }
+    ],
     "leverage": [],
     "trustpilot": null,
     "website": "https://www.hfm.com/",
@@ -44,6 +67,8 @@
       "GB"
     ],
     "countries_excluded": null,
-    "country_basis": "regulated-entity"
+    "country_basis": "regulated-entity",
+    "regulators_note": "FCA 801701 is HF Markets (UK) Ltd. The homepage footer also names HF Markets (SV) Ltd (22747 IBC 2015), HF Markets SA (PTY) Ltd (2015/341406/07), HF Markets (Seychelles) Ltd (8419176-1) and HF Markets Fintech Services Ltd (HE 348222, described for payment services). Those four are company numbers, not added as financial-licence numbers.",
+    "copy_trading": true
   }
 }

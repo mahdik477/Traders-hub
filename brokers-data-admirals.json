@@ -1,15 +1,15 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://admiralmarkets.com/ https://admiralmarkets.com/faq/trading-with-us-faq https://admiralmarkets.com/start-trading/islamic-account https://admiralmarkets.com/trading-platforms/metatrader-5 https://admiralmarkets.com/start-trading/account-types. MT5 account table shows Trade.MT5 and Zero.MT5 minimum deposits of 100 EUR (or equivalent) and Invest.MT5 from 1 EUR. Zero.MT5 spreads are from 0.0 pips and Trade.MT5 from 0.5 pips, but the page does not label those figures as EUR/USD. Zero FX and metals commission is from 0.05 USD per side and depends on monthly volume. The FAQ states negative balance protection, with terms depending on the entity. No page opened said which entity a UAE client receives or whether AED is an account currency. Trustpilot www.trustpilot.com/review/admiralmarkets.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.1 from 2,168 reviews, labelled Great. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (CySEC (CY), FCA (GB)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://admiralmarkets.com/ https://admiralmarkets.com/faq/trading-with-us-faq https://admiralmarkets.com/start-trading/islamic-account https://admiralmarkets.com/trading-platforms/metatrader-5 https://admiralmarkets.com/start-trading/account-types. MT5 account table shows Trade.MT5 and Zero.MT5 minimum deposits of 100 EUR (or equivalent) and Invest.MT5 from 1 EUR. Zero.MT5 spreads are from 0.0 pips and Trade.MT5 from 0.5 pips, but the page does not label those figures as EUR/USD. Zero FX and metals commission is from 0.05 USD per side and depends on monthly volume. The FAQ states negative balance protection, with terms depending on the entity. No page opened said which entity a UAE client receives or whether AED is an account currency. Trustpilot www.trustpilot.com/review/admiralmarkets.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.1 from 2,168 reviews, labelled Great. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (CySEC (CY), FCA (GB)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Account types structured on 14 December 2026 from https://admiralmarkets.com/start-trading/account-types and the trading FAQ already cited: Trade.MT5 and Zero.MT5 from 100 EUR, Invest.MT5 from 1 EUR, Zero commission from 0.05 USD per side. Founded year and headquarters were not on those pages. Fields that were already described in the 14 December 2026 source notes were copied into the profile: demo, copy trading, negative-balance protection, founded year or headquarters, and only where that note stated them."
   },
   "broker": {
     "id": "admirals",
     "name": "Admirals",
     "category": "cfd",
     "logo": "/brokers/admirals.png",
-    "tagline": null,
-    "about": "Admirals is a broker that offers forex and contracts for difference from its own website.",
+    "tagline": "A CFD broker. The MT5 account table lists Trade.MT5 and Zero.MT5 from 100 EUR, and an Invest.MT5 account from 1 EUR.",
+    "about": "Admirals' account-types page lists Trade.MT5 and Zero.MT5 with a minimum deposit of 100 EUR, or the same amount in another currency. Invest.MT5 is listed from 1 EUR. Zero.MT5 is described with spreads from 0.0 pips. Trade.MT5 is described with spreads from 0.5 pips. The page does not say those spreads are for EUR/USD. Commission on Zero for FX and metals is described as from 0.05 USD per side, and the page says it depends on monthly volume. An FAQ says negative balance protection applies, and that the terms depend on which Admirals company holds the account. The companies already listed are Admiral Markets UK Ltd, Admirals Europe Ltd and Admirals SC Ltd.",
     "founded": null,
     "headquarters": null,
     "min_deposit": 100,
@@ -43,8 +43,43 @@
       "MetaTrader 5",
       "Admirals Platform"
     ],
-    "plans": [],
-    "costs": [],
+    "plans": [
+      {
+        "name": "Trade.MT5",
+        "price": "100 EUR",
+        "billing_note": "Account-types page, 14 December 2026: minimum deposit 100 EUR or the equivalent. Spreads from 0.5 pips. The page does not name the pair.",
+        "highlight": null
+      },
+      {
+        "name": "Zero.MT5",
+        "price": "100 EUR",
+        "billing_note": "Same page: minimum deposit 100 EUR or the equivalent. Spreads from 0.0 pips. FX and metals commission from 0.05 USD per side, and the page says the rate depends on monthly volume.",
+        "highlight": "Spreads from 0.0 pips"
+      },
+      {
+        "name": "Invest.MT5",
+        "price": "1 EUR",
+        "billing_note": "Same page: Invest.MT5 is listed from 1 EUR. The page does not repeat the Trade and Zero spread figures for this account.",
+        "highlight": null
+      }
+    ],
+    "costs": [
+      {
+        "title": "MT5 accounts",
+        "rows": [
+          {
+            "label": "Trade.MT5 spread",
+            "value": "From 0.5 pips",
+            "note": "Pair not named. Account-types page, 14 December 2026."
+          },
+          {
+            "label": "Zero.MT5 spread",
+            "value": "From 0.0 pips",
+            "note": "FX and metals commission from 0.05 USD per side. The rate depends on monthly volume."
+          }
+        ]
+      }
+    ],
     "leverage": [],
     "trustpilot": {
       "rating": 4.1,
@@ -101,6 +136,7 @@
       "SK"
     ],
     "countries_excluded": null,
-    "country_basis": "regulated-entity"
+    "country_basis": "regulated-entity",
+    "deposit_label": "100 EUR for Trade.MT5 and Zero.MT5. Invest.MT5 is listed from 1 EUR."
   }
 }

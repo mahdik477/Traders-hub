@@ -1,15 +1,15 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://m1.com/pricing. M1 Finance LLC is a FINRA and SIPC member, address 200 N LaSalle St., Ste. 810, Chicago, IL 60601. M1 Advisory Services, LLC is an SEC-registered investment adviser. FAQ says options, futures, short selling, mutual funds and OTC stocks are not available, and that fractional shares are available. No single brokerage account minimum was stated. Margin loans require at least 2,000 USD in eligible securities. The stated cash-account APY needs a 100 USD initial deposit. Homepage HTML did not render a Trustpilot www.trustpilot.com/review/m1.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.4 from 203 reviews, labelled Bad. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FINRA (US), SEC (US)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://m1.com/pricing. M1 Finance LLC is a FINRA and SIPC member, address 200 N LaSalle St., Ste. 810, Chicago, IL 60601. M1 Advisory Services, LLC is an SEC-registered investment adviser. FAQ says options, futures, short selling, mutual funds and OTC stocks are not available, and that fractional shares are available. No single brokerage account minimum was stated. Margin loans require at least 2,000 USD in eligible securities. The stated cash-account APY needs a 100 USD initial deposit. Homepage HTML did not render a Trustpilot www.trustpilot.com/review/m1.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.4 from 203 reviews, labelled Bad. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FINRA (US), SEC (US)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Profile fields filled on 14 December 2026 from official pages. Read on 14 December 2026 from m1.com/pricing, FINRA BrokerCheck firm 281242, and M1 Finance LLC’s September 2026 Form CRS."
   },
   "broker": {
     "id": "m1-finance",
     "name": "M1",
     "category": "stocks",
     "logo": "/brokers/m1-finance.png",
-    "tagline": null,
-    "about": "M1 is a US brokerage for stocks and funds, from its own website.",
+    "tagline": "A US self-directed broker for stocks and ETFs, with a 3 USD monthly platform fee that can be waived.",
+    "about": "M1 Finance LLC says it is a FINRA and SIPC member and prints its address as 200 N LaSalle St., Ste. 810, Chicago, IL 60601. BrokerCheck lists that address as the main office, CRD 281242 and SEC number 8-69670, and says the firm was formed in Delaware on 25 February 2015. The pricing page says there is no commission, trading or management fee on self-directed brokerage, and a platform fee of 3 USD a month that is waived above 10,000 USD on the platform. M1 Advisory Services, LLC is described as an SEC-registered adviser. The page does not give that adviser’s registration number. Brokerage trades run in scheduled windows. Options, futures, short selling, mutual funds and OTC stocks are stated as unavailable. Fractional shares are stated as available. The September 2026 Form CRS says some account types have a minimum initial deposit and points readers to the help centre rather than printing one figure.",
     "founded": null,
     "headquarters": null,
     "min_deposit": null,
@@ -28,11 +28,55 @@
         "regulator": "SEC",
         "country": "US",
         "entity": "M1 Advisory Services, LLC"
+      },
+      {
+        "regulator": "FINRA",
+        "country": "US",
+        "entity": "M1 Finance LLC",
+        "licence_number": "281242"
+      },
+      {
+        "regulator": "SEC",
+        "country": "US",
+        "entity": "M1 Finance LLC",
+        "licence_number": "8-69670"
       }
     ],
-    "platforms": [],
-    "plans": [],
-    "costs": [],
+    "platforms": [
+      "M1 iOS app",
+      "M1 Android app"
+    ],
+    "plans": [
+      {
+        "name": "Self-directed brokerage",
+        "price": "3 USD a month",
+        "billing_note": "Pricing page, 14 December 2026. Waived for clients with more than 10,000 USD on the platform. No commission, trading or management fee on self-directed brokerage. Other fees can include regulatory fees, account-closure fees and ADR fees.",
+        "highlight": null
+      },
+      {
+        "name": "M1 Advisor",
+        "price": "0 USD",
+        "billing_note": "The pricing page says M1 Advisor is a free advisory service for M1 clients, provided by M1 Advisory Services, LLC. Enrollment is described as opt-in.",
+        "highlight": null
+      }
+    ],
+    "costs": [
+      {
+        "title": "Self-directed brokerage",
+        "rows": [
+          {
+            "label": "Commission",
+            "value": "0 USD",
+            "note": "No commission, trading or management fee on self-directed brokerage."
+          },
+          {
+            "label": "Platform fee",
+            "value": "3 USD a month",
+            "note": "Waived above 10,000 USD on the platform."
+          }
+        ]
+      }
+    ],
     "leverage": [],
     "trustpilot": {
       "rating": 1.4,
@@ -51,6 +95,24 @@
       "US"
     ],
     "countries_excluded": null,
-    "country_basis": "regulated-entity"
+    "country_basis": "regulated-entity",
+    "other_fees": [
+      {
+        "label": "Margin loan rate",
+        "value": "6.15%",
+        "note": "Pricing page. Margin is described as built into brokerage accounts with at least 2,000 USD in eligible securities. Not all securities qualify, and the available amount may require more than 2,000 USD. Not available for retirement and custodial accounts."
+      },
+      {
+        "label": "High-yield cash stated APY",
+        "value": "3.60%",
+        "note": "Obtaining the stated APY requires a 100 USD initial deposit. The page says this is not the minimum for every brokerage account."
+      },
+      {
+        "label": "Incoming ACAT transfer",
+        "value": "0 USD",
+        "note": "The pricing page says M1 does not charge an incoming transfer fee."
+      }
+    ],
+    "regulators_note": "CRD 281242 and SEC 8-69670 are from the FINRA BrokerCheck report. The pricing page says M1 Advisory Services, LLC is an SEC-registered investment adviser and does not print that firm’s file number, so the adviser is not given its own row. BrokerCheck says the broker-dealer was formed in Delaware on 25 February 2015."
   }
 }

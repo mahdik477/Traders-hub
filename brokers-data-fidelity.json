@@ -1,17 +1,17 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.fidelity.com/ https://www.fidelity.com/trading/commissions-margin-rates. The commissions page says there are no minimums to open an account. Online US equity trades are USD 0. Online options trades are USD 0 and option contract fees apply. Online ETF trades are USD 0. Fidelity Brokerage Services LLC, Member NYSE, SIPC, 900 Salem Street, Smithfield, RI 02917. The page does not use the words fractional shares. No futures commission was on this page. Trustpilot www.trustpilot.com/review/fidelity.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.2 from 1,197 reviews, labelled Bad. Country basis 2026-12-14: regulated-entity. https://www.fidelity.com/ describes Fidelity Investments as an SEC Registered Investment Advisor and a FINRA Member, so the United States is accepted. No sign-up country dropdown was read."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.fidelity.com/ https://www.fidelity.com/trading/commissions-margin-rates. The commissions page says there are no minimums to open an account. Online US equity trades are USD 0. Online options trades are USD 0 and option contract fees apply. Online ETF trades are USD 0. Fidelity Brokerage Services LLC, Member NYSE, SIPC, 900 Salem Street, Smithfield, RI 02917. The page does not use the words fractional shares. No futures commission was on this page. Trustpilot www.trustpilot.com/review/fidelity.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.2 from 1,197 reviews, labelled Bad. Country basis 2026-12-14: regulated-entity. https://www.fidelity.com/ describes Fidelity Investments as an SEC Registered Investment Advisor and a FINRA Member, so the United States is accepted. No sign-up country dropdown was read. Commissions structured on 14 December 2026 from https://www.fidelity.com/trading/commissions-margin-rates. No account minimum. Online US stocks and ETFs 0 USD. Profile fields filled on 14 December 2026 from official pages. Read on 14 December 2026 from https://www.fidelity.com/about-fidelity/our-company, https://www.fidelity.com/trading/commissions-margin-rates and the FINRA BrokerCheck report for CRD 7784."
   },
   "broker": {
     "id": "fidelity",
     "name": "Fidelity",
     "category": "stocks",
     "logo": "/brokers/fidelity.png",
-    "tagline": null,
-    "about": "Fidelity is a US brokerage for stocks and funds, from its own website.",
-    "founded": null,
-    "headquarters": null,
+    "tagline": "A US broker. The commissions page says there is no minimum to open an account. Online US stock and ETF trades are 0 USD.",
+    "about": "Fidelity's commissions page says there are no minimums to open an account. Online US equity trades are 0 USD. Online ETF trades are 0 USD. Online options trades are 0 USD, and option contract fees apply. The page names Fidelity Brokerage Services LLC, member of the NYSE and SIPC, at 900 Salem Street, Smithfield, RI 02917. It does not use the words fractional shares. No futures commission was on this page.",
+    "founded": 1946,
+    "headquarters": "900 Salem Street, Smithfield, RI 02917, United States",
     "min_deposit": 0,
     "currency": "USD",
     "markets": [
@@ -28,11 +28,51 @@
         "regulator": "SIPC",
         "country": "US",
         "entity": "Fidelity Brokerage Services LLC"
+      },
+      {
+        "regulator": "SEC",
+        "country": "US",
+        "entity": "Fidelity Brokerage Services LLC",
+        "licence_number": "8-23292"
+      },
+      {
+        "regulator": "FINRA",
+        "country": "US",
+        "entity": "Fidelity Brokerage Services LLC",
+        "licence_number": "7784"
       }
     ],
     "platforms": [],
-    "plans": [],
-    "costs": [],
+    "plans": [
+      {
+        "name": "Brokerage",
+        "price": "No minimum",
+        "billing_note": "Commissions page, 14 December 2026: no minimum to open an account. Online US stocks and ETFs are 0 USD. Online options are 0 USD, and contract fees apply.",
+        "highlight": null
+      }
+    ],
+    "costs": [
+      {
+        "title": "Online trades",
+        "rows": [
+          {
+            "label": "US stocks",
+            "value": "0 USD",
+            "note": "14 December 2026."
+          },
+          {
+            "label": "ETFs",
+            "value": "0 USD",
+            "note": "Same page."
+          },
+          {
+            "label": "Options",
+            "value": "0 USD, plus contract fees",
+            "note": "The contract fee amount was not on this page."
+          }
+        ]
+      }
+    ],
     "leverage": [],
     "trustpilot": {
       "rating": 1.2,
@@ -47,6 +87,44 @@
     "countries_accepted": [
       "US"
     ],
-    "country_basis": "regulated-entity"
+    "country_basis": "regulated-entity",
+    "regulators_note": "Fidelity Brokerage Services LLC, 900 Salem Street, Smithfield, RI 02917, is described as a member of the NYSE and SIPC. No CRD number was printed on the commissions page.",
+    "other_fees": [
+      {
+        "label": "Domestic bank wire",
+        "value": "$0",
+        "note": null
+      },
+      {
+        "label": "Foreign-exchange wire",
+        "value": "Up to 3% of principal",
+        "note": "Charged when converting US dollars to send a wire in a foreign currency."
+      },
+      {
+        "label": "Foreign settlement",
+        "value": "$50 per trade",
+        "note": "For a foreign ordinary stock that is not DTC eligible."
+      },
+      {
+        "label": "Foreign dividends and reorganisations",
+        "value": "1% of principal",
+        "note": null
+      },
+      {
+        "label": "Margin liquidation",
+        "value": "$32.95 per liquidation",
+        "note": null
+      },
+      {
+        "label": "Stock certificate transfer and ship",
+        "value": "$100 per certificate",
+        "note": "The page says this is waived for households with $1 million or more in assets, or $25,000 or more in assets and 120 trades a year."
+      },
+      {
+        "label": "Electronic statements, trade confirms, EFT and transfer of assets",
+        "value": "$0",
+        "note": null
+      }
+    ]
   }
 }

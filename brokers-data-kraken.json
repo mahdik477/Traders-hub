@@ -1,29 +1,172 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "https://www.kraken.com/why-kraken read on 2026-12-05 (the /about address opened this page). It says Kraken launched more than 14 years ago and that someone can start trading with as little as $10. It does not state a founded year, a headquarters address or a licence number. Checked 2026-12-14: https://www.kraken.com/ https://www.kraken.com/pro/fees https://www.kraken.com/proof-of-reserves https://www.kraken.com/legal. Tier 1 ($0+ 30-day spot volume) spot maker 0.40% and taker 0.80%. Futures at that tier are maker 0.02% and taker 0.05%. Higher tiers are lower. Legal page says residents of the UAE are on separate UAE terms, which means the service is offered there. No UAE entity or UAE licence number was on the pages opened. No exchange licence number was on the legal page text that was read. Proof-of-reserves page describes the review method, including futures wallet balances. Trustpilot www.trustpilot.com/review/kraken.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.1 from 9,851 reviews, labelled Average. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (a page that already named who can open an account). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
+    "source": "https://www.kraken.com/why-kraken read on 2026-12-05 (the /about address opened this page). It says Kraken launched more than 14 years ago and that someone can start trading with as little as $10. It does not state a founded year, a headquarters address or a licence number. Checked 2026-12-14: https://www.kraken.com/ https://www.kraken.com/pro/fees https://www.kraken.com/proof-of-reserves https://www.kraken.com/legal. Tier 1 ($0+ 30-day spot volume) spot maker 0.40% and taker 0.80%. Futures at that tier are maker 0.02% and taker 0.05%. Higher tiers are lower. Legal page says residents of the UAE are on separate UAE terms, which means the service is offered there. No UAE entity or UAE licence number was on the pages opened. No exchange licence number was on the legal page text that was read. Proof-of-reserves page describes the review method, including futures wallet balances. Trustpilot www.trustpilot.com/review/kraken.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.1 from 9,851 reviews, labelled Average. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (a page that already named who can open an account). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Spot and futures fees structured on 14 December 2026 from https://www.kraken.com/pro/fees. Tier 1 spot 0.40% maker and 0.80% taker. No exchange licence number was on the legal page. Profile fields filled on 14 December 2026 from official pages. Read on 14 December 2026 from Kraken’s Pro fees page, the 1 December 2026 licensing support article, the 30 November 2026 disclosures, the 9 July 2026 regulation article, and the 20 June 2025 headquarters post."
   },
   "broker": {
     "id": "kraken",
     "name": "Kraken",
     "category": "crypto",
     "logo": "/brokers/kraken.png",
-    "tagline": "A crypto exchange. Its site says an account can start from $10.",
-    "about": "Kraken's site says the exchange launched more than 14 years ago and that someone can start trading with as little as $10. The page we opened does not state a founded year, a headquarters address or a licence number.",
-    "founded": null,
-    "headquarters": null,
+    "tagline": "A crypto exchange. At the first spot-fee tier, maker is 0.40% and taker is 0.80%.",
+    "about": "Kraken's fee page lists tier 1, for 30-day spot volume from $0, at 0.40% maker and 0.80% taker on spot. Futures at that tier are 0.02% maker and 0.05% taker. Higher tiers are lower. The legal page says UAE residents are on separate UAE terms, which means the service is offered there. No UAE entity or UAE licence number was on the pages opened. No exchange licence number was on the legal text that was read. The proof-of-reserves page describes the review method, including futures wallet balances.",
+    "founded": 2011,
+    "headquarters": "Cheyenne, Wyoming",
     "min_deposit": 10,
     "currency": "USD",
     "markets": [
       "crypto"
     ],
-    "regulators": [],
+    "regulators": [
+      {
+        "regulator": "FCA",
+        "country": "GB",
+        "entity": "Payward Limited",
+        "licence_number": "928768"
+      },
+      {
+        "regulator": "FCA",
+        "country": "GB",
+        "entity": "Payward Services Limited",
+        "licence_number": "1010381"
+      },
+      {
+        "regulator": "FCA",
+        "country": "GB",
+        "entity": "Crypto Facilities Limited",
+        "licence_number": "757895"
+      },
+      {
+        "regulator": "FCA",
+        "country": "GB",
+        "entity": "CF Benchmarks Ltd",
+        "licence_number": "847100"
+      },
+      {
+        "regulator": "Central Bank of Ireland",
+        "country": "IE",
+        "entity": "Payward Ireland Limited",
+        "licence_number": "C453020"
+      },
+      {
+        "regulator": "Central Bank of Ireland",
+        "country": "IE",
+        "entity": "Payward Europe Solutions Limited",
+        "licence_number": "C468360"
+      },
+      {
+        "regulator": "Central Bank of Ireland",
+        "country": "IE",
+        "entity": "Payward Global Solutions Limited",
+        "licence_number": "C559106"
+      },
+      {
+        "regulator": "CySEC",
+        "country": "CY",
+        "entity": "Payward Europe Digital Solutions (CY) Limited",
+        "licence_number": "342/17"
+      },
+      {
+        "regulator": "VARA",
+        "country": "AE",
+        "entity": "Payward FZCO",
+        "licence_number": "VL/26/10/002"
+      },
+      {
+        "regulator": "Bermuda Monetary Authority",
+        "country": "BM",
+        "entity": "Payward Digital Solutions Ltd",
+        "licence_number": "202403268"
+      },
+      {
+        "regulator": "AUSTRAC",
+        "country": "AU",
+        "entity": "Bit Trade Pty Ltd",
+        "licence_number": "100575789"
+      },
+      {
+        "regulator": "ASIC",
+        "country": "AU",
+        "entity": "Beaufort Fiduciaries Pty Ltd",
+        "licence_number": "545124"
+      },
+      {
+        "regulator": "FINTRAC",
+        "country": "CA",
+        "entity": "Payward Canada, Inc.",
+        "licence_number": "M19343731"
+      },
+      {
+        "regulator": "FinCEN",
+        "country": "US",
+        "entity": "Payward Financial, Inc.",
+        "licence_number": "31000288010248"
+      },
+      {
+        "regulator": "NFA",
+        "country": "US",
+        "entity": "NinjaTrader Clearing, LLC (dba Kraken Derivatives US)",
+        "licence_number": "0309379"
+      },
+      {
+        "regulator": "NFA",
+        "country": "US",
+        "entity": "Bitnomial",
+        "licence_number": "0515945"
+      },
+      {
+        "regulator": "SEC",
+        "country": "US",
+        "entity": "Kraken Securities LLC",
+        "licence_number": "324343"
+      },
+      {
+        "regulator": "SEC",
+        "country": "US",
+        "entity": "Kraken Adviser LLC",
+        "licence_number": "337920"
+      }
+    ],
     "platforms": [
       "TradingView"
     ],
-    "plans": [],
-    "costs": [],
-    "leverage": [],
+    "plans": [
+      {
+        "name": "Tier 1",
+        "price": "Not stated",
+        "billing_note": "Fee page, 14 December 2026: $0 and up in 30-day spot volume. Spot maker 0.40% and taker 0.80%. Futures maker 0.02% and taker 0.05%. Higher tiers are lower.",
+        "highlight": null
+      }
+    ],
+    "costs": [
+      {
+        "title": "Tier 1",
+        "rows": [
+          {
+            "label": "Spot",
+            "value": "0.40% maker / 0.80% taker",
+            "note": "30-day volume from $0. 14 December 2026."
+          },
+          {
+            "label": "Futures",
+            "value": "0.02% maker / 0.05% taker",
+            "note": "Same tier."
+          }
+        ]
+      }
+    ],
+    "leverage": [
+      {
+        "market": "UAE retail spot margin",
+        "value": "Up to 5x",
+        "note": "Kraken support article, updated 1 December 2026. Qualified investors and institutional clients may access up to 10x after another verification step."
+      },
+      {
+        "market": "UAE derivatives",
+        "value": "Not available",
+        "note": "The same article says UAE residents cannot trade perpetual futures, fixed-term futures, FX perpetual futures or xStocks perpetual futures."
+      }
+    ],
     "trustpilot": {
       "rating": 3.1,
       "review_count": 9851,
@@ -78,6 +221,15 @@
       "US"
     ],
     "countries_excluded": null,
-    "country_basis": "regulated-entity"
+    "country_basis": "regulated-entity",
+    "other_fees": [
+      {
+        "label": "Crypto deposit fee",
+        "value": "Free on the assets listed",
+        "note": "Kraken Pro fees page. The minimum deposit on that table differs by asset, including 0.0001 BTC, 0.004 ETH and 2.5 USDT. Those are not one account minimum."
+      }
+    ],
+    "leverage_summary": "Up to 5x for UAE retail spot margin",
+    "leverage_note": "Leverage increases losses as well as gains, and you can lose more than you deposit. The cap depends on the product and where you live."
   }
 }

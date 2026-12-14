@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Trustpilot www.trustpilot.com/review/bithumb.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.4 from 38 reviews, labelled Bad."
+    "last_verified": "2026-12-14",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Trustpilot www.trustpilot.com/review/bithumb.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.4 from 38 reviews, labelled Bad. Bithumb fee page text read 14 December 2026. KRW standard rate 0.25%, and 0.04% for 30 days after the customer applies. A direct download of the homepage timed out."
   },
   "broker": {
     "id": "bithumb",
@@ -19,8 +19,36 @@
     ],
     "regulators": [],
     "platforms": [],
-    "plans": [],
-    "costs": [],
+    "plans": [
+      {
+        "name": "Spot",
+        "price": "Not stated",
+        "billing_note": "Fee page text read 14 December 2026: the KRW market standard rate is 0.25%. After the customer applies, the page shows 0.04% for 30 days. The BTC table prints 0.25% and also a fee-free label, without saying which one is the standing rate, so no single BTC rate is stored. No founded year or office was on that text.",
+        "highlight": null
+      }
+    ],
+    "costs": [
+      {
+        "title": "Spot trading fees",
+        "rows": [
+          {
+            "label": "KRW market, standard",
+            "value": "0.25%",
+            "note": "Printed across the maker and taker columns. Applies when the customer has not applied for the 0.04% rate."
+          },
+          {
+            "label": "KRW market, after applying",
+            "value": "0.04% for 30 days",
+            "note": "The page says this rate applies only after the customer applies, measured from the application date."
+          },
+          {
+            "label": "BTC market",
+            "value": "0.25%, with a fee-free offer",
+            "note": "The table prints 0.25% and then a fee-free label. It does not say the fee-free rate applies to every BTC trade without the offer."
+          }
+        ]
+      }
+    ],
     "leverage": [],
     "trustpilot": {
       "rating": 1.4,
@@ -30,6 +58,7 @@
     },
     "website": "https://www.bithumb.com/",
     "affiliate_link": "",
-    "logo_bg": "white"
+    "logo_bg": "white",
+    "regulators_note": "The pages name business registration number 220-88-71844 for Bithumb Co., Ltd. That is a company registration, not a conduct-licence number, so no regulator row is stored."
   }
 }

@@ -1,16 +1,16 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://cex.io/ https://cex.io/fees https://cex.io/limits-commissions. The homepage says CEX.IO is a FinCEN-registered money services business and offers spot trading, margin up to 20x, staking and an iOS and Android app. It does not give the MSB number or the legal entity. The fees URL returned 404 and the limits page did not render maker or taker percentages. A staking promotion says that offer is not available in the US and EEA; the same homepage still describes US and European service, so those places are not recorded as excluded. Trustpilot www.trustpilot.com/review/cex.io page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 2.8 from 23,184 reviews, labelled Average. Country basis 2026-12-14: regulated-entity. Licence already on this listing: FinCEN (US). That licence is treated as accepting residents of that country."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://cex.io/ https://cex.io/fees https://cex.io/limits-commissions. The homepage says CEX.IO is a FinCEN-registered money services business and offers spot trading, margin up to 20x, staking and an iOS and Android app. It does not give the MSB number or the legal entity. The fees URL returned 404 and the limits page did not render maker or taker percentages. A staking promotion says that offer is not available in the US and EEA; the same homepage still describes US and European service, so those places are not recorded as excluded. Trustpilot www.trustpilot.com/review/cex.io page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 2.8 from 23,184 reviews, labelled Average. Country basis 2026-12-14: regulated-entity. Licence already on this listing: FinCEN (US). That licence is treated as accepting residents of that country. Homepage structured on 14 December 2026 from https://cex.io/. Margin up to 20x. FinCEN MSB number was not printed. The fees URL returned 404. Profile fields filled on 14 December 2026 from official pages. Opened on 14 December 2026: https://cex.io/ (FinCEN MSB mention without a number, margin up to 20x, staking note for the US and EEA), https://cex.io/about (founded 2013, CEX.IO Markets UK Limited FRN 1007192), https://register.fca.org.uk/s/search?q=CEX.IO%20Markets%20UK&type=Companies (CEX.IO Markets UK LTD, reference 1007192). Fields that were already described in the 14 December 2026 source notes were copied into the profile: demo, copy trading, negative-balance protection, founded year or headquarters, and only where that note stated them."
   },
   "broker": {
     "id": "cex-io",
     "name": "CEX.IO",
     "category": "crypto",
     "logo": "/brokers/cex-io.png",
-    "tagline": null,
-    "about": "CEX.IO is a crypto exchange for buying and selling digital assets, from its own website.",
-    "founded": null,
+    "tagline": "A crypto exchange. The homepage says margin goes up to 20x. Maker and taker rates did not render.",
+    "about": "CEX.IO's homepage says it is a FinCEN-registered money services business and offers spot trading, margin up to 20x, staking, and an iOS and Android app. It does not give the MSB number or the legal entity, so no FinCEN row is added. The fees URL returned 404. The limits page did not render maker or taker percentages. A staking promotion says that offer is not available in the US and the EEA. The same homepage still describes US and European service, so those places are not recorded as excluded.",
+    "founded": 2013,
     "headquarters": null,
     "min_deposit": null,
     "currency": "USD",
@@ -22,12 +22,34 @@
         "regulator": "FinCEN",
         "country": "US",
         "entity": null
+      },
+      {
+        "regulator": "FCA",
+        "country": "GB",
+        "entity": "CEX.IO Markets UK LTD",
+        "licence_number": "1007192"
       }
     ],
-    "platforms": [],
-    "plans": [],
+    "platforms": [
+      "CEX.IO iOS app",
+      "CEX.IO Android app"
+    ],
+    "plans": [
+      {
+        "name": "Spot",
+        "price": "Not stated",
+        "billing_note": "Fees page returned 404 on 14 December 2026. The limits page did not render maker or taker rates. No minimum deposit was stated.",
+        "highlight": null
+      }
+    ],
     "costs": [],
-    "leverage": [],
+    "leverage": [
+      {
+        "market": "Margin",
+        "value": "Up to 20x",
+        "note": "Homepage, 14 December 2026. The cap a client receives can be lower."
+      }
+    ],
     "trustpilot": {
       "rating": 2.8,
       "review_count": 23184,
@@ -42,6 +64,9 @@
     "countries_accepted": [
       "US"
     ],
-    "country_basis": "regulated-entity"
+    "country_basis": "regulated-entity",
+    "leverage_summary": "Up to 20x",
+    "leverage_note": "Leverage increases losses as well as gains, and you can lose more than you deposit. The cap depends on the product and where you live.",
+    "regulators_note": "The homepage says CEX.IO is a FinCEN-registered money services business. It does not give the MSB number or the legal entity, so no regulator row is added."
   }
 }

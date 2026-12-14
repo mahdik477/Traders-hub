@@ -1,17 +1,17 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.oanda.com/us-en/ https://www.oanda.com/us-en/trading/our-pricing/ https://www.oanda.com/us-en/trading/platforms/ https://www.oanda.com/us-en/legal/. US site. OANDA Corporation, 17 State Street, Suite 300, New York, NY 10004-1501, registered FCM and RFED. Legal text says you may lose more than you invest. Pricing page says spreads from 0.0 pips on the core spread-plus-commission and TradingView plans. A spread table lists EUR/USD at 1.4 without saying whether that figure is a minimum or an average. Commission is charged on both sides, with a minimum of 0.01 USD per trade; a per-lot rate was not stated. Forex CFD commission-free wording was no Trustpilot www.trustpilot.com/review/oanda.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.4 from 1,245 reviews, labelled Average. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (CFTC (US), NFA (US)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.oanda.com/us-en/ https://www.oanda.com/us-en/trading/our-pricing/ https://www.oanda.com/us-en/trading/platforms/ https://www.oanda.com/us-en/legal/. US site. OANDA Corporation, 17 State Street, Suite 300, New York, NY 10004-1501, registered FCM and RFED. Legal text says you may lose more than you invest. Pricing page says spreads from 0.0 pips on the core spread-plus-commission and TradingView plans. A spread table lists EUR/USD at 1.4 without saying whether that figure is a minimum or an average. Commission is charged on both sides, with a minimum of 0.01 USD per trade; a per-lot rate was not stated. Forex CFD commission-free wording was no Trustpilot www.trustpilot.com/review/oanda.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.4 from 1,245 reviews, labelled Average. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (CFTC (US), NFA (US)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. US pricing and legal pages structured on 14 December 2026. Headquarters is the New York address on the legal page. Founded year was not on the text read."
   },
   "broker": {
     "id": "oanda",
     "name": "OANDA",
     "category": "cfd",
     "logo": "/brokers/oanda.png",
-    "tagline": null,
-    "about": "OANDA is a broker that offers forex trading from its own website.",
+    "tagline": "A forex broker. The US legal page places OANDA Corporation at 17 State Street, New York.",
+    "about": "OANDA's US site names OANDA Corporation at 17 State Street, Suite 300, New York, NY 10004-1501, and describes it as a registered futures commission merchant and retail foreign exchange dealer. The legal text says a client may lose more than the amount invested. The pricing page says spreads start from 0.0 pips on the core spread-plus-commission plan and on the TradingView plan. A table lists EUR/USD at 1.4 and does not say whether that figure is a minimum or an average, so it is not stored as the spread. Commission is charged on both sides. The page states a minimum of 0.01 USD per trade and does not state a per-lot rate.",
     "founded": null,
-    "headquarters": null,
+    "headquarters": "17 State Street, Suite 300, New York, NY 10004-1501, United States",
     "min_deposit": null,
     "currency": "USD",
     "markets": [
@@ -36,15 +36,33 @@
       "MetaTrader 4",
       "TradingView"
     ],
-    "plans": [],
+    "plans": [
+      {
+        "name": "Spread plus commission",
+        "price": "Not stated",
+        "billing_note": "US pricing page, 14 December 2026: spreads from 0.0 pips. Commission is charged on both sides, with a minimum of 0.01 USD per trade. A per-lot rate was not stated. A minimum deposit was not stated.",
+        "highlight": "Spreads from 0.0 pips"
+      },
+      {
+        "name": "TradingView",
+        "price": "Not stated",
+        "billing_note": "Same page: spreads from 0.0 pips on the TradingView plan. The platforms page names MetaTrader 4 and TradingView.",
+        "highlight": null
+      }
+    ],
     "costs": [
       {
-        "title": "EUR/USD",
+        "title": "US pricing",
         "rows": [
           {
-            "label": "EUR/USD spread",
+            "label": "Spread",
             "value": "From 0.0 pips",
-            "note": "Taken from the broker's published table. A from figure is a minimum, not a usual cost."
+            "note": "Core spread-plus-commission plan and TradingView plan. US pricing page, 14 December 2026."
+          },
+          {
+            "label": "Commission",
+            "value": "Minimum 0.01 USD per trade",
+            "note": "Charged on both sides. A per-lot rate was not stated. EUR/USD was listed at 1.4 without saying if that is a minimum or an average."
           }
         ]
       }

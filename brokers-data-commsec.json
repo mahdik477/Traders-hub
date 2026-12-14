@@ -1,15 +1,15 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.commsec.com.au/ https://www.commsec.com.au/support/rates-and-fees.html. Commonwealth Securities Limited ABN 60 067 254 399, AFSL 238814. Homepage says joining CommSec is free; that is not stated as a minimum cash deposit. A CommSec mobile app is offered. International Shares Plus US rate is USD 9.95 or 0.20%, whichever is greater. Exchange-traded options are priced separately. Inactivity and custody fees for international shares are shown as AUD 0.00. No fractional-share or AED statement was on these pages. Trustpilot www.trustpilot.com/review/commsec.com.au page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.5 from 48 reviews, labelled Bad. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (ASIC (AU)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.commsec.com.au/ https://www.commsec.com.au/support/rates-and-fees.html. Commonwealth Securities Limited ABN 60 067 254 399, AFSL 238814. Homepage says joining CommSec is free; that is not stated as a minimum cash deposit. A CommSec mobile app is offered. International Shares Plus US rate is USD 9.95 or 0.20%, whichever is greater. Exchange-traded options are priced separately. Inactivity and custody fees for international shares are shown as AUD 0.00. No fractional-share or AED statement was on these pages. Trustpilot www.trustpilot.com/review/commsec.com.au page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.5 from 48 reviews, labelled Bad. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (ASIC (AU)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Rates structured on 14 December 2026 from https://www.commsec.com.au/support/rates-and-fees.html. US shares 9.95 USD or 0.20%. AFSL 238814. No cash minimum stated."
   },
   "broker": {
     "id": "commsec",
     "name": "CommSec",
     "category": "stocks",
     "logo": "/brokers/commsec.png",
-    "tagline": null,
-    "about": "CommSec is an Australian brokerage for stocks, from its own website.",
+    "tagline": "An Australian stockbroker. Joining is described as free. US shares on International Shares Plus are 9.95 USD or 0.20%, whichever is greater.",
+    "about": "Commonwealth Securities Limited, ABN 60 067 254 399, holds Australian financial services licence 238814. The homepage says joining CommSec is free. That is not stated as a minimum cash deposit, so no minimum deposit is stored. A CommSec mobile app is offered. International Shares Plus for the US is 9.95 USD or 0.20%, whichever is greater. Exchange-traded options are priced separately. Inactivity and custody fees for international shares are shown as 0.00 AUD. Fractional shares and AED were not stated on these pages.",
     "founded": null,
     "headquarters": null,
     "min_deposit": null,
@@ -25,9 +25,34 @@
         "licence_number": "238814"
       }
     ],
-    "platforms": [],
-    "plans": [],
-    "costs": [],
+    "platforms": [
+      "CommSec app"
+    ],
+    "plans": [
+      {
+        "name": "CommSec",
+        "price": "Joining is free",
+        "billing_note": "Homepage, 14 December 2026: joining is free. That is not stored as a cash minimum. US International Shares Plus is 9.95 USD or 0.20%, whichever is greater.",
+        "highlight": null
+      }
+    ],
+    "costs": [
+      {
+        "title": "International shares",
+        "rows": [
+          {
+            "label": "US shares",
+            "value": "9.95 USD or 0.20%",
+            "note": "Whichever is greater. International Shares Plus. Rates page, 14 December 2026."
+          },
+          {
+            "label": "Inactivity and custody",
+            "value": "0.00 AUD",
+            "note": "International shares, on the same rates page."
+          }
+        ]
+      }
+    ],
     "leverage": [],
     "trustpilot": {
       "rating": 1.5,
@@ -44,6 +69,19 @@
       "AU"
     ],
     "countries_excluded": null,
-    "country_basis": "regulated-entity"
+    "country_basis": "regulated-entity",
+    "other_fees": [
+      {
+        "label": "Inactivity, international shares",
+        "value": "0.00 AUD",
+        "note": "Rates page, 14 December 2026."
+      },
+      {
+        "label": "Custody, international shares",
+        "value": "0.00 AUD",
+        "note": "Same page."
+      }
+    ],
+    "regulators_note": "Commonwealth Securities Limited, ABN 60 067 254 399, AFSL 238814, from the CommSec site on 14 December 2026."
   }
 }

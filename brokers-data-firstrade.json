@@ -1,17 +1,17 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.firstrade.com/ https://www.firstrade.com/trading/pricing. Pricing page and homepage say no minimums and no inactivity fees. Homepage says fractional share trading is offered and links a fractional-share disclosure. Broker-assisted stock or ETF orders are USD 19.95. iOS and Android apps are linked. Member FINRA/SIPC. No licence number beyond that membership was printed. Trustpilot www.trustpilot.com/review/firstrade.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.8 from 52 reviews, labelled Poor. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FINRA (US)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.firstrade.com/ https://www.firstrade.com/trading/pricing. Pricing page and homepage say no minimums and no inactivity fees. Homepage says fractional share trading is offered and links a fractional-share disclosure. Broker-assisted stock or ETF orders are USD 19.95. iOS and Android apps are linked. Member FINRA/SIPC. No licence number beyond that membership was printed. Trustpilot www.trustpilot.com/review/firstrade.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.8 from 52 reviews, labelled Poor. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FINRA (US)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Pricing structured on 14 December 2026 from https://www.firstrade.com/trading/pricing. No minimums and no inactivity fee. Broker-assisted orders 19.95 USD. Profile fields filled on 14 December 2026 from official pages. Read on 14 December 2026 from https://www.firstrade.com/, https://www.firstrade.com/trading/pricing and the FINRA BrokerCheck report for CRD 16843."
   },
   "broker": {
     "id": "firstrade",
     "name": "Firstrade",
     "category": "stocks",
     "logo": "/brokers/firstrade.png",
-    "tagline": null,
-    "about": "Firstrade is a US brokerage for stocks and options, from its own website.",
-    "founded": null,
-    "headquarters": null,
+    "tagline": "A US broker. The pricing page says there are no minimums and no inactivity fees. A broker-assisted stock order is 19.95 USD.",
+    "about": "Firstrade's pricing page and homepage say there are no minimums and no inactivity fees. The homepage says fractional share trading is offered and links a disclosure. A broker-assisted stock or ETF order is 19.95 USD. iOS and Android apps are linked. The site says it is a member of FINRA and SIPC. No licence number beyond that membership was printed.",
+    "founded": 1985,
+    "headquarters": "30-50 Whitestone Expressway, Suite A301, Flushing, NY 11354, United States",
     "min_deposit": 0,
     "currency": "USD",
     "markets": [
@@ -28,13 +28,45 @@
         "regulator": "SIPC",
         "country": "US",
         "entity": "Firstrade Securities Inc."
+      },
+      {
+        "regulator": "SEC",
+        "country": "US",
+        "entity": "Firstrade Securities Inc.",
+        "licence_number": "8-34642"
+      },
+      {
+        "regulator": "FINRA",
+        "country": "US",
+        "entity": "Firstrade Securities Inc.",
+        "licence_number": "16843"
       }
     ],
     "platforms": [
-      "Firstrade"
+      "Firstrade",
+      "Firstrade iOS app",
+      "Firstrade Android app"
     ],
-    "plans": [],
-    "costs": [],
+    "plans": [
+      {
+        "name": "Self-directed",
+        "price": "No minimum",
+        "billing_note": "Pricing page, 14 December 2026: no minimums and no inactivity fees. Broker-assisted stock or ETF orders are 19.95 USD.",
+        "highlight": null
+      }
+    ],
+    "costs": [
+      {
+        "title": "Orders",
+        "rows": [
+          {
+            "label": "Broker-assisted stock or ETF",
+            "value": "19.95 USD",
+            "note": "Pricing page, 14 December 2026."
+          }
+        ]
+      }
+    ],
     "leverage": [],
     "trustpilot": {
       "rating": 1.8,
@@ -52,6 +84,14 @@
       "US"
     ],
     "countries_excluded": null,
-    "country_basis": "regulated-entity"
+    "country_basis": "regulated-entity",
+    "other_fees": [
+      {
+        "label": "Inactivity",
+        "value": "None",
+        "note": "Pricing page and homepage, 14 December 2026."
+      }
+    ],
+    "regulators_note": "Firstrade says it is a member of FINRA and SIPC. No CRD or licence number was printed on the pages read."
   }
 }

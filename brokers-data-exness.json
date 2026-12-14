@@ -1,15 +1,15 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.exness.com/ https://www.exness.com/regulation/. Homepage states negative balance protection and a mobile app. The EURUSD row was on the page but the spread cell did not render. Exness (UK) Ltd and Exness (Cy) Ltd do not offer services to retail clients. Exness (MU) Ltd does not currently provide retail services. The group says it does not serve residents of several jurisdictions, including the USA; only the USA is named. A regulation FAQ names the UAE Capital Market Authority, but the licence sections do not give a UAE entity or licence numbe Trustpilot www.trustpilot.com/review/exness.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.7 from 34,696 reviews, labelled Excellent. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (CySEC (CY), FCA (GB), FSCA (ZA), JSC (JO)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.exness.com/ https://www.exness.com/regulation/. Homepage states negative balance protection and a mobile app. The EURUSD row was on the page but the spread cell did not render. Exness (UK) Ltd and Exness (Cy) Ltd do not offer services to retail clients. Exness (MU) Ltd does not currently provide retail services. The group says it does not serve residents of several jurisdictions, including the USA; only the USA is named. A regulation FAQ names the UAE Capital Market Authority, but the licence sections do not give a UAE entity or licence numbe Trustpilot www.trustpilot.com/review/exness.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.7 from 34,696 reviews, labelled Excellent. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (CySEC (CY), FCA (GB), FSCA (ZA), JSC (JO)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Regulation page structured on 14 December 2026 from https://www.exness.com/regulation/. No account minimum, spread, founded year or headquarters was readable. Fields that were already described in the 14 December 2026 source notes were copied into the profile: demo, copy trading, negative-balance protection, founded year or headquarters, and only where that note stated them."
   },
   "broker": {
     "id": "exness",
     "name": "Exness",
     "category": "cfd",
     "logo": "/brokers/exness.png",
-    "tagline": null,
-    "about": "Exness is a broker that offers forex and contracts for difference from its own website.",
+    "tagline": "A CFD broker. The regulation page says the UK and Cyprus companies do not offer services to retail clients.",
+    "about": "Exness's homepage states negative balance protection and a mobile app. The regulation page says Exness (UK) Ltd and Exness (Cy) Ltd do not offer services to retail clients, and that Exness (MU) Ltd does not currently provide retail services. The group says it does not serve residents of several places. The only country named in the text we could read is the United States. A regulation FAQ names the UAE Capital Market Authority and does not give a UAE entity or a licence number, so no UAE licence is stored. An EUR/USD spread was on the homepage but the number did not render, so no spread is stored.",
     "founded": null,
     "headquarters": null,
     "min_deposit": null,
@@ -131,6 +131,7 @@
       "SK",
       "ZA"
     ],
-    "country_basis": "regulated-entity"
+    "country_basis": "regulated-entity",
+    "regulators_note": "Exness (UK) Ltd and Exness (Cy) Ltd do not offer services to retail clients. Exness (MU) Ltd does not currently provide retail services. The group says it does not serve residents of several places, and the text we could read names the United States. A FAQ names the UAE Capital Market Authority and does not give an entity or a licence number."
   }
 }

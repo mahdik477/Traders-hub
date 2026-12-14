@@ -1,15 +1,15 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.axi.com/ https://www.axi.com/int/fees-and-charges https://www.axi.com/int/trading-accounts https://www.axi.com/int/company/about-axi https://www.axi.com/ae. UAE pages quote EUR/USD as low as 0.68 pips and gold as low as 16 cents. The DIFC branch holds a DFSA category 4 licence with a retail endorsement and is not authorised to hold client money, so no UAE contracting entity is recorded. Retail clients of AxiCorp Financial Services Pty Ltd have negative balance protection. The international account page shows a recommended $100 deposit, not a required minimum, and a Premium commission of $4.50 round trip, so neither is recorded as the UAE figure. Cop Trustpilot www.trustpilot.com/review/axi.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.1 from 8,651 reviews, labelled Great. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (ASIC (AU), DFSA (AE)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.axi.com/ https://www.axi.com/int/fees-and-charges https://www.axi.com/int/trading-accounts https://www.axi.com/int/company/about-axi https://www.axi.com/ae. UAE pages quote EUR/USD as low as 0.68 pips and gold as low as 16 cents. The DIFC branch holds a DFSA category 4 licence with a retail endorsement and is not authorised to hold client money, so no UAE contracting entity is recorded. Retail clients of AxiCorp Financial Services Pty Ltd have negative balance protection. The international account page shows a recommended $100 deposit, not a required minimum, and a Premium commission of $4.50 round trip, so neither is recorded as the UAE figure. Cop Trustpilot www.trustpilot.com/review/axi.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.1 from 8,651 reviews, labelled Great. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (ASIC (AU), DFSA (AE)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Account pages read 14 December 2026: https://www.axi.com/int/trading-accounts and https://www.axi.com/uk/trading-accounts. International leverage up to 1000:1. UK leverage up to 30:1. Deposits are labelled recommended. Fields that were already described in the 14 December 2026 source notes were copied into the profile: demo, copy trading, negative-balance protection, founded year or headquarters, and only where that note stated them."
   },
   "broker": {
     "id": "axi",
     "name": "Axi",
     "category": "cfd",
     "logo": "/brokers/axi.png",
-    "tagline": null,
-    "about": "Axi is a broker that offers forex and contracts for difference from its own website.",
+    "tagline": "A CFD broker. The international account page lists Standard, Premium and Elite. The UK page lists a lower leverage cap.",
+    "about": "Axi's international account page lists three CFD accounts: Standard, Premium and Elite. Setup is described as free. Standard and Premium show a recommended deposit of $100. Elite shows a recommended deposit of $25,000. The international page states maximum leverage up to 1000:1. The UK account page lists Standard and Premium only, with maximum leverage up to 30:1, and does not show Elite. A separate page says Axi offers an account with no swap fees and no interest payments. The company and the leverage cap depend on where the client lives.",
     "founded": null,
     "headquarters": null,
     "min_deposit": null,
@@ -36,20 +36,75 @@
       "MetaTrader 5",
       "Axi Trading Platform"
     ],
-    "plans": [],
+    "plans": [
+      {
+        "name": "Standard",
+        "price": "Recommended $100",
+        "billing_note": "International account page, 14 December 2026: setup free, no commission shown, EUR/USD spreads from 0.68 pips, gold from 16 cents, maximum leverage up to 1000:1. The UK account page shows the same spread figures and a recommended $100 deposit, but maximum leverage up to 30:1. The figure is labelled recommended, not a required minimum.",
+        "highlight": null
+      },
+      {
+        "name": "Premium",
+        "price": "Recommended $100",
+        "billing_note": "International page: EUR/USD spreads from 0 pips, gold from 9 cents, commission $4.50 round trip, maximum leverage up to 1000:1. The UK page shows the same commission and spreads with maximum leverage up to 30:1.",
+        "highlight": "EUR/USD from 0 pips"
+      },
+      {
+        "name": "Elite",
+        "price": "Recommended $25,000",
+        "billing_note": "International page only: EUR/USD spreads from 0 pips, gold from 9 cents, commission $3.50 round trip, maximum leverage up to 1000:1. Currencies named: USD, EUR, GBP and AUD. Not listed on the UK account page read the same day.",
+        "highlight": null
+      }
+    ],
     "costs": [
       {
         "title": "EUR/USD",
         "rows": [
           {
-            "label": "EUR/USD spread",
+            "label": "Standard",
             "value": "From 0.68 pips",
-            "note": "Taken from the broker's published table. A from figure is a minimum, not a usual cost."
+            "note": "No commission shown. International and UK account pages, 14 December 2026."
+          },
+          {
+            "label": "Premium",
+            "value": "From 0 pips",
+            "note": "Commission $4.50 round trip."
+          },
+          {
+            "label": "Elite",
+            "value": "From 0 pips",
+            "note": "Commission $3.50 round trip. International page only."
+          }
+        ]
+      },
+      {
+        "title": "Gold",
+        "rows": [
+          {
+            "label": "Standard",
+            "value": "From 16 cents",
+            "note": "International and UK account pages."
+          },
+          {
+            "label": "Premium and Elite",
+            "value": "From 9 cents",
+            "note": "Elite is on the international page only."
           }
         ]
       }
     ],
-    "leverage": [],
+    "leverage": [
+      {
+        "market": "International page",
+        "value": "Up to 1000:1",
+        "note": "Stated as the maximum on Standard, Premium and Elite. https://www.axi.com/int/trading-accounts on 14 December 2026."
+      },
+      {
+        "market": "UK page",
+        "value": "Up to 30:1",
+        "note": "Standard and Premium on https://www.axi.com/uk/trading-accounts the same day. The two pages do not match."
+      }
+    ],
     "trustpilot": {
       "rating": 4.1,
       "review_count": 8651,
@@ -65,7 +120,7 @@
     "negative_balance_protection": true,
     "open_to_uae": true,
     "futures_offered": true,
-    "islamic_conditions": "The UAE site offers a swap-free Islamic account with no overnight charges.",
+    "islamic_conditions": "The international account page says Axi offers an account with no swap fees and no interest payments. It does not state which account types include it, or any admin fee.",
     "eurusd_spread_pips": 0.68,
     "eurusd_spread_kind": "from",
     "gold_spread": {
@@ -78,6 +133,7 @@
       "AU"
     ],
     "countries_excluded": null,
-    "country_basis": "regulated-entity"
+    "country_basis": "regulated-entity",
+    "leverage_summary": "Up to 1000:1"
   }
 }

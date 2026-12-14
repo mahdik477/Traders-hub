@@ -1,18 +1,18 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.cmcmarkets.com/ https://www.cmcmarkets.com/en-gb/ https://www.cmcmarkets.com/en-gb/regulations https://www.cmcmarkets.com/en/about-us https://www.cmcmarkets.com/en/trading-platforms https://www.cmcmarkets.com/en/trading-costs https://www.cmcmarkets.com/en/forex. FX Active account: spreads from 0.0 pips on six major forex pairs and a fixed commission of USD 2.50 per USD 100,000 notional. The forex table did not name EURUSD or a gold spread. Negative balance protection is stated for retail clients under Bermuda Monetary Authority rules. A demo account is offered. UK share-dealing and CFD commissions are separate products. Trustpilot www.trustpilot.com/review/cmcmarkets.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.3 from 3,653 reviews, labelled Excellent. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FCA (GB)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.cmcmarkets.com/ https://www.cmcmarkets.com/en-gb/ https://www.cmcmarkets.com/en-gb/regulations https://www.cmcmarkets.com/en/about-us https://www.cmcmarkets.com/en/trading-platforms https://www.cmcmarkets.com/en/trading-costs https://www.cmcmarkets.com/en/forex. FX Active account: spreads from 0.0 pips on six major forex pairs and a fixed commission of USD 2.50 per USD 100,000 notional. The forex table did not name EURUSD or a gold spread. Negative balance protection is stated for retail clients under Bermuda Monetary Authority rules. A demo account is offered. UK share-dealing and CFD commissions are separate products. Trustpilot www.trustpilot.com/review/cmcmarkets.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.3 from 3,653 reviews, labelled Excellent. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FCA (GB)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Australia account types read 14 December 2026: https://www.cmcmarkets.com/en-au/cfd/account-types. No minimum deposit. Standard spreads from 0.6 pips. FX Active commission $2.50 per lot per side. Fields that were already described in the 14 December 2026 source notes were copied into the profile: demo, copy trading, negative-balance protection, founded year or headquarters, and only where that note stated them. UK about page read 14 December 2026: https://www.cmcmarkets.com/en/about-us. It says founded over 35 years ago and does not give a year. It states maximum retail leverage of 1:200."
   },
   "broker": {
     "id": "cmc-markets",
     "name": "CMC Markets",
     "category": "cfd",
     "logo": "/brokers/cmc-markets.png",
-    "tagline": null,
-    "about": "CMC Markets is a broker that offers contracts for difference on currencies, indices and commodities from its own website.",
+    "tagline": "A CFD broker. The Australia account page lists Standard and FX Active, both with no minimum deposit.",
+    "about": "CMC Markets' Australia account page describes two CFD accounts, Standard and FX Active, on the CMC platform and MetaTrader 4. It says there is no minimum deposit. Standard pricing is a spread with no commission. FX Active is described as commission-based FX, with spreads from 0.0 pips on six major pairs. The page states retail leverage of 1:30 and professional leverage of 1:500, and a stop-out level of 50%. Which CMC company holds the account depends on where the client lives.",
     "founded": null,
     "headquarters": null,
-    "min_deposit": null,
+    "min_deposit": 0,
     "currency": "USD",
     "markets": [
       "forex",
@@ -38,14 +38,44 @@
       }
     ],
     "platforms": [
+      "CMC Markets platform",
+      "CMC Next Generation",
       "MetaTrader 4",
       "MetaTrader 5",
-      "TradingView",
-      "CMC Next Generation"
+      "TradingView"
     ],
-    "plans": [],
+    "plans": [
+      {
+        "name": "Standard",
+        "price": "No minimum",
+        "billing_note": "Australia account-types page, 14 December 2026: spreads from 0.6 pips and no commission. Platforms named: CMC Markets platform and MetaTrader 4. The page says there is no minimum deposit, and that a trade still needs enough funds to cover the position.",
+        "highlight": null
+      },
+      {
+        "name": "FX Active",
+        "price": "No minimum",
+        "billing_note": "Same page: spreads from 0.0 pips and an FX commission of $2.50 per lot per side. A separate CMC page describes that commission as $2.50 per $100,000 notional, which is 0.0025%. Six major pairs are named for the 0.0 pip minimum: EUR/USD, AUD/USD, GBP/USD, NZD/USD, USD/CAD and USD/JPY.",
+        "highlight": "Spread from 0.0 pips"
+      }
+    ],
     "costs": [],
-    "leverage": [],
+    "leverage": [
+      {
+        "market": "Retail",
+        "value": "1:30",
+        "note": "Australia account comparison, 14 December 2026."
+      },
+      {
+        "market": "Professional",
+        "value": "1:500",
+        "note": "Same table."
+      },
+      {
+        "market": "UK about page, retail",
+        "value": "Up to 1:200",
+        "note": "https://www.cmcmarkets.com/en/about-us on 14 December 2026. The Australia account page states retail 1:30 and professional 1:500. The pages do not match."
+      }
+    ],
     "trustpilot": {
       "rating": 4.3,
       "review_count": 3653,
@@ -62,6 +92,9 @@
       "GB"
     ],
     "countries_excluded": null,
-    "country_basis": "regulated-entity"
+    "country_basis": "regulated-entity",
+    "leverage_summary": "1:500",
+    "negative_balance_protection": true,
+    "leverage_note": "Leverage increases losses as well as gains, and you can lose more than you deposit. The cap depends on the product and where you live. The UK about page says up to 1:200 for retail. The Australia account page says 1:30 for retail and 1:500 for professional clients."
   }
 }

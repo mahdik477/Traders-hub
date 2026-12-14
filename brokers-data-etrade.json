@@ -1,18 +1,18 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://us.etrade.com/ https://us.etrade.com/what-we-offer/pricing-and-rates. Futures commission USD 1.50 per contract per side plus exchange and NFA fees; E-nano Equity Index futures USD 0.75. Crypto commission 0.50% of notional, charged by zerohash. Online secondary corporate bonds USD 1 per bond, minimum USD 10, maximum USD 250. The homepage tells readers to check Morgan Stanley Smith Barney LLC on FINRA BrokerCheck; one link label also says E*TRADE Securities LLC. No brokerage minimum deposit was stated. The bank Premium Savings account is a separate product and says Trustpilot's page for us.etrade.com has no reviews yet, so there is no TrustScore. Left null. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FINRA (US)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://us.etrade.com/ https://us.etrade.com/what-we-offer/pricing-and-rates. Futures commission USD 1.50 per contract per side plus exchange and NFA fees; E-nano Equity Index futures USD 0.75. Crypto commission 0.50% of notional, charged by zerohash. Online secondary corporate bonds USD 1 per bond, minimum USD 10, maximum USD 250. The homepage tells readers to check Morgan Stanley Smith Barney LLC on FINRA BrokerCheck; one link label also says E*TRADE Securities LLC. No brokerage minimum deposit was stated. The bank Premium Savings account is a separate product and says Trustpilot's page for us.etrade.com has no reviews yet, so there is no TrustScore. Left null. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FINRA (US)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Pricing page read 14 December 2026: https://us.etrade.com/what-we-offer/pricing-and-rates. No minimum deposit. US stocks $0. Options $0.65 per contract."
   },
   "broker": {
     "id": "etrade",
     "name": "E*TRADE",
     "category": "stocks",
     "logo": "/brokers/etrade.png",
-    "tagline": null,
-    "about": "E*TRADE is a US brokerage for stocks and options, from its own website.",
+    "tagline": "A US broker. Listed US stock and ETF trades are $0, and the page says there is no minimum deposit.",
+    "about": "E*TRADE's pricing page says there is no minimum deposit and no monthly account fee. US exchange-listed stock and options trades are $0. Standard stock and options commission is $0, plus $0.65 per options contract. An options regulatory fee also applies. A broker-assisted trade adds $25. Online OTC stock trades are $6.95, or $4.95 if the customer makes at least 30 stock, ETF and options trades in a quarter. Futures are $1.50 per contract per side, plus exchange and NFA fees. E-nano equity index futures are $0.75 per side. Cryptocurrency commission is 0.50% of the trade value. Online secondary bond trades are $1 per bond, with a $10 minimum and a $250 maximum.",
     "founded": null,
     "headquarters": null,
-    "min_deposit": null,
+    "min_deposit": 0,
     "currency": "USD",
     "markets": [
       "stocks",
@@ -27,8 +27,46 @@
       }
     ],
     "platforms": [],
-    "plans": [],
-    "costs": [],
+    "plans": [
+      {
+        "name": "Brokerage",
+        "price": "No minimum deposit",
+        "billing_note": "Pricing page, 14 December 2026: no monthly account fee. US-listed stocks and ETFs $0. Options $0 plus $0.65 per contract.",
+        "highlight": null
+      }
+    ],
+    "costs": [
+      {
+        "title": "Pricing page",
+        "rows": [
+          {
+            "label": "US stocks and ETFs",
+            "value": "$0",
+            "note": "14 December 2026."
+          },
+          {
+            "label": "Options",
+            "value": "$0 plus $0.65 per contract",
+            "note": "An options regulatory fee also applies."
+          },
+          {
+            "label": "OTC stocks, online",
+            "value": "$6.95",
+            "note": "$4.95 if at least 30 stock, ETF and options trades are made in a quarter."
+          },
+          {
+            "label": "Futures",
+            "value": "$1.50 per contract per side",
+            "note": "Plus exchange and NFA fees. E-nano equity index futures are $0.75 per side."
+          },
+          {
+            "label": "Crypto",
+            "value": "0.50%",
+            "note": "Of the notional trade value."
+          }
+        ]
+      }
+    ],
     "leverage": [],
     "trustpilot": null,
     "website": "https://us.etrade.com/",
@@ -40,6 +78,24 @@
       "US"
     ],
     "countries_excluded": null,
-    "country_basis": "regulated-entity"
+    "country_basis": "regulated-entity",
+    "other_fees": [
+      {
+        "label": "Monthly account fee",
+        "value": "None",
+        "note": "Pricing page, 14 December 2026."
+      },
+      {
+        "label": "Broker-assisted trade",
+        "value": "$25 extra",
+        "note": "Plus the commission. Some overnight extended-hours trades are excluded."
+      },
+      {
+        "label": "Bonds, online secondary",
+        "value": "$1 per bond",
+        "note": "Minimum $10, maximum $250."
+      }
+    ],
+    "fractional_shares": null
   }
 }

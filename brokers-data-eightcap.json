@@ -1,15 +1,15 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.eightcap.com/ https://www.eightcap.com/en/traders/about-us/ https://www.eightcap.com/en/traders/compare-costs/. Spreads from 0.0 pips on FX and gold. Standard account is commission-free; Raw account is lower spreads plus a commission. The commission amount was not printed. Inactivity fee of 10 units of account currency per month after 12 months without a trade. Eightcap says it does not charge internal deposit or withdrawal fees. No minimum deposit or EURUSD pip figure was printed. ASIC entity ABN 73 139 495 944. FCA company number 12448314. CySEC company HE329922. Seychelles company 8427413-1. Mauritius Trustpilot's page for eightcap.com says the rating is unavailable because of a breach of Trustpilot's guidelines. Review count on the page was 3931. No score stored. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (ASIC (AU), CySEC (CY), FCA (GB)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.eightcap.com/ https://www.eightcap.com/en/traders/about-us/ https://www.eightcap.com/en/traders/compare-costs/. Spreads from 0.0 pips on FX and gold. Standard account is commission-free; Raw account is lower spreads plus a commission. The commission amount was not printed. Inactivity fee of 10 units of account currency per month after 12 months without a trade. Eightcap says it does not charge internal deposit or withdrawal fees. No minimum deposit or EURUSD pip figure was printed. ASIC entity ABN 73 139 495 944. FCA company number 12448314. CySEC company HE329922. Seychelles company 8427413-1. Mauritius Trustpilot's page for eightcap.com says the rating is unavailable because of a breach of Trustpilot's guidelines. Review count on the page was 3931. No score stored. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (ASIC (AU), CySEC (CY), FCA (GB)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Costs structured on 14 December 2026 from https://www.eightcap.com/en/traders/compare-costs/. Inactivity fee 10 units a month after 12 months. No minimum deposit printed. Additional figures from the official pages already cited on 14 December 2026 were added where the profile field was still empty. Read 14 December 2026: https://www.eightcap.com/en/traders/, https://www.eightcap.com/en/traders/about-us/, https://www.eightcap.com/en/traders/compare-costs/ and the FCA firm-data file https://register.fca.org.uk/servlet/servlet.FileDownload?file=0150X000006gbb6."
   },
   "broker": {
     "id": "eightcap",
     "name": "Eightcap",
     "category": "cfd",
     "logo": "/brokers/eightcap.png",
-    "tagline": null,
-    "about": "Eightcap is a broker that offers forex and contracts for difference from its own website.",
+    "tagline": "A CFD broker. Standard is commission-free. Raw adds a commission. An inactivity fee is 10 units a month after 12 months.",
+    "about": "Eightcap's costs page says spreads start from 0.0 pips on FX and on gold. The Standard account is commission-free. The Raw account is described as lower spreads plus a commission, and the commission amount is not printed. No minimum deposit and no EUR/USD pip figure were printed. An inactivity fee of 10 units of the account currency is charged each month after 12 months without a trade. Eightcap says it does not charge its own fee on deposits or withdrawals. Company numbers in the extract are an ASIC ABN, an FCA company number, a Cyprus company number and a Seychelles company number. Those are not stored as extra licence numbers.",
     "founded": null,
     "headquarters": null,
     "min_deposit": null,
@@ -62,9 +62,44 @@
       "TradingView",
       "TradeLocker"
     ],
-    "plans": [],
-    "costs": [],
-    "leverage": [],
+    "plans": [
+      {
+        "name": "Standard",
+        "price": "Not stated",
+        "billing_note": "Costs page, 14 December 2026: commission-free. Spreads from 0.0 pips on FX and gold. No minimum deposit was printed.",
+        "highlight": null
+      },
+      {
+        "name": "Raw",
+        "price": "Not stated",
+        "billing_note": "Same page: lower spreads plus a commission. The commission amount was not printed.",
+        "highlight": "Spreads from 0.0 pips"
+      }
+    ],
+    "costs": [
+      {
+        "title": "FX and gold",
+        "rows": [
+          {
+            "label": "Spread",
+            "value": "From 0.0 pips",
+            "note": "Costs page, 14 December 2026. Pair not singled out."
+          },
+          {
+            "label": "Standard commission",
+            "value": "None",
+            "note": "Raw commission amount was not printed."
+          }
+        ]
+      }
+    ],
+    "leverage": [
+      {
+        "market": "CFDs",
+        "value": "Depends on the entity and client type",
+        "note": "The costs page says leverage depends on which Eightcap company holds the account and whether the client is retail or professional. It uses 1:30 only as an example of a margin calculation, not as the published cap."
+      }
+    ],
     "trustpilot": null,
     "website": "https://www.eightcap.com/",
     "affiliate_link": "",
@@ -109,6 +144,20 @@
       "SK"
     ],
     "countries_excluded": null,
-    "country_basis": "regulated-entity"
+    "country_basis": "regulated-entity",
+    "other_fees": [
+      {
+        "label": "Inactivity",
+        "value": "10 units per month",
+        "note": "Of the account currency, after 12 months without a trade. Costs page, 14 December 2026."
+      },
+      {
+        "label": "Deposit and withdrawal",
+        "value": "No Eightcap fee",
+        "note": "The page says it does not charge internal deposit or withdrawal fees. A bank or payment firm may still charge."
+      }
+    ],
+    "leverage_summary": "Depends on entity and client type",
+    "leverage_note": "Leverage increases losses as well as gains, and you can lose more than you deposit. The cap depends on the product and where you live."
   }
 }

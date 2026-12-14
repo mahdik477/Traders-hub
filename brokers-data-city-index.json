@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Opening trustpilot.com/review/cityindex.com shows StoneX Trading, not a City Index profile. Left null."
+    "last_verified": "2026-12-14",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Opening trustpilot.com/review/cityindex.com shows StoneX Trading, not a City Index profile. Left null. The UK about address https://www.cityindex.com/en-uk/about-us/ opened a StoneX Group page on 14 December 2026. It did not name City Index, a City Index company number, or a City Index licence. StoneX Group's 1924 date and the London Wall address on that page are not stored as City Index facts. City Index UK accounts page read 14 December 2026: https://www.cityindex.com/en-uk/trading-accounts/. It opened as StoneX Trading and says no minimum deposit. FCA firm 446717 is not stored, because the FCA file does not list City Index as a trading name."
   },
   "broker": {
     "id": "city-index",
@@ -12,7 +12,7 @@
     "about": "City Index is a broker that offers contracts for difference from its own website.",
     "founded": null,
     "headquarters": null,
-    "min_deposit": null,
+    "min_deposit": 0,
     "currency": "USD",
     "markets": [
       "forex",
@@ -20,12 +20,40 @@
     ],
     "regulators": [],
     "platforms": [],
-    "plans": [],
+    "plans": [
+      {
+        "name": "Standard",
+        "price": "No minimum deposit",
+        "billing_note": "City Index UK accounts URL, which opened as StoneX Trading. Spread betting and CFDs. The page says this account includes negative balance protection. TradingView charting is named.",
+        "highlight": null
+      },
+      {
+        "name": "MT4",
+        "price": "No minimum deposit",
+        "billing_note": "MetaTrader 4 account for forex, indices and commodities, including Expert Advisors.",
+        "highlight": null
+      },
+      {
+        "name": "Corporate",
+        "price": "No minimum deposit",
+        "billing_note": "One account with more than one authorised user.",
+        "highlight": null
+      },
+      {
+        "name": "Professional",
+        "price": "No minimum deposit",
+        "billing_note": "The FAQ says a professional account gets broker-assisted dealing and loses negative balance protection and retail leverage limits. No leverage ratio is printed.",
+        "highlight": null
+      }
+    ],
     "costs": [],
     "leverage": [],
     "trustpilot": null,
     "website": "https://www.cityindex.com/",
     "affiliate_link": "",
-    "logo_bg": "white"
+    "logo_bg": "white",
+    "demo_account": true,
+    "negative_balance_protection": true,
+    "regulators_note": "The UK accounts address on cityindex.com opened as a StoneX Trading page on 14 December 2026. It says there is no minimum deposit, a demo is offered, and the account includes negative balance protection. StoneX's compliance library says City Index is a trading name of StoneX Financial Ltd. The FCA authorisation file does not list trading names, so FRN 446717 is not stored on this listing."
   }
 }

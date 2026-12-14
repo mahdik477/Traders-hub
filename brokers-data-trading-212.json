@@ -1,17 +1,17 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.trading212.com/. Homepage says commission-free investing and that other fees may apply, and that fractional shares allow investing from £1. It names 12 account currencies and displays GBP, EUR, USD, HUF, PLN, CZK, RON, DKK, NOK and SEK. UK entity: England and Wales company 08590005, FCA firm reference 609146. Bulgarian entity company 201659500, Financial Supervision Commission licence RG-03-0237. Cyprus entity HE 409763, CySEC licence 398/21. FSCS protection up to £120,000 is stated for the UK firm. A direct dow Trustpilot www.trustpilot.com/review/trading212.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.6 from 110,819 reviews, labelled Excellent. Country check 2026-12-14: https://www.trading212.com/ says Trading 212 UK Ltd. is authorised and regulated by the FCA (firm reference 609146) and is registered in England and Wales. That UK company is the one on the page, so the United Kingdom is recorded as accepted. No full country list was published, so other countries stay not stated. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (CySEC (CY), FCA (GB)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.trading212.com/. Homepage says commission-free investing and that other fees may apply, and that fractional shares allow investing from £1. It names 12 account currencies and displays GBP, EUR, USD, HUF, PLN, CZK, RON, DKK, NOK and SEK. UK entity: England and Wales company 08590005, FCA firm reference 609146. Bulgarian entity company 201659500, Financial Supervision Commission licence RG-03-0237. Cyprus entity HE 409763, CySEC licence 398/21. FSCS protection up to £120,000 is stated for the UK firm. A direct dow Trustpilot www.trustpilot.com/review/trading212.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.6 from 110,819 reviews, labelled Excellent. Country check 2026-12-14: https://www.trading212.com/ says Trading 212 UK Ltd. is authorised and regulated by the FCA (firm reference 609146) and is registered in England and Wales. That UK company is the one on the page, so the United Kingdom is recorded as accepted. No full country list was published, so other countries stay not stated. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (CySEC (CY), FCA (GB)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Homepage structured on 14 December 2026 from https://www.trading212.com/. Commission-free investing. Fractional shares from £1. FCA 609146, Bulgarian licence RG-03-0237, CySEC 398/21. Additional figures from the official pages already cited on 14 December 2026 were added where the profile field was still empty. Read on 14 December 2026 from trading212.com and from trading212.com/terms/cfd. Companies House company 08590005 read 14 December 2026: Trading 212 UK Limited incorporated 28 June 2013. Registered office 10-15 Queen Street, Aldermary House, London, EC4N 1TX. A previous name was Avus Capital UK Limited."
   },
   "broker": {
     "id": "trading-212",
     "name": "Trading 212",
     "category": "stocks",
     "logo": "/brokers/trading-212.png",
-    "tagline": null,
-    "about": "Trading 212 is a brokerage for stocks and contracts for difference, from its own website.",
-    "founded": null,
-    "headquarters": null,
+    "tagline": "A stock and CFD broker. The homepage says commission-free investing, and that fractional shares can start from £1.",
+    "about": "Trading 212's homepage says investing is commission-free and that other fees may apply. It says fractional shares allow investing from £1. That is not stored as an account-opening minimum. Currencies shown are GBP, EUR, USD, HUF, PLN, CZK, RON, DKK, NOK and SEK, and the page says 12 account currencies. The UK company is an England and Wales company, number 08590005, FCA firm reference 609146. The Bulgarian company number is 201659500, Financial Supervision Commission licence RG-03-0237. The Cyprus company is HE 409763, CySEC licence 398/21. FSCS cover up to £120,000 is stated for the UK firm.",
+    "founded": 2013,
+    "headquarters": "Aldermary House, 10-15 Queen Street, London EC4N 1TX, United Kingdom",
     "min_deposit": null,
     "currency": "USD",
     "markets": [
@@ -30,12 +30,72 @@
         "country": "CY",
         "entity": "Trading 212 Markets Ltd",
         "licence_number": "398/21"
+      },
+      {
+        "regulator": "FSC (Bulgaria)",
+        "country": "BG",
+        "entity": "Company 201659500",
+        "licence_number": "RG-03-0237"
       }
     ],
     "platforms": [],
-    "plans": [],
-    "costs": [],
-    "leverage": [],
+    "plans": [
+      {
+        "name": "Investing",
+        "price": "From £1 on a fractional share",
+        "billing_note": "Homepage, 14 December 2026: commission-free, and other fees may apply. The £1 line is the fractional-share minimum, not stored as an account deposit.",
+        "highlight": null
+      }
+    ],
+    "costs": [
+      {
+        "title": "Homepage",
+        "rows": [
+          {
+            "label": "Investing commission",
+            "value": "None",
+            "note": "The page says other fees may apply. It does not list them on the text we kept."
+          }
+        ]
+      }
+    ],
+    "leverage": [
+      {
+        "market": "Major currency pairs",
+        "value": "1:30",
+        "note": "CFD terms. Margin rate 3.33%."
+      },
+      {
+        "market": "Minor currency pairs",
+        "value": "1:20",
+        "note": "Margin rate 5%."
+      },
+      {
+        "market": "Gold",
+        "value": "1:20",
+        "note": "Margin rate 5%."
+      },
+      {
+        "market": "Other commodities",
+        "value": "1:10",
+        "note": "Margin rate 10%."
+      },
+      {
+        "market": "Stocks and ETFs",
+        "value": "1:5",
+        "note": "Margin rate 20%."
+      },
+      {
+        "market": "Major indices",
+        "value": "1:20",
+        "note": "Margin rate 5%."
+      },
+      {
+        "market": "Minor indices",
+        "value": "1:10",
+        "note": "Margin rate 10%."
+      }
+    ],
     "trustpilot": {
       "rating": 4.6,
       "review_count": 110819,
@@ -91,6 +151,26 @@
       "SK"
     ],
     "countries_excluded": null,
-    "country_basis": "regulated-entity"
+    "country_basis": "regulated-entity",
+    "regulators_note": "Homepage, 14 December 2026: Trading 212 UK Ltd is FCA 609146, England and Wales company 08590005. Cyprus company HE 409763 is CySEC 398/21, already stored as Trading 212 Markets Ltd. The Bulgarian licence RG-03-0237 belongs to company 201659500. The homepage extract does not print that company's name. FSCS cover up to £120,000 is stated for the UK firm.",
+    "other_fees": [
+      {
+        "label": "CFD deposits and withdrawals",
+        "value": "Free from Trading 212",
+        "note": "A third-party bank or payment processor may charge."
+      },
+      {
+        "label": "Overnight interest",
+        "value": "Can be positive or negative",
+        "note": "CFD positions held past 22:00 GMT. The rate is on the instrument page or in the app. Statements and account closure are free."
+      },
+      {
+        "label": "Uninvested cash interest",
+        "value": "Shown by currency on the CFD terms",
+        "note": "USD 3.6% AER, EUR 2.3% AER, GBP 4% AER, and lower published AER figures for SEK, NOK, DKK, PLN, HUF, CZK and RON. The homepage also shows a 4% example. Interest terms say cash may be held in qualifying money market funds and banks if interest is enabled."
+      }
+    ],
+    "leverage_summary": "Up to 1:30",
+    "leverage_note": "Leverage increases losses as well as gains, and you can lose more than you deposit. The cap depends on the product and where you live."
   }
 }

@@ -1,15 +1,15 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.bitmex.com/ https://www.bitmex.com/app/fees. The homepage states that BitMEX has wound down its exchange and that trading ceased on 23 September 2026 at 04:00 UTC. Withdrawals of remaining balances remain open and are subject to account fees. The fees URL only showed a sign-in form, so no current fee schedule was readable. Trustpilot www.trustpilot.com/review/bitmex.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.9 from 108 reviews, labelled Great."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.bitmex.com/ https://www.bitmex.com/app/fees. The homepage states that BitMEX has wound down its exchange and that trading ceased on 23 September 2026 at 04:00 UTC. Withdrawals of remaining balances remain open and are subject to account fees. The fees URL only showed a sign-in form, so no current fee schedule was readable. Trustpilot www.trustpilot.com/review/bitmex.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.9 from 108 reviews, labelled Great. Profile fields filled on 14 December 2026 from official pages. Opened on 14 December 2026: https://www.bitmex.com/ (trading ceased 23 September 2026 at 04:00 UTC; withdrawals remain open and are subject to account fees, with no fee amounts on that page)."
   },
   "broker": {
     "id": "bitmex",
     "name": "BitMEX",
     "category": "crypto",
     "logo": "/brokers/bitmex.svg",
-    "tagline": null,
-    "about": "BitMEX is a crypto derivatives exchange, from its own website.",
+    "tagline": "A crypto derivatives exchange that says trading stopped on 23 September 2026, with withdrawals still open.",
+    "about": "BitMEX’s homepage says the exchange has wound down and that trading ceased on 23 September 2026 at 04:00 UTC. It says all exchange services have ended. Remaining balances can still be withdrawn, and the page says those balances are subject to account fees. The homepage does not print the fee amounts, a leverage cap, a regulator or a founding year.",
     "founded": null,
     "headquarters": null,
     "min_deposit": null,
@@ -19,7 +19,14 @@
     ],
     "regulators": [],
     "platforms": [],
-    "plans": [],
+    "plans": [
+      {
+        "name": "Withdrawals only",
+        "price": "Trading stopped",
+        "billing_note": "Homepage, 14 December 2026: trading ceased on 23 September 2026 at 04:00 UTC. Withdrawals remain open. The page says account fees apply and does not print the amounts.",
+        "highlight": null
+      }
+    ],
     "costs": [],
     "leverage": [],
     "trustpilot": {

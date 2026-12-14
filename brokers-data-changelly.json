@@ -5,8 +5,8 @@
     "category": "crypto",
     "logo": "/brokers/changelly.png",
     "logo_bg": "white",
-    "tagline": "An instant crypto exchange with fiat buy and sell through partner providers. This listing is that swap, not CFD trading.",
-    "about": "Changelly is an instant crypto exchange that has listed swaps since 2015. You exchange one coin for another, or buy and sell crypto with fiat through the providers on its marketplace. The about page says more than 1,200 cryptocurrencies are listed. The terms say the swap is carried out by a third-party exchange service, and that an account is part of using the full site. Identity checks can be requested. A separate product, Changelly PRO, is its own exchange. The visit link opens the instant swap, not that product, and this listing does not cover CFD trading. That button opens a sample swap already set to 0.1 BTC for ETH. Change the coins and the amount before you send anything.",
+    "tagline": "An instant crypto swap and fiat on-ramp. The homepage says the service is unavailable in Hong Kong. A numeric fee was not on the pages that rendered.",
+    "about": "Changelly describes itself as an instant crypto swap and a fiat on-ramp, with iOS and Android apps. The homepage says services are unavailable in Hong Kong. The about and FAQ pages that rendered did not state a numeric swap fee, a maker or taker schedule, a licence or a UAE company.",
     "founded": 2015,
     "headquarters": null,
     "min_deposit": null,
@@ -20,11 +20,17 @@
     "regulators_note": "The company line above is the operator named on Changelly's terms and the address on the Google Play listing for its app. Those pages did not name a financial conduct licence for that company.",
     "company_registration": "Marella LLC. Google Play lists the Changelly app developer at Euro House, Richmond Hill Road, Kingstown, Saint Vincent and the Grenadines.",
     "platforms": [
-      "Web",
-      "iOS",
-      "Android"
+      "Changelly iOS app",
+      "Changelly Android app"
     ],
-    "plans": [],
+    "plans": [
+      {
+        "name": "Swap",
+        "price": "Not stated",
+        "billing_note": "About and FAQ pages, 14 December 2026, did not state a numeric swap fee.",
+        "highlight": null
+      }
+    ],
     "costs": [
       {
         "title": "Exchange fees",
@@ -73,6 +79,6 @@
       "https://changelly.com/terms-of-use",
       "https://changelly.com/faq/changelly/fees/"
     ],
-    "source": "Checked 2026-12-14: https://changelly.com/ https://changelly.com/about https://changelly.com/faq. Changelly is an instant crypto swap and fiat on-ramp, with iOS and Android apps. The homepage says services are unavailable in Hong Kong. The about and FAQ pages that rendered did not state a numeric swap fee, a maker/taker schedule, a licence or a UAE entity. Trustpilot's page for changelly.com says the rating is unavailable because of a breach of Trustpilot's guidelines. Review count on the page was 4603. No score stored."
+    "source": "Checked 2026-12-14: https://changelly.com/ https://changelly.com/about https://changelly.com/faq. Changelly is an instant crypto swap and fiat on-ramp, with iOS and Android apps. The homepage says services are unavailable in Hong Kong. The about and FAQ pages that rendered did not state a numeric swap fee, a maker/taker schedule, a licence or a UAE entity. Trustpilot's page for changelly.com says the rating is unavailable because of a breach of Trustpilot's guidelines. Review count on the page was 4603. No score stored. Homepage structured on 14 December 2026 from https://changelly.com/. Services unavailable in Hong Kong. No numeric fee or licence was on the pages that rendered. Profile fields filled on 14 December 2026 from official pages. Opened on 14 December 2026: https://changelly.com/about (since 2015, more than 1,200 cryptocurrencies, iOS and Google Play), https://changelly.com/faq/changelly/fees/ (0.25% floating service fee, fixed-rate fee inside the quote, selling from 3.95%, buying set by the partner), https://changelly.com/terms-of-use (operator Marella, third-party exchange, floating fee of 0.25% of the output, restricted locations)."
   }
 }

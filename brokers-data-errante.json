@@ -1,15 +1,15 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://errante.com/ https://errante.com/account-types/ https://errante.com/licenses-regulations/. Standard account: deposits as low as USD 50; spreads from 1.5 pips. Tailor Made: spreads from 0.0 pips. Account currencies USD and EUR. Minimum deal size 0.01 lot on the comparison table. The licences page itself returned almost no text; the licence details are in the homepage footer. Seychelles company number 8425493-1. Notely Trading Limited, HE 394425, CySEC CIF 383/20, may facilitate certain payments. Homepage links to an Errante Copytrade page and to iOS and Android client-portal apps. A de Trustpilot www.trustpilot.com/review/errante.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.3 from 123 reviews, labelled Excellent. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (CySEC (CY)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://errante.com/ https://errante.com/account-types/ https://errante.com/licenses-regulations/. Standard account: deposits as low as USD 50; spreads from 1.5 pips. Tailor Made: spreads from 0.0 pips. Account currencies USD and EUR. Minimum deal size 0.01 lot on the comparison table. The licences page itself returned almost no text; the licence details are in the homepage footer. Seychelles company number 8425493-1. Notely Trading Limited, HE 394425, CySEC CIF 383/20, may facilitate certain payments. Homepage links to an Errante Copytrade page and to iOS and Android client-portal apps. A de Trustpilot www.trustpilot.com/review/errante.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.3 from 123 reviews, labelled Excellent. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (CySEC (CY)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Account types structured on 14 December 2026 from https://errante.com/account-types/. Standard from 50 USD. Tailor Made spreads from 0.0 pips. Additional figures from the official pages already cited on 14 December 2026 were added where the profile field was still empty. Read 14 December 2026: https://errante.com/, https://errante.com/account-types/, https://errante.com/licenses-regulations/ and https://errante.com/errante-copytrade/."
   },
   "broker": {
     "id": "errante",
     "name": "Errante",
     "category": "cfd",
     "logo": "/brokers/errante.png",
-    "tagline": null,
-    "about": "Errante is a broker that offers forex and contracts for difference from its own website.",
+    "tagline": "A CFD broker. Standard lists deposits from 50 USD and spreads from 1.5 pips. Tailor Made lists spreads from 0.0 pips.",
+    "about": "Errante's account-types page lists a Standard account with deposits as low as 50 USD and spreads from 1.5 pips, and a Tailor Made account with spreads from 0.0 pips. Account currencies named are USD and EUR. The comparison table lists a minimum deal size of 0.01 lot. The licences page returned almost no text. The homepage footer gives Seychelles company number 8425493-1. Notely Trading Limited, HE 394425, CySEC CIF 383/20, is described as able to facilitate certain payments. The homepage links to a copy-trading page and to iOS and Android client-portal apps.",
     "founded": null,
     "headquarters": null,
     "min_deposit": 50,
@@ -39,9 +39,44 @@
       "cTrader",
       "TradingView"
     ],
-    "plans": [],
-    "costs": [],
-    "leverage": [],
+    "plans": [
+      {
+        "name": "Standard",
+        "price": "50 USD",
+        "billing_note": "Account-types page, 14 December 2026: deposits as low as 50 USD. Spreads from 1.5 pips. Minimum deal size 0.01 lot.",
+        "highlight": null
+      },
+      {
+        "name": "Tailor Made",
+        "price": "Not stated",
+        "billing_note": "Same page: spreads from 0.0 pips. A separate minimum deposit for this account was not in the extract.",
+        "highlight": "Spreads from 0.0 pips"
+      }
+    ],
+    "costs": [
+      {
+        "title": "Account types",
+        "rows": [
+          {
+            "label": "Standard spread",
+            "value": "From 1.5 pips",
+            "note": "14 December 2026. Pair not named."
+          },
+          {
+            "label": "Tailor Made spread",
+            "value": "From 0.0 pips",
+            "note": "Pair not named."
+          }
+        ]
+      }
+    ],
+    "leverage": [
+      {
+        "market": "CFDs",
+        "value": "Up to 1000:1",
+        "note": "Account comparison table. The same row says lower leverages may apply. A second numeric cap was not printed."
+      }
+    ],
     "trustpilot": {
       "rating": 4.3,
       "review_count": 123,
@@ -90,6 +125,21 @@
       "SK"
     ],
     "countries_excluded": null,
-    "country_basis": "regulated-entity"
+    "country_basis": "regulated-entity",
+    "regulators_note": "Homepage footer: Seychelles company number 8425493-1. Notely Trading Limited, HE 394425, CySEC CIF 383/20, may facilitate certain payments. The licences page itself returned almost no text.",
+    "other_fees": [
+      {
+        "label": "Standard deposits",
+        "value": "0% fees",
+        "note": "Stated on the Standard account card. The page does not say this covers the payment provider's own charge."
+      },
+      {
+        "label": "VIP deposits and withdrawals",
+        "value": "0% fees",
+        "note": "Stated on the VIP card as 0% fees on deposits and withdrawals."
+      }
+    ],
+    "leverage_summary": "Up to 1000:1",
+    "leverage_note": "Leverage increases losses as well as gains, and you can lose more than you deposit. The cap depends on the product and where you live."
   }
 }

@@ -1,18 +1,18 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://naga.com/en. Address: Suite 3, Jivan's Complex, Global Village, Mont Fleuri, Mahe, Seychelles. The page describes copying or replicating other traders. NAGA Trader app is offered. The NAGA Group AG is described as listed in Frankfurt, WKN A41YCM, ISIN DE000A41YCM0. NAGA Global (CY) Ltd, Nicosia, is named as a group company without a CySEC licence number on this page. No minimum deposit, spread or platform name such as MetaTrader was on the homepage. Trustpilot www.trustpilot.com/review/naga.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.2 from 4,119 reviews, labelled Average."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://naga.com/en. Address: Suite 3, Jivan's Complex, Global Village, Mont Fleuri, Mahe, Seychelles. The page describes copying or replicating other traders. NAGA Trader app is offered. The NAGA Group AG is described as listed in Frankfurt, WKN A41YCM, ISIN DE000A41YCM0. NAGA Global (CY) Ltd, Nicosia, is named as a group company without a CySEC licence number on this page. No minimum deposit, spread or platform name such as MetaTrader was on the homepage. Trustpilot www.trustpilot.com/review/naga.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.2 from 4,119 reviews, labelled Average. Homepage structured on 14 December 2026 from https://naga.com/en. Address in Mahé. NAGA Trader app. No minimum deposit or spread on that page. Profile fields filled on 14 December 2026 from official pages. Read on 14 December 2026 from naga.com/en/about, the regulated-broker page, the registration page, the hours-and-fees page, CySEC’s register, and the January 2026 Key Way and August 2026 South Africa fee policies. Additional figures from the official pages already cited on 14 December 2026 were added where the profile field was still empty. Read on 14 December 2026 from naga.com/en/about, the regulated-broker page, the registration page, the hours-and-fees page, CySEC’s register, and the January 2026 Key Way and August 2026 South Africa fee policies. NAGA registration page, 14 December 2026: start with as little as 10 USD."
   },
   "broker": {
     "id": "naga",
     "name": "NAGA",
     "category": "cfd",
     "logo": "/brokers/naga.svg",
-    "tagline": null,
-    "about": "NAGA is a broker that offers contracts for difference from its own website.",
-    "founded": null,
-    "headquarters": null,
-    "min_deposit": null,
+    "tagline": "A broker whose homepage describes copying other traders. The address on the page is in Mahé, Seychelles.",
+    "about": "NAGA's homepage gives the address Suite 3, Jivan's Complex, Global Village, Mont Fleuri, Mahé, Seychelles. The page describes copying or replicating other traders, and it offers the NAGA Trader app. The NAGA Group AG is described as listed in Frankfurt, WKN A41YCM, ISIN DE000A41YCM0. NAGA Global (CY) Ltd, in Nicosia, is named as a group company. No CySEC licence number is on this page. No minimum deposit, spread or MetaTrader name was on the homepage.",
+    "founded": 2015,
+    "headquarters": "Suite 3, Jivan's Complex, Global Village, Mont Fleuri, Mahé, Seychelles",
+    "min_deposit": 10,
     "currency": "USD",
     "markets": [
       "cfds"
@@ -23,12 +23,61 @@
         "country": "SC",
         "entity": "NAGA Capital Ltd",
         "licence_number": "SD026"
+      },
+      {
+        "regulator": "CySEC",
+        "country": "CY",
+        "entity": "Naga Markets Europe Ltd",
+        "licence_number": "204/13"
+      },
+      {
+        "regulator": "FSRA",
+        "country": "AE",
+        "entity": "Key Way Markets Ltd",
+        "licence_number": "190005"
+      },
+      {
+        "regulator": "FSCA",
+        "country": "ZA",
+        "entity": "JME Financial Services (Pty) Ltd",
+        "licence_number": "37166"
       }
     ],
-    "platforms": [],
-    "plans": [],
-    "costs": [],
-    "leverage": [],
+    "platforms": [
+      "NAGA Trader"
+    ],
+    "plans": [
+      {
+        "name": "NAGA account",
+        "price": "Not stated",
+        "billing_note": "Homepage, 14 December 2026: no minimum deposit was stated. The page describes copying other traders. No spread was stated.",
+        "highlight": null
+      }
+    ],
+    "costs": [
+      {
+        "title": "Sample rows on the hours-and-fees table",
+        "rows": [
+          {
+            "label": "AUD/USD average spread",
+            "value": "1 pip",
+            "note": "Hours-and-fees page operated by NAGA Capital Ltd. Fee column 0.00%. Margin 0.20%. This is one row, not a site-wide typical spread."
+          },
+          {
+            "label": "AUD/CAD average spread",
+            "value": "1.4 pips",
+            "note": "Same table. Fee column 0.00%. Margin 0.40%."
+          }
+        ]
+      }
+    ],
+    "leverage": [
+      {
+        "market": "NAGA Capital registration page",
+        "value": "Up to 1:30",
+        "note": "naga.com/en/registration-naga, which says the site is operated by NAGA Capital Ltd."
+      }
+    ],
     "trustpilot": {
       "rating": 3.2,
       "review_count": 4119,
@@ -46,6 +95,27 @@
       "NZ",
       "US"
     ],
-    "countries_accepted": null
+    "countries_accepted": null,
+    "regulators_note": "The NAGA Group AG is described as listed in Frankfurt, WKN A41YCM, ISIN DE000A41YCM0. NAGA Global (CY) Ltd in Nicosia is named without a CySEC licence number on the homepage.",
+    "other_fees": [
+      {
+        "label": "Card and listed local deposits on the Seychelles site",
+        "value": "No charge",
+        "note": "Hours-and-fees table shows a 10 USD minimum and no charge for Visa, Mastercard and the other methods in the first rows. The page says intermediary banks may reduce a bank-transfer deposit."
+      },
+      {
+        "label": "Key Way Markets inactivity fee",
+        "value": "50 USD a month",
+        "note": "January 2026 costs policy of Key Way Markets. Charged after 60 days without an order. If the balance is under 50 USD, the fee is limited to the remaining balance. This is a different group company from NAGA Capital Ltd."
+      },
+      {
+        "label": "South Africa DMA stock commission",
+        "value": "0.30% per leg after 100,000 EUR in a month",
+        "note": "August 2026 charges policy of JME Financial Services (Pty) Ltd. No commission when monthly DMA stock notional stays at or under 100,000 EUR, except Romanian stocks, which are 0.30% per leg at any volume. CFD stocks are 2.50 monetary units per leg."
+      }
+    ],
+    "leverage_summary": "Up to 1:30",
+    "leverage_note": "Leverage increases losses as well as gains, and you can lose more than you deposit. The cap depends on the product and where you live.",
+    "deposit_label": "The registration page says you can start with as little as 10 USD. The fees table also shows 10 USD."
   }
 }
