@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.xm.com/ https://www.xm.com/regulation https://www.xm.com/account-types https://www.xm.com/platforms. Standard and Ultra Low accounts: minimum deposit $5. Shares account: minimum deposit $10,000. If the deposit is not in USD, the stated amount is the equivalent in the deposit currency. Homepage says zero commission, no swap fees, and spreads as low as 0.8 pips; 0.8 pips is not labelled as EURUSD. Regulation page: XM Global Limited, FSC Belize, licence 8557558, Securities Industry Act 2021. Services are not provided to citizens of the United States, Canada, Israel and Iran, and other sanctioned c"
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.xm.com/ https://www.xm.com/regulation https://www.xm.com/account-types https://www.xm.com/platforms. Standard and Ultra Low accounts: minimum deposit $5. Shares account: minimum deposit $10,000. If the deposit is not in USD, the stated amount is the equivalent in the deposit currency. Homepage says zero commission, no swap fees, and spreads as low as 0.8 pips; 0.8 pips is not labelled as EURUSD. Regulation page: XM Global Limited, FSC Belize, licence 8557558, Securities Industry Act 2021. Services are not provided to citizens of the United States, Canada, Israel and Iran, and other sanctioned c Trustpilot's page for xm.com says the rating is unavailable because of a breach of Trustpilot's guidelines. Review count on the page was 3135. No score stored."
   },
   "broker": {
     "id": "xm",
@@ -25,6 +25,7 @@
     "plans": [],
     "costs": [],
     "leverage": [],
+    "trustpilot": null,
     "website": "https://www.xm.com/",
     "affiliate_link": "",
     "logo_bg": "white",
@@ -34,11 +35,12 @@
     "negative_balance_protection": true,
     "islamic_conditions": "The account-types page says every account offers an Islamic option as standard, together with negative balance protection and hedging.",
     "countries_excluded": [
-      "US",
       "CA",
       "IL",
-      "IR"
+      "IR",
+      "US"
     ],
-    "commission_per_lot_side_usd": 0
+    "commission_per_lot_side_usd": 0,
+    "countries_accepted": null
   }
 }

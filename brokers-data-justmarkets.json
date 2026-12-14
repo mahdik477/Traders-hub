@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://justmarkets.com/ https://justmarkets.com/trading/. EURUSD and XAUUSD figures are labelled average spread in pips. The same page also says spreads starting from 0 pips, without giving that minimum for EURUSD. Commission-free wording is for Pro and Standard accounts. No platform name such as MetaTrader was on these pages. GMFT Services Ltd HE 424491 is described as an EU merchant for payments, not as a licensed broker. Seychelles company number 8427198-1; Mauritius 194590 GBC; Cyprus HE 361312; BVI 2139756."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://justmarkets.com/ https://justmarkets.com/trading/. EURUSD and XAUUSD figures are labelled average spread in pips. The same page also says spreads starting from 0 pips, without giving that minimum for EURUSD. Commission-free wording is for Pro and Standard accounts. No platform name such as MetaTrader was on these pages. GMFT Services Ltd HE 424491 is described as an EU merchant for payments, not as a licensed broker. Seychelles company number 8427198-1; Mauritius 194590 GBC; Cyprus HE 361312; BVI 2139756. Trustpilot's page for justmarkets.com says the rating is unavailable because of a breach of Trustpilot's guidelines. Review count on the page was 4519. No score stored. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (CySEC (CY)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
   },
   "broker": {
     "id": "justmarkets",
@@ -64,6 +64,7 @@
       }
     ],
     "leverage": [],
+    "trustpilot": null,
     "website": "https://justmarkets.com/",
     "affiliate_link": "",
     "logo_bg": "white",
@@ -78,6 +79,37 @@
       "value": 1.8,
       "unit": "pips",
       "kind": "typical"
-    }
+    },
+    "countries_accepted": [
+      "AT",
+      "BE",
+      "BG",
+      "CY",
+      "CZ",
+      "DE",
+      "DK",
+      "EE",
+      "ES",
+      "FI",
+      "FR",
+      "GR",
+      "HR",
+      "HU",
+      "IE",
+      "IT",
+      "LT",
+      "LU",
+      "LV",
+      "MT",
+      "NL",
+      "PL",
+      "PT",
+      "RO",
+      "SE",
+      "SI",
+      "SK"
+    ],
+    "countries_excluded": null,
+    "country_basis": "regulated-entity"
   }
 }

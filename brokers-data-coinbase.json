@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.coinbase.com/ https://www.coinbase.com/legal/licenses. Homepage offers stocks, futures and perpetuals. Coinbase Derivatives, LLC is a CFTC-registered designated contract market. Coinbase National Trust Company is an OCC-chartered national trust bank. Coinbase Custody Trust Company, LLC is a NYDFS limited-purpose trust company, NMLS 2455008. Coinbase, Inc. publishes money-transmitter licences for many US states on the licenses page; New York virtual-currency licence 122466 and money-transmitter licence MT 103755 are listed there. California disclosur"
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.coinbase.com/ https://www.coinbase.com/legal/licenses. Homepage offers stocks, futures and perpetuals. Coinbase Derivatives, LLC is a CFTC-registered designated contract market. Coinbase National Trust Company is an OCC-chartered national trust bank. Coinbase Custody Trust Company, LLC is a NYDFS limited-purpose trust company, NMLS 2455008. Coinbase, Inc. publishes money-transmitter licences for many US states on the licenses page; New York virtual-currency licence 122466 and money-transmitter licence MT 103755 are listed there. California disclosur Trustpilot www.trustpilot.com/review/coinbase.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.9 from 23,434 reviews, labelled Great. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (CFTC (US)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Country basis 2026-12-14: accepted-list for the UK entity. https://www.coinbase.com/legal/user_agreement/uk (updated 3 December 2026) is the agreement for customers who reside in the UK and in Switzerland, Andorra, Gibraltar, Guernsey, the Isle of Man, Jersey, Monaco and San Marino. CB Payments Ltd is authorised by the FCA under the Electronic Money Regulations (register number 900635), registered with the FCA for cryptoasset activity (900635), and authorised as a MiFID investment firm (1045733)."
   },
   "broker": {
     "id": "coinbase",
@@ -51,11 +51,31 @@
     "plans": [],
     "costs": [],
     "leverage": [],
+    "trustpilot": {
+      "rating": 3.9,
+      "review_count": 23434,
+      "url": "https://www.trustpilot.com/review/coinbase.com",
+      "label": "Great"
+    },
     "website": "https://www.coinbase.com/",
     "affiliate_link": "",
     "logo_bg": "white",
     "mobile_app": true,
     "futures_offered": true,
-    "stock_commission": "Zero commission on stocks for U.S. traders."
+    "stock_commission": "Zero commission on stocks for U.S. traders.",
+    "countries_accepted": [
+      "AD",
+      "CH",
+      "GB",
+      "GG",
+      "GI",
+      "IM",
+      "JE",
+      "MC",
+      "SM",
+      "US"
+    ],
+    "countries_excluded": null,
+    "country_basis": "regulated-entity"
   }
 }

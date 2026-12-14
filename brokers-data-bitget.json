@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.bitget.com/ https://www.bitget.com/fee https://www.bitget.com/promotion/regulatory-license https://www.bitget.com/promotion/proof-of-reserves https://www.bitget.com/promotion/aboutus. The published base spot tier is 0.1% maker and 0.1% taker before VIP discounts. Futures, copy trading and TradingView are linked on the site. The licence page names registrations but does not give legal entity names or licence numbers, and it points prohibited countries to the terms rather than listing them. The UK line is an approval by an authorised person for financial promotions, not an FCA authorisation of Bitget, so FCA is not listed. A FINMA-recognised Swiss AML SRO membership is also des"
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.bitget.com/ https://www.bitget.com/fee https://www.bitget.com/promotion/regulatory-license https://www.bitget.com/promotion/proof-of-reserves https://www.bitget.com/promotion/aboutus. The published base spot tier is 0.1% maker and 0.1% taker before VIP discounts. Futures, copy trading and TradingView are linked on the site. The licence page names registrations but does not give legal entity names or licence numbers, and it points prohibited countries to the terms rather than listing them. The UK line is an approval by an authorised person for financial promotions, not an FCA authorisation of Bitget, so FCA is not listed. A FINMA-recognised Swiss AML SRO membership is also des Trustpilot www.trustpilot.com/review/bitget.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.5 from 1,695 reviews, labelled Bad. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FSCA (ZA)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
   },
   "broker": {
     "id": "bitget",
@@ -55,6 +55,12 @@
     "plans": [],
     "costs": [],
     "leverage": [],
+    "trustpilot": {
+      "rating": 1.5,
+      "review_count": 1695,
+      "url": "https://www.trustpilot.com/review/bitget.com",
+      "label": "Bad"
+    },
     "website": "https://www.bitget.com/",
     "affiliate_link": "",
     "logo_bg": "white",
@@ -63,6 +69,12 @@
     "futures_offered": true,
     "spot_maker_fee": "0.10%",
     "spot_taker_fee": "0.10%",
-    "proof_of_reserves_url": "https://www.bitget.com/promotion/proof-of-reserves"
+    "proof_of_reserves_url": "https://www.bitget.com/promotion/proof-of-reserves",
+    "countries_accepted": [
+      "AU",
+      "ZA"
+    ],
+    "countries_excluded": null,
+    "country_basis": "regulated-entity"
   }
 }

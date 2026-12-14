@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.okx.com/en-us https://www.okx.com/en-us/about https://www.okx.com/en-us/fees https://www.okx.com/en-us/proof-of-reserves. Pages resolved to OKX United States, 99 South Almaden Blvd, Suite 600, San Jose, CA 95113, NMLS 1767779. About page says spot, margin, expiry, options, perpetual futures, and P2P trading. Proof of reserves page says a 1:1 reserve and monthly reports. The fees page did not render maker or taker percentages. Earn products are listed; the word staking was not used for a rate. No UAE licence was on these US pages."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.okx.com/en-us https://www.okx.com/en-us/about https://www.okx.com/en-us/fees https://www.okx.com/en-us/proof-of-reserves. Pages resolved to OKX United States, 99 South Almaden Blvd, Suite 600, San Jose, CA 95113, NMLS 1767779. About page says spot, margin, expiry, options, perpetual futures, and P2P trading. Proof of reserves page says a 1:1 reserve and monthly reports. The fees page did not render maker or taker percentages. Earn products are listed; the word staking was not used for a rate. No UAE licence was on these US pages. Trustpilot www.trustpilot.com/review/okx.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 2.3 from 1,792 reviews, labelled Poor. Country basis 2026-12-14: https://www.okx.com/en-eu/help/okx-what-can-i-use-in-the-united-kingdom (updated 17 September 2026) says UK customers can use spot trading. https://www.okx.com/en-gb/help/risk-compliance-disclosure (updated 14 November 2026) lists restricted locations that include Afghanistan, Canada, Cuba, Hong Kong, Iran, India, Japan, Malaysia, Nepal, North Korea, Syria and Uzbekistan. The United Kingdom is described there as a partial restriction (derivatives, CeFi and P2P), not a full ban."
   },
   "broker": {
     "id": "okx",
@@ -24,12 +24,36 @@
     "plans": [],
     "costs": [],
     "leverage": [],
+    "trustpilot": {
+      "rating": 2.3,
+      "review_count": 1792,
+      "url": "https://www.trustpilot.com/review/okx.com",
+      "label": "Poor"
+    },
     "website": "https://www.okx.com/",
     "affiliate_link": "",
     "logo_bg": "white",
     "mobile_app": true,
     "futures_offered": true,
     "p2p": true,
-    "proof_of_reserves_url": "https://www.okx.com/en-us/proof-of-reserves"
+    "proof_of_reserves_url": "https://www.okx.com/en-us/proof-of-reserves",
+    "countries_excluded": [
+      "AF",
+      "CA",
+      "CU",
+      "HK",
+      "IN",
+      "IR",
+      "JP",
+      "KP",
+      "MY",
+      "NP",
+      "SY",
+      "UZ"
+    ],
+    "countries_accepted": [
+      "GB"
+    ],
+    "country_basis": "regulated-entity"
   }
 }

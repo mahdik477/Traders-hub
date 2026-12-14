@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Trustpilot www.trustpilot.com/review/pionex.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 2.5 from 652 reviews, labelled Poor."
   },
   "broker": {
     "id": "pionex",
@@ -22,6 +22,12 @@
     "plans": [],
     "costs": [],
     "leverage": [],
+    "trustpilot": {
+      "rating": 2.5,
+      "review_count": 652,
+      "url": "https://www.trustpilot.com/review/pionex.com",
+      "label": "Poor"
+    },
     "website": "https://www.pionex.com/",
     "affiliate_link": "",
     "logo_bg": "white"

@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.fxcm.com/ https://www.fxcm.com/markets/legal/. The markets legal page says products are traded on leverage and you could lose more than your deposits. That page covers www.fxcm.com/markets/, provided by Stratos Global LLC, St Vincent and the Grenadines company 1776 LLC 2022, which says it is not required to hold a financial-services licence there. The listed exclusion applies to information on that markets site. Stratos Markets Limited company number 04072877. Stratos Europe Limited company HE 405643. Stratos Trading Pty. Limited ABN 31 121"
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.fxcm.com/ https://www.fxcm.com/markets/legal/. The markets legal page says products are traded on leverage and you could lose more than your deposits. That page covers www.fxcm.com/markets/, provided by Stratos Global LLC, St Vincent and the Grenadines company 1776 LLC 2022, which says it is not required to hold a financial-services licence there. The listed exclusion applies to information on that markets site. Stratos Markets Limited company number 04072877. Stratos Europe Limited company HE 405643. Stratos Trading Pty. Limited ABN 31 121 Trustpilot www.trustpilot.com/review/fxcm.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.6 from 988 reviews, labelled Excellent. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (ASIC (AU), CySEC (CY), FCA (GB), FSCA (ZA), ISA (IL)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
   },
   "broker": {
     "id": "fxcm",
@@ -58,18 +58,55 @@
     "plans": [],
     "costs": [],
     "leverage": [],
+    "trustpilot": {
+      "rating": 4.6,
+      "review_count": 988,
+      "url": "https://www.trustpilot.com/review/fxcm.com",
+      "label": "Excellent"
+    },
     "website": "https://www.fxcm.com/",
     "affiliate_link": "",
     "logo_bg": "white",
     "negative_balance_protection": false,
     "countries_excluded": [
-      "US",
+      "AU",
       "CA",
       "GB",
       "HK",
-      "AU",
       "IL",
-      "JP"
-    ]
+      "JP",
+      "US"
+    ],
+    "countries_accepted": [
+      "AT",
+      "BE",
+      "BG",
+      "CY",
+      "CZ",
+      "DE",
+      "DK",
+      "EE",
+      "ES",
+      "FI",
+      "FR",
+      "GR",
+      "HR",
+      "HU",
+      "IE",
+      "IT",
+      "LT",
+      "LU",
+      "LV",
+      "MT",
+      "NL",
+      "PL",
+      "PT",
+      "RO",
+      "SE",
+      "SI",
+      "SK",
+      "ZA"
+    ],
+    "country_basis": "regulated-entity"
   }
 }

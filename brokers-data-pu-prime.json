@@ -150,11 +150,32 @@
     "our_choice": true,
     "demo_account": true,
     "copy_trading": true,
-    "mobile_app": true
+    "mobile_app": true,
+    "countries_excluded": [
+      "AS",
+      "AU",
+      "CN",
+      "CU",
+      "CY",
+      "GU",
+      "IN",
+      "IR",
+      "KP",
+      "MP",
+      "PH",
+      "PR",
+      "SG",
+      "US"
+    ],
+    "country_basis": "regulated-entity",
+    "countries_accepted": [
+      "AE",
+      "ZA"
+    ]
   },
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "https://www.puprime.com https://www.puprime.com/regulation/ https://www.puprime.com/account-types/ https://www.puprime.com/about-us/ Checked 2026-12-14: https://www.puprime.com/. From homepage structured data. Cent account minimum deposit $20, zero commission, spreads from 1.3 pips. Standard $50, zero commission, spreads from 1.3 pips. Prime $1,000, commission $3.50 per side per lot, spreads from 0.0 pips. ECN $10,000, commission $1 per side per lot, spreads from 0.0 pips. Those spreads are not labelled as EURUSD. Copy-trading minimum allocation $25. Demo needs no deposit. The same page says regulated entities in Seychelles, Mauritius, South Africa, Australia and the UAE",
+    "source": "https://www.puprime.com https://www.puprime.com/regulation/ https://www.puprime.com/account-types/ https://www.puprime.com/about-us/ Checked 2026-12-14: https://www.puprime.com/. From homepage structured data. Cent account minimum deposit $20, zero commission, spreads from 1.3 pips. Standard $50, zero commission, spreads from 1.3 pips. Prime $1,000, commission $3.50 per side per lot, spreads from 0.0 pips. ECN $10,000, commission $1 per side per lot, spreads from 0.0 pips. Those spreads are not labelled as EURUSD. Copy-trading minimum allocation $25. Demo needs no deposit. The same page says regulated entities in Seychelles, Mauritius, South Africa, Australia and the UAE Trustpilot's page for puprime.com says the rating is unavailable because of a breach of Trustpilot's guidelines. Review count on the page was 1912. No score stored. Country check 2026-12-14: PU Prime's help centre (https://helpcenter.puprime.net/hc/ru/articles/17524098989071) says residents of the United States, Singapore, Australia, Iran, China, the Philippines, North Korea, India, Cuba, Cyprus, American Samoa, Guam, the Northern Mariana Islands and Puerto Rico cannot register, and that proof of identity or address from those places is not accepted. The same page says that list is not necessarily complete, so the UK and the UAE are not recorded as accepted. Country basis 2026-12-14: regulated-entity. The broker's own pages name CMA licence 20200000388 in the UAE and FSCA 52218 in South Africa, so those two countries are accepted. The help centre https://helpcenter.puprime.net/hc/ru/articles/17524098989071 names residents who cannot register (United States, Singapore, Australia, Iran, China, the Philippines, North Korea, India, Cuba, Cyprus, American Samoa, Guam, the Northern Mariana Islands, Puerto Rico) and says that list may not be complete, so the United Kingdom is not recorded as accepted. No sign-up dropdown could be read; puprime.com blocked the fetch.",
     "unverified": [
       "founded",
       "headquarters",

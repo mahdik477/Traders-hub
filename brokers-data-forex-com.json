@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Trustpilot www.trustpilot.com/review/forex.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.7 from 2,643 reviews, labelled Excellent. Country basis 2026-12-14: regulated-entity. CIRO's dealer list dated December 2025 (https://www.ciro.ca/media/12811/download?attachment=) names GAIN Capital - FOREX.com Canada Ltd under order-execution-only dealers, so Canada is accepted. A UK or US register row for Forex.com was not in the FCA file that was read, so those countries stay not stated."
   },
   "broker": {
     "id": "forex-com",
@@ -23,8 +23,18 @@
     "plans": [],
     "costs": [],
     "leverage": [],
+    "trustpilot": {
+      "rating": 4.7,
+      "review_count": 2643,
+      "url": "https://www.trustpilot.com/review/forex.com",
+      "label": "Excellent"
+    },
     "website": "https://www.forex.com/",
     "affiliate_link": "",
-    "logo_bg": "white"
+    "logo_bg": "white",
+    "countries_accepted": [
+      "CA"
+    ],
+    "country_basis": "regulated-entity"
   }
 }

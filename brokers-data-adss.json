@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.adss.com/ https://www.adss.com/en/trade/accounts/ https://www.adss.com/en/trade/copy-trading-with-adss/ https://www.adss.com/wp-content/uploads/2026/10/ADSS_Terms_of_Business_06OCT2026.pdf https://www.adss.com/wp-content/uploads/2026/09/ADSS-Digital-Brochure-Brokerage-SEP-2026-EN.pdf. Classic account is a $100 deposit with no commission; Elite is $1,000 with no commission and spreads from 0.8 pips; Pro is $5,000 with a low commission. The homepage says CFD trading has no commission, which does not match the Pro account, so no single commission figure is recorded. EUR/USD spreads from zero are described as minimum indicative spreads and not the full raw spread. Terms also cite CMA category 5 introduction licence 20200000217. TradingView is listed for Elite and Pro. No negative"
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.adss.com/ https://www.adss.com/en/trade/accounts/ https://www.adss.com/en/trade/copy-trading-with-adss/ https://www.adss.com/wp-content/uploads/2026/10/ADSS_Terms_of_Business_06OCT2026.pdf https://www.adss.com/wp-content/uploads/2026/09/ADSS-Digital-Brochure-Brokerage-SEP-2026-EN.pdf. Classic account is a $100 deposit with no commission; Elite is $1,000 with no commission and spreads from 0.8 pips; Pro is $5,000 with a low commission. The homepage says CFD trading has no commission, which does not match the Pro account, so no single commission figure is recorded. EUR/USD spreads from zero are described as minimum indicative spreads and not the full raw spread. Terms also cite CMA category 5 introduction licence 20200000217. TradingView is listed for Elite and Pro. No negative Trustpilot www.trustpilot.com/review/adss.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.2 from 22 reviews, labelled Average. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (CMA (AE)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
   },
   "broker": {
     "id": "adss",
@@ -46,6 +46,12 @@
       }
     ],
     "leverage": [],
+    "trustpilot": {
+      "rating": 3.2,
+      "review_count": 22,
+      "url": "https://www.trustpilot.com/review/adss.com",
+      "label": "Average"
+    },
     "website": "https://www.adss.com/",
     "affiliate_link": "",
     "logo_bg": "dark",
@@ -61,6 +67,11 @@
     "uae_entity": "ADS Securities L.L.C. - S.P.C",
     "eurusd_spread_pips": 0,
     "eurusd_spread_kind": "from",
-    "stock_commission": "No commission on U.S. stocks and ETFs on the ADSS platform, with positions from $1."
+    "stock_commission": "No commission on U.S. stocks and ETFs on the ADSS platform, with positions from $1.",
+    "countries_accepted": [
+      "AE"
+    ],
+    "countries_excluded": null,
+    "country_basis": "regulated-entity"
   }
 }

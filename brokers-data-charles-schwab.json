@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.schwab.com/ https://www.schwab.com/legal/schwab-pricing-guide-for-individual-investors https://www.schwab.com/trading/thinkorswim/compare-platforms https://www.schwab.com/fractional-shares. The April 2026 pricing guide sets a $0 minimum for Schwab One, IRA and Schwab One International accounts. Organisation accounts have a minimum that is not published and must be requested. Online options are $0 plus $0.65 per contract. Futures and futures options are $2.25 per contract per side through Charles Schwab Futures and Forex LLC, plus NFA and exchange fees. Forex trades are $0 commission with the cost in the spread. Fractional shares cover more than 7,000 U.S. stocks and ETFs from $1. t"
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.schwab.com/ https://www.schwab.com/legal/schwab-pricing-guide-for-individual-investors https://www.schwab.com/trading/thinkorswim/compare-platforms https://www.schwab.com/fractional-shares. The April 2026 pricing guide sets a $0 minimum for Schwab One, IRA and Schwab One International accounts. Organisation accounts have a minimum that is not published and must be requested. Online options are $0 plus $0.65 per contract. Futures and futures options are $2.25 per contract per side through Charles Schwab Futures and Forex LLC, plus NFA and exchange fees. Forex trades are $0 commission with the cost in the spread. Fractional shares cover more than 7,000 U.S. stocks and ETFs from $1. t Trustpilot www.trustpilot.com/review/schwab.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.5 from 794 reviews, labelled Bad. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FINRA (US)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
   },
   "broker": {
     "id": "charles-schwab",
@@ -32,6 +32,12 @@
     "plans": [],
     "costs": [],
     "leverage": [],
+    "trustpilot": {
+      "rating": 1.5,
+      "review_count": 794,
+      "url": "https://www.trustpilot.com/review/schwab.com",
+      "label": "Bad"
+    },
     "website": "https://www.schwab.com/",
     "affiliate_link": "",
     "logo_bg": "white",
@@ -39,6 +45,11 @@
     "mobile_app": true,
     "fractional_shares": true,
     "futures_offered": true,
-    "stock_commission": "$0 online commissions on U.S. equity trades."
+    "stock_commission": "$0 online commissions on U.S. equity trades.",
+    "countries_accepted": [
+      "US"
+    ],
+    "countries_excluded": null,
+    "country_basis": "regulated-entity"
   }
 }

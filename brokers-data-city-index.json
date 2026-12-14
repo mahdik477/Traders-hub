@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Opening trustpilot.com/review/cityindex.com shows StoneX Trading, not a City Index profile. Left null."
   },
   "broker": {
     "id": "city-index",
@@ -23,6 +23,7 @@
     "plans": [],
     "costs": [],
     "leverage": [],
+    "trustpilot": null,
     "website": "https://www.cityindex.com/",
     "affiliate_link": "",
     "logo_bg": "white"

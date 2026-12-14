@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.bullish.com/ https://www.bullish.com/us/about-us https://www.bullish.com/fees. The US site footer lists BaFin, Hong Kong SFC, Gibraltar GFSC and NYDFS oversight, and says the exchange offers spot, options, perpetuals and dated futures. BaFin, SFC and GFSC legal entity names were not on that footer. A fee-schedule URL returned 404, so maker and taker rates are not recorded. A visitor notice said services were not available in the location used to open the site; it did not name the UAE."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.bullish.com/ https://www.bullish.com/us/about-us https://www.bullish.com/fees. The US site footer lists BaFin, Hong Kong SFC, Gibraltar GFSC and NYDFS oversight, and says the exchange offers spot, options, perpetuals and dated futures. BaFin, SFC and GFSC legal entity names were not on that footer. A fee-schedule URL returned 404, so maker and taker rates are not recorded. A visitor notice said services were not available in the location used to open the site; it did not name the UAE. Trustpilot's page for bullish.com has no reviews yet, so there is no TrustScore. Left null. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (BaFin (DE), SFC (HK)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
   },
   "broker": {
     "id": "bullish",
@@ -53,9 +53,43 @@
     "plans": [],
     "costs": [],
     "leverage": [],
+    "trustpilot": null,
     "website": "https://www.bullish.com/",
     "affiliate_link": "",
     "logo_bg": "white",
-    "futures_offered": true
+    "futures_offered": true,
+    "countries_accepted": [
+      "AT",
+      "BE",
+      "BG",
+      "CY",
+      "CZ",
+      "DE",
+      "DK",
+      "EE",
+      "ES",
+      "FI",
+      "FR",
+      "GR",
+      "HK",
+      "HR",
+      "HU",
+      "IE",
+      "IT",
+      "LT",
+      "LU",
+      "LV",
+      "MT",
+      "NL",
+      "PL",
+      "PT",
+      "RO",
+      "SE",
+      "SI",
+      "SK",
+      "US"
+    ],
+    "countries_excluded": null,
+    "country_basis": "regulated-entity"
   }
 }

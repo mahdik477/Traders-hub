@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.equiti.com/ https://www.equiti.com/sc-en/about-us/. Seychelles site says spreads from 0.0 pips and leverage up to 1:2000. It does not name EURUSD, so no pip figure is recorded. Equiti Brokerage (Seychelles) Limited, company 8428558-1, is described as FSA-regulated; the FSA licence number is not printed. The about page lists the other group entities and regulators above, also without licence numbers. The UAE company is stated as regulated by the SCA. Mobile, tablet and desktop trading is offered. No minimum deposit was stated."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.equiti.com/ https://www.equiti.com/sc-en/about-us/. Seychelles site says spreads from 0.0 pips and leverage up to 1:2000. It does not name EURUSD, so no pip figure is recorded. Equiti Brokerage (Seychelles) Limited, company 8428558-1, is described as FSA-regulated; the FSA licence number is not printed. The about page lists the other group entities and regulators above, also without licence numbers. The UAE company is stated as regulated by the SCA. Mobile, tablet and desktop trading is offered. No minimum deposit was stated. Trustpilot www.trustpilot.com/review/equiti.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.4 from 310 reviews, labelled Average. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (CySEC (CY), FCA (GB), JSC (JO), SCA (AE)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
   },
   "broker": {
     "id": "equiti",
@@ -58,11 +58,51 @@
     "plans": [],
     "costs": [],
     "leverage": [],
+    "trustpilot": {
+      "rating": 3.4,
+      "review_count": 310,
+      "url": "https://www.trustpilot.com/review/equiti.com",
+      "label": "Average"
+    },
     "website": "https://www.equiti.com/",
     "affiliate_link": "",
     "logo_bg": "white",
     "mobile_app": true,
     "uae_entity": "Equiti Securities Brokers Currencies LLC",
-    "uae_licence": "SCA"
+    "uae_licence": "SCA",
+    "countries_accepted": [
+      "AE",
+      "AT",
+      "BE",
+      "BG",
+      "CY",
+      "CZ",
+      "DE",
+      "DK",
+      "EE",
+      "ES",
+      "FI",
+      "FR",
+      "GB",
+      "GR",
+      "HR",
+      "HU",
+      "IE",
+      "IT",
+      "JO",
+      "LT",
+      "LU",
+      "LV",
+      "MT",
+      "NL",
+      "PL",
+      "PT",
+      "RO",
+      "SE",
+      "SI",
+      "SK"
+    ],
+    "countries_excluded": null,
+    "country_basis": "regulated-entity"
   }
 }

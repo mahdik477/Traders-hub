@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Trustpilot www.trustpilot.com/review/bitstamp.net page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.3 from 1,040 reviews, labelled Bad."
   },
   "broker": {
     "id": "bitstamp",
@@ -22,6 +22,12 @@
     "plans": [],
     "costs": [],
     "leverage": [],
+    "trustpilot": {
+      "rating": 1.3,
+      "review_count": 1040,
+      "url": "https://www.trustpilot.com/review/bitstamp.net",
+      "label": "Bad"
+    },
     "website": "https://www.bitstamp.net/",
     "affiliate_link": "",
     "logo_bg": "white"

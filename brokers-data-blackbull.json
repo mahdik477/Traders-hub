@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://blackbull.com/ https://blackbull.com/en/our-company/account-comparison/ https://blackbull.com/en/about-us/ https://blackbull.com/en/legal/. The main account table shows a US$0 minimum. ECN Standard has no commission and spreads from 0.8 pips; ECN Prime and Prime+ charge US$3 per lot per side on FX and metals, with spreads from 0.0 pips. Those spreads are not labelled as EUR/USD. A second table on the same page, with INR payments, shows minimums of US$50, US$100 and US$500. The footer says applications are not accepted from Canada and the United States, and that the offer is not intended for residents of the EU, the UK, India, or any"
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://blackbull.com/ https://blackbull.com/en/our-company/account-comparison/ https://blackbull.com/en/about-us/ https://blackbull.com/en/legal/. The main account table shows a US$0 minimum. ECN Standard has no commission and spreads from 0.8 pips; ECN Prime and Prime+ charge US$3 per lot per side on FX and metals, with spreads from 0.0 pips. Those spreads are not labelled as EUR/USD. A second table on the same page, with INR payments, shows minimums of US$50, US$100 and US$500. The footer says applications are not accepted from Canada and the United States, and that the offer is not intended for residents of the EU, the UK, India, or any Trustpilot www.trustpilot.com/review/blackbull.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.6 from 3,543 reviews, labelled Excellent."
   },
   "broker": {
     "id": "blackbull",
@@ -41,6 +41,12 @@
     "plans": [],
     "costs": [],
     "leverage": [],
+    "trustpilot": {
+      "rating": 4.6,
+      "review_count": 3543,
+      "url": "https://www.trustpilot.com/review/blackbull.com",
+      "label": "Excellent"
+    },
     "website": "https://blackbull.com/",
     "affiliate_link": "",
     "logo_bg": "white",
@@ -51,9 +57,10 @@
     "futures_offered": true,
     "islamic_conditions": "Swap-free is available in select markets and is subject to administrative fees.",
     "countries_excluded": [
-      "US",
-      "CA"
+      "CA",
+      "US"
     ],
-    "commission_per_lot_side_usd": 3
+    "commission_per_lot_side_usd": 3,
+    "countries_accepted": null
   }
 }

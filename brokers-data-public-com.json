@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://public.com/ https://public.com/about-us https://public.com/disclosures/fee-schedule. Fee schedule of Open to the Public Investing, Inc. (Public Investing), a FINRA and SIPC member. Regular-hours and extended-hours US-listed stock and ETF trades are $0, and OTC stocks are $0. Self-selected Smart Order and Lit Exchanges Only routes are $0.003 per share. Stock and ETF options are $0; index options are $0.35 per contract. The about page says Public offers fractional shares and that they are illiquid outside Public. No account-opening minimum was stated."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://public.com/ https://public.com/about-us https://public.com/disclosures/fee-schedule. Fee schedule of Open to the Public Investing, Inc. (Public Investing), a FINRA and SIPC member. Regular-hours and extended-hours US-listed stock and ETF trades are $0, and OTC stocks are $0. Self-selected Smart Order and Lit Exchanges Only routes are $0.003 per share. Stock and ETF options are $0; index options are $0.35 per contract. The about page says Public offers fractional shares and that they are illiquid outside Public. No account-opening minimum was stated. Trustpilot www.trustpilot.com/review/public.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.8 from 30 reviews, labelled Poor. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FINRA (US)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
   },
   "broker": {
     "id": "public-com",
@@ -29,11 +29,22 @@
     "plans": [],
     "costs": [],
     "leverage": [],
+    "trustpilot": {
+      "rating": 1.8,
+      "review_count": 30,
+      "url": "https://www.trustpilot.com/review/public.com",
+      "label": "Poor"
+    },
     "website": "https://public.com/",
     "affiliate_link": "",
     "logo_bg": "white",
     "mobile_app": true,
     "fractional_shares": true,
-    "stock_commission": "$0 for US-listed stocks and ETFs and for OTC stocks on the wholesale route"
+    "stock_commission": "$0 for US-listed stocks and ETFs and for OTC stocks on the wholesale route",
+    "countries_accepted": [
+      "US"
+    ],
+    "countries_excluded": null,
+    "country_basis": "regulated-entity"
   }
 }

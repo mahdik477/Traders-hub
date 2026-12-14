@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import BrokerLogo from "@/components/BrokerLogo";
 import OurChoiceBadge from "@/components/OurChoiceBadge";
 import SaveButton from "@/components/SaveButton";
 import Picker from "@/components/Picker";
+import FilterPanel from "@/components/FilterPanel";
 import TrustpilotStars from "@/components/TrustpilotStars";
 import {
   BROKER_MARKET_LABELS,
@@ -15,7 +16,8 @@ import {
   type BrokerView,
 } from "@/lib/broker-types";
 import { cardFacts } from "@/lib/broker-facts";
-import { COUNTRY_FILTERS, PLATFORM_FILTERS, brokerSuits } from "@/lib/broker-suits";
+import { PLATFORM_FILTERS, brokerSuits } from "@/lib/broker-suits";
+import { countryName, countryOptions } from "@/lib/countries";
 import {
   EMPTY_FILTERS,
   compareFromQuery,
@@ -24,6 +26,7 @@ import {
   filtersToQuery,
   leverageLabel,
   matchesFilters,
+  pinForCountry,
   sortBrokers,
   sortFromQuery,
   type Filters,
@@ -57,15 +60,24 @@ function Directory({ brokers, initialQuery }: { brokers: BrokerView[]; initialQu
   );
   const [compareNote, setCompareNote] = useState("");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [countryList, setCountryList] = useState<{ code: string; name: string }[]>([]);
+  useEffect(() => {
+    // Names come from the browser's Intl tables, same as the firm country switch.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setCountryList(countryOptions());
+  }, []);
 
   const marketOptions = [...new Set(brokers.flatMap((b) => b.markets))].sort((a, b) =>
     BROKER_MARKET_LABELS[a].localeCompare(BROKER_MARKET_LABELS[b]),
   );
   const regulatorOptions = [...new Set(brokers.flatMap((b) => b.regulators.map((r) => r.regulator)))].sort();
 
-  const matching = sortBrokers(
-    brokers.filter((b) => matchesFilters(b, filters)),
-    sort,
+  const matching = pinForCountry(
+    sortBrokers(
+      brokers.filter((b) => matchesFilters(b, filters)),
+      sort,
+    ),
+    filters.country,
   );
   const compared = compare
     .map((id) => brokers.find((b) => b.id === id))
@@ -122,6 +134,7 @@ function Directory({ brokers, initialQuery }: { brokers: BrokerView[]; initialQu
 
   return (
     <div>
+      <FilterPanel activeCount={chips.length}>
       <form
         aria-label="Filter brokers"
         className="grid grid-cols-1 gap-3 border-b border-border pb-5 sm:grid-cols-2 lg:grid-cols-5"
@@ -200,14 +213,25 @@ function Directory({ brokers, initialQuery }: { brokers: BrokerView[]; initialQu
           onChange={(v) => updateFilters({ aed: v })}
           options={[["yes", "AED listed"]]}
         />
-        <Select
+        <Picker
           label="Country"
-          anyLabel="Any"
+          placeholder="Any country"
+          searchable
+          searchPlaceholder="Search countries"
+          sheetTitle="Country"
           value={filters.country}
           onChange={(v) => updateFilters({ country: v })}
-          options={COUNTRY_FILTERS.map((item) => [item.code, item.label])}
+          options={[
+            { value: "", label: "Any country" },
+            ...countryList.map((country) => ({
+              value: country.code,
+              label: country.name,
+              keywords: country.code,
+            })),
+          ]}
         />
       </form>
+      </FilterPanel>
 
       <div className="mt-4 flex flex-wrap items-center gap-2">
         <p aria-live="polite" className="meta mr-1">
@@ -238,9 +262,10 @@ function Directory({ brokers, initialQuery }: { brokers: BrokerView[]; initialQu
         )}
       </div>
       <p className="meta mt-2 max-w-2xl">
-        A country, Islamic account or AED filter only keeps brokers whose own page states that fact. Brokers
-        with no published answer are hidden. That is not a yes or a no. Trustpilot figures are that
-        site&apos;s review scores, not trading results. Default order is the name.
+        Choosing a country keeps brokers whose sign-up form offers that country, or whose own pages name a
+        local company that takes residents there. A country on a published refusal list is left out. Brokers
+        with neither a sign-up list nor a local licence are hidden. That is not a yes or a no. Trustpilot
+        figures are that site&apos;s review scores, not trading results. Default order is the name.
       </p>
 
       {compared.length > 0 && (
@@ -561,7 +586,7 @@ function activeFilterChips(f: Filters): { key: keyof Filters; label: string }[] 
   if (f.platform) chips.push({ key: "platform", label: f.platform });
   if (f.islamic) chips.push({ key: "islamic", label: "Islamic account" });
   if (f.aed) chips.push({ key: "aed", label: "AED" });
-  if (f.country) chips.push({ key: "country", label: f.country });
+  if (f.country) chips.push({ key: "country", label: countryName(f.country) });
   return chips;
 }
 

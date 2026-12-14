@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Trustpilot www.trustpilot.com/review/upbit.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.7 from 25 reviews, labelled Bad."
   },
   "broker": {
     "id": "upbit",
@@ -22,6 +22,12 @@
     "plans": [],
     "costs": [],
     "leverage": [],
+    "trustpilot": {
+      "rating": 1.7,
+      "review_count": 25,
+      "url": "https://www.trustpilot.com/review/upbit.com",
+      "label": "Bad"
+    },
     "website": "https://upbit.com/",
     "affiliate_link": "",
     "logo_bg": "white"

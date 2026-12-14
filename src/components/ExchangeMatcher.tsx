@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import Picker from "@/components/Picker";
+import FilterPanel from "@/components/FilterPanel";
 import { EMPTY_EXCHANGE_ANSWERS, matchExchanges, type ExchangeAnswers } from "@/lib/crypto-exchange";
 import type { BrokerView } from "@/lib/broker-types";
 
@@ -13,6 +14,7 @@ export default function ExchangeMatcher({ brokers }: { brokers: BrokerView[] }) 
 
   return (
     <div className="mt-8 max-w-3xl">
+      <FilterPanel activeCount={Object.values(answers).filter(Boolean).length}>
       <form className="grid grid-cols-1 gap-4 sm:grid-cols-2" onSubmit={(event) => event.preventDefault()}>
         <Picker label="Where do you live?" value={answers.country} onChange={(value) => setAnswers({ ...answers, country: value as ExchangeAnswers["country"] })} searchable={false} options={[{ value: "", label: "Skip" }, { value: "AE", label: "United Arab Emirates" }, { value: "other", label: "Somewhere else" }]} />
         <Picker label="Do you need AED deposits?" value={answers.aed} onChange={(value) => setAnswers({ ...answers, aed: value as ExchangeAnswers["aed"] })} searchable={false} options={[{ value: "", label: "Skip" }, { value: "yes", label: "Yes" }, { value: "no", label: "No" }]} />
@@ -20,6 +22,7 @@ export default function ExchangeMatcher({ brokers }: { brokers: BrokerView[] }) 
         <Picker label="Card or bank?" value={answers.method} onChange={(value) => setAnswers({ ...answers, method: value as ExchangeAnswers["method"] })} searchable={false} options={[{ value: "", label: "Skip" }, { value: "card", label: "Card" }, { value: "bank", label: "Bank transfer" }]} />
         <Picker label="A beginner-friendly app?" value={answers.app} onChange={(value) => setAnswers({ ...answers, app: value as ExchangeAnswers["app"] })} searchable={false} options={[{ value: "", label: "Skip" }, { value: "yes", label: "Yes, I want an app" }, { value: "no", label: "No preference" }]} />
       </form>
+      </FilterPanel>
       <button type="button" onClick={() => setShow(true)} className="mt-4 inline-flex min-h-11 items-center rounded-lg bg-gold-fill px-4 text-sm font-semibold text-gold-ink">
         Show exchanges
       </button>

@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.fpmarkets.com/. Spreads from 0.0 pips on major FX pairs; EURUSD and gold were not given their own figures. Platforms are stated as available on desktop, web and mobile. Copy trading: verified strategies can be allocated from USD 100. The prose also says the brand is authorised by CySEC and the Kenya CMA, but those licence numbers and entities are not in the footer. The site operator named on the page is FP Markets Ltd, Saint Lucia company 2025-00853. ASIC entity ABN 16 112 600 281. Founded 2005 in Sydney, as st"
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.fpmarkets.com/. Spreads from 0.0 pips on major FX pairs; EURUSD and gold were not given their own figures. Platforms are stated as available on desktop, web and mobile. Copy trading: verified strategies can be allocated from USD 100. The prose also says the brand is authorised by CySEC and the Kenya CMA, but those licence numbers and entities are not in the footer. The site operator named on the page is FP Markets Ltd, Saint Lucia company 2025-00853. ASIC entity ABN 16 112 600 281. Founded 2005 in Sydney, as st Trustpilot www.trustpilot.com/review/fpmarkets.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.7 from 10,479 reviews, labelled Excellent. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (ASIC (AU), FSCA (ZA)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
   },
   "broker": {
     "id": "fp-markets",
@@ -47,6 +47,12 @@
     "plans": [],
     "costs": [],
     "leverage": [],
+    "trustpilot": {
+      "rating": 4.7,
+      "review_count": 10479,
+      "url": "https://www.trustpilot.com/review/fpmarkets.com",
+      "label": "Excellent"
+    },
     "website": "https://www.fpmarkets.com/",
     "affiliate_link": "",
     "logo_bg": "white",
@@ -61,6 +67,11 @@
       "LY",
       "RU",
       "US"
-    ]
+    ],
+    "countries_accepted": [
+      "AU",
+      "ZA"
+    ],
+    "country_basis": "regulated-entity"
   }
 }

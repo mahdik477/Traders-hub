@@ -14,6 +14,7 @@ import {
   type Filters,
 } from "@/lib/propfirm-filters";
 import FirmBadge from "@/components/FirmBadge";
+import FilterPanel from "@/components/FilterPanel";
 import VisitSiteLink from "@/components/VisitSiteLink";
 import {
   MAX_COMPARE,
@@ -187,10 +188,10 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
         </p>
       </div>
 
-      {/* Filter bar */}
+      <FilterPanel activeCount={chips.filter((chip) => chip.key !== "market").length}>
       <form
         aria-label="Filter prop firm accounts"
-        className="kit-panel mt-3 grid grid-cols-2 gap-3 p-3 sm:p-4 lg:grid-cols-5"
+        className="kit-panel grid grid-cols-2 gap-3 p-3 sm:p-4 lg:grid-cols-5"
         onSubmit={(e) => e.preventDefault()}
       >
         <Select
@@ -237,6 +238,7 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
           />
         </div>
       </form>
+      </FilterPanel>
 
       {/* Result count + active filters as removable chips */}
       <div className={`flex flex-wrap items-center gap-2 ${chips.length > 0 ? "mt-3" : ""}`}>

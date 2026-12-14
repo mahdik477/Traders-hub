@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ExternalLink, Search } from "lucide-react";
 import Picker from "@/components/Picker";
+import FilterPanel from "@/components/FilterPanel";
 import SaveButton from "@/components/SaveButton";
 import MemeRedFlags from "@/components/MemeRedFlags";
 import { memeCommunityDetailHref } from "@/lib/memecoin-community-links";
@@ -151,7 +152,18 @@ function Directory({ communities }: { communities: MemeCommunityView[] }) {
         </div>
       </div>
 
-      <div className="mt-5 flex flex-col gap-4">
+      <div className="mt-5">
+      <FilterPanel
+        activeCount={
+          filters.platforms.length +
+          filters.kinds.length +
+          filters.chains.length +
+          filters.prices.length +
+          filters.languages.length +
+          (filters.hideRedFlags ? 1 : 0)
+        }
+      >
+      <div className="flex flex-col gap-4">
         <ChipRow
           label="Platform"
           options={MEME_PLATFORM_ORDER.map((id) => ({ id, label: MEME_PLATFORM_LABELS[id] }))}
@@ -186,6 +198,8 @@ function Directory({ communities }: { communities: MemeCommunityView[] }) {
             onToggle={(id) => commit({ ...filters, languages: toggle(filters.languages, id), page: 1 })}
           />
         ) : null}
+      </div>
+      </FilterPanel>
       </div>
 
       <p className="meta mt-6" aria-live="polite">

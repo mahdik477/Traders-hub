@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://us.etrade.com/ https://us.etrade.com/what-we-offer/pricing-and-rates. Futures commission USD 1.50 per contract per side plus exchange and NFA fees; E-nano Equity Index futures USD 0.75. Crypto commission 0.50% of notional, charged by zerohash. Online secondary corporate bonds USD 1 per bond, minimum USD 10, maximum USD 250. The homepage tells readers to check Morgan Stanley Smith Barney LLC on FINRA BrokerCheck; one link label also says E*TRADE Securities LLC. No brokerage minimum deposit was stated. The bank Premium Savings account is a separate product and says"
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://us.etrade.com/ https://us.etrade.com/what-we-offer/pricing-and-rates. Futures commission USD 1.50 per contract per side plus exchange and NFA fees; E-nano Equity Index futures USD 0.75. Crypto commission 0.50% of notional, charged by zerohash. Online secondary corporate bonds USD 1 per bond, minimum USD 10, maximum USD 250. The homepage tells readers to check Morgan Stanley Smith Barney LLC on FINRA BrokerCheck; one link label also says E*TRADE Securities LLC. No brokerage minimum deposit was stated. The bank Premium Savings account is a separate product and says Trustpilot's page for us.etrade.com has no reviews yet, so there is no TrustScore. Left null. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FINRA (US)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
   },
   "broker": {
     "id": "etrade",
@@ -30,10 +30,16 @@
     "plans": [],
     "costs": [],
     "leverage": [],
+    "trustpilot": null,
     "website": "https://us.etrade.com/",
     "affiliate_link": "",
     "logo_bg": "white",
     "futures_offered": true,
-    "stock_commission": "USD 0 for online US-listed stocks, ETFs and options trades. Options add USD 0.65 per contract, or USD 0.50 with 30 or more trades per quarter. OTC stocks USD 6.95, or USD 4.95 at 3"
+    "stock_commission": "USD 0 for online US-listed stocks, ETFs and options trades. Options add USD 0.65 per contract, or USD 0.50 with 30 or more trades per quarter. OTC stocks USD 6.95, or USD 4.95 at 3",
+    "countries_accepted": [
+      "US"
+    ],
+    "countries_excluded": null,
+    "country_basis": "regulated-entity"
   }
 }

@@ -11,6 +11,7 @@ import ScrollReveal from "@/components/ScrollReveal";
 import TrackView from "@/components/TrackView";
 import StickyVisitBar from "@/components/StickyVisitBar";
 import VisitSiteLink from "@/components/VisitSiteLink";
+import TrustpilotStars from "@/components/TrustpilotStars";
 import { depositLine, marketLine } from "@/lib/broker-facts";
 import { brokerSuits } from "@/lib/broker-suits";
 import { leverageLabel } from "@/lib/broker-filters";
@@ -242,25 +243,19 @@ export default function BrokerProfile({ broker }: { broker: BrokerView }) {
                   </p>
                 )}
                 {broker.trustpilot && (
-                  <p className="mt-6 text-sm leading-6 text-muted">
-                    Trustpilot {broker.trustpilot.rating.toFixed(1)} / 5
-                    {broker.trustpilot.reviewCount != null &&
-                      ` · ${broker.trustpilot.reviewCount.toLocaleString("en-US")} reviews`}
+                  <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm leading-6 text-muted">
+                    <TrustpilotStars rating={broker.trustpilot} />
                     {broker.trustpilot.url && (
-                      <>
-                        {" "}
-                        ·{" "}
-                        <a
-                          href={broker.trustpilot.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="underline underline-offset-2 hover:text-foreground"
-                        >
-                          Source
-                        </a>
-                      </>
+                      <a
+                        href={broker.trustpilot.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline underline-offset-2 hover:text-foreground"
+                      >
+                        Source
+                      </a>
                     )}
-                  </p>
+                  </div>
                 )}
               </section>
             </ScrollReveal>

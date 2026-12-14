@@ -56,12 +56,14 @@
     "leverage": [],
     "leverage_summary": "Not offered on the instant swap",
     "leverage_note": "This listing is the instant swap, not a leveraged account. A floating rate can finish higher or lower than the estimate, and sending coins to the wrong address can mean they cannot be recovered.",
+    "trustpilot": null,
     "website": "https://changelly.com/",
     "affiliate_link": "https://changelly.com/?from=btc&to=eth&amount=0.1&ref_id=_OCR6KeqCg6F0gbW",
     "mobile_app": true,
     "countries_excluded": [
       "HK"
-    ]
+    ],
+    "countries_accepted": null
   },
   "_notes": {
     "last_verified": "2026-12-14",
@@ -71,6 +73,6 @@
       "https://changelly.com/terms-of-use",
       "https://changelly.com/faq/changelly/fees/"
     ],
-    "source": "Checked 2026-12-14: https://changelly.com/ https://changelly.com/about https://changelly.com/faq. Changelly is an instant crypto swap and fiat on-ramp, with iOS and Android apps. The homepage says services are unavailable in Hong Kong. The about and FAQ pages that rendered did not state a numeric swap fee, a maker/taker schedule, a licence or a UAE entity."
+    "source": "Checked 2026-12-14: https://changelly.com/ https://changelly.com/about https://changelly.com/faq. Changelly is an instant crypto swap and fiat on-ramp, with iOS and Android apps. The homepage says services are unavailable in Hong Kong. The about and FAQ pages that rendered did not state a numeric swap fee, a maker/taker schedule, a licence or a UAE entity. Trustpilot's page for changelly.com says the rating is unavailable because of a breach of Trustpilot's guidelines. Review count on the page was 4603. No score stored."
   }
 }

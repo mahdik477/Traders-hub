@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://backpack.exchange/ https://backpack.exchange/reserves https://backpack.exchange/fees. The homepage offers crypto spot, perpetuals, real U.S. stocks and a wallet, and says stocks start from $1. The fees page describes spot and perpetual maker/taker tiers but the tier percentages did not render; it does say USDT/USDC is 0%. USD wires have a $100 minimum. The reserves page title loaded, without reserve figures in the HTML. No regulator or UAE licence was on the pages that rendered. Geographic restrictions are mentioned without a country list."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://backpack.exchange/ https://backpack.exchange/reserves https://backpack.exchange/fees. The homepage offers crypto spot, perpetuals, real U.S. stocks and a wallet, and says stocks start from $1. The fees page describes spot and perpetual maker/taker tiers but the tier percentages did not render; it does say USDT/USDC is 0%. USD wires have a $100 minimum. The reserves page title loaded, without reserve figures in the HTML. No regulator or UAE licence was on the pages that rendered. Geographic restrictions are mentioned without a country list. Trustpilot www.trustpilot.com/review/backpack.exchange page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.3 from 2 reviews, labelled Average."
   },
   "broker": {
     "id": "backpack",
@@ -22,6 +22,12 @@
     "plans": [],
     "costs": [],
     "leverage": [],
+    "trustpilot": {
+      "rating": 3.3,
+      "review_count": 2,
+      "url": "https://www.trustpilot.com/review/backpack.exchange",
+      "label": "Average"
+    },
     "website": "https://backpack.exchange/",
     "affiliate_link": "",
     "logo_bg": "white",

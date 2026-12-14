@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.ally.com/invest/ https://www.ally.com/invest/commissions-and-fees/ https://www.ally.com/about/company-structure/ https://www.ally.com/invest/self-directed-trading/. There is no minimum deposit for a self-directed brokerage cash account. A self-directed margin account requires $2,000, Robo Portfolios require $100, and Personal Advice requires $100,000 in assets under care. Ally Invest Securities LLC is described as a FINRA member and the company-structure page links SIPC membership. No platform name, fractional-share policy, or UAE eligibility was stated on the pages opened."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.ally.com/invest/ https://www.ally.com/invest/commissions-and-fees/ https://www.ally.com/about/company-structure/ https://www.ally.com/invest/self-directed-trading/. There is no minimum deposit for a self-directed brokerage cash account. A self-directed margin account requires $2,000, Robo Portfolios require $100, and Personal Advice requires $100,000 in assets under care. Ally Invest Securities LLC is described as a FINRA member and the company-structure page links SIPC membership. No platform name, fractional-share policy, or UAE eligibility was stated on the pages opened. Trustpilot www.trustpilot.com/review/ally.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.6 from 1,748 reviews, labelled Bad. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FINRA (US)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
   },
   "broker": {
     "id": "ally-invest",
@@ -29,9 +29,20 @@
     "plans": [],
     "costs": [],
     "leverage": [],
+    "trustpilot": {
+      "rating": 1.6,
+      "review_count": 1748,
+      "url": "https://www.trustpilot.com/review/ally.com",
+      "label": "Bad"
+    },
     "website": "https://www.ally.com/invest/",
     "affiliate_link": "",
     "logo_bg": "white",
-    "stock_commission": "$0 commission on most U.S.-listed stocks and ETFs. Stocks priced under $2 cost $4.95 plus $0.01 per share. Options are $0 plus $0.50 per contract."
+    "stock_commission": "$0 commission on most U.S.-listed stocks and ETFs. Stocks priced under $2 cost $4.95 plus $0.01 per share. Options are $0 plus $0.50 per contract.",
+    "countries_accepted": [
+      "US"
+    ],
+    "countries_excluded": null,
+    "country_basis": "regulated-entity"
   }
 }

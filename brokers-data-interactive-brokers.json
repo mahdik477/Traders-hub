@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "https://www.interactivebrokers.com/en/general/about/info-and-history.php read on 2026-12-05. The platforms menu on that site names Client Portal, IBKR Desktop, IBKR Mobile, Trader Workstation (TWS) and IBKR GlobalTrader. The history year, headquarters, a licence number and a single minimum deposit were not on the text we could read. Checked 2026-12-14: https://www.interactivebrokers.com/ https://www.interactivebrokers.com/en/accounts/required-minimums.php https://www.interactivebrokers.com/en/pricing/commissions-stocks.php https://www.interactivebrokers.com/en/trading/trading-platforms.php https://www.interactivebrokers.com/en/general/about/info-and-history.php. Individual, joint, trust and organisation account minimum and inactivity fee are USD 0.00 for both IBKR Pro and IBKR Lite. Fractional share trades use the same commission rates, with a minimum of 0.01 USD, and the greater of 1% of trade value or 0.01 USD. Platforms named: Trader Workstation, IBKR Mobile (iOS and Android) and Client Portal. About page says IBKR is also regulated by the NYSE and other agencies, without listing those licence numbers. Headquarters stated as Greenwich, Connecticut."
+    "source": "https://www.interactivebrokers.com/en/general/about/info-and-history.php read on 2026-12-05. The platforms menu on that site names Client Portal, IBKR Desktop, IBKR Mobile, Trader Workstation (TWS) and IBKR GlobalTrader. The history year, headquarters, a licence number and a single minimum deposit were not on the text we could read. Checked 2026-12-14: https://www.interactivebrokers.com/ https://www.interactivebrokers.com/en/accounts/required-minimums.php https://www.interactivebrokers.com/en/pricing/commissions-stocks.php https://www.interactivebrokers.com/en/trading/trading-platforms.php https://www.interactivebrokers.com/en/general/about/info-and-history.php. Individual, joint, trust and organisation account minimum and inactivity fee are USD 0.00 for both IBKR Pro and IBKR Lite. Fractional share trades use the same commission rates, with a minimum of 0.01 USD, and the greater of 1% of trade value or 0.01 USD. Platforms named: Trader Workstation, IBKR Mobile (iOS and Android) and Client Portal. About page says IBKR is also regulated by the NYSE and other agencies, without listing those licence numbers. Headquarters stated as Greenwich, Connecticut. Trustpilot www.trustpilot.com/review/interactivebrokers.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.0 from 5,622 reviews, labelled Average. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FCA (GB), FINRA (US), SEC (US)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
   },
   "broker": {
     "id": "interactive-brokers",
@@ -49,12 +49,24 @@
     "plans": [],
     "costs": [],
     "leverage": [],
+    "trustpilot": {
+      "rating": 3.0,
+      "review_count": 5622,
+      "url": "https://www.trustpilot.com/review/interactivebrokers.com",
+      "label": "Average"
+    },
     "website": "https://www.interactivebrokers.com/",
     "affiliate_link": "",
     "logo_bg": "white",
     "mobile_app": true,
     "fractional_shares": true,
     "futures_offered": true,
-    "stock_commission": "IBKR Lite: 0 USD on US exchange-listed stocks and ETFs for eligible US residents. IBKR Pro tiered: 0.0035 USD per share up to 300,000 shares a month, minimum 0.35 USD per order. IB"
+    "stock_commission": "IBKR Lite: 0 USD on US exchange-listed stocks and ETFs for eligible US residents. IBKR Pro tiered: 0.0035 USD per share up to 300,000 shares a month, minimum 0.35 USD per order. IB",
+    "countries_accepted": [
+      "GB",
+      "US"
+    ],
+    "countries_excluded": null,
+    "country_basis": "regulated-entity"
   }
 }

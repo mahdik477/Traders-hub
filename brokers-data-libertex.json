@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://libertex.com/. Homepage says the broker is authorised and regulated by CySEC and does not show a licence number. Copyright line is Indication Investments Ltd. A demo section refers to 50K in the demo account, without a currency. The page offers CFDs and also refers to real shares. A /company/regulation URL returned 404."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://libertex.com/. Homepage says the broker is authorised and regulated by CySEC and does not show a licence number. Copyright line is Indication Investments Ltd. A demo section refers to 50K in the demo account, without a currency. The page offers CFDs and also refers to real shares. A /company/regulation URL returned 404. Trustpilot www.trustpilot.com/review/libertex.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.0 from 9,550 reviews, labelled Great. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (CySEC (CY)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
   },
   "broker": {
     "id": "libertex",
@@ -28,9 +28,46 @@
     "plans": [],
     "costs": [],
     "leverage": [],
+    "trustpilot": {
+      "rating": 4.0,
+      "review_count": 9550,
+      "url": "https://www.trustpilot.com/review/libertex.com",
+      "label": "Great"
+    },
     "website": "https://libertex.com/",
     "affiliate_link": "",
     "logo_bg": "white",
-    "demo_account": true
+    "demo_account": true,
+    "countries_accepted": [
+      "AT",
+      "BE",
+      "BG",
+      "CY",
+      "CZ",
+      "DE",
+      "DK",
+      "EE",
+      "ES",
+      "FI",
+      "FR",
+      "GR",
+      "HR",
+      "HU",
+      "IE",
+      "IT",
+      "LT",
+      "LU",
+      "LV",
+      "MT",
+      "NL",
+      "PL",
+      "PT",
+      "RO",
+      "SE",
+      "SI",
+      "SK"
+    ],
+    "countries_excluded": null,
+    "country_basis": "regulated-entity"
   }
 }

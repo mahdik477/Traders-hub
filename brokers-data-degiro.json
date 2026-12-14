@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.degiro.com/ https://www.degiro.ie/fees. Ireland page states minimum deposit and withdrawal EUR 0.01, and deposit, withdrawal, custody and inactivity fees of EUR 0. Futures and options commission EUR 0.75 per contract. Auto FX 0.25%. Connectivity fee up to EUR 2.50 per exchange per year, or EUR 5 per month for US options and US futures. flatexDEGIRO Bank SE is supervised by BaFin; the Dutch branch (Chamber of Commerce 82510245) is registered with DNB and supervised by AFM and DNB. Homepage links to iOS and Android apps. Fees last updat"
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.degiro.com/ https://www.degiro.ie/fees. Ireland page states minimum deposit and withdrawal EUR 0.01, and deposit, withdrawal, custody and inactivity fees of EUR 0. Futures and options commission EUR 0.75 per contract. Auto FX 0.25%. Connectivity fee up to EUR 2.50 per exchange per year, or EUR 5 per month for US options and US futures. flatexDEGIRO Bank SE is supervised by BaFin; the Dutch branch (Chamber of Commerce 82510245) is registered with DNB and supervised by AFM and DNB. Homepage links to iOS and Android apps. Fees last updat Trustpilot www.trustpilot.com/review/degiro.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 2.2 from 8 reviews, labelled Poor. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (AFM (NL), BaFin (DE), DNB (NL)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
   },
   "broker": {
     "id": "degiro",
@@ -41,11 +41,48 @@
     "plans": [],
     "costs": [],
     "leverage": [],
+    "trustpilot": {
+      "rating": 2.2,
+      "review_count": 8,
+      "url": "https://www.trustpilot.com/review/degiro.com",
+      "label": "Poor"
+    },
     "website": "https://www.degiro.com/",
     "affiliate_link": "",
     "logo_bg": "white",
     "mobile_app": true,
     "futures_offered": true,
-    "stock_commission": "Ireland fee page: Euronext Dublin EUR 2 commission plus EUR 1 handling; US exchanges EUR 1 plus EUR 1; ETF Core Selection EUR 0 commission plus EUR 1 handling."
+    "stock_commission": "Ireland fee page: Euronext Dublin EUR 2 commission plus EUR 1 handling; US exchanges EUR 1 plus EUR 1; ETF Core Selection EUR 0 commission plus EUR 1 handling.",
+    "countries_accepted": [
+      "AT",
+      "BE",
+      "BG",
+      "CY",
+      "CZ",
+      "DE",
+      "DK",
+      "EE",
+      "ES",
+      "FI",
+      "FR",
+      "GR",
+      "HR",
+      "HU",
+      "IE",
+      "IT",
+      "LT",
+      "LU",
+      "LV",
+      "MT",
+      "NL",
+      "PL",
+      "PT",
+      "RO",
+      "SE",
+      "SI",
+      "SK"
+    ],
+    "countries_excluded": null,
+    "country_basis": "regulated-entity"
   }
 }

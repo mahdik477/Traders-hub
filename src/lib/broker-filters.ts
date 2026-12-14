@@ -142,6 +142,20 @@ function compareBySort(a: BrokerView, b: BrokerView, sort: SortKey): number {
  * Our-choice brokers stay first for every sort. If more than one is marked,
  * that group is ordered by name. Everyone else keeps the selected sort.
  */
+/** When a country is selected, these two stay at the top if they accept that country. */
+const COUNTRY_PIN_ORDER = ["vt-markets", "pu-prime"];
+
+export function pinForCountry(list: BrokerView[], country: string): BrokerView[] {
+  if (!country) return list;
+  const pinned = COUNTRY_PIN_ORDER.flatMap((id) => {
+    const broker = list.find((item) => item.id === id);
+    return broker ? [broker] : [];
+  });
+  if (!pinned.length) return list;
+  const pinnedIds = new Set(pinned.map((broker) => broker.id));
+  return [...pinned, ...list.filter((broker) => !pinnedIds.has(broker.id))];
+}
+
 export function sortBrokers(list: BrokerView[], sort: SortKey): BrokerView[] {
   const copy = [...list];
   copy.sort((a, b) => {

@@ -50,6 +50,9 @@ type RawFile = {
     uae_licence?: string | null;
     countries_accepted?: string[] | null;
     countries_excluded?: string[] | null;
+    accepted_countries?: string[] | null;
+    restricted_countries?: string[] | null;
+    country_basis?: "signup-form" | "regulated-entity" | "accepted-list" | "restricted-list" | null;
     demo_account?: boolean | null;
     copy_trading?: boolean | null;
     mobile_app?: boolean | null;
@@ -219,8 +222,15 @@ function buildBroker(b: RawFile["broker"], file: string): BrokerView {
     aedAvailable: boolOrNull(b.aed_available),
     uaeEntity: b.uae_entity?.trim() || null,
     uaeLicence: b.uae_licence?.trim() || null,
-    countriesAccepted: codeList(b.countries_accepted),
-    countriesExcluded: codeList(b.countries_excluded),
+    countriesAccepted: codeList(b.accepted_countries ?? b.countries_accepted),
+    countriesExcluded: codeList(b.restricted_countries ?? b.countries_excluded),
+    countryBasis:
+      b.country_basis === "signup-form" ||
+      b.country_basis === "regulated-entity" ||
+      b.country_basis === "accepted-list" ||
+      b.country_basis === "restricted-list"
+        ? b.country_basis
+        : null,
     demoAccount: boolOrNull(b.demo_account),
     copyTrading: boolOrNull(b.copy_trading),
     mobileApp: boolOrNull(b.mobile_app),

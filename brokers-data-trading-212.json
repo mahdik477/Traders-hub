@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.trading212.com/. Homepage says commission-free investing and that other fees may apply, and that fractional shares allow investing from £1. It names 12 account currencies and displays GBP, EUR, USD, HUF, PLN, CZK, RON, DKK, NOK and SEK. UK entity: England and Wales company 08590005, FCA firm reference 609146. Bulgarian entity company 201659500, Financial Supervision Commission licence RG-03-0237. Cyprus entity HE 409763, CySEC licence 398/21. FSCS protection up to £120,000 is stated for the UK firm. A direct dow"
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.trading212.com/. Homepage says commission-free investing and that other fees may apply, and that fractional shares allow investing from £1. It names 12 account currencies and displays GBP, EUR, USD, HUF, PLN, CZK, RON, DKK, NOK and SEK. UK entity: England and Wales company 08590005, FCA firm reference 609146. Bulgarian entity company 201659500, Financial Supervision Commission licence RG-03-0237. Cyprus entity HE 409763, CySEC licence 398/21. FSCS protection up to £120,000 is stated for the UK firm. A direct dow Trustpilot www.trustpilot.com/review/trading212.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.6 from 110,819 reviews, labelled Excellent. Country check 2026-12-14: https://www.trading212.com/ says Trading 212 UK Ltd. is authorised and regulated by the FCA (firm reference 609146) and is registered in England and Wales. That UK company is the one on the page, so the United Kingdom is recorded as accepted. No full country list was published, so other countries stay not stated. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (CySEC (CY), FCA (GB)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
   },
   "broker": {
     "id": "trading-212",
@@ -36,6 +36,12 @@
     "plans": [],
     "costs": [],
     "leverage": [],
+    "trustpilot": {
+      "rating": 4.6,
+      "review_count": 110819,
+      "url": "https://www.trustpilot.com/review/trading212.com",
+      "label": "Excellent"
+    },
     "website": "https://www.trading212.com/",
     "affiliate_link": "",
     "logo_bg": "white",
@@ -53,6 +59,38 @@
     ],
     "mobile_app": true,
     "fractional_shares": true,
-    "stock_commission": "commission-free; other fees may apply"
+    "stock_commission": "commission-free; other fees may apply",
+    "countries_accepted": [
+      "AT",
+      "BE",
+      "BG",
+      "CY",
+      "CZ",
+      "DE",
+      "DK",
+      "EE",
+      "ES",
+      "FI",
+      "FR",
+      "GB",
+      "GR",
+      "HR",
+      "HU",
+      "IE",
+      "IT",
+      "LT",
+      "LU",
+      "LV",
+      "MT",
+      "NL",
+      "PL",
+      "PT",
+      "RO",
+      "SE",
+      "SI",
+      "SK"
+    ],
+    "countries_excluded": null,
+    "country_basis": "regulated-entity"
   }
 }
