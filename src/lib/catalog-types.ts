@@ -8,6 +8,7 @@ export type CatalogKind =
   | "tool"
   | "signal"
   | "community"
+  | "coin"
   | "strategy"
   | "learn"
   | "glossary";
@@ -32,6 +33,7 @@ export const CATALOG_KIND_LABELS: Record<CatalogKind, string> = {
   tool: "Tools",
   signal: "Signal groups",
   community: "Meme communities",
+  coin: "Coins",
   strategy: "Strategies",
   learn: "Learn",
   glossary: "Glossary",
@@ -47,8 +49,9 @@ export const CATALOG_KIND_ORDER: CatalogKind[] = [
   "tool",
   "signal",
   "community",
+  "coin",
   "glossary",
 ];
 
 /** Which of the saveable kinds has a real page a visitor can return to. */
-export const SAVEABLE_KINDS: CatalogKind[] = ["firm", "course", "broker", "tool", "signal", "community", "strategy"];
+export const SAVEABLE_KINDS: CatalogKind[] = ["firm", "course", "broker", "tool", "signal", "community", "strategy", "coin"];

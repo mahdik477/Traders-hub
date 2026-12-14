@@ -14,6 +14,7 @@ import { providers } from "./providers";
 import { brokers } from "./brokers";
 import { tools } from "./tools";
 import { signalGroups } from "./signal-groups";
+import { MAINSTREAM, MEMES } from "./crypto-coins";
 import { memeCommunities } from "./memecoin-communities";
 import { strategies } from "./strategies";
 import { LEARN_TOPICS } from "./learn-topics";
@@ -151,6 +152,19 @@ function buildCatalog(): CatalogItem[] {
           "community",
         ],
         g.logo,
+      ),
+    );
+  }
+
+  for (const coin of [...MAINSTREAM, ...MEMES]) {
+    out.push(
+      item(
+        "coin",
+        coin.id,
+        coin.name,
+        `/crypto/${coin.id}`,
+        coin.hint,
+        [coin.symbol, "crypto", "coin"],
       ),
     );
   }

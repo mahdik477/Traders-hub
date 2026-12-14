@@ -143,14 +143,13 @@ function useCryptoPrices(): { payload: CryptoPricePayload | null; status: PriceS
     let ignore = false;
 
     async function pull() {
-      if (document.hidden) return;
       try {
-        const response = await fetch("/api/crypto-prices");
+        const response = await fetch("/api/crypto-prices", { signal: AbortSignal.timeout(12000) });
         if (!response.ok) throw new Error("status");
         const next = (await response.json()) as CryptoPricePayload;
         if (ignore) return;
         setPayload(next);
-        setStatus(next.source === "none" ? "unavailable" : "live");
+        setStatus(next.source === "none" || Object.keys(next.quotes).length === 0 ? "unavailable" : "live");
       } catch {
         if (ignore) return;
         setStatus((current) => (current === "live" ? "live" : "unavailable"));
@@ -450,13 +449,13 @@ function SourceNote({ payload, status }: { payload: CryptoPricePayload | null; s
       : payload?.source === "cache"
         ? "a saved copy of the last successful fetch"
         : "CoinGecko’s public market data";
-  const savedAt = payload?.source === "cache" ? formatSavedAt(payload.updatedAt) : null;
+  const savedAt = payload?.updatedAt ? formatSavedAt(payload.updatedAt) : null;
 
   return (
     <p className="meta mt-8 max-w-2xl">
       {status === "unavailable"
-        ? "Live prices are unavailable right now. The explanations above do not depend on them."
-        : `Figures come from ${source}. They can be delayed or briefly wrong. Market cap and volume show a dash when the source did not provide them.${
+        ? `Live prices are unavailable right now.${savedAt ? ` Last updated at ${savedAt}.` : ""} The explanations above do not depend on them.`
+        : `Figures come from ${source}. They can be delayed or briefly wrong. A coin with no figure was missing from this response, not hidden. Market cap and volume show a dash when the source did not provide them.${
             savedAt ? ` These figures were saved at ${savedAt}.` : ""
           }`}
     </p>
@@ -600,6 +599,13 @@ function CoinPanel({
               </p>
             ))}
           </div>
+          {profile && (
+            <p className="mt-4">
+              <Link href={`/crypto/${profile.id}`} className="text-sm font-medium text-foreground underline underline-offset-2 hover:text-accent">
+                Open the {profile.name} page
+              </Link>
+            </p>
+          )}
           <p className="mt-6 text-sm leading-6 text-subtle">
             Public market data. Not a recommendation, and not a forecast.
           </p>

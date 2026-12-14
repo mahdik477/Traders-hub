@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import CryptoMarket from "@/components/CryptoMarket";
+import CryptoSectionLinks from "@/components/CryptoSectionLinks";
 import CryptoTabs from "@/components/CryptoTabs";
+import MemeSafetyToolkit from "@/components/MemeSafetyToolkit";
 import PageIntro from "@/components/PageIntro";
 import { getSection } from "@/lib/sections";
 
@@ -23,6 +25,7 @@ export default function MemeCoinsPage() {
         lede="Meme coins, in small pieces: what they are, why the price jumps, and the risks. Then a few coins, with public prices. Not a recommendation."
       />
       <CryptoTabs active="memes" />
+      <CryptoSectionLinks />
       <section className="mt-8 rounded-lg border border-border bg-surface p-4 sm:p-5">
         <h2 className="text-base font-semibold tracking-tight text-foreground">Meme coin communities</h2>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
@@ -36,6 +39,7 @@ export default function MemeCoinsPage() {
         </Link>
       </section>
       <CryptoMarket view="memes" />
+      <MemeSafetyToolkit />
     </>
   );
 }
