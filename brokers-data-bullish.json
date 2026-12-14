@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+    "last_verified": "2026-12-14",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.bullish.com/ https://www.bullish.com/us/about-us https://www.bullish.com/fees. The US site footer lists BaFin, Hong Kong SFC, Gibraltar GFSC and NYDFS oversight, and says the exchange offers spot, options, perpetuals and dated futures. BaFin, SFC and GFSC legal entity names were not on that footer. A fee-schedule URL returned 404, so maker and taker rates are not recorded. A visitor notice said services were not available in the location used to open the site; it did not name the UAE."
   },
   "broker": {
     "id": "bullish",
@@ -17,13 +17,45 @@
     "markets": [
       "crypto"
     ],
-    "regulators": [],
+    "regulators": [
+      {
+        "regulator": "BaFin",
+        "country": "DE",
+        "entity": null,
+        "licence_number": "10162355"
+      },
+      {
+        "regulator": "SFC",
+        "country": "HK",
+        "entity": null,
+        "licence_number": "BUQ956"
+      },
+      {
+        "regulator": "GFSC",
+        "country": "GI",
+        "entity": null,
+        "licence_number": "119714"
+      },
+      {
+        "regulator": "NYDFS",
+        "country": "US",
+        "entity": "Bullish US Operations LLC",
+        "licence_number": "0000046"
+      },
+      {
+        "regulator": "FinCEN",
+        "country": "US",
+        "entity": "Bullish US Operations LLC",
+        "licence_number": "31000322312230"
+      }
+    ],
     "platforms": [],
     "plans": [],
     "costs": [],
     "leverage": [],
     "website": "https://www.bullish.com/",
     "affiliate_link": "",
-    "logo_bg": "white"
+    "logo_bg": "white",
+    "futures_offered": true
   }
 }

@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+    "last_verified": "2026-12-14",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://hellostake.com/ https://hellostake.com/au https://hellostake.com/au/pricing https://hellostake.com/nz. Australia pricing page. US fractional shares from US$10. Stake is Authorised Representative No. 1241398 of Stakeshop AFSL Pty Ltd. New Zealand page: Stakeshop Pty Ltd, NZBN 9429047452152, Financial Service Provider No. FSP774414, and a Financial Markets Authority licence to provide a financial advice service. The NZ page also says US brokerage of US$3 and fractional US shares from US$10. The homepage is a region selector."
   },
   "broker": {
     "id": "stake",
@@ -17,13 +17,23 @@
     "markets": [
       "stocks"
     ],
-    "regulators": [],
+    "regulators": [
+      {
+        "regulator": "ASIC",
+        "country": "AU",
+        "entity": "Stakeshop AFSL Pty Ltd",
+        "licence_number": "AFSL 548196"
+      }
+    ],
     "platforms": [],
     "plans": [],
     "costs": [],
     "leverage": [],
     "website": "https://hellostake.com/",
     "affiliate_link": "",
-    "logo_bg": "white"
+    "logo_bg": "white",
+    "mobile_app": true,
+    "fractional_shares": true,
+    "stock_commission": "A$3 per ASX trade, or 0.01% above A$30,000; US$3 per US trade, or 0.01% above US$30,000"
   }
 }

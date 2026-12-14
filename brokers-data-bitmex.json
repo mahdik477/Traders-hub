@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+    "last_verified": "2026-12-14",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.bitmex.com/ https://www.bitmex.com/app/fees. The homepage states that BitMEX has wound down its exchange and that trading ceased on 23 September 2026 at 04:00 UTC. Withdrawals of remaining balances remain open and are subject to account fees. The fees URL only showed a sign-in form, so no current fee schedule was readable."
   },
   "broker": {
     "id": "bitmex",
@@ -24,6 +24,7 @@
     "leverage": [],
     "website": "https://www.bitmex.com/",
     "affiliate_link": "",
-    "logo_bg": "white"
+    "logo_bg": "white",
+    "futures_offered": false
   }
 }

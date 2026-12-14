@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+    "last_verified": "2026-12-14",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.commsec.com.au/ https://www.commsec.com.au/support/rates-and-fees.html. Commonwealth Securities Limited ABN 60 067 254 399, AFSL 238814. Homepage says joining CommSec is free; that is not stated as a minimum cash deposit. A CommSec mobile app is offered. International Shares Plus US rate is USD 9.95 or 0.20%, whichever is greater. Exchange-traded options are priced separately. Inactivity and custody fees for international shares are shown as AUD 0.00. No fractional-share or AED statement was on these pages."
   },
   "broker": {
     "id": "commsec",
@@ -17,13 +17,22 @@
     "markets": [
       "stocks"
     ],
-    "regulators": [],
+    "regulators": [
+      {
+        "regulator": "ASIC",
+        "country": "AU",
+        "entity": "Commonwealth Securities Limited",
+        "licence_number": "238814"
+      }
+    ],
     "platforms": [],
     "plans": [],
     "costs": [],
     "leverage": [],
     "website": "https://www.commsec.com.au/",
     "affiliate_link": "",
-    "logo_bg": "dark"
+    "logo_bg": "dark",
+    "mobile_app": true,
+    "stock_commission": "Australian shares online, settled to a CDIA or CommSec margin loan: AUD 5 up to AUD 1,000, then AUD 10, AUD 19.95, AUD 29.95, then 0.12% over AUD 25,000. US shares: USD 5 or 0.12%,"
   }
 }

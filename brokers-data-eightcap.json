@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+    "last_verified": "2026-12-14",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.eightcap.com/ https://www.eightcap.com/en/traders/about-us/ https://www.eightcap.com/en/traders/compare-costs/. Spreads from 0.0 pips on FX and gold. Standard account is commission-free; Raw account is lower spreads plus a commission. The commission amount was not printed. Inactivity fee of 10 units of account currency per month after 12 months without a trade. Eightcap says it does not charge internal deposit or withdrawal fees. No minimum deposit or EURUSD pip figure was printed. ASIC entity ABN 73 139 495 944. FCA company number 12448314. CySEC company HE329922. Seychelles company 8427413-1. Mauritius"
   },
   "broker": {
     "id": "eightcap",
@@ -18,13 +18,63 @@
       "forex",
       "cfds"
     ],
-    "regulators": [],
-    "platforms": [],
+    "regulators": [
+      {
+        "regulator": "ASIC",
+        "country": "AU",
+        "entity": "Eightcap Pty Ltd",
+        "licence_number": "391441"
+      },
+      {
+        "regulator": "FCA",
+        "country": "GB",
+        "entity": "Eightcap Group Ltd",
+        "licence_number": "921296"
+      },
+      {
+        "regulator": "CySEC",
+        "country": "CY",
+        "entity": "Eightcap EU Ltd",
+        "licence_number": "246/14"
+      },
+      {
+        "regulator": "SCB",
+        "country": "BS",
+        "entity": "Eightcap Global Limited",
+        "licence_number": "SIA-F220"
+      },
+      {
+        "regulator": "FSA",
+        "country": "SC",
+        "entity": "Eightcap International Ltd",
+        "licence_number": "SD100"
+      },
+      {
+        "regulator": "FSC",
+        "country": "MU",
+        "entity": "Eightcap International Trading",
+        "licence_number": "GB25204603"
+      }
+    ],
+    "platforms": [
+      "MetaTrader 4",
+      "MetaTrader 5",
+      "TradingView",
+      "TradeLocker"
+    ],
     "plans": [],
     "costs": [],
     "leverage": [],
     "website": "https://www.eightcap.com/",
     "affiliate_link": "",
-    "logo_bg": "white"
+    "logo_bg": "white",
+    "demo_account": true,
+    "islamic_account": true,
+    "islamic_conditions": "Swap-free accounts are offered. An administration charge applies instead of an overnight swap, depending on the instrument and terms.",
+    "gold_spread": {
+      "value": 0.0,
+      "unit": "pips",
+      "kind": "from"
+    }
   }
 }

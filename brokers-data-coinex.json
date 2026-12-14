@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+    "last_verified": "2026-12-14",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.coinex.com/ https://www.coinex.com/aboutus https://www.coinex.com/fees https://www.coinex.com/en/fees. About page: founded in 2017; products named include spot, perpetual contracts, margin, and futures. Homepage navigation includes Buy Crypto via Fiat/P2P and an app link. The fees page describes VIP and market-maker rates and CET fee deduction, but the rate table did not render, so no maker or taker figure is recorded. No regulator, licence number, minimum deposit, or proof-of-reserves URL was on these pages."
   },
   "broker": {
     "id": "coinex",
@@ -24,6 +24,9 @@
     "leverage": [],
     "website": "https://www.coinex.com/",
     "affiliate_link": "",
-    "logo_bg": "white"
+    "logo_bg": "white",
+    "mobile_app": true,
+    "futures_offered": true,
+    "p2p": true
   }
 }

@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+    "last_verified": "2026-12-14",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.moomoo.com/us https://www.moomoo.com/us/pricing https://www.moomoo.com/us/about. Moomoo Financial Inc. is described as an SEC-registered broker-dealer and FINRA/SIPC member. Futu Clearing Inc. is also a FINRA/SIPC member and provides clearing. Address: 185 Hudson St Ste. 2600, Jersey City, NJ 07302. The app is offered by Moomoo Technologies Inc., which says it is not a broker-dealer. Pricing navigation lists Fractional Shares and Paper Trade. A futures-trading commission was not on the pricing page."
   },
   "broker": {
     "id": "moomoo",
@@ -18,13 +18,28 @@
       "stocks",
       "options"
     ],
-    "regulators": [],
+    "regulators": [
+      {
+        "regulator": "SEC",
+        "country": "US",
+        "entity": "Moomoo Financial Inc."
+      },
+      {
+        "regulator": "FINRA",
+        "country": "US",
+        "entity": "Moomoo Financial Inc."
+      }
+    ],
     "platforms": [],
     "plans": [],
     "costs": [],
     "leverage": [],
     "website": "https://www.moomoo.com/",
     "affiliate_link": "",
-    "logo_bg": "white"
+    "logo_bg": "white",
+    "demo_account": true,
+    "mobile_app": true,
+    "fractional_shares": true,
+    "stock_commission": "0 USD commission for U.S. residents trading U.S. markets through Moomoo Financial Inc. Other fees may apply."
   }
 }

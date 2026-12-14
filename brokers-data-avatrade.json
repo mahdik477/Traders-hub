@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+    "last_verified": "2026-12-14",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.avatrade.com/ https://www.avatrade.com/about-avatrade/why-avatrade/regulation https://www.avatrade.com/forex https://www.avatrade.com/trading-info/islamic-account. The forex page says you can start with $100 and that EUR/USD starts as low as 0.9 pips. The regulation page gives ADGM FSRA licence 190018 for Ava Trade Middle East Ltd in Abu Dhabi; that page writes the authority as FRSA in one heading, while the homepage names FSRA. The homepage also names ISA and CIRO without licence numbers, so those are not listed. Negative balance protection is stated on the forex page. No AED account currency was stated."
   },
   "broker": {
     "id": "avatrade",
@@ -12,19 +12,95 @@
     "about": "AvaTrade is a broker that offers forex and contracts for difference from its own website.",
     "founded": null,
     "headquarters": null,
-    "min_deposit": null,
+    "min_deposit": 100,
     "currency": "USD",
     "markets": [
       "forex",
       "cfds"
     ],
-    "regulators": [],
-    "platforms": [],
+    "regulators": [
+      {
+        "regulator": "CBI",
+        "country": "IE",
+        "entity": "AVA Trade EU Ltd",
+        "licence_number": "C53877"
+      },
+      {
+        "regulator": "CySEC",
+        "country": "CY",
+        "entity": "DT Direct Investment Hub Ltd",
+        "licence_number": "347/17"
+      },
+      {
+        "regulator": "ASIC",
+        "country": "AU",
+        "entity": "Ava Capital Markets Australia Pty Ltd",
+        "licence_number": "406684"
+      },
+      {
+        "regulator": "BVIFSC",
+        "country": "VG",
+        "entity": "Ava Trade Markets Ltd",
+        "licence_number": "SIBA/L/13/1049"
+      },
+      {
+        "regulator": "FSA",
+        "country": "JP",
+        "entity": "Ava Trade Japan K.K.",
+        "licence_number": "1662"
+      },
+      {
+        "regulator": "FFAJ",
+        "country": "JP",
+        "entity": "Ava Trade Japan K.K.",
+        "licence_number": "1574"
+      },
+      {
+        "regulator": "FSCA",
+        "country": "ZA",
+        "entity": "Ava Capital Markets Pty Ltd",
+        "licence_number": "45984"
+      },
+      {
+        "regulator": "FSRA",
+        "country": "AE",
+        "entity": "Ava Trade Middle East Ltd",
+        "licence_number": "190018"
+      }
+    ],
+    "platforms": [
+      "MetaTrader 4",
+      "MetaTrader 5",
+      "WebTrader",
+      "DupliTrade",
+      "AvaSocial"
+    ],
     "plans": [],
-    "costs": [],
+    "costs": [
+      {
+        "title": "EUR/USD",
+        "rows": [
+          {
+            "label": "EUR/USD spread",
+            "value": "From 0.9 pips",
+            "note": "Taken from the broker's published table. A from figure is a minimum, not a usual cost."
+          }
+        ]
+      }
+    ],
     "leverage": [],
     "website": "https://www.avatrade.com/",
     "affiliate_link": "",
-    "logo_bg": "white"
+    "logo_bg": "white",
+    "demo_account": true,
+    "copy_trading": true,
+    "mobile_app": true,
+    "islamic_account": true,
+    "negative_balance_protection": true,
+    "open_to_uae": true,
+    "islamic_conditions": "No overnight swap for up to five days; forex is then charged daily administration fees instead of swaps, FX spreads are wider, and crypto CFDs plus some exotic pairs are excluded.",
+    "uae_entity": "Ava Trade Middle East Ltd",
+    "eurusd_spread_pips": 0.9,
+    "eurusd_spread_kind": "from"
   }
 }

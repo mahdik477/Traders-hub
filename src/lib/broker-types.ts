@@ -73,6 +73,9 @@ export const BROKER_MARKET_LABELS: Record<BrokerMarket, string> = {
 /** One regulator the broker is licensed by, through one of its companies.
  *  Big brokers have several — which one a client gets depends on where they
  *  live. */
+/** Named in the directory rules. Anything else stays untagged rather than guessed. */
+export type RegulatorTier = "tier-1" | "offshore";
+
 export type BrokerRegulator = {
   /** Short name, e.g. "FCA". Used for the directory filter. */
   regulator: string;
@@ -81,6 +84,24 @@ export type BrokerRegulator = {
   /** The broker's company that holds this licence, e.g. "Interactive
    *  Brokers (U.K.) Limited". Null if we couldn't confirm it. */
   entity: string | null;
+  /** Licence or register number, only when the page or register showed it. */
+  licenceNumber: string | null;
+  /** Link to the regulator's own register entry. Null when we did not find one. */
+  registerUrl: string | null;
+  /**
+   * tier-1 or offshore from the named lists. Null when the regulator is not
+   * on either list.
+   */
+  tier: RegulatorTier | null;
+};
+
+export type SpreadKind = "from" | "typical";
+
+export type GoldSpread = {
+  value: number;
+  /** "usd" is the unit the page printed. It is not assumed to be per lot. */
+  unit: "usd" | "pips";
+  kind: SpreadKind;
 };
 
 /** One line in a costs/fees table, e.g. "IBKR Pro — Fixed: $0.005 per share". */
@@ -175,7 +196,66 @@ export type BrokerView = {
    * and every outbound button for the broker updates.
    */
   affiliateLink: string | null;
+  /** Account currencies the broker lists. Empty when the page did not list them. */
+  baseCurrencies: string[];
+  /** True only when the broker's page says AED is an account or deposit currency. */
+  aedAvailable: boolean | null;
+  /** The company the broker says a UAE resident would sign up with. */
+  uaeEntity: string | null;
+  /** A UAE licence name the broker states, such as VARA or DFSA. */
+  uaeLicence: string | null;
+  /** ISO codes. Null when the broker did not publish a list. */
+  countriesAccepted: string[] | null;
+  /** ISO codes. Null when the broker did not publish a list. */
+  countriesExcluded: string[] | null;
+  demoAccount: boolean | null;
+  copyTrading: boolean | null;
+  mobileApp: boolean | null;
+  islamicAccount: boolean | null;
+  islamicConditions: string | null;
+  negativeBalanceProtection: boolean | null;
+  /** True or false only when the broker states it. Null when the page is silent. */
+  openToUae: boolean | null;
+  /** EUR/USD spread in pips, when the broker published a number. */
+  eurusdSpreadPips: { value: number; kind: SpreadKind } | null;
+  /** Commission in US dollars for one standard lot, one side. */
+  commissionPerLotSideUsd: number | null;
+  goldSpread: GoldSpread | null;
+  /**
+   * US dollars for one standard EUR/USD lot, round trip.
+   * Spread in pips times 10, plus the per-side commission counted twice.
+   * Null unless both numbers were published.
+   */
+  allInEurusd: number | null;
+  /** Short published stock-commission line. Not a calculated $500 cost. */
+  stockCommission: string | null;
+  fractionalShares: boolean | null;
+  spotMakerFee: string | null;
+  spotTakerFee: string | null;
+  futuresOffered: boolean | null;
+  p2p: boolean | null;
+  staking: boolean | null;
+  proofOfReservesUrl: string | null;
 };
+
+/** Low cost on gold is unused until a per-lot figure is published. The page states the rule. */
+export const LOW_GOLD_COST_USD = 20;
+
+const TIER1 = /FCA|FINANCIAL CONDUCT|ASIC|AUSTRALIAN SECURITIES|CYSEC|CYPRUS SECURITIES|FINRA|\bSEC\b|SECURITIES AND EXCHANGE|MAS\b|MONETARY AUTHORITY OF SINGAPORE|DFSA|DUBAI FINANCIAL SERVICES|FSRA|ADGM|\bSCA\b|SECURITIES AND COMMODITIES|VARA/;
+
+/** Tier from the regulator name and country. Unknown names stay null. */
+export function regulatorTier(name: string, country: string): RegulatorTier | null {
+  const label = name.toUpperCase();
+  if (TIER1.test(label)) {
+    if ((/\bSEC\b|SECURITIES AND EXCHANGE/.test(label) && country && country !== "US")) return null;
+    if (/\bSCA\b|SECURITIES AND COMMODITIES/.test(label) && country && country !== "AE") return null;
+    return "tier-1";
+  }
+  if (country === "SC" && /FSA|SEYCHELLES/.test(label)) return "offshore";
+  if (country === "MU" && /FSC|MAURITIUS/.test(label)) return "offshore";
+  if (country === "VU" || country === "VC") return "offshore";
+  return null;
+}
 
 /** One Recommended badge. An affiliate link or the featured flag is enough. */
 export function brokerIsRecommended(broker: {

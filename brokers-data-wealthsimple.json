@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+    "last_verified": "2026-12-14",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.wealthsimple.com/en-ca https://www.wealthsimple.com/en-ca/pricing https://www.wealthsimple.com/en-ca/trade https://www.wealthsimple.com/en-ca/trade/crypto. Pricing and trade pages: $0 commission stock trading on the Core tier, which is described at $1 in assets. Fractional shares of stocks and ETFs are offered. Crypto trades are a flat 0.5% fee plus spread, and the crypto page says users can stake coins. Crypto is offered by Wealthsimple Investments Inc., a CIRO member, through the Wealthsimple app. USD accounts are offered. No licence number was stated. The $1 figure is the Core asset tier, not recorded as a deposit minimum."
   },
   "broker": {
     "id": "wealthsimple",
@@ -25,6 +25,14 @@
     "leverage": [],
     "website": "https://www.wealthsimple.com/",
     "affiliate_link": "",
-    "logo_bg": "white"
+    "logo_bg": "white",
+    "base_currencies": [
+      "CAD",
+      "USD"
+    ],
+    "mobile_app": true,
+    "fractional_shares": true,
+    "staking": true,
+    "stock_commission": "$0"
   }
 }

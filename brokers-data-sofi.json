@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+    "last_verified": "2026-12-14",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.sofi.com/invest/ https://www.sofi.com/legal/. Invest page: trade stocks and ETFs with no commissions, and fractional shares are available for some stocks. Legal page: Active Investing and brokerage services are provided by SoFi Securities LLC, member FINRA/SIPC. Crypto is offered by SoFi Bank, N.A., a national bank regulated by the Office of the Comptroller of the Currency; no exchange maker/taker rate was stated. https://www.sofi.com/invest/stock-trading/ did not return product detail."
   },
   "broker": {
     "id": "sofi",
@@ -17,13 +17,22 @@
     "markets": [
       "stocks"
     ],
-    "regulators": [],
+    "regulators": [
+      {
+        "regulator": "FINRA",
+        "country": "US",
+        "entity": "SoFi Securities LLC"
+      }
+    ],
     "platforms": [],
     "plans": [],
     "costs": [],
     "leverage": [],
     "website": "https://www.sofi.com/invest/",
     "affiliate_link": "",
-    "logo_bg": "dark"
+    "logo_bg": "dark",
+    "mobile_app": true,
+    "fractional_shares": true,
+    "stock_commission": "no commissions on stocks and ETFs"
   }
 }

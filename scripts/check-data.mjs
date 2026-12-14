@@ -491,7 +491,36 @@ function checkBroker(file, data) {
   (b.regulators ?? []).forEach((r, i) => {
     if (!r.regulator) err(file, `broker.regulators[${i}] has no "regulator"`);
     if (!/^[A-Z]{2}$/.test(r.country ?? "")) err(file, `broker.regulators[${i}].country must be a 2-letter country code (e.g. "GB")`);
+    if (r.licence_number != null && typeof r.licence_number !== "string")
+      err(file, `broker.regulators[${i}].licence_number must be text or left out`);
+    checkLink(file, `broker.regulators[${i}].register_url`, r.register_url);
   });
+  for (const flag of ["demo_account", "copy_trading", "mobile_app", "islamic_account", "negative_balance_protection", "open_to_uae", "aed_available", "fractional_shares", "futures_offered", "p2p", "staking"]) {
+    if (b[flag] != null && typeof b[flag] !== "boolean") err(file, `broker.${flag} must be true, false, or left out`);
+  }
+  for (const listName of ["base_currencies", "countries_accepted", "countries_excluded"]) {
+    if (b[listName] == null) continue;
+    if (!Array.isArray(b[listName])) err(file, `broker.${listName} must be a list or left out`);
+    else {
+      for (const code of b[listName]) {
+        if (!/^[A-Z]{2,3}$/.test(code ?? "")) err(file, `broker.${listName} has "${code}" - use a currency or country code`);
+      }
+    }
+  }
+  if (b.eurusd_spread_pips != null && !isNum(b.eurusd_spread_pips))
+    err(file, `broker.eurusd_spread_pips must be a number or left out`);
+  if (b.eurusd_spread_kind != null && b.eurusd_spread_kind !== "from" && b.eurusd_spread_kind !== "typical")
+    err(file, `broker.eurusd_spread_kind must be "from" or "typical"`);
+  if (b.commission_per_lot_side_usd != null && !isNum(b.commission_per_lot_side_usd))
+    err(file, `broker.commission_per_lot_side_usd must be a number or left out`);
+  if (b.gold_spread) {
+    if (!isNum(b.gold_spread.value)) err(file, `broker.gold_spread.value must be a number`);
+    if (b.gold_spread.unit !== "usd" && b.gold_spread.unit !== "pips")
+      err(file, `broker.gold_spread.unit must be "usd" or "pips"`);
+    if (b.gold_spread.kind !== "from" && b.gold_spread.kind !== "typical")
+      err(file, `broker.gold_spread.kind must be "from" or "typical"`);
+  }
+  checkLink(file, "broker.proof_of_reserves_url", b.proof_of_reserves_url);
   (b.costs ?? []).forEach((g, i) => {
     if (!g.title) err(file, `broker.costs[${i}] has no "title"`);
     if (!Array.isArray(g.rows) || g.rows.length === 0) err(file, `broker.costs[${i}] has no rows`);

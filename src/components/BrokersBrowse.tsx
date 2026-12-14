@@ -8,6 +8,7 @@ import { brokers } from "@/lib/brokers";
 import { BROKER_CATEGORY_DESCRIPTIONS, BROKER_CATEGORY_LABELS, type BrokerCategory } from "@/lib/broker-types";
 import { SITE_NAME, getSection } from "@/lib/sections";
 import PageIntro from "@/components/PageIntro";
+import Link from "next/link";
 
 const DIRECTORY_RISK = `${SITE_NAME} is a discovery and comparison platform for informational purposes only. We do not verify trading performance, accuracy or results, and nothing on this site is financial advice.`;
 
@@ -40,6 +41,15 @@ export default function BrokersBrowse({ category }: { category: BrokerCategory }
 
       <div className="mt-8 rounded-lg bg-surface-2 px-4 py-4 sm:px-5">
         <p className="text-[13px] leading-6 text-muted">{category === "cfd" ? CFD_RISK : DIRECTORY_RISK}</p>
+      </div>
+
+      <div className="mt-6 flex flex-wrap gap-x-4 gap-y-2">
+        <Link href="/brokers/find-my-broker" className="inline-flex min-h-11 items-center text-sm font-medium text-foreground underline decoration-border-strong underline-offset-4 hover:text-accent">
+          Find my broker
+        </Link>
+        <Link href="/brokers/cost-calculator" className="inline-flex min-h-11 items-center text-sm font-medium text-foreground underline decoration-border-strong underline-offset-4 hover:text-accent">
+          Cost calculator
+        </Link>
       </div>
 
       <BrokerCategoryNav active={category} />

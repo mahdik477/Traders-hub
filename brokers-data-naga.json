@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+    "last_verified": "2026-12-14",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://naga.com/en. Address: Suite 3, Jivan's Complex, Global Village, Mont Fleuri, Mahe, Seychelles. The page describes copying or replicating other traders. NAGA Trader app is offered. The NAGA Group AG is described as listed in Frankfurt, WKN A41YCM, ISIN DE000A41YCM0. NAGA Global (CY) Ltd, Nicosia, is named as a group company without a CySEC licence number on this page. No minimum deposit, spread or platform name such as MetaTrader was on the homepage."
   },
   "broker": {
     "id": "naga",
@@ -17,13 +17,28 @@
     "markets": [
       "cfds"
     ],
-    "regulators": [],
+    "regulators": [
+      {
+        "regulator": "FSA",
+        "country": "SC",
+        "entity": "NAGA Capital Ltd",
+        "licence_number": "SD026"
+      }
+    ],
     "platforms": [],
     "plans": [],
     "costs": [],
     "leverage": [],
     "website": "https://naga.com/",
     "affiliate_link": "",
-    "logo_bg": "white"
+    "logo_bg": "white",
+    "copy_trading": true,
+    "mobile_app": true,
+    "countries_excluded": [
+      "CA",
+      "NZ",
+      "IR",
+      "US"
+    ]
   }
 }

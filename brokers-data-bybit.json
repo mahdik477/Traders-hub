@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+    "last_verified": "2026-12-14",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.bybit.com/ https://www.bybit.com/en/help-center/article/Trading-Fee-Structure https://www.bybit.com/en/press/post/bybit-secures-vara-licence-for-exchange-services-in-dubai-bb294dd6a0a381467c8. VIP 0 crypto-to-crypto spot fees are 0.1000% maker and 0.1000% taker; the same page says rates can vary by region. Perpetual and expiry contracts are offered. A 21 October 2026 Bybit press release says Bybit Fintech FZE holds a VARA VASP licence for Exchange Services covering spot trading, and that derivatives in Dubai would need a further approval. The release mentions other 2026 approvals in the EU, Cayman Islands, Indonesia, South Africa and El Salvador without licence numbers. The help centr"
   },
   "broker": {
     "id": "bybit",
@@ -17,13 +17,31 @@
     "markets": [
       "crypto"
     ],
-    "regulators": [],
-    "platforms": [],
+    "regulators": [
+      {
+        "regulator": "VARA",
+        "country": "AE",
+        "entity": "Bybit Fintech FZE"
+      }
+    ],
+    "platforms": [
+      "TradingView"
+    ],
     "plans": [],
     "costs": [],
     "leverage": [],
     "website": "https://www.bybit.com/",
     "affiliate_link": "",
-    "logo_bg": "white"
+    "logo_bg": "white",
+    "copy_trading": true,
+    "mobile_app": true,
+    "open_to_uae": true,
+    "futures_offered": true,
+    "p2p": true,
+    "staking": true,
+    "uae_entity": "Bybit Fintech FZE",
+    "uae_licence": "VARA",
+    "spot_maker_fee": "0.1000%",
+    "spot_taker_fee": "0.1000%"
   }
 }

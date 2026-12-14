@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+    "last_verified": "2026-12-14",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://bitso.com/ https://bitso.com/fees. On the USD schedule the entry tier, under $1,000 of 30-day volume, is 0.300% maker and 0.360% taker, and the rates fall as volume rises. Bitso’s own fee on each perpetuals trade is 0.05%, with a separate Hyperliquid fee. The homepage also offers an app and says clients can invest in more than 5,000 international stocks and ETFs. No stock commission, regulator or UAE rule was in the text that rendered."
   },
   "broker": {
     "id": "bitso",
@@ -24,6 +24,10 @@
     "leverage": [],
     "website": "https://bitso.com/",
     "affiliate_link": "",
-    "logo_bg": "dark"
+    "logo_bg": "dark",
+    "mobile_app": true,
+    "futures_offered": true,
+    "spot_maker_fee": "0.30%",
+    "spot_taker_fee": "0.36%"
   }
 }

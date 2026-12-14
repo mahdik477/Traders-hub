@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+    "last_verified": "2026-12-14",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.cmcmarkets.com/ https://www.cmcmarkets.com/en-gb/ https://www.cmcmarkets.com/en-gb/regulations https://www.cmcmarkets.com/en/about-us https://www.cmcmarkets.com/en/trading-platforms https://www.cmcmarkets.com/en/trading-costs https://www.cmcmarkets.com/en/forex. FX Active account: spreads from 0.0 pips on six major forex pairs and a fixed commission of USD 2.50 per USD 100,000 notional. The forex table did not name EURUSD or a gold spread. Negative balance protection is stated for retail clients under Bermuda Monetary Authority rules. A demo account is offered. UK share-dealing and CFD commissions are separate products."
   },
   "broker": {
     "id": "cmc-markets",
@@ -18,13 +18,39 @@
       "forex",
       "cfds"
     ],
-    "regulators": [],
-    "platforms": [],
+    "regulators": [
+      {
+        "regulator": "FCA",
+        "country": "GB",
+        "entity": "CMC Markets UK plc",
+        "licence_number": "173730"
+      },
+      {
+        "regulator": "FCA",
+        "country": "GB",
+        "entity": "CMC Markets Investments Limited",
+        "licence_number": "948126"
+      },
+      {
+        "regulator": "BMA",
+        "country": "BM",
+        "entity": "CMC Markets Bermuda Limited"
+      }
+    ],
+    "platforms": [
+      "MetaTrader 4",
+      "MetaTrader 5",
+      "TradingView",
+      "CMC Next Generation"
+    ],
     "plans": [],
     "costs": [],
     "leverage": [],
     "website": "https://www.cmcmarkets.com/",
     "affiliate_link": "",
-    "logo_bg": "white"
+    "logo_bg": "white",
+    "demo_account": true,
+    "mobile_app": true,
+    "stock_commission": "UK site: 0% commission to buy and sell shares; other fees may apply. US share CFDs: USD 0.02 per share, minimum USD 10."
   }
 }

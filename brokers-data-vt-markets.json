@@ -12,14 +12,39 @@
     "headquarters": "Cape Town, South Africa (VT Markets (Pty) Ltd). Ebene, Mauritius (VT Markets Limited).",
     "min_deposit": 50,
     "currency": "USD",
-    "markets": ["forex", "stocks", "crypto", "bonds", "cfds"],
+    "markets": [
+      "forex",
+      "stocks",
+      "crypto",
+      "bonds",
+      "cfds"
+    ],
     "regulators": [
-      { "regulator": "FSCA", "country": "ZA", "entity": "VT Markets (Pty) Ltd" },
-      { "regulator": "FSC (Mauritius)", "country": "MU", "entity": "VT Markets Limited" },
-      { "regulator": "CMA", "country": "AE", "entity": "VT Markets (Pty) Ltd, Dubai branch" }
+      {
+        "regulator": "FSCA",
+        "country": "ZA",
+        "entity": "VT Markets (Pty) Ltd"
+      },
+      {
+        "regulator": "FSC (Mauritius)",
+        "country": "MU",
+        "entity": "VT Markets Limited"
+      },
+      {
+        "regulator": "CMA",
+        "country": "AE",
+        "entity": "VT Markets (Pty) Ltd, Dubai branch"
+      }
     ],
     "regulators_note": "You are placed with one VT Markets company based on where you live. The South African company (FSCA FSP 50865, company number 2015/072049/07) says it only introduces clients to VT Markets Limited and is not the product issuer. Its key-facts summary still calls that same company a regulated broker headquartered in South Africa, so the two documents do not use the same wording. The Mauritius company (FSC licence GB23202269) is described as a full-service investment dealer, excluding underwriting. The Dubai branch (CMA licence 20200000299) is Category 5 for introduction and promotion in the UAE. VT Markets says that branch is not authorised to provide brokerage or to execute client trades. An FAQ on the same site also calls this UAE licence the Securities and Commodities Authority (SCA). VTMarkets Ltd in Cyprus (HE436466) is named for services such as payments. The site says it does not offer regulated trading products. The South Africa key-facts summary instead calls the Cyprus company an appointed representative and distributor. The deposit policy says VT Markets does not offer its services to residents of some places, including the United States, Singapore, India, Hong Kong and Russia, plus sanctioned and FATF-listed jurisdictions. That list says it is not exhaustive.",
-    "platforms": ["MetaTrader 4", "MetaTrader 5", "TradingView", "WebTrader", "VT Markets app", "Copy Trading"],
+    "platforms": [
+      "MetaTrader 4",
+      "MetaTrader 5",
+      "TradingView",
+      "WebTrader",
+      "VT Markets app",
+      "Copy Trading"
+    ],
     "plans": [
       {
         "name": "Standard STP",
@@ -174,11 +199,29 @@
       "label": "Great"
     },
     "website": "https://www.vtmarkets.com/",
-    "affiliate_link": "https://www.vtmarkets.com/trade-now/?affid=MjIyMDYzNjY=&invitecode=BLyHY3S2"
+    "affiliate_link": "https://www.vtmarkets.com/trade-now/?affid=MjIyMDYzNjY=&invitecode=BLyHY3S2",
+    "base_currencies": [
+      "AUD",
+      "USD",
+      "HKD",
+      "GBP",
+      "EUR",
+      "CAD",
+      "USC"
+    ],
+    "demo_account": true,
+    "mobile_app": true,
+    "islamic_account": true,
+    "islamic_conditions": "Islamic account on the Asia accounts page: no admin or swap fees for major forex pairs, with unlimited holding time. Admin fees may still apply after a period for some forex pairs and for non-forex products.",
+    "countries_excluded": [
+      "US",
+      "SG",
+      "RU"
+    ]
   },
   "_notes": {
-    "last_verified": "2026-10-06",
-    "source": "Account pages: https://www.vtmarkets.com/en-eu/standard-stp/ , https://www.vtmarkets.com/en-eu/raw-ecn/ , https://www.vtmarkets.com/en-eu/pro-ecn/ , https://www.vtmarkets.com/en-eu/cent/ , https://www.vtmarkets.com/swap-free/ , https://www.vtmarkets.com/tradingaccounts/ . Regulation wording from the footer on those pages and https://www.vtmarkets.com/regulation/ (client-fund cover up to $1,000,000). About page states since 2015: https://www.vtmarkets.com/en-eu/about-vt-markets/ . South Africa key-facts PDF (HQ, company number, share-CFD fees, swap-free admin fee, cryptocurrency CFDs, negative balance): https://www.vtmarkets.com/files/VT_Markets_Pty_Ltd_Key_Facts_Summary.pdf . Deposit and withdrawal policy, including the country list: https://www.vtmarkets.com/en-eu/deposit-withdrawal-policy/ . Product leverage guide dated 17 Dec 2024: https://www.vtmarkets.com/faq/what-assets-are-available-on-vt-markets/ . Platforms also named on that article: MT4, MT5, TradingView, WebTrader and the mobile app. Copy trading is a labelled product in the site menu. Trustpilot www.trustpilot.com/review/vtmarkets.com showed 4.1 from 2,598 reviews in the page text retrieved on 2026-10-06. A direct fetch of that URL returned an error. Logo is the footer wordmark from https://www.vtmarkets.com/wp-content/themes/vt/images/footer_logo.webp (white and cyan on a transparent background, so the card uses a dark plate).",
+    "last_verified": "2026-12-14",
+    "source": "Account pages: https://www.vtmarkets.com/en-eu/standard-stp/ , https://www.vtmarkets.com/en-eu/raw-ecn/ , https://www.vtmarkets.com/en-eu/pro-ecn/ , https://www.vtmarkets.com/en-eu/cent/ , https://www.vtmarkets.com/swap-free/ , https://www.vtmarkets.com/tradingaccounts/ . Regulation wording from the footer on those pages and https://www.vtmarkets.com/regulation/ (client-fund cover up to $1,000,000). About page states since 2015: https://www.vtmarkets.com/en-eu/about-vt-markets/ . South Africa key-facts PDF (HQ, company number, share-CFD fees, swap-free admin fee, cryptocurrency CFDs, negative balance): https://www.vtmarkets.com/files/VT_Markets_Pty_Ltd_Key_Facts_Summary.pdf . Deposit and withdrawal policy, including the country list: https://www.vtmarkets.com/en-eu/deposit-withdrawal-policy/ . Product leverage guide dated 17 Dec 2024: https://www.vtmarkets.com/faq/what-assets-are-available-on-vt-markets/ . Platforms also named on that article: MT4, MT5, TradingView, WebTrader and the mobile app. Copy trading is a labelled product in the site menu. Trustpilot www.trustpilot.com/review/vtmarkets.com showed 4.1 from 2,598 reviews in the page text retrieved on 2026-10-06. A direct fetch of that URL returned an error. Logo is the footer wordmark from https://www.vtmarkets.com/wp-content/themes/vt/images/footer_logo.webp (white and cyan on a transparent background, so the card uses a dark plate). Checked 2026-12-14: https://www.vtmarkets.com/ https://www.vtmarkets.com/en-asia/tradingaccounts/ https://www.vtmarkets.com/en-asia/faq/vt-markets-review-2026/ https://www.vtmarkets.com/files/VT_Mauritius_Client_Agreement.pdf. Mauritius client agreement, version December 2025: VT Markets Limited, FSC Investment Dealer (Full Service Dealer, excluding Underwriting) licence GB23202269. The 10 February 2026 review page also lists FSCA FSP 50865 for VT Markets (Pty) Ltd, company 2015/072049/07, and UAE Capital Market Authority licence 20200000299, Category 5, for introduction and promotion. The Asia accounts page lists Cent minimum deposit $50 and Standard STP and RAW ECN minimum deposits of $100. Standard STP spreads are",
     "disagreements": "Standard STP spreads are 1.2 pips on the specification block and 1.4 pips in that page's FAQ. Cent minimum is $50 on the specification table and $10 in the headline and FAQ. Swap-free minimum is $100 on the table and 'depends on region' in the FAQ. Account pages state leverage up to 1:500. The trading-accounts comparison shows 1:1000, and the 17 Dec 2024 assets article also says up to 1:1000 on FX and gold and up to 1:2000 in selected countries, with a default of 1:500. The card uses 1:2000 because that is the highest figure on an official page, and the leverage section says it is not the default. The website footer says the South African company is an intermediary and not the product issuer. The key-facts PDF calls it a regulated broker headquartered in South Africa. The footer says the Cyprus company does not offer trading. The key-facts PDF calls it an appointed representative and distributor. The Dec 2024 assets article lists eight classes and does not name crypto. The key-facts PDF does list cryptocurrency CFDs, so crypto is included. A 2022 notice set BTC and ETH leverage at 1:100 and several other coins at 1:50. Those numbers are not repeated on the current account pages, so they are not shown as current. Trustpilot's company-written blurb says the firm was established in Sydney in 2015. The key-facts PDF says the South African company is headquartered in Cape Town, which is what this listing uses. A 2021 press release described VT Markets as part of Vantage International Group. Current regulation text does not repeat that, so it is not stated here. Regional Trustpilot pages showed slightly different scores and counts on the same day. The figure stored is the www.trustpilot.com profile text."
   }
 }

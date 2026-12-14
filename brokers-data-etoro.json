@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+    "last_verified": "2026-12-14",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.etoro.com/ https://www.etoro.com/trading/fees/ https://www.etoro.com/customer-service/regulation-license/. Account opening fee and inactivity fee are stated as free. Withdrawal from a USD account to an external account is USD 5; local-currency withdrawals are stated as no fee. Demo account is described as USD 100,000. Homepage says fractional shares can start from USD 10; that is not stated as the minimum account deposit. Crypto: Bronze, Silver and Gold pay a flat 1% per manual crypto position; higher Club tiers are lower. CFD open/close charge stated as 0.15% for stock and ETF CFDs and 1% for crypto"
   },
   "broker": {
     "id": "etoro",
@@ -19,13 +19,95 @@
       "crypto",
       "cfds"
     ],
-    "regulators": [],
-    "platforms": [],
+    "regulators": [
+      {
+        "regulator": "FCA",
+        "country": "GB",
+        "entity": "etoro (UK) Ltd",
+        "licence_number": "583263"
+      },
+      {
+        "regulator": "FCA",
+        "country": "GB",
+        "entity": "etoro Money UK Ltd",
+        "licence_number": "900203"
+      },
+      {
+        "regulator": "CySEC",
+        "country": "CY",
+        "entity": "etoro (Europe) Ltd",
+        "licence_number": "109/10"
+      },
+      {
+        "regulator": "MFSA",
+        "country": "MT",
+        "entity": "etoro Money Malta Ltd"
+      },
+      {
+        "regulator": "FSRA",
+        "country": "AE",
+        "entity": "etoro (ME) Limited",
+        "licence_number": "220073"
+      },
+      {
+        "regulator": "ASIC",
+        "country": "AU",
+        "entity": "etoro AUS Capital Limited",
+        "licence_number": "491139"
+      },
+      {
+        "regulator": "FSA",
+        "country": "SC",
+        "entity": "etoro (Seychelles) Ltd.",
+        "licence_number": "SD076"
+      },
+      {
+        "regulator": "MAS",
+        "country": "SG",
+        "entity": "etoro Singapore Pte. Ltd.",
+        "licence_number": "CMS101824"
+      },
+      {
+        "regulator": "SEC",
+        "country": "US",
+        "entity": "etoro USA Securities Inc.",
+        "licence_number": "8-70212"
+      },
+      {
+        "regulator": "FINRA",
+        "country": "US",
+        "entity": "etoro USA Securities Inc.",
+        "licence_number": "298361"
+      },
+      {
+        "regulator": "GFSC",
+        "country": "GI",
+        "entity": "etoro X Limited",
+        "licence_number": "1333B"
+      }
+    ],
+    "platforms": [
+      "CopyTrader"
+    ],
     "plans": [],
     "costs": [],
     "leverage": [],
     "website": "https://www.etoro.com/",
     "affiliate_link": "",
-    "logo_bg": "white"
+    "logo_bg": "white",
+    "base_currencies": [
+      "USD",
+      "GBP",
+      "EUR",
+      "AUD",
+      "DKK"
+    ],
+    "demo_account": true,
+    "copy_trading": true,
+    "mobile_app": true,
+    "fractional_shares": true,
+    "uae_entity": "etoro (ME) Limited",
+    "uae_licence": "FSRA",
+    "stock_commission": "USD 1 or USD 2 to open and close a stock position, depending on country and exchange; some stock positions are charged 0.15% of trade value. ETFs: zero commission. CFD stock positi"
   }
 }

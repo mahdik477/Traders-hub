@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+    "last_verified": "2026-12-14",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.fxpro.com/ https://www.fxpro.com/trading/accounts https://www.fxpro.com/about/. Standard account: floating FX spreads from 1.2 pips on MT4 and MT5. Raw+ account: zero spreads for 90% or more of the trading day and commission of at most USD 3.5 per lot per side. cTrader account: spreads from 0.2 and commission of USD 35 per USD 1 million traded. EURUSD was shown as a live quote, not as a published typical or minimum spread, so no EURUSD pip figure is recorded. The about page gives the FCA and Bahamas licences. Address stated: 80 Coleman Street, EC2R 5BJ, London. The page say"
   },
   "broker": {
     "id": "fxpro",
@@ -18,13 +18,33 @@
       "forex",
       "cfds"
     ],
-    "regulators": [],
-    "platforms": [],
+    "regulators": [
+      {
+        "regulator": "FCA",
+        "country": "GB",
+        "entity": "FxPro UK Limited",
+        "licence_number": "509956"
+      },
+      {
+        "regulator": "SCB",
+        "country": "BS",
+        "entity": "FxPro Global Markets Limited",
+        "licence_number": "SIA-F184"
+      }
+    ],
+    "platforms": [
+      "MetaTrader 4",
+      "MetaTrader 5",
+      "cTrader",
+      "TradingView",
+      "FxPro Trading Platform"
+    ],
     "plans": [],
     "costs": [],
     "leverage": [],
     "website": "https://www.fxpro.com/",
     "affiliate_link": "",
-    "logo_bg": "dark"
+    "logo_bg": "dark",
+    "mobile_app": true
   }
 }

@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+    "last_verified": "2026-12-14",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.mexc.com/ https://www.mexc.com/fee https://www.mexc.com/proof-of-reserve. Homepage shows spot and futures markets and, for some highlighted pairs, maker 0% and taker 0%, described as 0-fee trading on hot pairs. The fee page does not publish a standard spot maker or taker rate and says rates may vary by event or region, so 0% is not recorded as the standard fee. Proof-of-reserves page says reserves are kept 1:1. No licence was on these pages."
   },
   "broker": {
     "id": "mexc",
@@ -24,6 +24,8 @@
     "leverage": [],
     "website": "https://www.mexc.com/",
     "affiliate_link": "",
-    "logo_bg": "white"
+    "logo_bg": "white",
+    "futures_offered": true,
+    "proof_of_reserves_url": "https://www.mexc.com/proof-of-reserve"
   }
 }

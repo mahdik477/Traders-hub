@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+    "last_verified": "2026-12-14",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://swissborg.com/ https://swissborg.com/about https://swissborg.com/legal/pricing-policy https://swissborg.com/legal/mica-transparency-hub https://swissborg.com/earn-crypto https://swissborg.com/payment-methods. Footer: the SwissBorg app is operated under MiCA licence A2026-011 in France by BlockNodes SAS, 29 rue Blanche, 75009 Paris. The about page also refers to an earlier Estonia virtual-currency licence and a French PSAN registration. The pricing policy lists a minimum deposit amount of €10 on every loyalty rank, next to percentage execution fees, so this is the stated minimum deposit amount rather than a separate order-book maker/taker rate. Bank-transfer deposits are free; fiat withdrawals are 0.1"
   },
   "broker": {
     "id": "swissborg",
@@ -12,8 +12,8 @@
     "about": "SwissBorg is a crypto app for buying and selling digital assets, from its own website.",
     "founded": null,
     "headquarters": null,
-    "min_deposit": null,
-    "currency": "USD",
+    "min_deposit": 10,
+    "currency": "EUR",
     "markets": [
       "crypto"
     ],
@@ -24,6 +24,8 @@
     "leverage": [],
     "website": "https://swissborg.com/",
     "affiliate_link": "",
-    "logo_bg": "white"
+    "logo_bg": "white",
+    "mobile_app": true,
+    "staking": true
   }
 }

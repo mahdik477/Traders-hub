@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+    "last_verified": "2026-12-14",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.hashkey.com/en-US https://global.hashkey.com/en-US/ https://www.hashkey.com/en-US/support-fee https://global.hashkey.com/en-US/support-fee/. Hong Kong site: SFC Type 1 (dealing in securities) and Type 7 (automated trading services); TCSP certification TC006486; USD and HKD bank transfers; iOS and Android app. CE number not shown. Fee page did not render rates. HashKey Global states a Bermuda Monetary Authority Class F licence and lists a Dubai VARA VASP licence for exchange and broker-dealer services, without a VARA number. HashKey Global says it offers spot, futures and Launchpool. Its fee table did not render numbers."
   },
   "broker": {
     "id": "hashkey",
@@ -17,13 +17,36 @@
     "markets": [
       "crypto"
     ],
-    "regulators": [],
+    "regulators": [
+      {
+        "regulator": "SFC",
+        "country": "HK",
+        "entity": "HashKey Exchange"
+      },
+      {
+        "regulator": "BMA",
+        "country": "BM",
+        "entity": "HashKey Global",
+        "licence_number": "Class F"
+      },
+      {
+        "regulator": "VARA",
+        "country": "AE",
+        "entity": "HashKey Group"
+      }
+    ],
     "platforms": [],
     "plans": [],
     "costs": [],
     "leverage": [],
     "website": "https://www.hashkey.com/",
     "affiliate_link": "",
-    "logo_bg": "white"
+    "logo_bg": "white",
+    "base_currencies": [
+      "USD",
+      "HKD"
+    ],
+    "mobile_app": true,
+    "futures_offered": true
   }
 }

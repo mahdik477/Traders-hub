@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+    "last_verified": "2026-12-14",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.webull.com/ https://www.webull.com/pricing https://www.webull.com/about. Pricing page: no deposit minimums, and Webull does not charge commissions for stocks, ETFs and options listed on US exchanges. A $0.50 per contract fee applies to certain index options, and a $0.10 per contract fee applies to oversized option orders. Webull Financial LLC is a member of SIPC. The homepage lists futures and says fractional shares are available. TradingView is named as a partner, not as a trading platform, so it is not listed under platforms."
   },
   "broker": {
     "id": "webull",
@@ -12,19 +12,34 @@
     "about": "Webull is a brokerage for stocks and options, from its own website.",
     "founded": null,
     "headquarters": null,
-    "min_deposit": null,
+    "min_deposit": 0,
     "currency": "USD",
     "markets": [
       "stocks",
       "options"
     ],
-    "regulators": [],
+    "regulators": [
+      {
+        "regulator": "SEC",
+        "country": "US",
+        "entity": "Webull Financial LLC"
+      },
+      {
+        "regulator": "FINRA",
+        "country": "US",
+        "entity": "Webull Financial LLC"
+      }
+    ],
     "platforms": [],
     "plans": [],
     "costs": [],
     "leverage": [],
     "website": "https://www.webull.com/",
     "affiliate_link": "",
-    "logo_bg": "white"
+    "logo_bg": "white",
+    "mobile_app": true,
+    "fractional_shares": true,
+    "futures_offered": true,
+    "stock_commission": "$0 commissions on US-listed stocks, ETFs and options; regulatory and exchange fees can be passed through"
   }
 }

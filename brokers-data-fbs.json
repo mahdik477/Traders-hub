@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+    "last_verified": "2026-12-14",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://fbs.com/ https://fbs.com/about https://fbs.com/legal-documents. Homepage offers a demo account, the FBS app, MetaTrader 4 and MetaTrader 5. The about page says FBS operates under multiple local licences and marked a 15-year anniversary in 2024, but it does not name a regulator or licence number. The legal-documents page did not list those licences. A live price widget showed EURUSD at 0.00 and is not recorded as a published spread. An award title mentions an Islamic account; the pages did not state current Islamic or swap-free terms."
   },
   "broker": {
     "id": "fbs",
@@ -19,12 +19,17 @@
       "cfds"
     ],
     "regulators": [],
-    "platforms": [],
+    "platforms": [
+      "MetaTrader 4",
+      "MetaTrader 5"
+    ],
     "plans": [],
     "costs": [],
     "leverage": [],
     "website": "https://fbs.com/",
     "affiliate_link": "",
-    "logo_bg": "white"
+    "logo_bg": "white",
+    "demo_account": true,
+    "mobile_app": true
   }
 }

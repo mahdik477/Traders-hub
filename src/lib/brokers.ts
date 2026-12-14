@@ -11,9 +11,12 @@ import path from "node:path";
 import {
   BROKER_RESERVED_IDS,
   isBrokerCategory,
+  regulatorTier,
   type BrokerCategory,
   type BrokerMarket,
   type BrokerView,
+  type GoldSpread,
+  type SpreadKind,
 } from "./broker-types";
 
 type RawRow = { label: string; value: string; note?: string | null };
@@ -34,7 +37,38 @@ type RawFile = {
     spot_swap?: boolean | null;
     currency?: string | null;
     markets?: BrokerMarket[];
-    regulators?: { regulator: string; country: string; entity?: string | null }[];
+    regulators?: {
+      regulator: string;
+      country: string;
+      entity?: string | null;
+      licence_number?: string | null;
+      register_url?: string | null;
+    }[];
+    base_currencies?: string[] | null;
+    aed_available?: boolean | null;
+    uae_entity?: string | null;
+    uae_licence?: string | null;
+    countries_accepted?: string[] | null;
+    countries_excluded?: string[] | null;
+    demo_account?: boolean | null;
+    copy_trading?: boolean | null;
+    mobile_app?: boolean | null;
+    islamic_account?: boolean | null;
+    islamic_conditions?: string | null;
+    negative_balance_protection?: boolean | null;
+    open_to_uae?: boolean | null;
+    eurusd_spread_pips?: number | null;
+    eurusd_spread_kind?: SpreadKind | null;
+    commission_per_lot_side_usd?: number | null;
+    gold_spread?: GoldSpread | null;
+    stock_commission?: string | null;
+    fractional_shares?: boolean | null;
+    spot_maker_fee?: string | null;
+    spot_taker_fee?: string | null;
+    futures_offered?: boolean | null;
+    p2p?: boolean | null;
+    staking?: boolean | null;
+    proof_of_reserves_url?: string | null;
     regulators_note?: string | null;
     company_registration?: string | null;
     platforms?: string[];
@@ -141,6 +175,9 @@ function buildBroker(b: RawFile["broker"], file: string): BrokerView {
       regulator: r.regulator,
       country: r.country,
       entity: r.entity || null,
+      licenceNumber: r.licence_number?.trim() || null,
+      registerUrl: safeLink(r.register_url),
+      tier: regulatorTier(r.regulator, r.country),
     })),
     regulatorsNote: b.regulators_note || null,
     companyRegistration: b.company_registration || null,
@@ -178,7 +215,58 @@ function buildBroker(b: RawFile["broker"], file: string): BrokerView {
     affiliateLink: safeLink(b.affiliate_link),
     ourChoice: b.our_choice === true,
     directoryPin: Number.isInteger(b.directory_pin) && (b.directory_pin as number) > 0 ? (b.directory_pin as number) : null,
+    baseCurrencies: (b.base_currencies ?? []).map((code) => code.trim().toUpperCase()).filter(Boolean),
+    aedAvailable: boolOrNull(b.aed_available),
+    uaeEntity: b.uae_entity?.trim() || null,
+    uaeLicence: b.uae_licence?.trim() || null,
+    countriesAccepted: codeList(b.countries_accepted),
+    countriesExcluded: codeList(b.countries_excluded),
+    demoAccount: boolOrNull(b.demo_account),
+    copyTrading: boolOrNull(b.copy_trading),
+    mobileApp: boolOrNull(b.mobile_app),
+    islamicAccount: boolOrNull(b.islamic_account),
+    islamicConditions: b.islamic_conditions?.trim() || null,
+    negativeBalanceProtection: boolOrNull(b.negative_balance_protection),
+    openToUae: boolOrNull(b.open_to_uae),
+    eurusdSpreadPips: spreadPips(b.eurusd_spread_pips, b.eurusd_spread_kind),
+    commissionPerLotSideUsd: numberOrNull(b.commission_per_lot_side_usd),
+    goldSpread: b.gold_spread && Number.isFinite(b.gold_spread.value) ? b.gold_spread : null,
+    allInEurusd: allInEurusd(b.eurusd_spread_pips, b.commission_per_lot_side_usd),
+    stockCommission: b.stock_commission?.trim() || null,
+    fractionalShares: boolOrNull(b.fractional_shares),
+    spotMakerFee: b.spot_maker_fee?.trim() || null,
+    spotTakerFee: b.spot_taker_fee?.trim() || null,
+    futuresOffered: boolOrNull(b.futures_offered),
+    p2p: boolOrNull(b.p2p),
+    staking: boolOrNull(b.staking),
+    proofOfReservesUrl: safeLink(b.proof_of_reserves_url),
   };
+}
+
+function boolOrNull(value: boolean | null | undefined): boolean | null {
+  return value === true || value === false ? value : null;
+}
+
+function numberOrNull(value: number | null | undefined): number | null {
+  return typeof value === "number" && Number.isFinite(value) ? value : null;
+}
+
+function codeList(value: string[] | null | undefined): string[] | null {
+  if (value == null) return null;
+  const codes = value.map((code) => code.trim().toUpperCase()).filter((code) => /^[A-Z]{2}$/.test(code));
+  return codes;
+}
+
+function spreadPips(value: number | null | undefined, kind: SpreadKind | null | undefined) {
+  if (typeof value !== "number" || !Number.isFinite(value)) return null;
+  return { value, kind: kind === "typical" ? "typical" as const : "from" as const };
+}
+
+/** One standard lot, round trip. One pip is 10 US dollars. Commission is counted twice. */
+function allInEurusd(spread: number | null | undefined, commission: number | null | undefined): number | null {
+  if (typeof spread !== "number" || typeof commission !== "number") return null;
+  if (!Number.isFinite(spread) || !Number.isFinite(commission)) return null;
+  return Math.round((spread * 10 + commission * 2) * 100) / 100;
 }
 
 export { brokerOutboundUrl } from "./broker-types";

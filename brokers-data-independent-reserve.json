@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+    "last_verified": "2026-12-14",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.independentreserve.com/ https://www.independentreserve.com/fees https://www.independentreserve.com/about. Independent Reserve Pty. Ltd., ABN 46 164 257 069, Level 26, 44 Market Street, Sydney. Order-book trading fee starts at 0.50% and steps down to 0.02% on 30-day AUD volume. The fees page does not split that rate into maker and taker. Crypto deposits are free. AUD bank-transfer deposits are free. The page says it keeps a 1:1 reserve and has an annual audit; no separate proof-of-reserves URL was opened. Mobile app is listed as a product feature."
   },
   "broker": {
     "id": "independent-reserve",
@@ -17,13 +17,21 @@
     "markets": [
       "crypto"
     ],
-    "regulators": [],
+    "regulators": [
+      {
+        "regulator": "AUSTRAC",
+        "country": "AU",
+        "entity": "Independent Reserve",
+        "licence_number": "DCE-100461150-001"
+      }
+    ],
     "platforms": [],
     "plans": [],
     "costs": [],
     "leverage": [],
     "website": "https://www.independentreserve.com/",
     "affiliate_link": "",
-    "logo_bg": "white"
+    "logo_bg": "white",
+    "mobile_app": true
   }
 }

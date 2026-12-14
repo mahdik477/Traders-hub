@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+    "last_verified": "2026-12-14",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.firstrade.com/ https://www.firstrade.com/trading/pricing. Pricing page and homepage say no minimums and no inactivity fees. Homepage says fractional share trading is offered and links a fractional-share disclosure. Broker-assisted stock or ETF orders are USD 19.95. iOS and Android apps are linked. Member FINRA/SIPC. No licence number beyond that membership was printed."
   },
   "broker": {
     "id": "firstrade",
@@ -12,19 +12,35 @@
     "about": "Firstrade is a US brokerage for stocks and options, from its own website.",
     "founded": null,
     "headquarters": null,
-    "min_deposit": null,
+    "min_deposit": 0,
     "currency": "USD",
     "markets": [
       "stocks",
       "options"
     ],
-    "regulators": [],
-    "platforms": [],
+    "regulators": [
+      {
+        "regulator": "FINRA",
+        "country": "US",
+        "entity": "Firstrade Securities Inc."
+      },
+      {
+        "regulator": "SIPC",
+        "country": "US",
+        "entity": "Firstrade Securities Inc."
+      }
+    ],
+    "platforms": [
+      "Firstrade"
+    ],
     "plans": [],
     "costs": [],
     "leverage": [],
     "website": "https://www.firstrade.com/",
     "affiliate_link": "",
-    "logo_bg": "white"
+    "logo_bg": "white",
+    "mobile_app": true,
+    "fractional_shares": true,
+    "stock_commission": "USD 0 per trade for stocks and ETFs. Options commission USD 0 and contract fee USD 0."
   }
 }

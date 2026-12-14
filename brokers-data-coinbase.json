@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+    "last_verified": "2026-12-14",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.coinbase.com/ https://www.coinbase.com/legal/licenses. Homepage offers stocks, futures and perpetuals. Coinbase Derivatives, LLC is a CFTC-registered designated contract market. Coinbase National Trust Company is an OCC-chartered national trust bank. Coinbase Custody Trust Company, LLC is a NYDFS limited-purpose trust company, NMLS 2455008. Coinbase, Inc. publishes money-transmitter licences for many US states on the licenses page; New York virtual-currency licence 122466 and money-transmitter licence MT 103755 are listed there. California disclosur"
   },
   "broker": {
     "id": "coinbase",
@@ -17,13 +17,45 @@
     "markets": [
       "crypto"
     ],
-    "regulators": [],
+    "regulators": [
+      {
+        "regulator": "NYDFS",
+        "country": "US",
+        "entity": "Coinbase, Inc.",
+        "licence_number": "122466"
+      },
+      {
+        "regulator": "NYDFS",
+        "country": "US",
+        "entity": "Coinbase, Inc.",
+        "licence_number": "MT 103755"
+      },
+      {
+        "regulator": "CFTC",
+        "country": "US",
+        "entity": "Coinbase Derivatives, LLC"
+      },
+      {
+        "regulator": "OCC",
+        "country": "US",
+        "entity": "Coinbase National Trust Company"
+      },
+      {
+        "regulator": "NYDFS",
+        "country": "US",
+        "entity": "Coinbase Custody Trust Company, LLC",
+        "licence_number": "2455008"
+      }
+    ],
     "platforms": [],
     "plans": [],
     "costs": [],
     "leverage": [],
     "website": "https://www.coinbase.com/",
     "affiliate_link": "",
-    "logo_bg": "white"
+    "logo_bg": "white",
+    "mobile_app": true,
+    "futures_offered": true,
+    "stock_commission": "Zero commission on stocks for U.S. traders."
   }
 }

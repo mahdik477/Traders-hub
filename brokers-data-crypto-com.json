@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+    "last_verified": "2026-12-14",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://crypto.com/ https://crypto.com/us/licenses https://crypto.com/proof-of-reserves. crypto.com redirected to the US site. US FAQ: fractional shares in 12,000+ stocks and ETFs; perpetual futures; stocks commission-free, with regulatory fees possible on a sale. The licences page lists licence types without legal-entity names or licence numbers. Those include a US broker-dealer, designated contract market, derivatives clearing organisation, money-services business and money-transmitter licences; a UK crypto-asset business registration and electronic-money licence; a Singapore majo"
   },
   "broker": {
     "id": "crypto-com",
@@ -17,13 +17,26 @@
     "markets": [
       "crypto"
     ],
-    "regulators": [],
+    "regulators": [
+      {
+        "regulator": "FSRA",
+        "country": "AE",
+        "entity": null
+      }
+    ],
     "platforms": [],
     "plans": [],
     "costs": [],
     "leverage": [],
     "website": "https://crypto.com/",
     "affiliate_link": "",
-    "logo_bg": "white"
+    "logo_bg": "white",
+    "mobile_app": true,
+    "fractional_shares": true,
+    "futures_offered": true,
+    "staking": true,
+    "uae_licence": "FSRA",
+    "stock_commission": "Stock trades are commission-free in the US app; regulatory fees may apply when you sell.",
+    "proof_of_reserves_url": "https://crypto.com/proof-of-reserves"
   }
 }

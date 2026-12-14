@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+    "last_verified": "2026-12-14",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://cfi.trade/ https://cfi.trade/en/uae/company/regulations https://cfi.trade/en/uae/accounts. The UAE accounts page says the minimum deposit is none. The Zero Commission account is $0 commission with an EUR/USD spread between 0.4 and 1.1 pips. Dynamic Trader quotes EUR/USD from 0.0 pips with a volume-based commission that is not given as a number. Base currencies are USD, EUR, GBP and unnamed others, so AED is not recorded. The Bahrain number published is the commercial registration. Egypt is described by a Financial Regulatory Authority authorisation and company registration 101 of 1995"
   },
   "broker": {
     "id": "cfi",
@@ -12,19 +12,136 @@
     "about": "CFI is a broker that offers forex and contracts for difference from its own website.",
     "founded": null,
     "headquarters": null,
-    "min_deposit": null,
+    "min_deposit": 0,
     "currency": "USD",
     "markets": [
       "forex",
       "cfds"
     ],
-    "regulators": [],
-    "platforms": [],
+    "regulators": [
+      {
+        "regulator": "CMA",
+        "country": "AE",
+        "entity": "CFI Financial Markets LLC",
+        "licence_number": "20200000154"
+      },
+      {
+        "regulator": "FCA",
+        "country": "GB",
+        "entity": "Credit Financier Invest Limited",
+        "licence_number": "828955"
+      },
+      {
+        "regulator": "CySEC",
+        "country": "CY",
+        "entity": "Credit Financier Invest (CFI) Limited",
+        "licence_number": "179/12"
+      },
+      {
+        "regulator": "JSC",
+        "country": "JO",
+        "entity": "Credit Financial Invest for Financial Brokerage LTD",
+        "licence_number": "49631"
+      },
+      {
+        "regulator": "BDL",
+        "country": "LB",
+        "entity": "Credit Financier Invest SAL",
+        "licence_number": "40"
+      },
+      {
+        "regulator": "CBB",
+        "country": "BH",
+        "entity": "CFI Financial (Bahrain) B.S.C Closed",
+        "licence_number": "183193-1"
+      },
+      {
+        "regulator": "FSCA",
+        "country": "ZA",
+        "entity": "Credit Financier Invest Financial (PTY) Ltd",
+        "licence_number": "53711"
+      },
+      {
+        "regulator": "CBA",
+        "country": "AZ",
+        "entity": "CFI Financial Investment Company",
+        "licence_number": "ISNL/L-7/2016"
+      },
+      {
+        "regulator": "FRA",
+        "country": "EG",
+        "entity": "Credit Financier Invest Limited"
+      },
+      {
+        "regulator": "PCMA",
+        "country": "PS",
+        "entity": "Credit Financial Invest For Financial Brokerage Co",
+        "licence_number": "PCMA/CFI/562776930"
+      },
+      {
+        "regulator": "FSA",
+        "country": "SC",
+        "entity": "Credit Financier Invest International Limited",
+        "licence_number": "SD107"
+      },
+      {
+        "regulator": "VFSC",
+        "country": "VU",
+        "entity": "Credit Financier Invest (International) Limited",
+        "licence_number": "700479"
+      },
+      {
+        "regulator": "FSC",
+        "country": "MU",
+        "entity": "CFI International Ltd",
+        "licence_number": "C161178"
+      },
+      {
+        "regulator": "SFC",
+        "country": "CO",
+        "entity": "Credit Financier Invest International Limited",
+        "licence_number": "531"
+      }
+    ],
+    "platforms": [
+      "MetaTrader 5",
+      "TradingView",
+      "CFI App"
+    ],
     "plans": [],
-    "costs": [],
+    "costs": [
+      {
+        "title": "EUR/USD",
+        "rows": [
+          {
+            "label": "EUR/USD spread",
+            "value": "From 0.0 pips",
+            "note": "Taken from the broker's published table. A from figure is a minimum, not a usual cost."
+          },
+          {
+            "label": "Commission",
+            "value": "$0 per standard lot, per side",
+            "note": "Round trip counts this twice. One pip on one standard EUR/USD lot is treated as $10."
+          }
+        ]
+      }
+    ],
     "leverage": [],
     "website": "https://cfi.trade/",
     "affiliate_link": "",
-    "logo_bg": "white"
+    "logo_bg": "white",
+    "base_currencies": [
+      "USD",
+      "EUR",
+      "GBP"
+    ],
+    "mobile_app": true,
+    "islamic_account": true,
+    "open_to_uae": true,
+    "islamic_conditions": "Swap-free is available on the UAE account types.",
+    "uae_entity": "CFI Financial Markets LLC",
+    "eurusd_spread_pips": 0.0,
+    "eurusd_spread_kind": "from",
+    "commission_per_lot_side_usd": 0
   }
 }

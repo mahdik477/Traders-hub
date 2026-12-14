@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing."
+    "last_verified": "2026-12-14",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://bingx.com/ https://bingx.com/en/about https://bingx.com/en/balance-reserve. The site offers perpetual futures, TradFi CFDs, copy trading, a demo, TradingView and a P2P merchant section. The reserves page names Mazars and Hacken reports. Spot fee rates and any licence or UAE restriction did not appear in the pages that rendered."
   },
   "broker": {
     "id": "bingx",
@@ -18,12 +18,20 @@
       "crypto"
     ],
     "regulators": [],
-    "platforms": [],
+    "platforms": [
+      "TradingView"
+    ],
     "plans": [],
     "costs": [],
     "leverage": [],
     "website": "https://bingx.com/",
     "affiliate_link": "",
-    "logo_bg": "white"
+    "logo_bg": "white",
+    "demo_account": true,
+    "copy_trading": true,
+    "mobile_app": true,
+    "futures_offered": true,
+    "p2p": true,
+    "proof_of_reserves_url": "https://bingx.com/en/balance-reserve"
   }
 }
