@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.swissquote.com/en-row/private https://www.swissquote.com/en-row/private/trade/pricing/commissions/forex-cfds/account-types. Rest-of-world forex account page. Premium minimum deposit USD 1,000, forex spreads from 1.4 pips, no commissions. Prime minimum deposit USD 10,000, forex spreads from 1.1 pips, no commissions. Professional minimum deposit USD 50,000. Those spreads are labelled forex spreads, not a named EURUSD quote. The homepage says securities and crypto products are offered by Swissquote Bank Ltd, regulated by FINMA. A demo account is offered. No separate forex-entity licence number was on the legal page that Trustpilot www.trustpilot.com/review/swissquote.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.5 from 4,447 reviews, labelled Average. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FINMA (CH)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Forex account types structured on 14 December 2026 from the Swissquote rest-of-world account page. Premium 1,000 USD, Prime 10,000 USD, Professional 50,000 USD."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.swissquote.com/en-row/private https://www.swissquote.com/en-row/private/trade/pricing/commissions/forex-cfds/account-types. Rest-of-world forex account page. Premium minimum deposit USD 1,000, forex spreads from 1.4 pips, no commissions. Prime minimum deposit USD 10,000, forex spreads from 1.1 pips, no commissions. Professional minimum deposit USD 50,000. Those spreads are labelled forex spreads, not a named EURUSD quote. The homepage says securities and crypto products are offered by Swissquote Bank Ltd, regulated by FINMA. A demo account is offered. No separate forex-entity licence number was on the legal page that Trustpilot www.trustpilot.com/review/swissquote.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.5 from 4,447 reviews, labelled Average. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FINMA (CH)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Forex account types structured on 14 December 2026 from the Swissquote rest-of-world account page. Premium 1,000 USD, Prime 10,000 USD, Professional 50,000 USD. Additional figures from the official pages already cited on 14 December 2026 were added where the profile field was still empty. Read on 14 December 2026 from FINMA's authorised banks and securities firms list timestamped 9 December 2026, and from swissquote.com's rest-of-world forex account-types page."
   },
   "broker": {
     "id": "swissquote",
@@ -11,7 +11,7 @@
     "tagline": "A Swiss broker. Premium forex starts at 1,000 USD. Prime starts at 10,000 USD. Professional starts at 50,000 USD.",
     "about": "Swissquote's rest-of-world forex account page lists Premium with a minimum deposit of 1,000 USD, forex spreads from 1.4 pips and no commission. Prime is 10,000 USD, forex spreads from 1.1 pips and no commission. Professional is 50,000 USD. Those spreads are labelled forex spreads, not a named EUR/USD quote. The homepage says securities and crypto are offered by Swissquote Bank Ltd, regulated by FINMA. A demo account is offered. No separate forex-entity licence number was on the legal page in the extract.",
     "founded": null,
-    "headquarters": null,
+    "headquarters": "Gland, Switzerland",
     "min_deposit": 1000,
     "currency": "USD",
     "markets": [
@@ -72,7 +72,13 @@
         ]
       }
     ],
-    "leverage": [],
+    "leverage": [
+      {
+        "market": "Forex, standard",
+        "value": "1:100",
+        "note": "Rest-of-world forex account page. The page says this can be customised on request. The custom card says leverage is custom."
+      }
+    ],
     "trustpilot": {
       "rating": 3.5,
       "review_count": 4447,
@@ -89,6 +95,15 @@
     ],
     "countries_excluded": null,
     "country_basis": "regulated-entity",
-    "regulators_note": "Homepage: securities and crypto are offered by Swissquote Bank Ltd, regulated by FINMA. No licence number was on the legal page in the extract."
+    "regulators_note": "Homepage: securities and crypto are offered by Swissquote Bank Ltd, regulated by FINMA. No licence number was on the legal page in the extract.",
+    "other_fees": [
+      {
+        "label": "Inactivity",
+        "value": "10 units of the account currency per month",
+        "note": "The page says the fee applies after 6 months of inactivity. It also says politically exposed person fees may apply for some clients."
+      }
+    ],
+    "leverage_summary": "1:100",
+    "leverage_note": "Leverage increases losses as well as gains, and you can lose more than you deposit. The cap depends on the product and where you live."
   }
 }

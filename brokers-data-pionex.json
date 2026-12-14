@@ -1,15 +1,15 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Trustpilot www.trustpilot.com/review/pionex.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 2.5 from 652 reviews, labelled Poor."
+    "last_verified": "2026-12-14",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Trustpilot www.trustpilot.com/review/pionex.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 2.5 from 652 reviews, labelled Poor. Terms read 14 December 2026: https://pionex.com/blog/pionex-terms-of-service. Operator Marketa Trading Inc. No fee percentage and no licence number. The homepage returned 403."
   },
   "broker": {
     "id": "pionex",
     "name": "Pionex",
     "category": "crypto",
     "logo": "/brokers/pionex.png",
-    "tagline": null,
-    "about": "Pionex is a crypto exchange for buying and selling digital assets, from its own website.",
+    "tagline": "A crypto service. The July 2024 terms name Marketa Trading Inc. as the operator. The homepage did not open.",
+    "about": "Pionex's terms, effective 9 July 2024, say the operator is Marketa Trading Inc. The same terms say Pionex Pte. Ltd. and Pionex Inc. are not that operator, and that the operator can change. Fees are whatever the site or the app shows at the time, and they can be deducted from the account. The terms say Pionex may not be regulated as a financial institution or a money-services business where the user lives. They do not print a licence number or a fee percentage. The homepage returned a block page on 14 December 2026.",
     "founded": null,
     "headquarters": null,
     "min_deposit": null,
@@ -18,8 +18,18 @@
       "crypto"
     ],
     "regulators": [],
-    "platforms": [],
-    "plans": [],
+    "platforms": [
+      "Pionex website",
+      "Pionex app"
+    ],
+    "plans": [
+      {
+        "name": "App account",
+        "price": "Not stated",
+        "billing_note": "Terms effective 9 July 2024: fees are the ones shown on the site or in the app at the time. No percentage was printed in the terms. The homepage did not open.",
+        "highlight": null
+      }
+    ],
     "costs": [],
     "leverage": [],
     "trustpilot": {
@@ -30,6 +40,8 @@
     },
     "website": "https://www.pionex.com/",
     "affiliate_link": "",
-    "logo_bg": "white"
+    "logo_bg": "white",
+    "regulators_note": "The 9 July 2024 terms name Marketa Trading Inc. as the operator and do not give a licence number. They say Pionex may not be regulated as a financial institution where the user lives.",
+    "mobile_app": true
   }
 }

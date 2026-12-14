@@ -1,16 +1,16 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.coinex.com/ https://www.coinex.com/aboutus https://www.coinex.com/fees https://www.coinex.com/en/fees. About page: founded in 2017; products named include spot, perpetual contracts, margin, and futures. Homepage navigation includes Buy Crypto via Fiat/P2P and an app link. The fees page describes VIP and market-maker rates and CET fee deduction, but the rate table did not render, so no maker or taker figure is recorded. No regulator, licence number, minimum deposit, or proof-of-reserves URL was on these pages. Trustpilot www.trustpilot.com/review/coinex.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.1 from 501 reviews, labelled Average."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.coinex.com/ https://www.coinex.com/aboutus https://www.coinex.com/fees https://www.coinex.com/en/fees. About page: founded in 2017; products named include spot, perpetual contracts, margin, and futures. Homepage navigation includes Buy Crypto via Fiat/P2P and an app link. The fees page describes VIP and market-maker rates and CET fee deduction, but the rate table did not render, so no maker or taker figure is recorded. No regulator, licence number, minimum deposit, or proof-of-reserves URL was on these pages. Trustpilot www.trustpilot.com/review/coinex.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.1 from 501 reviews, labelled Average. About and fees pages read 14 December 2026: https://www.coinex.com/en/aboutus and https://www.coinex.com/en/fees. Founded 2017. The rate table did not render."
   },
   "broker": {
     "id": "coinex",
     "name": "CoinEx",
     "category": "crypto",
     "logo": "/brokers/coinex.png",
-    "tagline": null,
-    "about": "CoinEx is a crypto exchange for buying and selling digital assets, from its own website.",
-    "founded": null,
+    "tagline": "A crypto exchange founded in 2017. The fees page opened on 14 December 2026 and the rate table did not render.",
+    "about": "CoinEx's about page says the exchange was founded in 2017. The fees page opened and the numeric rate table did not render, so no maker or taker fee is stored. A browser in another location was told the service is not offered there. No licence number was on the pages that opened.",
+    "founded": 2017,
     "headquarters": null,
     "min_deposit": null,
     "currency": "USD",
@@ -19,7 +19,14 @@
     ],
     "regulators": [],
     "platforms": [],
-    "plans": [],
+    "plans": [
+      {
+        "name": "Exchange account",
+        "price": "Not stated",
+        "billing_note": "Fees page, 14 December 2026: the rate table did not render. No minimum deposit was on the text that loaded.",
+        "highlight": null
+      }
+    ],
     "costs": [],
     "leverage": [],
     "trustpilot": {

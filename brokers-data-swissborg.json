@@ -1,35 +1,73 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://swissborg.com/ https://swissborg.com/about https://swissborg.com/legal/pricing-policy https://swissborg.com/legal/mica-transparency-hub https://swissborg.com/earn-crypto https://swissborg.com/payment-methods. Footer: the SwissBorg app is operated under MiCA licence A2026-011 in France by BlockNodes SAS, 29 rue Blanche, 75009 Paris. The about page also refers to an earlier Estonia virtual-currency licence and a French PSAN registration. The pricing policy lists a minimum deposit amount of €10 on every loyalty rank, next to percentage execution fees, so this is the stated minimum deposit amount rather than a separate order-book maker/taker rate. Bank-transfer deposits are free; fiat withdrawals are 0.1 Trustpilot www.trustpilot.com/review/swissborg.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.4 from 1,936 reviews, labelled Average. Homepage opened in a browser on 14 December 2026: https://swissborg.com/. No fee percentage and no licence number were printed."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://swissborg.com/ https://swissborg.com/about https://swissborg.com/legal/pricing-policy https://swissborg.com/legal/mica-transparency-hub https://swissborg.com/earn-crypto https://swissborg.com/payment-methods. Footer: the SwissBorg app is operated under MiCA licence A2026-011 in France by BlockNodes SAS, 29 rue Blanche, 75009 Paris. The about page also refers to an earlier Estonia virtual-currency licence and a French PSAN registration. The pricing policy lists a minimum deposit amount of €10 on every loyalty rank, next to percentage execution fees, so this is the stated minimum deposit amount rather than a separate order-book maker/taker rate. Bank-transfer deposits are free; fiat withdrawals are 0.1 Trustpilot www.trustpilot.com/review/swissborg.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.4 from 1,936 reviews, labelled Average. Homepage opened in a browser on 14 December 2026: https://swissborg.com/. No fee percentage and no licence number were printed. Pricing policy updated 8 October 2026 and the MiCA footer: exchange fee 0.99%, minimum €10, MiCA licence A2026-011, BlockNodes SAS. The homepage alone did not print these figures."
   },
   "broker": {
     "id": "swissborg",
     "name": "SwissBorg",
     "category": "crypto",
     "logo": "/brokers/swissborg.png",
-    "tagline": "A crypto app. The homepage says it is engineered in Switzerland and describes the service as MiCA compliant. It does not print a trading-fee percentage or a licence number.",
-    "about": "SwissBorg's homepage, opened on 14 December 2026, says the app is engineered in Switzerland and describes the service as licensed in Europe and MiCA compliant. It does not print a licence number or a company name next to that claim, so no regulator row is added. It does not print a maker, taker or swap fee. The app is described as able to buy, sell and exchange crypto, with trigger orders and automatic investing. A card product is named. No minimum deposit was on the page.",
-    "founded": null,
-    "headquarters": null,
+    "tagline": "A crypto app operated in France by BlockNodes SAS under MiCA licence A2026-011. The pricing policy lists a €10 minimum and a 0.99% exchange fee.",
+    "about": "SwissBorg's footer says the app is operated under MiCA licence A2026-011 in France by BlockNodes SAS, 29 rue Blanche, 75009 Paris. The about page gives a Lausanne address. The pricing policy, last updated 8 October 2026, lists a minimum of €10 on every loyalty rank and an exchange fee of 0.99% at every published rank. Crypto Bundle exchange runs from 1.49% down to 0.25% by rank. Bank-transfer deposits are described as free. Card, Google Pay and Apple Pay deposits are 2.25% down to 1.5% in the standard countries, and 4.5% down to 3.75% on the international schedule.",
+    "founded": 2017,
+    "headquarters": "Rue du Grand-Chêne 8, 1003 Lausanne, Switzerland",
     "min_deposit": 10,
     "currency": "EUR",
     "markets": [
       "crypto"
     ],
-    "regulators": [],
+    "regulators": [
+      {
+        "regulator": "AMF",
+        "country": "FR",
+        "entity": "BlockNodes SAS",
+        "licence_number": "A2026-011"
+      }
+    ],
     "platforms": [
       "SwissBorg app"
     ],
     "plans": [
       {
-        "name": "App account",
-        "price": "Not stated",
-        "billing_note": "Homepage, 14 December 2026: no trading-fee percentage and no minimum deposit were printed.",
+        "name": "Exchange",
+        "price": "€10",
+        "billing_note": "Pricing policy updated 8 October 2026: minimum €10 on every loyalty rank. Exchange fee 0.99% at every published rank. Crypto Bundle exchange is 1.49% down to 0.25% by rank.",
         "highlight": null
       }
     ],
-    "costs": [],
+    "costs": [
+      {
+        "title": "Exchange",
+        "rows": [
+          {
+            "label": "Digital and fiat exchange",
+            "value": "0.99% at every published rank",
+            "note": "Pricing policy exchange table. Cashback in BORG is listed from up to 5% of the fee on Standard to up to 99% for the top 10 Elite users. The policy says cashback can be changed, paused or stopped."
+          },
+          {
+            "label": "Crypto Bundle exchange",
+            "value": "1.49% to 0.25%",
+            "note": "Same policy, by loyalty rank. The homepage FAQ also describes exchange fees from 1.49% down to 0.25%, which matches the bundle table and not the 0.99% exchange table."
+          }
+        ]
+      },
+      {
+        "title": "Card, Google Pay and Apple Pay deposits",
+        "rows": [
+          {
+            "label": "Standard countries, by rank",
+            "value": "2.25% down to 1.5%",
+            "note": "Standard is 2.25%, Bronze 2%, Silver and Gold 1.75%, Platinum, Diamond and Elite 1.5%. The policy lists a set of European countries for the Standard rate."
+          },
+          {
+            "label": "International, by rank",
+            "value": "4.5% down to 3.75%",
+            "note": "The policy gives the UK and Switzerland as examples of international. Minimum deposit amount on this table is 10 euros at every rank. Minimum fee is 5 euros for Standard and Bronze and 3 euros from Silver upward."
+          }
+        ]
+      }
+    ],
     "leverage": [],
     "trustpilot": {
       "rating": 3.4,
@@ -42,6 +80,41 @@
     "logo_bg": "white",
     "mobile_app": true,
     "staking": true,
-    "regulators_note": "The homepage says the service is licensed in Europe and MiCA compliant. It does not print a licence number or the legal entity, so no regulator row is added."
+    "regulators_note": "Footer, read 14 December 2026: MiCA licence A2026-011 in France, BlockNodes SAS, 29 rue Blanche, 75009 Paris. The about page also refers to an earlier Estonia virtual-currency licence and a French PSAN registration. Those earlier numbers were not repeated in the text we kept, so they are not added as rows.",
+    "other_fees": [
+      {
+        "label": "Bank-transfer deposit",
+        "value": "No BlockNodes fee",
+        "note": "The sending bank may charge. Crypto deposits are also free of a BlockNodes fee. A network gas fee can still apply on the sending side."
+      },
+      {
+        "label": "Fiat withdrawal",
+        "value": "0.10%",
+        "note": "Every loyalty rank. Euro minimum fee 1.5 and maximum 100. Swiss franc 5 to 110. British pound 1.5 to 85. A withdrawal below the minimum fee is not allowed. The receiving bank may charge as well."
+      },
+      {
+        "label": "Crypto withdrawal",
+        "value": "0.1% plus the network gas fee",
+        "note": "The 0.1% execution fee has a minimum and a maximum that depend on the asset and the network."
+      },
+      {
+        "label": "Crypto Bundle subscription",
+        "value": "0.12% or 0.1% a month",
+        "note": "0.12% for Standard through Gold and 0.1% for Platinum, Diamond and Elite, deducted from the bundle balance. The Kids Bundle has a 0% buy and sell exchange fee and the same monthly subscription."
+      },
+      {
+        "label": "Auto-Invest",
+        "value": "0.99%",
+        "note": "Every rank. Minimum order 5 euros. Maximum 120,000 euros."
+      },
+      {
+        "label": "Smart Send",
+        "value": "No fee",
+        "note": "Stated for every loyalty rank."
+      }
+    ],
+    "countries_accepted": [
+      "FR"
+    ]
   }
 }

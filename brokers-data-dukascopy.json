@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.dukascopy.com/ https://www.dukascopy.com/swiss/english/about/company/ https://www.dukascopy.com/swiss/english/forex/forex-trading-accounts/. Minimum deposit USD 100 for ECN accounts at Dukascopy Bank SA and Dukascopy Europe. FINMA regulates Dukascopy Bank SA as a bank and a securities firm; no licence number is printed. Demo accounts are offered for forex/CFD, MT4, MT5 and binary options. Homepage lists Coin Reward Staking and Euro Reward Staking. Company history records a P2P crypto exchange marketplace. Dukascopy Europe states the client is not required to cover a negative balance; that sentence is not made for Dukascopy Bank SA. N Trustpilot www.trustpilot.com/review/dukascopy.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.1 from 825 reviews, labelled Average. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FINMA (CH)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. ECN minimum and FINMA wording structured on 14 December 2026 from https://www.dukascopy.com/swiss/english/forex/forex-trading-accounts/ and the company page. Founded year and a street address were not in the extract."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.dukascopy.com/ https://www.dukascopy.com/swiss/english/about/company/ https://www.dukascopy.com/swiss/english/forex/forex-trading-accounts/. Minimum deposit USD 100 for ECN accounts at Dukascopy Bank SA and Dukascopy Europe. FINMA regulates Dukascopy Bank SA as a bank and a securities firm; no licence number is printed. Demo accounts are offered for forex/CFD, MT4, MT5 and binary options. Homepage lists Coin Reward Staking and Euro Reward Staking. Company history records a P2P crypto exchange marketplace. Dukascopy Europe states the client is not required to cover a negative balance; that sentence is not made for Dukascopy Bank SA. N Trustpilot www.trustpilot.com/review/dukascopy.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.1 from 825 reviews, labelled Average. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FINMA (CH)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. ECN minimum and FINMA wording structured on 14 December 2026 from https://www.dukascopy.com/swiss/english/forex/forex-trading-accounts/ and the company page. Founded year and a street address were not in the extract. Additional figures from the official pages already cited on 14 December 2026 were added where the profile field was still empty. Read 14 December 2026 through a page reader after a direct download returned 403: https://www.dukascopy.com/swiss/english/about/company/, https://www.dukascopy.com/swiss/english/forex/forex-trading-accounts/ and https://www.dukascopy.com/swiss/english/forex/margin/."
   },
   "broker": {
     "id": "dukascopy",
@@ -10,8 +10,8 @@
     "logo": "/brokers/dukascopy.png",
     "tagline": "A Swiss broker. ECN accounts at Dukascopy Bank SA and Dukascopy Europe list a minimum of 100 USD.",
     "about": "Dukascopy's forex-account page lists a minimum deposit of 100 USD for ECN accounts at Dukascopy Bank SA and at Dukascopy Europe. FINMA regulates Dukascopy Bank SA as a bank and as a securities firm. No licence number is printed. Demo accounts are offered for forex and CFDs, MetaTrader 4, MetaTrader 5 and binary options. Dukascopy Europe says the client is not required to cover a negative balance. That sentence is not made for Dukascopy Bank SA. The homepage lists Coin Reward Staking and Euro Reward Staking.",
-    "founded": null,
-    "headquarters": null,
+    "founded": 2004,
+    "headquarters": "Geneva, Switzerland",
     "min_deposit": 100,
     "currency": "USD",
     "markets": [
@@ -38,8 +38,25 @@
         "highlight": null
       }
     ],
-    "costs": [],
-    "leverage": [],
+    "costs": [
+      {
+        "title": "Swiss forex page",
+        "rows": [
+          {
+            "label": "EUR/USD spread",
+            "value": "From 0.1",
+            "note": "Printed as 'eur/usd spread from 0.1' next to leverage up to 1:200. The unit is not labelled pips on that line."
+          }
+        ]
+      }
+    ],
+    "leverage": [
+      {
+        "market": "Forex and CFDs",
+        "value": "Up to 1:200",
+        "note": "Figure on the Swiss forex page for Dukascopy Bank SA, read 14 December 2026. The same page says leveraged CFDs can cause losses larger than the initial investment. Dukascopy Europe separately says the client is not required to cover a negative balance."
+      }
+    ],
     "trustpilot": {
       "rating": 3.1,
       "review_count": 825,
@@ -87,6 +104,15 @@
     ],
     "countries_excluded": null,
     "country_basis": "regulated-entity",
-    "regulators_note": "The company page says FINMA regulates Dukascopy Bank SA as a bank and a securities firm. No licence number is printed. Dukascopy Europe says the client is not required to cover a negative balance. That line is not stated for Dukascopy Bank SA."
+    "regulators_note": "The company page says FINMA regulates Dukascopy Bank SA as a bank and a securities firm. No licence number is printed. Dukascopy Europe says the client is not required to cover a negative balance. That line is not stated for Dukascopy Bank SA.",
+    "other_fees": [
+      {
+        "label": "Funding methods",
+        "value": "Cards, wire transfers and bank guarantees",
+        "note": "Named on the accounts page. No deposit or withdrawal fee amount was printed on the pages read."
+      }
+    ],
+    "leverage_summary": "Up to 1:200",
+    "leverage_note": "Leverage increases losses as well as gains, and you can lose more than you deposit. The cap depends on the product and where you live."
   }
 }

@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://roboforex.com/ https://roboforex.com/about/company/regulation/ https://roboforex.com/forex-trading/trading/specifications/ https://roboforex.com/promo/full-swap-free/ https://roboforex.com/clients/services/negative-balance-protection/. FSC Belize registration/licence 9759600 under the Securities Industry Act 2021; company registration 000001272. The specifications page says Prime accounts have no minimum deposit. Negative balance protection is described as a permanent feature. Swap-free accounts exist and may be unavailable in some regions; the page does not call them Islamic. The site says it does not target EU/EEA/UK clients and that the material is not intended for UK or Malaysian residents, and that it does not work in the Trustpilot www.trustpilot.com/review/roboforex.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 2.0 from 781 reviews, labelled Poor. Prime minimum and the Belize licence number structured on 14 December 2026 from the specifications and regulation pages. The company name beside licence 9759600 was not in the extract."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://roboforex.com/ https://roboforex.com/about/company/regulation/ https://roboforex.com/forex-trading/trading/specifications/ https://roboforex.com/promo/full-swap-free/ https://roboforex.com/clients/services/negative-balance-protection/. FSC Belize registration/licence 9759600 under the Securities Industry Act 2021; company registration 000001272. The specifications page says Prime accounts have no minimum deposit. Negative balance protection is described as a permanent feature. Swap-free accounts exist and may be unavailable in some regions; the page does not call them Islamic. The site says it does not target EU/EEA/UK clients and that the material is not intended for UK or Malaysian residents, and that it does not work in the Trustpilot www.trustpilot.com/review/roboforex.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 2.0 from 781 reviews, labelled Poor. Prime minimum and the Belize licence number structured on 14 December 2026 from the specifications and regulation pages. The company name beside licence 9759600 was not in the extract. Additional figures from the official pages already cited on 14 December 2026 were added where the profile field was still empty. Read on 14 December 2026 from roboforex.com/about/company/about, the RoboForex homepage account cards, and roboforex.com/clients/services/2000-up-leverage. RoboForex about page, 14 December 2026: RoboForex Ltd, FSC Belize licence 9759600. The Belize licence is not treated as acceptance of Belize residents."
   },
   "broker": {
     "id": "roboforex",
@@ -10,15 +10,22 @@
     "logo": "/brokers/roboforex.png",
     "tagline": "A CFD broker. Prime accounts are described as having no minimum deposit. The Belize licence number on the regulation page is 9759600.",
     "about": "RoboForex's specifications page says Prime accounts have no minimum deposit. Negative balance protection is described as a permanent feature. Swap-free accounts exist. The page says they may be unavailable in some regions, and it does not call them Islamic. The regulation page cites FSC Belize licence 9759600 under the Securities Industry Act 2021, and company registration 000001272. The extract does not put a company name next to that licence, so the number is kept in the note rather than as a regulator row. The site says it does not target clients in the EU, the EEA or the UK. The rest of that sentence was cut off in the extract, so no further country list is stored.",
-    "founded": null,
-    "headquarters": null,
+    "founded": 2009,
+    "headquarters": "2118 Guava Street, Belama Phase 1, Belize City, Belize",
     "min_deposit": 0,
     "currency": "USD",
     "markets": [
       "forex",
       "cfds"
     ],
-    "regulators": [],
+    "regulators": [
+      {
+        "regulator": "FSC",
+        "country": "BZ",
+        "entity": "RoboForex Ltd",
+        "licence_number": "9759600"
+      }
+    ],
     "platforms": [
       "MetaTrader 4",
       "MetaTrader 5",
@@ -32,8 +39,40 @@
         "highlight": null
       }
     ],
-    "costs": [],
-    "leverage": [],
+    "costs": [
+      {
+        "title": "Account cards on the RoboForex homepage",
+        "rows": [
+          {
+            "label": "ProCent and Pro spreads",
+            "value": "Floating from 1.3 points",
+            "note": "Commission on those cards is shown as 0%. The page says points, not pips, and does not name the pair."
+          },
+          {
+            "label": "Prime, ECN and R StocksTrader spreads",
+            "value": "Floating from 0 points",
+            "note": "Same homepage cards. No commission figure was printed on the Prime, ECN or R StocksTrader cards in the text that loaded."
+          }
+        ]
+      }
+    ],
+    "leverage": [
+      {
+        "market": "ProCent and Pro",
+        "value": "Up to 1:2000",
+        "note": "Homepage account cards and the increased-leverage page. On real accounts the page says leverage is cut to 1:1000 from 11:00 p.m. to 1:00 a.m. EET over the weekend, and also if equity is above 10,000 USD or the same amount in the account currency."
+      },
+      {
+        "market": "Prime",
+        "value": "Up to 1:300",
+        "note": "Homepage account card."
+      },
+      {
+        "market": "ECN and R StocksTrader",
+        "value": "Up to 1:500",
+        "note": "Homepage account cards."
+      }
+    ],
     "trustpilot": {
       "rating": 2.0,
       "review_count": 781,
@@ -60,6 +99,15 @@
     "countries_accepted": null,
     "islamic_account": true,
     "islamic_conditions": "A swap-free page exists. RoboForex says swap-free may be unavailable in some regions. The page does not call the account Islamic.",
-    "regulators_note": "Regulation page: FSC Belize licence 9759600 under the Securities Industry Act 2021, and company registration 000001272. The extract does not name the company beside the licence, so it is not added as a regulator row."
+    "regulators_note": "Regulation page: FSC Belize licence 9759600 under the Securities Industry Act 2021, and company registration 000001272. The extract does not name the company beside the licence, so it is not added as a regulator row. The about page names RoboForex Ltd next to FSC Belize licence 9759600.",
+    "other_fees": [
+      {
+        "label": "Withdrawals",
+        "value": "Three commission-free withdrawals a month",
+        "note": "Stated in the about-page history for 2025 and on the homepage account cards as 0% commission on withdrawals three times a month. A fee for further withdrawals was not printed on those pages."
+      }
+    ],
+    "leverage_summary": "Up to 1:2000",
+    "leverage_note": "Leverage increases losses as well as gains, and you can lose more than you deposit. The cap depends on the product and where you live."
   }
 }

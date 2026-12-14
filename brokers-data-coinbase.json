@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.coinbase.com/ https://www.coinbase.com/legal/licenses. Homepage offers stocks, futures and perpetuals. Coinbase Derivatives, LLC is a CFTC-registered designated contract market. Coinbase National Trust Company is an OCC-chartered national trust bank. Coinbase Custody Trust Company, LLC is a NYDFS limited-purpose trust company, NMLS 2455008. Coinbase, Inc. publishes money-transmitter licences for many US states on the licenses page; New York virtual-currency licence 122466 and money-transmitter licence MT 103755 are listed there. California disclosur Trustpilot www.trustpilot.com/review/coinbase.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.9 from 23,434 reviews, labelled Great. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (CFTC (US)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Country basis 2026-12-14: accepted-list for the UK entity. https://www.coinbase.com/legal/user_agreement/uk (updated 3 December 2026) is the agreement for customers who reside in the UK and in Switzerland, Andorra, Gibraltar, Guernsey, the Isle of Man, Jersey, Monaco and San Marino. CB Payments Ltd is authorised by the FCA under the Electronic Money Regulations (register number 900635), registered with the FCA for cryptoasset activity (900635), and authorised as a MiFID investment firm (1045733). Licences structured on 14 December 2026 from https://www.coinbase.com/legal/licenses. NMLS 2455008, New York 122466 and MT 103755. No spot fee percentage was in the text we kept."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.coinbase.com/ https://www.coinbase.com/legal/licenses. Homepage offers stocks, futures and perpetuals. Coinbase Derivatives, LLC is a CFTC-registered designated contract market. Coinbase National Trust Company is an OCC-chartered national trust bank. Coinbase Custody Trust Company, LLC is a NYDFS limited-purpose trust company, NMLS 2455008. Coinbase, Inc. publishes money-transmitter licences for many US states on the licenses page; New York virtual-currency licence 122466 and money-transmitter licence MT 103755 are listed there. California disclosur Trustpilot www.trustpilot.com/review/coinbase.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.9 from 23,434 reviews, labelled Great. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (CFTC (US)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Country basis 2026-12-14: accepted-list for the UK entity. https://www.coinbase.com/legal/user_agreement/uk (updated 3 December 2026) is the agreement for customers who reside in the UK and in Switzerland, Andorra, Gibraltar, Guernsey, the Isle of Man, Jersey, Monaco and San Marino. CB Payments Ltd is authorised by the FCA under the Electronic Money Regulations (register number 900635), registered with the FCA for cryptoasset activity (900635), and authorised as a MiFID investment firm (1045733). Licences structured on 14 December 2026 from https://www.coinbase.com/legal/licenses. NMLS 2455008, New York 122466 and MT 103755. No spot fee percentage was in the text we kept. Additional figures from the official pages already cited on 14 December 2026 were added where the profile field was still empty. Read 14 December 2026: https://www.coinbase.com/legal/licenses, https://www.coinbase.com/about and https://help.coinbase.com/en/coinbase/trading-and-funding/pricing-and-fees/fees. A direct download of coinbase.com returned 403; these three pages were read through a page reader."
   },
   "broker": {
     "id": "coinbase",
@@ -56,7 +56,33 @@
         "highlight": null
       }
     ],
-    "costs": [],
+    "costs": [
+      {
+        "title": "Crypto trades",
+        "rows": [
+          {
+            "label": "Simple buy, sell or convert",
+            "value": "Shown before you submit",
+            "note": "The help page says the Coinbase fee depends on payment method, order size, market, location and other costs. A spread is included in simple quotes. Coinbase Advanced has no spread because you use the order book."
+          },
+          {
+            "label": "Simple limit orders",
+            "value": "1% execution fee",
+            "note": "Plus a Coinbase fee the help page says may be 1.875% and varies by payment method. Both are shown before the order."
+          },
+          {
+            "label": "California maximum",
+            "value": "Up to $10 under $200, otherwise up to 6%",
+            "note": "The licenses page says this is the maximum Coinbase Fee for California residents. The fee you pay is calculated at order time and will not exceed that maximum."
+          },
+          {
+            "label": "Staking commission",
+            "value": "35% of rewards",
+            "note": "Standard commission named for ADA, ATOM, AVAX, DOT, ETH, MATIC, SOL and XTZ. There is no fee to stake. Eligible Coinbase One members are listed at lower commissions. The shown APY is after commission."
+          }
+        ]
+      }
+    ],
     "leverage": [],
     "trustpilot": {
       "rating": 3.9,
@@ -84,6 +110,23 @@
     ],
     "countries_excluded": null,
     "country_basis": "regulated-entity",
-    "regulators_note": "Licences page, 14 December 2026: Coinbase Custody Trust Company, LLC, NMLS 2455008. Coinbase, Inc. lists New York virtual-currency licence 122466 and money-transmitter licence MT 103755. Coinbase Derivatives, LLC is a CFTC-registered designated contract market, with no licence number in the extract. Coinbase National Trust Company is described as OCC-chartered, with no charter number in the extract."
+    "regulators_note": "Licences page, 14 December 2026: Coinbase Custody Trust Company, LLC, NMLS 2455008. Coinbase, Inc. lists New York virtual-currency licence 122466 and money-transmitter licence MT 103755. Coinbase Derivatives, LLC is a CFTC-registered designated contract market, with no licence number in the extract. Coinbase National Trust Company is described as OCC-chartered, with no charter number in the extract.",
+    "other_fees": [
+      {
+        "label": "Cash in or cash out",
+        "value": "Depends on the payment method",
+        "note": "The fees page says you may be charged when you add cash or cash out, and that the fee is shown before you confirm. It does not print one rate."
+      },
+      {
+        "label": "Crypto send on-chain",
+        "value": "Network fee estimate",
+        "note": "Charged from an estimate of network fees. The amount Coinbase pays can differ. USDT withdrawals add 0.01% processing, capped at 20 USDT. Lightning bitcoin sends are 0.2%."
+      },
+      {
+        "label": "Transfer to another Coinbase user",
+        "value": "No charge",
+        "note": "Stated for transfers between primary balances. Holding cash and hosted crypto is described as free of charge."
+      }
+    ]
   }
 }

@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://coincheck.com/ https://coincheck.com/info/fee. Homepage says crypto can be bought and sold for as little as 500 JPY and that the Coincheck Exchange trades Bitcoin with no transaction fees. The fee page sets a marketplace fee equivalent of 0.1% to 5.0% (1.7% to 7.0% for some assets). Exchange, leverage and deposit fees are on separate pages that were not given numeric rates here. Staking: 70% of eligible ETH staking rewards is the granted percentage; Coincheck keeps the remainder as its fee. Registrations: crypto-asset exchange Kanto Finance Trustpilot www.trustpilot.com/review/coincheck.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.7 from 18 reviews, labelled Bad. Fees structured on 14 December 2026 from https://coincheck.com/info/fee and the homepage. Marketplace 0.1% to 5.0%. Buys from 500 yen. The Kanto Finance Bureau number was cut off and is not stored."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://coincheck.com/ https://coincheck.com/info/fee. Homepage says crypto can be bought and sold for as little as 500 JPY and that the Coincheck Exchange trades Bitcoin with no transaction fees. The fee page sets a marketplace fee equivalent of 0.1% to 5.0% (1.7% to 7.0% for some assets). Exchange, leverage and deposit fees are on separate pages that were not given numeric rates here. Staking: 70% of eligible ETH staking rewards is the granted percentage; Coincheck keeps the remainder as its fee. Registrations: crypto-asset exchange Kanto Finance Trustpilot www.trustpilot.com/review/coincheck.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.7 from 18 reviews, labelled Bad. Fees structured on 14 December 2026 from https://coincheck.com/info/fee and the homepage. Marketplace 0.1% to 5.0%. Buys from 500 yen. The Kanto Finance Bureau number was cut off and is not stored. Coincheck registration lines read 14 December 2026: Coincheck, Inc., Kanto Finance Bureau 00014, and Kanto Local Finance Bureau 3540 and 00002."
   },
   "broker": {
     "id": "coincheck",
@@ -17,7 +17,26 @@
     "markets": [
       "crypto"
     ],
-    "regulators": [],
+    "regulators": [
+      {
+        "regulator": "Kanto Finance Bureau",
+        "country": "JP",
+        "entity": "Coincheck, Inc.",
+        "licence_number": "00014"
+      },
+      {
+        "regulator": "Kanto Local Finance Bureau",
+        "country": "JP",
+        "entity": "Coincheck, Inc.",
+        "licence_number": "3540"
+      },
+      {
+        "regulator": "Kanto Local Finance Bureau",
+        "country": "JP",
+        "entity": "Coincheck, Inc.",
+        "licence_number": "00002"
+      }
+    ],
     "platforms": [],
     "plans": [
       {
@@ -68,6 +87,9 @@
     "mobile_app": true,
     "staking": true,
     "deposit_label": "Homepage says crypto can be bought or sold for as little as 500 yen. That may be a trade size rather than an account-opening deposit.",
-    "regulators_note": "The registration line says a crypto-asset exchange registration with the Kanto Finance Bureau. The number was cut off in the extract and is not stored. Staking: 70% of eligible ETH staking rewards is passed on. Coincheck keeps the remainder as its fee."
+    "regulators_note": "The registration line says a crypto-asset exchange registration with the Kanto Finance Bureau. The number was cut off in the extract and is not stored. Staking: 70% of eligible ETH staking rewards is passed on. Coincheck keeps the remainder as its fee.",
+    "countries_accepted": [
+      "JP"
+    ]
   }
 }

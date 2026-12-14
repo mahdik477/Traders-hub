@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.luno.com/ https://www.luno.com/about https://www.luno.com/legal/licenses https://www.luno.com/legal/compliance. Licences page last updated 21 Mar 2025. South Africa entry also gives credit-provider number NCRCP22123. Nigeria also has SEC approval-in-principle for an incubation programme, without a licence number. Malaysia entry is a Recognised Market Operator licence with no number printed. Bermuda entry is a Class F digital asset business licence with no number printed. UK entry is a financial-intelligence reporting registration, company 10388856, not described as an FCA investment licence. Homepage says Trustpilot www.trustpilot.com/review/luno.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.0 from 7,474 reviews, labelled Great. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (OJK (ID)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Licences page structured on 14 December 2026 from https://www.luno.com/legal/licenses. Credit-provider number NCRCP22123. No trading fee was in the text we kept. The UK entry is not stored as an FCA investment licence. Profile fields filled on 14 December 2026 from official pages. Read on 14 December 2026 from Luno’s about page, South Africa privacy policy, licences page last updated 21 March 2025, Indonesia and general fee help pages, and the Luno International terms updated 21 August 2026."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.luno.com/ https://www.luno.com/about https://www.luno.com/legal/licenses https://www.luno.com/legal/compliance. Licences page last updated 21 Mar 2025. South Africa entry also gives credit-provider number NCRCP22123. Nigeria also has SEC approval-in-principle for an incubation programme, without a licence number. Malaysia entry is a Recognised Market Operator licence with no number printed. Bermuda entry is a Class F digital asset business licence with no number printed. UK entry is a financial-intelligence reporting registration, company 10388856, not described as an FCA investment licence. Homepage says Trustpilot www.trustpilot.com/review/luno.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.0 from 7,474 reviews, labelled Great. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (OJK (ID)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Licences page structured on 14 December 2026 from https://www.luno.com/legal/licenses. Credit-provider number NCRCP22123. No trading fee was in the text we kept. The UK entry is not stored as an FCA investment licence. Profile fields filled on 14 December 2026 from official pages. Read on 14 December 2026 from Luno’s about page, South Africa privacy policy, licences page last updated 21 March 2025, Indonesia and general fee help pages, and the Luno International terms updated 21 August 2026. Additional figures from the official pages already cited on 14 December 2026 were added where the profile field was still empty. Read on 14 December 2026 from Luno’s about page, South Africa privacy policy, licences page last updated 21 March 2025, Indonesia and general fee help pages, and the Luno International terms updated 21 August 2026."
   },
   "broker": {
     "id": "luno",
@@ -75,7 +75,43 @@
         "highlight": null
       }
     ],
-    "costs": [],
+    "costs": [
+      {
+        "title": "Indonesia exchange",
+        "rows": [
+          {
+            "label": "Taker buy",
+            "value": "0.2122%",
+            "note": "Help page updated 10 November 2026. Includes a 0.0111% CFX fee. Selling also includes 0.21% final income tax."
+          },
+          {
+            "label": "Taker sell",
+            "value": "0.3722%",
+            "note": "Same page."
+          },
+          {
+            "label": "Maker buy",
+            "value": "0.1122%",
+            "note": "Same page."
+          },
+          {
+            "label": "Maker sell",
+            "value": "0.2822%",
+            "note": "Same page."
+          }
+        ]
+      },
+      {
+        "title": "Exchange maker fee range",
+        "rows": [
+          {
+            "label": "Maker fee",
+            "value": "-0.02% to 0.40%",
+            "note": "Help page updated 12 November 2026. The range depends on trading tier and region. Instant buy and sell uses a quote-specific transaction cost rather than this table."
+          }
+        ]
+      }
+    ],
     "leverage": [],
     "trustpilot": {
       "rating": 4.0,

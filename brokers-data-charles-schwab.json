@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.schwab.com/ https://www.schwab.com/legal/schwab-pricing-guide-for-individual-investors https://www.schwab.com/trading/thinkorswim/compare-platforms https://www.schwab.com/fractional-shares. The April 2026 pricing guide sets a $0 minimum for Schwab One, IRA and Schwab One International accounts. Organisation accounts have a minimum that is not published and must be requested. Online options are $0 plus $0.65 per contract. Futures and futures options are $2.25 per contract per side through Charles Schwab Futures and Forex LLC, plus NFA and exchange fees. Forex trades are $0 commission with the cost in the spread. Fractional shares cover more than 7,000 U.S. stocks and ETFs from $1. t Trustpilot www.trustpilot.com/review/schwab.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.5 from 794 reviews, labelled Bad. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FINRA (US)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Pricing guide structured on 14 December 2026 from https://www.schwab.com/legal/schwab-pricing-guide-for-individual-investors. $0 minimum on Schwab One and IRA. Options $0.65 per contract."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.schwab.com/ https://www.schwab.com/legal/schwab-pricing-guide-for-individual-investors https://www.schwab.com/trading/thinkorswim/compare-platforms https://www.schwab.com/fractional-shares. The April 2026 pricing guide sets a $0 minimum for Schwab One, IRA and Schwab One International accounts. Organisation accounts have a minimum that is not published and must be requested. Online options are $0 plus $0.65 per contract. Futures and futures options are $2.25 per contract per side through Charles Schwab Futures and Forex LLC, plus NFA and exchange fees. Forex trades are $0 commission with the cost in the spread. Fractional shares cover more than 7,000 U.S. stocks and ETFs from $1. t Trustpilot www.trustpilot.com/review/schwab.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.5 from 794 reviews, labelled Bad. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FINRA (US)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Pricing guide structured on 14 December 2026 from https://www.schwab.com/legal/schwab-pricing-guide-for-individual-investors. $0 minimum on Schwab One and IRA. Options $0.65 per contract. Additional figures from the official pages already cited on 14 December 2026 were added where the profile field was still empty. Read 14 December 2026: https://www.schwab.com/, https://www.schwab.com/legal/schwab-pricing-guide-for-individual-investors, https://www.schwab.com/trading/thinkorswim/compare-platforms, https://www.schwab.com/fractional-shares and the FINRA BrokerCheck firm search API for Charles Schwab & Co. BrokerCheck firm 5393, read 14 December 2026: Charles Schwab & Co., Inc., FINRA CRD 5393, SEC 8-16514."
   },
   "broker": {
     "id": "charles-schwab",
@@ -24,6 +24,20 @@
         "regulator": "FINRA",
         "country": "US",
         "entity": "Charles Schwab & Co., Inc."
+      },
+      {
+        "regulator": "FINRA",
+        "country": "US",
+        "entity": "Charles Schwab & Co., Inc.",
+        "licence_number": "5393",
+        "register_url": "https://brokercheck.finra.org/firm/summary/5393"
+      },
+      {
+        "regulator": "SEC",
+        "country": "US",
+        "entity": "Charles Schwab & Co., Inc.",
+        "licence_number": "8-16514",
+        "register_url": "https://brokercheck.finra.org/firm/summary/5393"
       }
     ],
     "platforms": [
@@ -83,6 +97,18 @@
       "US"
     ],
     "countries_excluded": null,
-    "country_basis": "regulated-entity"
+    "country_basis": "regulated-entity",
+    "other_fees": [
+      {
+        "label": "Outgoing wire",
+        "value": "$25, or $15 online",
+        "note": "Households with $100,000 or more get three free online domestic wires per quarter."
+      },
+      {
+        "label": "Incoming wire",
+        "value": "No fee",
+        "note": "Stated in the cashiering table of the individual-investor pricing guide."
+      }
+    ]
   }
 }

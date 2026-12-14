@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.poloniex.com/ https://www.poloniex.com/fee https://www.poloniex.com/futures/trade. VIP 0 base spot rate on the fee page is 0.2000% maker and 0.2000% taker. The same row shows 0.1400%/0.1400% when the TRX/HTX deduction applies. Higher VIP tiers are lower, including a 0% maker rate at VIP 8. The futures page lists USDT perpetual contracts. No licence, UAE permission, P2P, staking or proof-of-reserves URL was on the pages opened. Trustpilot www.trustpilot.com/review/poloniex.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.9 from 415 reviews, labelled Poor. Spot fees read in a browser on 14 December 2026: https://poloniex.com/fee. VIP 0 is 0.2000% maker and taker, or 0.1400% if the fee is paid in TRX or HTX."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.poloniex.com/ https://www.poloniex.com/fee https://www.poloniex.com/futures/trade. VIP 0 base spot rate on the fee page is 0.2000% maker and 0.2000% taker. The same row shows 0.1400%/0.1400% when the TRX/HTX deduction applies. Higher VIP tiers are lower, including a 0% maker rate at VIP 8. The futures page lists USDT perpetual contracts. No licence, UAE permission, P2P, staking or proof-of-reserves URL was on the pages opened. Trustpilot www.trustpilot.com/review/poloniex.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.9 from 415 reviews, labelled Poor. Spot fees read in a browser on 14 December 2026: https://poloniex.com/fee. VIP 0 is 0.2000% maker and taker, or 0.1400% if the fee is paid in TRX or HTX. Additional figures from the official pages already cited on 14 December 2026 were added where the profile field was still empty. Read on 14 December 2026 from poloniex.com/support/terms and the spot fee table at poloniex.com/fee/spot."
   },
   "broker": {
     "id": "poloniex",
@@ -56,6 +56,13 @@
     "logo_bg": "white",
     "futures_offered": true,
     "spot_maker_fee": "0.20%",
-    "spot_taker_fee": "0.2000%"
+    "spot_taker_fee": "0.2000%",
+    "other_fees": [
+      {
+        "label": "Withdrawal",
+        "value": "A fee can apply",
+        "note": "The user agreement says you must keep enough balance to cover withdrawal fees, and Poloniex can refuse a withdrawal that is below the fee. The spot fee page that loaded did not print the withdrawal amount."
+      }
+    ]
   }
 }

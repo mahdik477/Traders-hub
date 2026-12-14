@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.thinkmarkets.com/ https://www.thinkmarkets.com/uk/uk-broker/ https://www.thinkmarkets.com/au/au-broker/ https://www.thinkmarkets.com/ae/uae-broker/. Minimum deposit depends on the entity: £10 for the UK firm, $10 for the UAE firm, and no minimum deposit for the Australian firm. Account currencies above are entity-specific, not one combined account. UK and Australia pages state negative balance protection for retail clients. The global homepage says gold spreads from $0.19; the UAE page says gold spreads from $0.10. The Australia page names MT4 and TradingView; the UK and UAE pages also name MT5. DIFC company registration 7113 is stated along Trustpilot www.trustpilot.com/review/thinkmarkets.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.5 from 549 reviews, labelled Average. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (ASIC (AU), DFSA (AE), FCA (GB)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Entity minimums structured on 14 December 2026 from the UK, Australia and UAE ThinkMarkets pages. No single minimum deposit is stored. DIFC company registration 7113 had no licence number in the extract."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.thinkmarkets.com/ https://www.thinkmarkets.com/uk/uk-broker/ https://www.thinkmarkets.com/au/au-broker/ https://www.thinkmarkets.com/ae/uae-broker/. Minimum deposit depends on the entity: £10 for the UK firm, $10 for the UAE firm, and no minimum deposit for the Australian firm. Account currencies above are entity-specific, not one combined account. UK and Australia pages state negative balance protection for retail clients. The global homepage says gold spreads from $0.19; the UAE page says gold spreads from $0.10. The Australia page names MT4 and TradingView; the UK and UAE pages also name MT5. DIFC company registration 7113 is stated along Trustpilot www.trustpilot.com/review/thinkmarkets.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.5 from 549 reviews, labelled Average. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (ASIC (AU), DFSA (AE), FCA (GB)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Entity minimums structured on 14 December 2026 from the UK, Australia and UAE ThinkMarkets pages. No single minimum deposit is stored. DIFC company registration 7113 had no licence number in the extract. Additional figures from the official pages already cited on 14 December 2026 were added where the profile field was still empty. Read on 14 December 2026 from thinkmarkets.com/uk/uk-broker, the UK about help centre, the ThinkMarkets trading-fees article, and the Australia margin FX and CFD product disclosure statement dated 8 November 2024."
   },
   "broker": {
     "id": "thinkmarkets",
@@ -11,7 +11,7 @@
     "tagline": "A CFD broker. The UK page says £10, the UAE page says $10, and the Australia page says no minimum deposit.",
     "about": "ThinkMarkets publishes a different minimum on each company site. The UK firm says £10. The UAE firm says $10. The Australian firm says there is no minimum deposit. Those figures are not one account, so no single minimum is stored. The global homepage says gold spreads from $0.19. The UAE page says gold spreads from $0.10. The UK and Australia pages state negative balance protection for retail clients. Australia names MetaTrader 4 and TradingView. The UK and UAE pages also name MetaTrader 5. DIFC company registration 7113 is mentioned in the extract. A licence number next to it was not in the text we kept.",
     "founded": null,
-    "headquarters": null,
+    "headquarters": "G07, 35 New Broad Street, London EC2M 1NH, United Kingdom",
     "min_deposit": null,
     "currency": "USD",
     "markets": [
@@ -81,7 +81,33 @@
         ]
       }
     ],
-    "leverage": [],
+    "leverage": [
+      {
+        "market": "Australia retail, major FX",
+        "value": "30:1",
+        "note": "Australia product disclosure statement, ASIC product intervention order caps."
+      },
+      {
+        "market": "Australia retail, minor FX, gold or a major index",
+        "value": "20:1",
+        "note": "Same document."
+      },
+      {
+        "market": "Australia retail, other commodities or a minor index",
+        "value": "10:1",
+        "note": "Same document."
+      },
+      {
+        "market": "Australia retail, shares or other underlyings",
+        "value": "5:1",
+        "note": "Same document."
+      },
+      {
+        "market": "Australia retail, crypto CFDs",
+        "value": "2:1",
+        "note": "Same document. The UK page says crypto CFDs are not available to UK retail clients and that UK leverage follows FCA rules. It does not print the UK ratios."
+      }
+    ],
     "trustpilot": {
       "rating": 3.5,
       "review_count": 549,
@@ -118,6 +144,20 @@
     "countries_excluded": null,
     "country_basis": "regulated-entity",
     "deposit_label": "Depends on the company: £10 in the UK, $10 in the UAE, and no minimum on the Australia page.",
-    "costs_note": "Gold spreads are $0.19 on the global homepage and $0.10 on the UAE page. Minimum deposits differ by company and are not combined into one number."
+    "costs_note": "Gold spreads are $0.19 on the global homepage and $0.10 on the UAE page. Minimum deposits differ by company and are not combined into one number.",
+    "other_fees": [
+      {
+        "label": "UK deposits",
+        "value": "No deposit fee stated",
+        "note": "UK page: bank transfer, debit and credit cards, Apple Pay, Google Pay, Neteller and Skrill."
+      },
+      {
+        "label": "Overnight financing",
+        "value": "Can be charged or credited",
+        "note": "UK help centre: a swap can apply when a CFD or FX position is held past the daily rollover. The global fees article also names inactivity fees, a premium for a stop that is held open, dividend adjustments and swap-free administration fees, without amounts on the page that loaded."
+      }
+    ],
+    "leverage_summary": "Up to 30:1",
+    "leverage_note": "Leverage increases losses as well as gains, and you can lose more than you deposit. The cap depends on the product and where you live."
   }
 }

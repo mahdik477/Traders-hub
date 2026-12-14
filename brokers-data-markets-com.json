@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.markets.com/ https://www.markets.com/about/legal-trading-regulation/ https://www.markets.com/about/our-group/ https://www.markets.com/about/global-offering/ https://www.markets.com/ae/. Group page also lists Markets International Ltd, Saint Vincent and the Grenadines registration 27030 BC 2023, described as registered rather than as holding a named licence. The /ae/ page still cites CySEC and FSCA and does not state a UAE licence. Safecap company number HE186196. Negative balance protection is stated for the FSCA, CySEC and SVG descriptions, and again on the /ae/ page for eligible retail accounts. Trustpilot www.trustpilot.com/review/markets.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.2 from 1,265 reviews, labelled Average. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (CySEC (CY), FSCA (ZA)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Group and UAE pages structured on 14 December 2026. No minimum deposit or spread was in the text we kept. No UAE licence is stated on the UAE page. Profile fields filled on 14 December 2026 from official pages. Read on 14 December 2026 from the markets.com group page and FAQ, the account-type and CFD pages, and CySEC’s register entry for Safecap Investments Ltd."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.markets.com/ https://www.markets.com/about/legal-trading-regulation/ https://www.markets.com/about/our-group/ https://www.markets.com/about/global-offering/ https://www.markets.com/ae/. Group page also lists Markets International Ltd, Saint Vincent and the Grenadines registration 27030 BC 2023, described as registered rather than as holding a named licence. The /ae/ page still cites CySEC and FSCA and does not state a UAE licence. Safecap company number HE186196. Negative balance protection is stated for the FSCA, CySEC and SVG descriptions, and again on the /ae/ page for eligible retail accounts. Trustpilot www.trustpilot.com/review/markets.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.2 from 1,265 reviews, labelled Average. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (CySEC (CY), FSCA (ZA)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Group and UAE pages structured on 14 December 2026. No minimum deposit or spread was in the text we kept. No UAE licence is stated on the UAE page. Profile fields filled on 14 December 2026 from official pages. Read on 14 December 2026 from the markets.com group page and FAQ, the account-type and CFD pages, and CySEC’s register entry for Safecap Investments Ltd. Additional figures from the official pages already cited on 14 December 2026 were added where the profile field was still empty. Read on 14 December 2026 from the markets.com group page and FAQ, the account-type and CFD pages, and CySEC’s register entry for Safecap Investments Ltd. Markets.com FAQ, 14 December 2026: one deposit minimum, the equivalent of 100 in USD, EUR or GBP."
   },
   "broker": {
     "id": "markets-com",
@@ -12,7 +12,7 @@
     "about": "Markets.com states negative balance protection in its descriptions of the FSCA, CySEC and Saint Vincent arrangements, and again on the UAE page for eligible retail accounts. The group page lists Markets International Ltd, Saint Vincent and the Grenadines registration 27030 BC 2023, and describes it as registered rather than as holding a named licence. The UAE page still cites CySEC and the FSCA and does not state a UAE licence. Safecap's company number in the extract is HE186196. A minimum deposit and a spread were not in the text we kept.",
     "founded": null,
     "headquarters": null,
-    "min_deposit": null,
+    "min_deposit": 100,
     "currency": "USD",
     "markets": [
       "cfds"
@@ -43,7 +43,38 @@
         "highlight": null
       }
     ],
-    "costs": [],
+    "costs": [
+      {
+        "title": "Account-type table",
+        "rows": [
+          {
+            "label": "Standard and Micro spread",
+            "value": "From 0.7 pips",
+            "note": "markets.com account-type page. No commission on Standard and Micro."
+          },
+          {
+            "label": "Raw spread",
+            "value": "From 0.1 pips",
+            "note": "Commission is marked yes. The amount is not on that table."
+          }
+        ]
+      },
+      {
+        "title": "CFD page minimums",
+        "rows": [
+          {
+            "label": "Forex minimum spread",
+            "value": "0.090 pips",
+            "note": "CFD trading page, with maximum leverage 1:1000 and commission 0 USD on that table. This is a different spread from the 0.7 pip account table, so both are kept."
+          },
+          {
+            "label": "Share CFD minimum spread",
+            "value": "0.01",
+            "note": "Same CFD table. Maximum leverage 1:10. Commission 0 USD."
+          }
+        ]
+      }
+    ],
     "leverage": [
       {
         "market": "Retail clients, FAQ",
@@ -126,6 +157,7 @@
       }
     ],
     "leverage_summary": "1:300 in the retail FAQ; higher caps on other pages",
-    "leverage_note": "Leverage increases losses as well as gains, and you can lose more than you deposit. The cap depends on the product and where you live."
+    "leverage_note": "Leverage increases losses as well as gains, and you can lose more than you deposit. The cap depends on the product and where you live.",
+    "deposit_label": "The FAQ states one deposit minimum, the equivalent of 100 in USD, EUR or GBP."
   }
 }
