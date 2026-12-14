@@ -1,15 +1,15 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.tradestation.com/ https://www.tradestation.com/pricing/ https://www.tradestation.com/platforms-and-tools/tradingview/ https://www.tradestation.com/platforms-and-tools/mobile-apps https://www.tradestation.com/platforms-and-tools/simulated-trading. Homepage: TradeStation Securities is registered with the CFTC and is a member of FINRA, NFA and SIPC, and offers securities and futures. Simulated trading is offered. The pricing page describes volume-based commissions, but the commission table did not render as text, so no stock commission figure is recorded. Trustpilot www.trustpilot.com/review/tradestation.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.5 from 1,482 reviews, labelled Excellent. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (CFTC (US), FINRA (US), NFA (US)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.tradestation.com/ https://www.tradestation.com/pricing/ https://www.tradestation.com/platforms-and-tools/tradingview/ https://www.tradestation.com/platforms-and-tools/mobile-apps https://www.tradestation.com/platforms-and-tools/simulated-trading. Homepage: TradeStation Securities is registered with the CFTC and is a member of FINRA, NFA and SIPC, and offers securities and futures. Simulated trading is offered. The pricing page describes volume-based commissions, but the commission table did not render as text, so no stock commission figure is recorded. Trustpilot www.trustpilot.com/review/tradestation.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.5 from 1,482 reviews, labelled Excellent. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (CFTC (US), FINRA (US), NFA (US)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Pricing page read 14 December 2026: https://www.tradestation.com/pricing/. Stock commission $0 per share. Options from $0.80 per contract per side in the lowest volume band."
   },
   "broker": {
     "id": "tradestation",
     "name": "TradeStation",
     "category": "stocks",
     "logo": "/brokers/tradestation.png",
-    "tagline": null,
-    "about": "TradeStation is a brokerage for stocks, options and futures, from its own website.",
+    "tagline": "A US broker. The pricing page lists stock and ETF commission at $0 per share, with extra per-share fees that depend on monthly volume.",
+    "about": "TradeStation's pricing page lists stock and ETF commission at $0 per share. Sub-dollar and OTC stocks are $0.005 per share. Direct-routing and clearing fees change with the number of shares traded in a month. For options, the 0 to 500 contract band is $0.80 per contract per side for a single leg, $0.40 for a multi-leg order, and $1.00 for an index option. Those options rates fall as monthly volume rises, and the page shows $0 commission per contract per side above 10,000 contracts. A direct-routing options fee of $1.00 per contract per side is also listed. Futures traded on FuturesPlus are $1.75 per contract per side. No account-opening minimum was on the text that loaded.",
     "founded": null,
     "headquarters": null,
     "min_deposit": null,
@@ -44,8 +44,61 @@
       "TradeStation Web",
       "TradeStation Mobile"
     ],
-    "plans": [],
-    "costs": [],
+    "plans": [
+      {
+        "name": "US pricing",
+        "price": "Not stated",
+        "billing_note": "Pricing page, 14 December 2026: stocks and ETFs $0 per share. No opening minimum was in the text that loaded. Options and futures fees depend on the product and on monthly volume.",
+        "highlight": null
+      }
+    ],
+    "costs": [
+      {
+        "title": "Stocks and ETFs",
+        "rows": [
+          {
+            "label": "Commission",
+            "value": "$0 per share",
+            "note": "14 December 2026."
+          },
+          {
+            "label": "Sub-dollar and OTC",
+            "value": "$0.005 per share",
+            "note": "Same page."
+          }
+        ]
+      },
+      {
+        "title": "Options, 0 to 500 contracts a month",
+        "rows": [
+          {
+            "label": "Single leg",
+            "value": "$0.80 per contract per side",
+            "note": "The rate is lower in higher volume bands, and $0 above 10,000 contracts."
+          },
+          {
+            "label": "Multi-leg",
+            "value": "$0.40 per contract per side",
+            "note": "Same volume band."
+          },
+          {
+            "label": "Index option",
+            "value": "$1.00 per contract per side",
+            "note": "Same volume band."
+          }
+        ]
+      },
+      {
+        "title": "FuturesPlus",
+        "rows": [
+          {
+            "label": "Futures",
+            "value": "$1.75 per contract per side",
+            "note": "Pricing page, 14 December 2026."
+          }
+        ]
+      }
+    ],
     "leverage": [],
     "trustpilot": {
       "rating": 4.5,

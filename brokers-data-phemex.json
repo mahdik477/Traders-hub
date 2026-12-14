@@ -21,7 +21,14 @@
     "platforms": [
       "TradingView"
     ],
-    "plans": [],
+    "plans": [
+      {
+        "name": "Exchange account",
+        "price": "Not stated",
+        "billing_note": "Fees page, 14 December 2026: maker and taker cells rendered as dashes, so no percentage is stored. The about page says the firm was founded in 2019 and lists leverage up to 150x.",
+        "highlight": null
+      }
+    ],
     "costs": [],
     "leverage": [
       {

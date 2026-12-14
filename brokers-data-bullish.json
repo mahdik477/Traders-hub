@@ -50,7 +50,14 @@
       }
     ],
     "platforms": [],
-    "plans": [],
+    "plans": [
+      {
+        "name": "Exchange account",
+        "price": "Not stated",
+        "billing_note": "About page, 14 December 2026: spot, options, perpetuals and dated futures are offered. A fee table with maker and taker rates was not on the page that opened. Founded year on the about page is 2021.",
+        "highlight": null
+      }
+    ],
     "costs": [],
     "leverage": [],
     "trustpilot": null,

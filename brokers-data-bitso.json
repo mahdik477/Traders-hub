@@ -41,7 +41,14 @@
       "Bitso app",
       "Bitso Alpha"
     ],
-    "plans": [],
+    "plans": [
+      {
+        "name": "Spot, entry tier",
+        "price": "Not stated",
+        "billing_note": "Fees page, 14 December 2026: against USD or USDT, under 1,000 in 30-day volume, maker 0.300% and taker 0.360%. Against Mexican pesos, under 20,000 MXN, maker 0.600% and taker 0.780%. Perpetuals: Bitso's own fee is 0.05% maker and taker. No account-opening deposit was stated.",
+        "highlight": null
+      }
+    ],
     "costs": [
       {
         "title": "Spot vs USD or USDT, entry tier",

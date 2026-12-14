@@ -1,15 +1,15 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.webull.com/ https://www.webull.com/pricing https://www.webull.com/about. Pricing page: no deposit minimums, and Webull does not charge commissions for stocks, ETFs and options listed on US exchanges. A $0.50 per contract fee applies to certain index options, and a $0.10 per contract fee applies to oversized option orders. Webull Financial LLC is a member of SIPC. The homepage lists futures and says fractional shares are available. TradingView is named as a partner, not as a trading platform, so it is not listed under platforms. Trustpilot www.trustpilot.com/review/webull.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.2 from 428 reviews, labelled Bad. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FINRA (US), SEC (US)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.webull.com/ https://www.webull.com/pricing https://www.webull.com/about. Pricing page: no deposit minimums, and Webull does not charge commissions for stocks, ETFs and options listed on US exchanges. A $0.50 per contract fee applies to certain index options, and a $0.10 per contract fee applies to oversized option orders. Webull Financial LLC is a member of SIPC. The homepage lists futures and says fractional shares are available. TradingView is named as a partner, not as a trading platform, so it is not listed under platforms. Trustpilot www.trustpilot.com/review/webull.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.2 from 428 reviews, labelled Bad. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FINRA (US), SEC (US)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Pricing page read 14 December 2026: https://www.webull.com/pricing. No commission on US-listed stocks, ETFs and options. No deposit minimum. Outgoing transfer $75."
   },
   "broker": {
     "id": "webull",
     "name": "Webull",
     "category": "stocks",
     "logo": "/brokers/webull.png",
-    "tagline": null,
-    "about": "Webull is a brokerage for stocks and options, from its own website.",
+    "tagline": "A US broker. The pricing page says there is no commission on US-listed stocks, ETFs and options, and no deposit minimum.",
+    "about": "Webull's pricing page says it does not charge a commission on stocks, ETFs and options listed on US exchanges, and that there is no deposit minimum. It charges $0.50 per contract on certain index option trades. Regulatory and exchange fees can be passed through, including an SEC fee of $0.0000206 on the notional value of a sale. An outgoing stock transfer is $75. Equity algo orders are $0.0050 per share. The page names Webull Financial LLC as a FINRA member. It does not print a CRD number.",
     "founded": null,
     "headquarters": null,
     "min_deposit": 0,
@@ -31,8 +31,31 @@
       }
     ],
     "platforms": [],
-    "plans": [],
-    "costs": [],
+    "plans": [
+      {
+        "name": "Brokerage",
+        "price": "No deposit minimum",
+        "billing_note": "Pricing page, 14 December 2026: no commission on US-listed stocks, ETFs and options. Certain index options are $0.50 per contract.",
+        "highlight": null
+      }
+    ],
+    "costs": [
+      {
+        "title": "US-listed",
+        "rows": [
+          {
+            "label": "Stocks, ETFs and options",
+            "value": "$0 commission",
+            "note": "14 December 2026. Regulatory fees can still apply."
+          },
+          {
+            "label": "Certain index options",
+            "value": "$0.50 per contract",
+            "note": "Charged by Webull."
+          }
+        ]
+      }
+    ],
     "leverage": [],
     "trustpilot": {
       "rating": 1.2,
@@ -51,6 +74,24 @@
       "US"
     ],
     "countries_excluded": null,
-    "country_basis": "regulated-entity"
+    "country_basis": "regulated-entity",
+    "other_fees": [
+      {
+        "label": "Deposit minimum",
+        "value": "None",
+        "note": "Pricing page, 14 December 2026."
+      },
+      {
+        "label": "Outgoing stock transfer",
+        "value": "$75",
+        "note": "Charged via Apex, the clearing firm named on the page."
+      },
+      {
+        "label": "SEC fee on sales",
+        "value": "$0.0000206 of notional",
+        "note": "Passed through. Sells only."
+      }
+    ],
+    "regulators_note": "The pricing page says Webull Financial LLC is a FINRA member. No CRD number was printed."
   }
 }

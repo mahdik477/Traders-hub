@@ -1,15 +1,15 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://tastytrade.com/ https://tastytrade.com/pricing https://tastytrade.com/commissions-and-fees. Commissions schedule last updated 28 October 2026. Fractional shares are $0 commission with a $0.10 clearing fee per transaction. Futures are $1.00 per contract to open and $1.00 to close, plus a $0.30 clearing fee, exchange fees and an NFA fee. tastytrade, Inc. is a member of FINRA, NFA and SIPC. Cryptocurrency trading on the schedule is provided by Zero Hash, so no tastytrade spot maker/taker rate is recorded. The homepage itself was only a title; the pricing and fee documents rendered. Trustpilot www.trustpilot.com/review/tastytrade.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 2.9 from 649 reviews, labelled Average. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FINRA (US), NFA (US)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://tastytrade.com/ https://tastytrade.com/pricing https://tastytrade.com/commissions-and-fees. Commissions schedule last updated 28 October 2026. Fractional shares are $0 commission with a $0.10 clearing fee per transaction. Futures are $1.00 per contract to open and $1.00 to close, plus a $0.30 clearing fee, exchange fees and an NFA fee. tastytrade, Inc. is a member of FINRA, NFA and SIPC. Cryptocurrency trading on the schedule is provided by Zero Hash, so no tastytrade spot maker/taker rate is recorded. The homepage itself was only a title; the pricing and fee documents rendered. Trustpilot www.trustpilot.com/review/tastytrade.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 2.9 from 649 reviews, labelled Average. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FINRA (US), NFA (US)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Pricing page read 14 December 2026: https://tastytrade.com/pricing/. Stocks $0. Options $1 to open and $0 to close. No account minimum on that page."
   },
   "broker": {
     "id": "tastytrade",
     "name": "tastytrade",
     "category": "stocks",
     "logo": "/brokers/tastytrade.png",
-    "tagline": null,
-    "about": "tastytrade is a brokerage for options, stocks and futures, from its own website.",
+    "tagline": "A US broker. Opening and closing a stock or ETF trade is $0. Opening a listed option is $1 per contract, capped at $10 per leg.",
+    "about": "tastytrade's pricing page lists stock and ETF commission at $0 to open and $0 to close, including fractional shares. Listed stock and ETF options are $1 per contract to open, with a $10 cap per leg, and $0 to close. Broad-based index options are $1 to open and $0 to close. E-mini futures are $1 per contract to open and to close. Micro E-mini and E-nano futures are $0.75 per contract each way. Crypto is 1% to open and 1% to close. Bitcoin and ether are 0.75% each way. A flat margin rate of 6.75% is shown, with a base rate of 3.25%, for a first margin account or when $25,000 or more in new assets is brought in. Exchange, clearing and regulatory fees still apply, except on crypto. Crypto trading is provided by Zero Hash Liquidity Services LLC. tastytrade, Inc. says it is a member of the NFA. No account-opening minimum was on this page.",
     "founded": null,
     "headquarters": null,
     "min_deposit": null,
@@ -32,8 +32,41 @@
       }
     ],
     "platforms": [],
-    "plans": [],
-    "costs": [],
+    "plans": [
+      {
+        "name": "Brokerage",
+        "price": "Not stated",
+        "billing_note": "Pricing page, 14 December 2026: stocks and ETFs $0 to open and close. No account-opening minimum was on the page.",
+        "highlight": null
+      }
+    ],
+    "costs": [
+      {
+        "title": "Pricing page",
+        "rows": [
+          {
+            "label": "Stocks and ETFs",
+            "value": "$0 open and close",
+            "note": "Fractional shares are also $0. 14 December 2026."
+          },
+          {
+            "label": "Listed options",
+            "value": "$1 per contract to open",
+            "note": "Capped at $10 per leg. Closing commission $0."
+          },
+          {
+            "label": "E-mini futures",
+            "value": "$1 per contract each way",
+            "note": "Micro and E-nano futures are $0.75 each way."
+          },
+          {
+            "label": "Crypto",
+            "value": "1% open and 1% close",
+            "note": "Bitcoin and ether are 0.75% each way."
+          }
+        ]
+      }
+    ],
     "leverage": [],
     "trustpilot": {
       "rating": 2.9,
@@ -51,6 +84,14 @@
       "US"
     ],
     "countries_excluded": null,
-    "country_basis": "regulated-entity"
+    "country_basis": "regulated-entity",
+    "other_fees": [
+      {
+        "label": "Margin rate",
+        "value": "6.75% flat",
+        "note": "Shown with a base rate of 3.25%. Applies to a first margin account, or when $25,000 or more in new assets is brought in."
+      }
+    ],
+    "regulators_note": "tastytrade, Inc. says it is an NFA member. No NFA ID was on the pricing page. Crypto is provided by Zero Hash Liquidity Services LLC, MSB 31000181510564, with custody by Zero Hash LLC, NMLS 169937."
   }
 }

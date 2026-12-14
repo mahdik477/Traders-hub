@@ -46,7 +46,14 @@
       "moomoo mobile app",
       "moomoo desktop app"
     ],
-    "plans": [],
+    "plans": [
+      {
+        "name": "Self-directed",
+        "price": "No required minimum balance",
+        "billing_note": "October 2026 Form CRS, read 14 December 2026: Moomoo Financial Inc. says it does not require a minimum balance. The US pricing page returned 403, so commission rates are not stored.",
+        "highlight": null
+      }
+    ],
     "costs": [],
     "leverage": [],
     "trustpilot": {

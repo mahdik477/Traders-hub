@@ -24,7 +24,14 @@
       "OctaTrader",
       "Octa mobile app"
     ],
-    "plans": [],
+    "plans": [
+      {
+        "name": "OctaTrader",
+        "price": "Not stated",
+        "billing_note": "Homepage, 14 December 2026: no trading commission is stated. No spread and no minimum deposit were on the homepage or the legal-documents page. The site operator is Versustrategy Inc., Saint Lucia registration 2025-00917. That number is a company registration, not a financial licence.",
+        "highlight": null
+      }
+    ],
     "costs": [
       {
         "title": "Commission",

@@ -19,7 +19,14 @@
     ],
     "regulators": [],
     "platforms": [],
-    "plans": [],
+    "plans": [
+      {
+        "name": "Withdrawals only",
+        "price": "Trading stopped",
+        "billing_note": "Homepage, 14 December 2026: trading ceased on 23 September 2026 at 04:00 UTC. Withdrawals remain open. The page says account fees apply and does not print the amounts.",
+        "highlight": null
+      }
+    ],
     "costs": [],
     "leverage": [],
     "trustpilot": {
