@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://cfi.trade/ https://cfi.trade/en/uae/company/regulations https://cfi.trade/en/uae/accounts. The UAE accounts page says the minimum deposit is none. The Zero Commission account is $0 commission with an EUR/USD spread between 0.4 and 1.1 pips. Dynamic Trader quotes EUR/USD from 0.0 pips with a volume-based commission that is not given as a number. Base currencies are USD, EUR, GBP and unnamed others, so AED is not recorded. The Bahrain number published is the commercial registration. Egypt is described by a Financial Regulatory Authority authorisation and company registration 101 of 1995 Trustpilot www.trustpilot.com/review/cfi.trade page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.5 from 2,093 reviews, labelled Excellent."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://cfi.trade/ https://cfi.trade/en/uae/company/regulations https://cfi.trade/en/uae/accounts. The UAE accounts page says the minimum deposit is none. The Zero Commission account is $0 commission with an EUR/USD spread between 0.4 and 1.1 pips. Dynamic Trader quotes EUR/USD from 0.0 pips with a volume-based commission that is not given as a number. Base currencies are USD, EUR, GBP and unnamed others, so AED is not recorded. The Bahrain number published is the commercial registration. Egypt is described by a Financial Regulatory Authority authorisation and company registration 101 of 1995 Trustpilot www.trustpilot.com/review/cfi.trade page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.5 from 2,093 reviews, labelled Excellent. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (CBB (BH), CMA (AE), CySEC (CY), FCA (GB), FRA (EG), FSCA (ZA), JSC (JO)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
   },
   "broker": {
     "id": "cfi",
@@ -148,6 +148,43 @@
     "uae_entity": "CFI Financial Markets LLC",
     "eurusd_spread_pips": 0.0,
     "eurusd_spread_kind": "from",
-    "commission_per_lot_side_usd": 0
+    "commission_per_lot_side_usd": 0,
+    "countries_accepted": [
+      "AE",
+      "AT",
+      "BE",
+      "BG",
+      "BH",
+      "CY",
+      "CZ",
+      "DE",
+      "DK",
+      "EE",
+      "EG",
+      "ES",
+      "FI",
+      "FR",
+      "GB",
+      "GR",
+      "HR",
+      "HU",
+      "IE",
+      "IT",
+      "JO",
+      "LT",
+      "LU",
+      "LV",
+      "MT",
+      "NL",
+      "PL",
+      "PT",
+      "RO",
+      "SE",
+      "SI",
+      "SK",
+      "ZA"
+    ],
+    "countries_excluded": null,
+    "country_basis": "regulated-entity"
   }
 }

@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.hl.co.uk/ https://www.hl.co.uk/charges. Hargreaves Lansdown is a trading name of Hargreaves Lansdown Asset Management Limited, company 01896481, FCA register number 115248. Registered office: Welcome Building, Avon Street, Bristol, BS2 0TR. Opening, closing and transferring an account is free; that is not stated as a zero minimum investment. Annual account charge is up to 0.35% of investments, billed monthly. Regular monthly Direct Debit investing has no dealing charge. Junior ISA has no account charge and no online dealing charge. iO Trustpilot www.trustpilot.com/review/hl.co.uk page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.1 from 21,623 reviews, labelled Great."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.hl.co.uk/ https://www.hl.co.uk/charges. Hargreaves Lansdown is a trading name of Hargreaves Lansdown Asset Management Limited, company 01896481, FCA register number 115248. Registered office: Welcome Building, Avon Street, Bristol, BS2 0TR. Opening, closing and transferring an account is free; that is not stated as a zero minimum investment. Annual account charge is up to 0.35% of investments, billed monthly. Regular monthly Direct Debit investing has no dealing charge. Junior ISA has no account charge and no online dealing charge. iO Trustpilot www.trustpilot.com/review/hl.co.uk page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.1 from 21,623 reviews, labelled Great. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FCA (GB)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
   },
   "broker": {
     "id": "hargreaves-lansdown",
@@ -40,6 +40,11 @@
     "affiliate_link": "",
     "logo_bg": "white",
     "mobile_app": true,
-    "stock_commission": "Online share deals are never more than GBP 6.95. Online fund deals from GBP 1.95. Phone or post dealing is GBP 29 per trade."
+    "stock_commission": "Online share deals are never more than GBP 6.95. Online fund deals from GBP 1.95. Phone or post dealing is GBP 29 per trade.",
+    "countries_accepted": [
+      "GB"
+    ],
+    "countries_excluded": null,
+    "country_basis": "regulated-entity"
   }
 }

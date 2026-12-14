@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://admiralmarkets.com/ https://admiralmarkets.com/faq/trading-with-us-faq https://admiralmarkets.com/start-trading/islamic-account https://admiralmarkets.com/trading-platforms/metatrader-5 https://admiralmarkets.com/start-trading/account-types. MT5 account table shows Trade.MT5 and Zero.MT5 minimum deposits of 100 EUR (or equivalent) and Invest.MT5 from 1 EUR. Zero.MT5 spreads are from 0.0 pips and Trade.MT5 from 0.5 pips, but the page does not label those figures as EUR/USD. Zero FX and metals commission is from 0.05 USD per side and depends on monthly volume. The FAQ states negative balance protection, with terms depending on the entity. No page opened said which entity a UAE client receives or whether AED is an account currency. Trustpilot www.trustpilot.com/review/admiralmarkets.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.1 from 2,168 reviews, labelled Great."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://admiralmarkets.com/ https://admiralmarkets.com/faq/trading-with-us-faq https://admiralmarkets.com/start-trading/islamic-account https://admiralmarkets.com/trading-platforms/metatrader-5 https://admiralmarkets.com/start-trading/account-types. MT5 account table shows Trade.MT5 and Zero.MT5 minimum deposits of 100 EUR (or equivalent) and Invest.MT5 from 1 EUR. Zero.MT5 spreads are from 0.0 pips and Trade.MT5 from 0.5 pips, but the page does not label those figures as EUR/USD. Zero FX and metals commission is from 0.05 USD per side and depends on monthly volume. The FAQ states negative balance protection, with terms depending on the entity. No page opened said which entity a UAE client receives or whether AED is an account currency. Trustpilot www.trustpilot.com/review/admiralmarkets.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.1 from 2,168 reviews, labelled Great. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (CySEC (CY), FCA (GB)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
   },
   "broker": {
     "id": "admirals",
@@ -69,6 +69,38 @@
     "negative_balance_protection": true,
     "fractional_shares": true,
     "islamic_conditions": "Swap-free on Trade.MT5 for most CFDs; a flat administration fee applies after 3 days, or after 1 day for metals, energies, exotic FX and digital-currency CFDs.",
-    "stock_commission": "From $0.02 per share on stocks and ETF CFDs; Invest.MT5 real shares are also from $0.02 per share."
+    "stock_commission": "From $0.02 per share on stocks and ETF CFDs; Invest.MT5 real shares are also from $0.02 per share.",
+    "countries_accepted": [
+      "AT",
+      "BE",
+      "BG",
+      "CY",
+      "CZ",
+      "DE",
+      "DK",
+      "EE",
+      "ES",
+      "FI",
+      "FR",
+      "GB",
+      "GR",
+      "HR",
+      "HU",
+      "IE",
+      "IT",
+      "LT",
+      "LU",
+      "LV",
+      "MT",
+      "NL",
+      "PL",
+      "PT",
+      "RO",
+      "SE",
+      "SI",
+      "SK"
+    ],
+    "countries_excluded": null,
+    "country_basis": "regulated-entity"
   }
 }

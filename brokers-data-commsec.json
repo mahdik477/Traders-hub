@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.commsec.com.au/ https://www.commsec.com.au/support/rates-and-fees.html. Commonwealth Securities Limited ABN 60 067 254 399, AFSL 238814. Homepage says joining CommSec is free; that is not stated as a minimum cash deposit. A CommSec mobile app is offered. International Shares Plus US rate is USD 9.95 or 0.20%, whichever is greater. Exchange-traded options are priced separately. Inactivity and custody fees for international shares are shown as AUD 0.00. No fractional-share or AED statement was on these pages. Trustpilot www.trustpilot.com/review/commsec.com.au page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.5 from 48 reviews, labelled Bad."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.commsec.com.au/ https://www.commsec.com.au/support/rates-and-fees.html. Commonwealth Securities Limited ABN 60 067 254 399, AFSL 238814. Homepage says joining CommSec is free; that is not stated as a minimum cash deposit. A CommSec mobile app is offered. International Shares Plus US rate is USD 9.95 or 0.20%, whichever is greater. Exchange-traded options are priced separately. Inactivity and custody fees for international shares are shown as AUD 0.00. No fractional-share or AED statement was on these pages. Trustpilot www.trustpilot.com/review/commsec.com.au page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.5 from 48 reviews, labelled Bad. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (ASIC (AU)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
   },
   "broker": {
     "id": "commsec",
@@ -39,6 +39,11 @@
     "affiliate_link": "",
     "logo_bg": "dark",
     "mobile_app": true,
-    "stock_commission": "Australian shares online, settled to a CDIA or CommSec margin loan: AUD 5 up to AUD 1,000, then AUD 10, AUD 19.95, AUD 29.95, then 0.12% over AUD 25,000. US shares: USD 5 or 0.12%,"
+    "stock_commission": "Australian shares online, settled to a CDIA or CommSec margin loan: AUD 5 up to AUD 1,000, then AUD 10, AUD 19.95, AUD 29.95, then 0.12% over AUD 25,000. US shares: USD 5 or 0.12%,",
+    "countries_accepted": [
+      "AU"
+    ],
+    "countries_excluded": null,
+    "country_basis": "regulated-entity"
   }
 }

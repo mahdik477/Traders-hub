@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://hellostake.com/ https://hellostake.com/au https://hellostake.com/au/pricing https://hellostake.com/nz. Australia pricing page. US fractional shares from US$10. Stake is Authorised Representative No. 1241398 of Stakeshop AFSL Pty Ltd. New Zealand page: Stakeshop Pty Ltd, NZBN 9429047452152, Financial Service Provider No. FSP774414, and a Financial Markets Authority licence to provide a financial advice service. The NZ page also says US brokerage of US$3 and fractional US shares from US$10. The homepage is a region selector. Trustpilot www.trustpilot.com/review/hellostake.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 2.2 from 157 reviews, labelled Poor."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://hellostake.com/ https://hellostake.com/au https://hellostake.com/au/pricing https://hellostake.com/nz. Australia pricing page. US fractional shares from US$10. Stake is Authorised Representative No. 1241398 of Stakeshop AFSL Pty Ltd. New Zealand page: Stakeshop Pty Ltd, NZBN 9429047452152, Financial Service Provider No. FSP774414, and a Financial Markets Authority licence to provide a financial advice service. The NZ page also says US brokerage of US$3 and fractional US shares from US$10. The homepage is a region selector. Trustpilot www.trustpilot.com/review/hellostake.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 2.2 from 157 reviews, labelled Poor. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (ASIC (AU)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
   },
   "broker": {
     "id": "stake",
@@ -40,6 +40,11 @@
     "logo_bg": "white",
     "mobile_app": true,
     "fractional_shares": true,
-    "stock_commission": "A$3 per ASX trade, or 0.01% above A$30,000; US$3 per US trade, or 0.01% above US$30,000"
+    "stock_commission": "A$3 per ASX trade, or 0.01% above A$30,000; US$3 per US trade, or 0.01% above US$30,000",
+    "countries_accepted": [
+      "AU"
+    ],
+    "countries_excluded": null,
+    "country_basis": "regulated-entity"
   }
 }

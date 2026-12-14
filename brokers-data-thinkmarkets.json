@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.thinkmarkets.com/ https://www.thinkmarkets.com/uk/uk-broker/ https://www.thinkmarkets.com/au/au-broker/ https://www.thinkmarkets.com/ae/uae-broker/. Minimum deposit depends on the entity: £10 for the UK firm, $10 for the UAE firm, and no minimum deposit for the Australian firm. Account currencies above are entity-specific, not one combined account. UK and Australia pages state negative balance protection for retail clients. The global homepage says gold spreads from $0.19; the UAE page says gold spreads from $0.10. The Australia page names MT4 and TradingView; the UK and UAE pages also name MT5. DIFC company registration 7113 is stated along Trustpilot www.trustpilot.com/review/thinkmarkets.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.5 from 549 reviews, labelled Average."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.thinkmarkets.com/ https://www.thinkmarkets.com/uk/uk-broker/ https://www.thinkmarkets.com/au/au-broker/ https://www.thinkmarkets.com/ae/uae-broker/. Minimum deposit depends on the entity: £10 for the UK firm, $10 for the UAE firm, and no minimum deposit for the Australian firm. Account currencies above are entity-specific, not one combined account. UK and Australia pages state negative balance protection for retail clients. The global homepage says gold spreads from $0.19; the UAE page says gold spreads from $0.10. The Australia page names MT4 and TradingView; the UK and UAE pages also name MT5. DIFC company registration 7113 is stated along Trustpilot www.trustpilot.com/review/thinkmarkets.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.5 from 549 reviews, labelled Average. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (ASIC (AU), DFSA (AE), FCA (GB)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
   },
   "broker": {
     "id": "thinkmarkets",
@@ -75,6 +75,13 @@
       "value": 0.19,
       "unit": "usd",
       "kind": "from"
-    }
+    },
+    "countries_accepted": [
+      "AE",
+      "AU",
+      "GB"
+    ],
+    "countries_excluded": null,
+    "country_basis": "regulated-entity"
   }
 }

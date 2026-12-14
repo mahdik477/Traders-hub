@@ -259,10 +259,10 @@ function Directory({ brokers, initialQuery }: { brokers: BrokerView[]; initialQu
         )}
       </div>
       <p className="meta mt-2 max-w-2xl">
-        Choosing a country keeps brokers whose own pages say a resident of that country can open an account.
-        If a broker only publishes the countries it does not accept, every other country is treated as accepted.
-        Brokers with no published list are hidden. That is not a yes or a no. Trustpilot figures are that
-        site&apos;s review scores, not trading results. Default order is the name.
+        Choosing a country keeps brokers whose sign-up form offers that country, or whose own pages name a
+        local company that takes residents there. A country on a published refusal list is left out. Brokers
+        with neither a sign-up list nor a local licence are hidden. That is not a yes or a no. Trustpilot
+        figures are that site&apos;s review scores, not trading results. Default order is the name.
       </p>
 
       {compared.length > 0 && (

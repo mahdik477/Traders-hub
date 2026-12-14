@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.oanda.com/us-en/ https://www.oanda.com/us-en/trading/our-pricing/ https://www.oanda.com/us-en/trading/platforms/ https://www.oanda.com/us-en/legal/. US site. OANDA Corporation, 17 State Street, Suite 300, New York, NY 10004-1501, registered FCM and RFED. Legal text says you may lose more than you invest. Pricing page says spreads from 0.0 pips on the core spread-plus-commission and TradingView plans. A spread table lists EUR/USD at 1.4 without saying whether that figure is a minimum or an average. Commission is charged on both sides, with a minimum of 0.01 USD per trade; a per-lot rate was not stated. Forex CFD commission-free wording was no Trustpilot www.trustpilot.com/review/oanda.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.4 from 1,245 reviews, labelled Average."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.oanda.com/us-en/ https://www.oanda.com/us-en/trading/our-pricing/ https://www.oanda.com/us-en/trading/platforms/ https://www.oanda.com/us-en/legal/. US site. OANDA Corporation, 17 State Street, Suite 300, New York, NY 10004-1501, registered FCM and RFED. Legal text says you may lose more than you invest. Pricing page says spreads from 0.0 pips on the core spread-plus-commission and TradingView plans. A spread table lists EUR/USD at 1.4 without saying whether that figure is a minimum or an average. Commission is charged on both sides, with a minimum of 0.01 USD per trade; a per-lot rate was not stated. Forex CFD commission-free wording was no Trustpilot www.trustpilot.com/review/oanda.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.4 from 1,245 reviews, labelled Average. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (CFTC (US), NFA (US)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
   },
   "broker": {
     "id": "oanda",
@@ -64,6 +64,11 @@
     "negative_balance_protection": false,
     "futures_offered": true,
     "eurusd_spread_pips": 0.0,
-    "eurusd_spread_kind": "from"
+    "eurusd_spread_kind": "from",
+    "countries_accepted": [
+      "US"
+    ],
+    "countries_excluded": null,
+    "country_basis": "regulated-entity"
   }
 }

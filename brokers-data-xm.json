@@ -35,11 +35,12 @@
     "negative_balance_protection": true,
     "islamic_conditions": "The account-types page says every account offers an Islamic option as standard, together with negative balance protection and hedging.",
     "countries_excluded": [
-      "US",
       "CA",
       "IL",
-      "IR"
+      "IR",
+      "US"
     ],
-    "commission_per_lot_side_usd": 0
+    "commission_per_lot_side_usd": 0,
+    "countries_accepted": null
   }
 }

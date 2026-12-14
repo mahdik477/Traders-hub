@@ -40,15 +40,16 @@
     "mobile_app": true,
     "negative_balance_protection": true,
     "countries_excluded": [
-      "US",
-      "CA",
-      "JP",
       "AU",
       "BQ",
       "BR",
+      "CA",
       "IR",
+      "JP",
       "LR",
-      "RU"
-    ]
+      "RU",
+      "US"
+    ],
+    "countries_accepted": null
   }
 }

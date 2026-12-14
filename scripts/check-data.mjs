@@ -506,12 +506,13 @@ function checkBroker(file, data) {
   for (const flag of ["demo_account", "copy_trading", "mobile_app", "islamic_account", "negative_balance_protection", "open_to_uae", "aed_available", "fractional_shares", "futures_offered", "p2p", "staking"]) {
     if (b[flag] != null && typeof b[flag] !== "boolean") err(file, `broker.${flag} must be true, false, or left out`);
   }
-  if (b.country_basis != null && b.country_basis !== "restricted-list" && b.country_basis !== "accepted-list")
-    err(file, `broker.country_basis must be "restricted-list", "accepted-list", or left out`);
+  const countryBases = ["signup-form", "regulated-entity", "accepted-list", "restricted-list"];
+  if (b.country_basis != null && !countryBases.includes(b.country_basis))
+    err(file, `broker.country_basis must be one of ${countryBases.join(", ")}, or left out`);
+  if ((b.country_basis === "signup-form" || b.country_basis === "accepted-list") && !Array.isArray(b.accepted_countries) && !Array.isArray(b.countries_accepted))
+    err(file, `broker.country_basis is "${b.country_basis}" but no accepted country list is set`);
   if (b.country_basis === "restricted-list" && !Array.isArray(b.restricted_countries) && !Array.isArray(b.countries_excluded))
     err(file, `broker.country_basis is "restricted-list" but no restricted country list is set`);
-  if (b.country_basis === "accepted-list" && !Array.isArray(b.accepted_countries) && !Array.isArray(b.countries_accepted))
-    err(file, `broker.country_basis is "accepted-list" but no accepted country list is set`);
   for (const listName of ["base_currencies", "countries_accepted", "countries_excluded", "accepted_countries", "restricted_countries"]) {
     if (b[listName] == null) continue;
     if (!Array.isArray(b[listName])) err(file, `broker.${listName} must be a list or left out`);

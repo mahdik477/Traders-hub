@@ -42,9 +42,10 @@
     "mobile_app": true,
     "countries_excluded": [
       "CA",
-      "NZ",
       "IR",
+      "NZ",
       "US"
-    ]
+    ],
+    "countries_accepted": null
   }
 }

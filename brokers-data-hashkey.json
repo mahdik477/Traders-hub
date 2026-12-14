@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.hashkey.com/en-US https://global.hashkey.com/en-US/ https://www.hashkey.com/en-US/support-fee https://global.hashkey.com/en-US/support-fee/. Hong Kong site: SFC Type 1 (dealing in securities) and Type 7 (automated trading services); TCSP certification TC006486; USD and HKD bank transfers; iOS and Android app. CE number not shown. Fee page did not render rates. HashKey Global states a Bermuda Monetary Authority Class F licence and lists a Dubai VARA VASP licence for exchange and broker-dealer services, without a VARA number. HashKey Global says it offers spot, futures and Launchpool. Its fee table did not render numbers. Trustpilot www.trustpilot.com/review/hashkey.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 2.3 from 9 reviews, labelled Poor."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.hashkey.com/en-US https://global.hashkey.com/en-US/ https://www.hashkey.com/en-US/support-fee https://global.hashkey.com/en-US/support-fee/. Hong Kong site: SFC Type 1 (dealing in securities) and Type 7 (automated trading services); TCSP certification TC006486; USD and HKD bank transfers; iOS and Android app. CE number not shown. Fee page did not render rates. HashKey Global states a Bermuda Monetary Authority Class F licence and lists a Dubai VARA VASP licence for exchange and broker-dealer services, without a VARA number. HashKey Global says it offers spot, futures and Launchpool. Its fee table did not render numbers. Trustpilot www.trustpilot.com/review/hashkey.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 2.3 from 9 reviews, labelled Poor. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (SFC (HK), VARA (AE)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
   },
   "broker": {
     "id": "hashkey",
@@ -53,6 +53,12 @@
       "HKD"
     ],
     "mobile_app": true,
-    "futures_offered": true
+    "futures_offered": true,
+    "countries_accepted": [
+      "AE",
+      "HK"
+    ],
+    "countries_excluded": null,
+    "country_basis": "regulated-entity"
   }
 }

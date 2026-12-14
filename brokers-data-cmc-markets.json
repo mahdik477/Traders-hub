@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.cmcmarkets.com/ https://www.cmcmarkets.com/en-gb/ https://www.cmcmarkets.com/en-gb/regulations https://www.cmcmarkets.com/en/about-us https://www.cmcmarkets.com/en/trading-platforms https://www.cmcmarkets.com/en/trading-costs https://www.cmcmarkets.com/en/forex. FX Active account: spreads from 0.0 pips on six major forex pairs and a fixed commission of USD 2.50 per USD 100,000 notional. The forex table did not name EURUSD or a gold spread. Negative balance protection is stated for retail clients under Bermuda Monetary Authority rules. A demo account is offered. UK share-dealing and CFD commissions are separate products. Trustpilot www.trustpilot.com/review/cmcmarkets.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.3 from 3,653 reviews, labelled Excellent."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.cmcmarkets.com/ https://www.cmcmarkets.com/en-gb/ https://www.cmcmarkets.com/en-gb/regulations https://www.cmcmarkets.com/en/about-us https://www.cmcmarkets.com/en/trading-platforms https://www.cmcmarkets.com/en/trading-costs https://www.cmcmarkets.com/en/forex. FX Active account: spreads from 0.0 pips on six major forex pairs and a fixed commission of USD 2.50 per USD 100,000 notional. The forex table did not name EURUSD or a gold spread. Negative balance protection is stated for retail clients under Bermuda Monetary Authority rules. A demo account is offered. UK share-dealing and CFD commissions are separate products. Trustpilot www.trustpilot.com/review/cmcmarkets.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.3 from 3,653 reviews, labelled Excellent. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FCA (GB)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
   },
   "broker": {
     "id": "cmc-markets",
@@ -57,6 +57,11 @@
     "logo_bg": "white",
     "demo_account": true,
     "mobile_app": true,
-    "stock_commission": "UK site: 0% commission to buy and sell shares; other fees may apply. US share CFDs: USD 0.02 per share, minimum USD 10."
+    "stock_commission": "UK site: 0% commission to buy and sell shares; other fees may apply. US share CFDs: USD 0.02 per share, minimum USD 10.",
+    "countries_accepted": [
+      "GB"
+    ],
+    "countries_excluded": null,
+    "country_basis": "regulated-entity"
   }
 }

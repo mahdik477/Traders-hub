@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "https://www.ig.com/uk/about-ig-group read on 2026-12-05. The page says IG was founded in London in 1974, gives the registered address 88 Wood Street, London, EC2V 7QR, and says IG Markets Ltd, IG Trading and Investments Ltd and IG Index Ltd are authorised and regulated by the FCA. It also says other group companies are overseen by FINMA, BaFin, ASIC and MAS, without naming those companies on this page. Share-account cards say no commission or annual fees. No minimum deposit and no platform names were on this page. Checked 2026-12-14: https://www.ig.com/uk https://www.ig.com/uk/about-us https://www.ig.com/uk/about-us/charges https://www.ig.com/ae https://www.ig.com/ae/forex. UAE entity address: 2702 and 2703, Level 27, Tower 2, Al Fattan Currency House, DIFC, Dubai. UAE demo is described with 10,000 USD virtual funds. Negative balance protection is stated for UAE retail CFD clients and not for professional clients. UK page says professional clients can lose more than they deposit. UK charges hub did not publish a numeric EUR/USD spread. IG Digital Assets Limited FRN 1035380 is an FCA anti-money-laundering registration. AE site says it is not directed at residents ou Trustpilot www.trustpilot.com/review/ig.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.7 from 10,549 reviews, labelled Average."
+    "source": "https://www.ig.com/uk/about-ig-group read on 2026-12-05. The page says IG was founded in London in 1974, gives the registered address 88 Wood Street, London, EC2V 7QR, and says IG Markets Ltd, IG Trading and Investments Ltd and IG Index Ltd are authorised and regulated by the FCA. It also says other group companies are overseen by FINMA, BaFin, ASIC and MAS, without naming those companies on this page. Share-account cards say no commission or annual fees. No minimum deposit and no platform names were on this page. Checked 2026-12-14: https://www.ig.com/uk https://www.ig.com/uk/about-us https://www.ig.com/uk/about-us/charges https://www.ig.com/ae https://www.ig.com/ae/forex. UAE entity address: 2702 and 2703, Level 27, Tower 2, Al Fattan Currency House, DIFC, Dubai. UAE demo is described with 10,000 USD virtual funds. Negative balance protection is stated for UAE retail CFD clients and not for professional clients. UK page says professional clients can lose more than they deposit. UK charges hub did not publish a numeric EUR/USD spread. IG Digital Assets Limited FRN 1035380 is an FCA anti-money-laundering registration. AE site says it is not directed at residents ou Trustpilot www.trustpilot.com/review/ig.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.7 from 10,549 reviews, labelled Average. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FCA (GB)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
   },
   "broker": {
     "id": "ig",
@@ -60,6 +60,12 @@
     "negative_balance_protection": true,
     "open_to_uae": true,
     "futures_offered": true,
-    "stock_commission": "UK share dealing is described as zero commission, with other fees possibly applying. UAE forex CFDs are described as having no commission, with the cost in the spread."
+    "stock_commission": "UK share dealing is described as zero commission, with other fees possibly applying. UAE forex CFDs are described as having no commission, with the cost in the spread.",
+    "countries_accepted": [
+      "AE",
+      "GB"
+    ],
+    "countries_excluded": null,
+    "country_basis": "regulated-entity"
   }
 }

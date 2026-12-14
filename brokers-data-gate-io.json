@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.gate.io/ https://www.gate.io/fee https://www.gate.io/about-us. VIP0 spot fee without GT deduction is 0.1% maker and 0.1% taker. Paying in GT at VIP0 is 0.09% maker and 0.09% taker. Higher VIP tiers are lower, down to 0% maker at VIP15 and VIP16. The fee page also describes USDT-margined perpetual and delivery futures, futures copy trading, and a P2P merchant application. About page: Gate Technology Ltd holds a Malta MFSA payment-institution licence under PSD2; no licence number is printed. The same page says the group has licences including Dubai and that G Trustpilot www.trustpilot.com/review/gate.io page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.4 from 1,431 reviews, labelled Bad."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.gate.io/ https://www.gate.io/fee https://www.gate.io/about-us. VIP0 spot fee without GT deduction is 0.1% maker and 0.1% taker. Paying in GT at VIP0 is 0.09% maker and 0.09% taker. Higher VIP tiers are lower, down to 0% maker at VIP15 and VIP16. The fee page also describes USDT-margined perpetual and delivery futures, futures copy trading, and a P2P merchant application. About page: Gate Technology Ltd holds a Malta MFSA payment-institution licence under PSD2; no licence number is printed. The same page says the group has licences including Dubai and that G Trustpilot www.trustpilot.com/review/gate.io page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.4 from 1,431 reviews, labelled Bad. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (MFSA (MT)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
   },
   "broker": {
     "id": "gate-io",
@@ -43,6 +43,37 @@
     "futures_offered": true,
     "p2p": true,
     "spot_maker_fee": "0.1%",
-    "spot_taker_fee": "0.1%"
+    "spot_taker_fee": "0.1%",
+    "countries_accepted": [
+      "AT",
+      "BE",
+      "BG",
+      "CY",
+      "CZ",
+      "DE",
+      "DK",
+      "EE",
+      "ES",
+      "FI",
+      "FR",
+      "GR",
+      "HR",
+      "HU",
+      "IE",
+      "IT",
+      "LT",
+      "LU",
+      "LV",
+      "MT",
+      "NL",
+      "PL",
+      "PT",
+      "RO",
+      "SE",
+      "SI",
+      "SK"
+    ],
+    "countries_excluded": null,
+    "country_basis": "regulated-entity"
   }
 }

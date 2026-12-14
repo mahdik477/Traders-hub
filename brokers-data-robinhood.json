@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://robinhood.com/us/en/ https://robinhood.com/us/en/about/trading/ https://robinhood.com/us/en/about/futures/ https://robinhood.com/us/en/crypto/ https://robinhood.com/us/en/crypto/staking/. Homepage: start with as little as $1 across stocks, ETFs, crypto, options, futures and prediction markets. Trading page describes stock trading as commission-free and says limitations and risks apply. Stocks and funds are offered through Robinhood Financial; the footer links to FINRA BrokerCheck, but no CRD number was read. Crypto is offered through Robinhood Crypto, LLC, NMLS ID 1702840, licensed by the New York State Department of Financial Services for virtual currency business. Staking and f Trustpilot www.trustpilot.com/review/robinhood.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.8 from 18,577 reviews, labelled Great."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://robinhood.com/us/en/ https://robinhood.com/us/en/about/trading/ https://robinhood.com/us/en/about/futures/ https://robinhood.com/us/en/crypto/ https://robinhood.com/us/en/crypto/staking/. Homepage: start with as little as $1 across stocks, ETFs, crypto, options, futures and prediction markets. Trading page describes stock trading as commission-free and says limitations and risks apply. Stocks and funds are offered through Robinhood Financial; the footer links to FINRA BrokerCheck, but no CRD number was read. Crypto is offered through Robinhood Crypto, LLC, NMLS ID 1702840, licensed by the New York State Department of Financial Services for virtual currency business. Staking and f Trustpilot www.trustpilot.com/review/robinhood.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.8 from 18,577 reviews, labelled Great. Country basis 2026-12-14: regulated-entity. https://robinhood.com/ links FINRA's BrokerCheck and says Robinhood Asset Management is an SEC-registered investment adviser, so the United States is accepted. No sign-up country dropdown was read."
   },
   "broker": {
     "id": "robinhood",
@@ -36,6 +36,10 @@
     "mobile_app": true,
     "futures_offered": true,
     "staking": true,
-    "stock_commission": "commission-free"
+    "stock_commission": "commission-free",
+    "countries_accepted": [
+      "US"
+    ],
+    "country_basis": "regulated-entity"
   }
 }

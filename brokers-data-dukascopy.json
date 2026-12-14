@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.dukascopy.com/ https://www.dukascopy.com/swiss/english/about/company/ https://www.dukascopy.com/swiss/english/forex/forex-trading-accounts/. Minimum deposit USD 100 for ECN accounts at Dukascopy Bank SA and Dukascopy Europe. FINMA regulates Dukascopy Bank SA as a bank and a securities firm; no licence number is printed. Demo accounts are offered for forex/CFD, MT4, MT5 and binary options. Homepage lists Coin Reward Staking and Euro Reward Staking. Company history records a P2P crypto exchange marketplace. Dukascopy Europe states the client is not required to cover a negative balance; that sentence is not made for Dukascopy Bank SA. N Trustpilot www.trustpilot.com/review/dukascopy.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.1 from 825 reviews, labelled Average."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.dukascopy.com/ https://www.dukascopy.com/swiss/english/about/company/ https://www.dukascopy.com/swiss/english/forex/forex-trading-accounts/. Minimum deposit USD 100 for ECN accounts at Dukascopy Bank SA and Dukascopy Europe. FINMA regulates Dukascopy Bank SA as a bank and a securities firm; no licence number is printed. Demo accounts are offered for forex/CFD, MT4, MT5 and binary options. Homepage lists Coin Reward Staking and Euro Reward Staking. Company history records a P2P crypto exchange marketplace. Dukascopy Europe states the client is not required to cover a negative balance; that sentence is not made for Dukascopy Bank SA. N Trustpilot www.trustpilot.com/review/dukascopy.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.1 from 825 reviews, labelled Average. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FINMA (CH)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
   },
   "broker": {
     "id": "dukascopy",
@@ -74,6 +74,11 @@
     "islamic_account": true,
     "p2p": true,
     "staking": true,
-    "islamic_conditions": "The company history says Dukascopy Bank SA introduced swap-free accounts for Muslim clients."
+    "islamic_conditions": "The company history says Dukascopy Bank SA introduced swap-free accounts for Muslim clients.",
+    "countries_accepted": [
+      "CH"
+    ],
+    "countries_excluded": null,
+    "country_basis": "regulated-entity"
   }
 }

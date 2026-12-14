@@ -62,7 +62,8 @@
     "mobile_app": true,
     "countries_excluded": [
       "HK"
-    ]
+    ],
+    "countries_accepted": null
   },
   "_notes": {
     "last_verified": "2026-12-14",

@@ -57,9 +57,10 @@
     "futures_offered": true,
     "islamic_conditions": "Swap-free is available in select markets and is subject to administrative fees.",
     "countries_excluded": [
-      "US",
-      "CA"
+      "CA",
+      "US"
     ],
-    "commission_per_lot_side_usd": 3
+    "commission_per_lot_side_usd": 3,
+    "countries_accepted": null
   }
 }

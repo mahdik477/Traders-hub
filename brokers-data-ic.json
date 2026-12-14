@@ -74,13 +74,14 @@
     "negative_balance_protection": false,
     "islamic_conditions": "Swap-free option on Raw Spread and Standard accounts on MetaTrader 4, MetaTrader 5 and cTrader, for clients who cannot pay or earn interest because of religious beliefs. A flat holding fee applies after a grace period. The page lists EURUSD at 13 USD per lot.",
     "countries_excluded": [
-      "US",
       "CA",
       "IR",
-      "KP"
+      "KP",
+      "US"
     ],
     "eurusd_spread_pips": 0.0,
     "eurusd_spread_kind": "from",
-    "commission_per_lot_side_usd": 3.5
+    "commission_per_lot_side_usd": 3.5,
+    "countries_accepted": null
   }
 }

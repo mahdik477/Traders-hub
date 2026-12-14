@@ -1,7 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://freetrade.io/ https://freetrade.io/pricing. Freetrade is a trading name of Freetrade Limited, company 09797821, FCA 783189, and a London Stock Exchange member firm. The FCA register link is the one published on the homepage. Basic plan subscription is GBP 0. Standard is GBP 5.99 a month or GBP 4.99 a month billed annually. Plus is GBP 11.99 a month or GBP 9.99 a month billed annually. FX fee on non-GBP trades: 0.99% Basic, 0.59% Standard, 0.39% Plus. US fractional shares are listed as a plan feature. Mobile app and web platform are includ Trustpilot www.trustpilot.com/review/freetrade.io page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.2 from 7,547 reviews, labelled Great. Country check 2026-12-14: https://freetrade.io/ offers an ISA, a SIPP and a JISA, which are United Kingdom tax wrappers, so the United Kingdom is recorded as accepted. No full country list was published, so other countries stay not stated."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://freetrade.io/ https://freetrade.io/pricing. Freetrade is a trading name of Freetrade Limited, company 09797821, FCA 783189, and a London Stock Exchange member firm. The FCA register link is the one published on the homepage. Basic plan subscription is GBP 0. Standard is GBP 5.99 a month or GBP 4.99 a month billed annually. Plus is GBP 11.99 a month or GBP 9.99 a month billed annually. FX fee on non-GBP trades: 0.99% Basic, 0.59% Standard, 0.39% Plus. US fractional shares are listed as a plan feature. Mobile app and web platform are includ Trustpilot www.trustpilot.com/review/freetrade.io page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.2 from 7,547 reviews, labelled Great. Country check 2026-12-14: https://freetrade.io/ offers an ISA, a SIPP and a JISA, which are United Kingdom tax wrappers, so the United Kingdom is recorded as accepted. No full country list was published, so other countries stay not stated. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FCA (GB)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
   },
   "broker": {
     "id": "freetrade",
@@ -44,6 +44,8 @@
     "stock_commission": "GBP 0 dealing commission on Basic, Standard and Plus.",
     "countries_accepted": [
       "GB"
-    ]
+    ],
+    "countries_excluded": null,
+    "country_basis": "regulated-entity"
   }
 }
