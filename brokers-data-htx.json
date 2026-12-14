@@ -1,15 +1,15 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.htx.com/en-us/fee/. Prime0 spot maker and taker are 0.2000%, falling by tier to Prime11 maker 0.0126% and taker 0.0218%. Paying fees in HTX is shown as 25% off (Prime0 then 0.15000%). Futures volume is part of the tier rules and the page lists USDT perpetual contracts. No licence was on this fee page. Trustpilot www.trustpilot.com/review/htx.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.2 from 95 reviews, labelled Bad."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.htx.com/en-us/fee/. Prime0 spot maker and taker are 0.2000%, falling by tier to Prime11 maker 0.0126% and taker 0.0218%. Paying fees in HTX is shown as 25% off (Prime0 then 0.15000%). Futures volume is part of the tier rules and the page lists USDT perpetual contracts. No licence was on this fee page. Trustpilot www.trustpilot.com/review/htx.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.2 from 95 reviews, labelled Bad. Fee page structured on 14 December 2026 from https://www.htx.com/en-us/fee/. Prime 0 spot 0.2000% maker and taker. No licence was on that page."
   },
   "broker": {
     "id": "htx",
     "name": "HTX",
     "category": "crypto",
     "logo": "/brokers/htx.png",
-    "tagline": null,
-    "about": "HTX is a crypto exchange for buying and selling digital assets, from its own website.",
+    "tagline": "A crypto exchange. Prime 0 spot fees are 0.2000% maker and 0.2000% taker. Paying in HTX is shown as 25% off.",
+    "about": "HTX's fee page lists Prime 0 spot maker and taker at 0.2000%. The rate falls by tier. Prime 11 is maker 0.0126% and taker 0.0218%. Paying fees in HTX is shown as 25% off, so Prime 0 becomes 0.15000%. Futures volume is part of the tier rules, and the page lists USDT perpetual contracts. No licence was on this fee page. No minimum deposit was in the extract.",
     "founded": null,
     "headquarters": null,
     "min_deposit": null,
@@ -19,8 +19,36 @@
     ],
     "regulators": [],
     "platforms": [],
-    "plans": [],
-    "costs": [],
+    "plans": [
+      {
+        "name": "Prime 0",
+        "price": "Not stated",
+        "billing_note": "Fee page, 14 December 2026: spot maker and taker 0.2000%. With HTX, 0.15000%. No minimum deposit was stated.",
+        "highlight": null
+      }
+    ],
+    "costs": [
+      {
+        "title": "Spot",
+        "rows": [
+          {
+            "label": "Prime 0",
+            "value": "0.2000% maker / 0.2000% taker",
+            "note": "14 December 2026."
+          },
+          {
+            "label": "Prime 0, paying in HTX",
+            "value": "0.15000%",
+            "note": "The page shows 25% off."
+          },
+          {
+            "label": "Prime 11",
+            "value": "0.0126% maker / 0.0218% taker",
+            "note": "Lowest tier printed on the page."
+          }
+        ]
+      }
+    ],
     "leverage": [],
     "trustpilot": {
       "rating": 1.2,

@@ -1,15 +1,15 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.gate.io/ https://www.gate.io/fee https://www.gate.io/about-us. VIP0 spot fee without GT deduction is 0.1% maker and 0.1% taker. Paying in GT at VIP0 is 0.09% maker and 0.09% taker. Higher VIP tiers are lower, down to 0% maker at VIP15 and VIP16. The fee page also describes USDT-margined perpetual and delivery futures, futures copy trading, and a P2P merchant application. About page: Gate Technology Ltd holds a Malta MFSA payment-institution licence under PSD2; no licence number is printed. The same page says the group has licences including Dubai and that G Trustpilot www.trustpilot.com/review/gate.io page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.4 from 1,431 reviews, labelled Bad. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (MFSA (MT)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Country basis 2026-12-14: https://www.gate.com/legal/user-agreement (22 July 2026) says restricted locations include, but are not limited to, the United States, Mainland China, Singapore, Canada, France, Germany, Hong Kong, Malaysia, Malta, Cuba, Iran, North Korea, Sudan, Spain, the Netherlands, the UK, Myanmar, Venezuela, Uzbekistan, Austria, India, Indonesia, Japan, Argentina, Cambodia, the UAE, Thailand, South Korea, the Philippines, Pakistan, Vietnam, Russia and Belarus. Because it says the list is not exhaustive, other countries stay not stated."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.gate.io/ https://www.gate.io/fee https://www.gate.io/about-us. VIP0 spot fee without GT deduction is 0.1% maker and 0.1% taker. Paying in GT at VIP0 is 0.09% maker and 0.09% taker. Higher VIP tiers are lower, down to 0% maker at VIP15 and VIP16. The fee page also describes USDT-margined perpetual and delivery futures, futures copy trading, and a P2P merchant application. About page: Gate Technology Ltd holds a Malta MFSA payment-institution licence under PSD2; no licence number is printed. The same page says the group has licences including Dubai and that G Trustpilot www.trustpilot.com/review/gate.io page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 1.4 from 1,431 reviews, labelled Bad. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (MFSA (MT)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Country basis 2026-12-14: https://www.gate.com/legal/user-agreement (22 July 2026) says restricted locations include, but are not limited to, the United States, Mainland China, Singapore, Canada, France, Germany, Hong Kong, Malaysia, Malta, Cuba, Iran, North Korea, Sudan, Spain, the Netherlands, the UK, Myanmar, Venezuela, Uzbekistan, Austria, India, Indonesia, Japan, Argentina, Cambodia, the UAE, Thailand, South Korea, the Philippines, Pakistan, Vietnam, Russia and Belarus. Because it says the list is not exhaustive, other countries stay not stated. VIP 0 fees structured on 14 December 2026 from https://www.gate.io/fee. 0.1% maker and taker, or 0.09% when paying in GT. MFSA payment-institution wording has no licence number."
   },
   "broker": {
     "id": "gate-io",
     "name": "Gate.io",
     "category": "crypto",
     "logo": "/brokers/gate-io.svg",
-    "tagline": null,
-    "about": "Gate.io is a crypto exchange for buying and selling digital assets, from its own website.",
+    "tagline": "A crypto exchange. VIP 0 spot, without paying in GT, is 0.1% maker and 0.1% taker.",
+    "about": "Gate's fee page lists VIP 0 spot, without a GT deduction, at 0.1% maker and 0.1% taker. Paying in GT at VIP 0 is 0.09% maker and 0.09% taker. Higher VIP tiers are lower, down to 0% maker at VIP 15 and VIP 16. The fee page also describes USDT-margined perpetual and delivery futures, futures copy trading, and a P2P merchant application. The about page says Gate Technology Ltd holds a Malta MFSA payment-institution licence under PSD2. No licence number is printed. The same page says the group has licences including Dubai. The extract was cut off before a Dubai number, so no Dubai row is added.",
     "founded": null,
     "headquarters": null,
     "min_deposit": null,
@@ -27,8 +27,31 @@
     "platforms": [
       "TradingView"
     ],
-    "plans": [],
-    "costs": [],
+    "plans": [
+      {
+        "name": "VIP 0",
+        "price": "Not stated",
+        "billing_note": "Fee page, 14 December 2026: 0.1% maker and 0.1% taker without GT. With GT, 0.09% maker and 0.09% taker. No minimum deposit was in the extract.",
+        "highlight": null
+      }
+    ],
+    "costs": [
+      {
+        "title": "VIP 0 spot",
+        "rows": [
+          {
+            "label": "Without GT",
+            "value": "0.1% / 0.1%",
+            "note": "Maker / taker. 14 December 2026."
+          },
+          {
+            "label": "Paying in GT",
+            "value": "0.09% / 0.09%",
+            "note": "Maker / taker at VIP 0."
+          }
+        ]
+      }
+    ],
     "leverage": [],
     "trustpilot": {
       "rating": 1.4,
@@ -102,6 +125,7 @@
       "VE",
       "VN"
     ],
-    "country_basis": "regulated-entity"
+    "country_basis": "regulated-entity",
+    "regulators_note": "About page: Gate Technology Ltd holds a Malta MFSA payment-institution licence under PSD2. No licence number is printed. The page says the group has licences including Dubai. No Dubai number was in the extract."
   }
 }

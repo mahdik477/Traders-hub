@@ -1,15 +1,15 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://crypto.com/ https://crypto.com/us/licenses https://crypto.com/proof-of-reserves. crypto.com redirected to the US site. US FAQ: fractional shares in 12,000+ stocks and ETFs; perpetual futures; stocks commission-free, with regulatory fees possible on a sale. The licences page lists licence types without legal-entity names or licence numbers. Those include a US broker-dealer, designated contract market, derivatives clearing organisation, money-services business and money-transmitter licences; a UK crypto-asset business registration and electronic-money licence; a Singapore majo Trustpilot www.trustpilot.com/review/crypto.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 2.2 from 9,549 reviews, labelled Poor. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FSRA (AE)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://crypto.com/ https://crypto.com/us/licenses https://crypto.com/proof-of-reserves. crypto.com redirected to the US site. US FAQ: fractional shares in 12,000+ stocks and ETFs; perpetual futures; stocks commission-free, with regulatory fees possible on a sale. The licences page lists licence types without legal-entity names or licence numbers. Those include a US broker-dealer, designated contract market, derivatives clearing organisation, money-services business and money-transmitter licences; a UK crypto-asset business registration and electronic-money licence; a Singapore majo Trustpilot www.trustpilot.com/review/crypto.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 2.2 from 9,549 reviews, labelled Poor. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (FSRA (AE)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. US FAQ and licences page structured on 14 December 2026. Stocks commission-free, with a possible regulatory fee on a sale. No licence number was printed."
   },
   "broker": {
     "id": "crypto-com",
     "name": "Crypto.com",
     "category": "crypto",
     "logo": "/brokers/crypto-com.svg",
-    "tagline": null,
-    "about": "Crypto.com is a crypto exchange for buying and selling digital assets, from its own website.",
+    "tagline": "The US site says stock trades are commission-free, and that a regulatory fee can apply on a sale. The licences page does not print licence numbers.",
+    "about": "crypto.com redirected to the US site. The US FAQ says fractional shares are offered in more than 12,000 stocks and ETFs, that perpetual futures are offered, and that stock trades are commission-free, with regulatory fees possible on a sale. The licences page lists types of permission without legal-entity names or licence numbers. Those include a US broker-dealer, a designated contract market, a derivatives clearing organisation, a money-services business and money-transmitter licences, plus a UK crypto-asset business registration and an electronic-money licence. The Singapore line was cut off. No licence row is added without an entity and a number.",
     "founded": null,
     "headquarters": null,
     "min_deposit": null,
@@ -25,8 +25,26 @@
       }
     ],
     "platforms": [],
-    "plans": [],
-    "costs": [],
+    "plans": [
+      {
+        "name": "US account",
+        "price": "Not stated",
+        "billing_note": "US FAQ, 14 December 2026: stocks are commission-free, and a regulatory fee can apply on a sale. No crypto maker or taker rate was in the extract. No minimum deposit was stated.",
+        "highlight": null
+      }
+    ],
+    "costs": [
+      {
+        "title": "US stocks",
+        "rows": [
+          {
+            "label": "Commission",
+            "value": "None",
+            "note": "A regulatory fee can apply on a sale. US FAQ, 14 December 2026."
+          }
+        ]
+      }
+    ],
     "leverage": [],
     "trustpilot": {
       "rating": 2.2,
@@ -48,6 +66,7 @@
       "AE"
     ],
     "countries_excluded": null,
-    "country_basis": "regulated-entity"
+    "country_basis": "regulated-entity",
+    "regulators_note": "The US licences page lists permission types and does not print legal-entity names or licence numbers, so no new licence row is added. The list includes a US broker-dealer, a designated contract market, a derivatives clearing organisation, money-services and money-transmitter permissions, a UK crypto-asset registration and an electronic-money licence. The Singapore line was cut off."
   }
 }

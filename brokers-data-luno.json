@@ -1,15 +1,15 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.luno.com/ https://www.luno.com/about https://www.luno.com/legal/licenses https://www.luno.com/legal/compliance. Licences page last updated 21 Mar 2025. South Africa entry also gives credit-provider number NCRCP22123. Nigeria also has SEC approval-in-principle for an incubation programme, without a licence number. Malaysia entry is a Recognised Market Operator licence with no number printed. Bermuda entry is a Class F digital asset business licence with no number printed. UK entry is a financial-intelligence reporting registration, company 10388856, not described as an FCA investment licence. Homepage says Trustpilot www.trustpilot.com/review/luno.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.0 from 7,474 reviews, labelled Great. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (OJK (ID)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.luno.com/ https://www.luno.com/about https://www.luno.com/legal/licenses https://www.luno.com/legal/compliance. Licences page last updated 21 Mar 2025. South Africa entry also gives credit-provider number NCRCP22123. Nigeria also has SEC approval-in-principle for an incubation programme, without a licence number. Malaysia entry is a Recognised Market Operator licence with no number printed. Bermuda entry is a Class F digital asset business licence with no number printed. UK entry is a financial-intelligence reporting registration, company 10388856, not described as an FCA investment licence. Homepage says Trustpilot www.trustpilot.com/review/luno.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.0 from 7,474 reviews, labelled Great. Country basis 2026-12-14: regulated-entity from licences already recorded on this listing (OJK (ID)). A licence counts only for the country that regulator onboards. CySEC, BaFin, MFSA and Austria's FMA also count for the EU. A named refusal still wins. No sign-up dropdown was read for this broker. Licences page structured on 14 December 2026 from https://www.luno.com/legal/licenses. Credit-provider number NCRCP22123. No trading fee was in the text we kept. The UK entry is not stored as an FCA investment licence."
   },
   "broker": {
     "id": "luno",
     "name": "Luno",
     "category": "crypto",
     "logo": "/brokers/luno.png",
-    "tagline": null,
-    "about": "Luno is a crypto exchange for buying and selling digital assets, from its own website.",
+    "tagline": "A crypto exchange. The licences page, updated 21 March 2025, includes a South African credit-provider number. Trading fees were not in the extract.",
+    "about": "Luno's licences page was last updated on 21 March 2025. The South Africa entry also gives credit-provider number NCRCP22123. Nigeria is described as SEC approval in principle for an incubation programme, without a licence number. Malaysia is a Recognised Market Operator licence with no number printed. Bermuda is a Class F digital asset business licence with no number printed. The UK entry is a financial-intelligence reporting registration, company 10388856, and is not described as an FCA investment licence, so no FCA row is added. A trading fee and a minimum deposit were not in the text we kept.",
     "founded": null,
     "headquarters": null,
     "min_deposit": null,
@@ -37,7 +37,14 @@
       }
     ],
     "platforms": [],
-    "plans": [],
+    "plans": [
+      {
+        "name": "Luno account",
+        "price": "Not stated",
+        "billing_note": "Pages read on 14 December 2026 did not include a trading fee or a minimum deposit in the text we kept.",
+        "highlight": null
+      }
+    ],
     "costs": [],
     "leverage": [],
     "trustpilot": {
@@ -58,6 +65,7 @@
       "ID"
     ],
     "countries_excluded": null,
-    "country_basis": "regulated-entity"
+    "country_basis": "regulated-entity",
+    "regulators_note": "Licences page updated 21 March 2025, read 14 December 2026. South Africa credit-provider number NCRCP22123. Nigeria: SEC approval in principle, no licence number. Malaysia: Recognised Market Operator, no number. Bermuda: Class F digital asset business licence, no number. UK company 10388856 is a financial-intelligence reporting registration, not described as an FCA investment licence."
   }
 }

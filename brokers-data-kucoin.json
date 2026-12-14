@@ -1,15 +1,15 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.kucoin.com/ https://www.kucoin.com/about-us https://www.kucoin.com/proof-of-reserves https://www.kucoin.com/vip/level. Proof of reserves page dated 30 Nov 2026 shows reserve ratios BTC 118%, ETH 117%, USDT 108% and USDC 136%, and says user assets are backed 1:1. The VIP fee page did not render maker or taker percentages. About page headlines say KuCoin EU secured a MiCA licence and that a Thailand exchange launched under a Thai SEC licence; no licence numbers or legal entity names were in that text. Products listed include futures, margin, earn and a P2P merchant application. Android and iOS downloads are linked Trustpilot's page for kucoin.com says the rating is unavailable because of a breach of Trustpilot's guidelines. Review count on the page was 1499. No score stored."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.kucoin.com/ https://www.kucoin.com/about-us https://www.kucoin.com/proof-of-reserves https://www.kucoin.com/vip/level. Proof of reserves page dated 30 Nov 2026 shows reserve ratios BTC 118%, ETH 117%, USDT 108% and USDC 136%, and says user assets are backed 1:1. The VIP fee page did not render maker or taker percentages. About page headlines say KuCoin EU secured a MiCA licence and that a Thailand exchange launched under a Thai SEC licence; no licence numbers or legal entity names were in that text. Products listed include futures, margin, earn and a P2P merchant application. Android and iOS downloads are linked Trustpilot's page for kucoin.com says the rating is unavailable because of a breach of Trustpilot's guidelines. Review count on the page was 1499. No score stored. Reserves page dated 30 November 2026, read 14 December 2026: https://www.kucoin.com/proof-of-reserves. BTC 118%, ETH 117%, USDT 108%, USDC 136%. Trading fees did not render. No MiCA or Thai SEC number was in the text."
   },
   "broker": {
     "id": "kucoin",
     "name": "KuCoin",
     "category": "crypto",
     "logo": "/brokers/kucoin.png",
-    "tagline": null,
-    "about": "KuCoin is a crypto exchange for buying and selling digital assets, from its own website.",
+    "tagline": "A crypto exchange. The 30 November 2026 reserves page shows BTC reserves at 118% of the coins credited to clients.",
+    "about": "KuCoin's proof-of-reserves page, dated 30 November 2026, shows reserve ratios of 118% for BTC, 117% for ETH, 108% for USDT and 136% for USDC, and says client assets are backed 1:1. The VIP fee page did not render maker or taker percentages, so no trading fee is stored. The about page says KuCoin EU secured a MiCA licence and that a Thailand exchange launched under a Thai SEC licence. No licence numbers or legal entity names were in that text, so no licence row is added. Products listed include futures, margin, earn and a P2P merchant application. Android and iOS downloads are linked.",
     "founded": null,
     "headquarters": null,
     "min_deposit": null,
@@ -18,9 +18,45 @@
       "crypto"
     ],
     "regulators": [],
-    "platforms": [],
-    "plans": [],
-    "costs": [],
+    "platforms": [
+      "KuCoin Android app",
+      "KuCoin iOS app"
+    ],
+    "plans": [
+      {
+        "name": "Exchange account",
+        "price": "Not stated",
+        "billing_note": "VIP fee page, 14 December 2026, did not render maker or taker percentages. No minimum deposit was in the extract.",
+        "highlight": null
+      }
+    ],
+    "costs": [
+      {
+        "title": "Reserves, 30 November 2026",
+        "rows": [
+          {
+            "label": "BTC",
+            "value": "118%",
+            "note": "Reserve ratio on the proof-of-reserves page. The page says client assets are backed 1:1."
+          },
+          {
+            "label": "ETH",
+            "value": "117%",
+            "note": "Same page."
+          },
+          {
+            "label": "USDT",
+            "value": "108%",
+            "note": "Same page."
+          },
+          {
+            "label": "USDC",
+            "value": "136%",
+            "note": "Same page."
+          }
+        ]
+      }
+    ],
     "leverage": [],
     "trustpilot": null,
     "website": "https://www.kucoin.com/",
@@ -29,6 +65,7 @@
     "mobile_app": true,
     "futures_offered": true,
     "p2p": true,
-    "proof_of_reserves_url": "https://www.kucoin.com/proof-of-reserves"
+    "proof_of_reserves_url": "https://www.kucoin.com/proof-of-reserves",
+    "regulators_note": "About page headlines say KuCoin EU secured a MiCA licence and that a Thailand exchange launched under a Thai SEC licence. No licence numbers or legal entity names were in that text."
   }
 }

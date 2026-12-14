@@ -5,8 +5,8 @@
     "category": "crypto",
     "logo": "/brokers/changenow.png",
     "logo_bg": "dark",
-    "tagline": "A crypto-to-crypto swap on the website does not ask you to log in. It does not offer CFD trading.",
-    "about": "ChangeNOW is an instant crypto exchange run by CHN Group LLC in Kingstown, Saint Vincent and the Grenadines. It has offered swaps since 2017. You choose two coins, send from your own wallet to a one-time address, and the other coin is sent to a wallet you name. The terms describe this as non-custodial and say you do not keep a balance there. They also say that in limited cases ChangeNOW may hold unclaimed coins, for up to one year. Its about page lists more than 1,000 crypto assets. A fixed-rate option keeps the quote shown when the swap starts. A floating rate can finish higher or lower than that estimate. The terms say a swap on the website does not need a login, except that people in the United States use it after creating an account. People in some countries, including the UAE, must pass an identity check before a swap. This listing is the swap, not a CFD account.",
+    "tagline": "An instant crypto swap, with a wallet app. Perpetual contracts are marked as coming soon, so they are not recorded as offered now.",
+    "about": "ChangeNOW offers instant crypto swaps and a wallet app that can store, buy, exchange and stake crypto. Perpetual contracts are marked as coming soon, so futures are not recorded as offered now. No numeric fee, licence or country list was in the text that rendered.",
     "founded": 2017,
     "headquarters": "Kingstown, Saint Vincent and the Grenadines",
     "min_deposit": null,
@@ -20,11 +20,16 @@
     "regulators_note": "The company line above is the registration on ChangeNOW's about page. CHN Group LLC's terms do not name a conduct licence for that company. They say users in the Kyrgyz Republic may be served through CJSC AimTech, which the terms describe as a licensed virtual asset service provider. We have not checked that licence on a public register.",
     "company_registration": "CHN Group LLC, company no. 3010 LLC 2023, Euro House, Richmond Hill Road, Kingstown, Saint Vincent and the Grenadines.",
     "platforms": [
-      "Web",
-      "iOS",
-      "Android"
+      "ChangeNOW wallet app"
     ],
-    "plans": [],
+    "plans": [
+      {
+        "name": "Swap",
+        "price": "Not stated",
+        "billing_note": "About page, 14 December 2026: no numeric fee was in the text that rendered.",
+        "highlight": null
+      }
+    ],
     "costs": [
       {
         "title": "Crypto-to-crypto swap",
@@ -71,6 +76,6 @@
       "https://changenow.io/terms-of-use/changenow-terms",
       "https://changenow.io/faq/what-fees-are-there-during-an-exchange"
     ],
-    "source": "Checked 2026-12-14: https://changenow.io/ https://changenow.io/about. ChangeNOW offers instant crypto swaps and a wallet app that can store, buy, exchange and stake crypto. Perpetuals are marked as coming soon, so futures are not offered now. No numeric fee, licence or country list was in the text that rendered. Trustpilot www.trustpilot.com/review/changenow.io page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.6 from 13,996 reviews, labelled Excellent."
+    "source": "Checked 2026-12-14: https://changenow.io/ https://changenow.io/about. ChangeNOW offers instant crypto swaps and a wallet app that can store, buy, exchange and stake crypto. Perpetuals are marked as coming soon, so futures are not offered now. No numeric fee, licence or country list was in the text that rendered. Trustpilot www.trustpilot.com/review/changenow.io page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 4.6 from 13,996 reviews, labelled Excellent. About page structured on 14 December 2026 from https://changenow.io/about. No numeric fee or licence. Perpetuals are marked coming soon, so futures are not recorded as offered."
   }
 }

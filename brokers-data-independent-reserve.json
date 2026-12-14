@@ -1,17 +1,17 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.independentreserve.com/ https://www.independentreserve.com/fees https://www.independentreserve.com/about. Independent Reserve Pty. Ltd., ABN 46 164 257 069, Level 26, 44 Market Street, Sydney. Order-book trading fee starts at 0.50% and steps down to 0.02% on 30-day AUD volume. The fees page does not split that rate into maker and taker. Crypto deposits are free. AUD bank-transfer deposits are free. The page says it keeps a 1:1 reserve and has an annual audit; no separate proof-of-reserves URL was opened. Mobile app is listed as a product feature. Trustpilot www.trustpilot.com/review/independentreserve.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.8 from 209 reviews, labelled Great. Country basis 2026-12-14: regulated-entity. Licence already on this listing: AUSTRAC (AU). That licence is treated as accepting residents of that country."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.independentreserve.com/ https://www.independentreserve.com/fees https://www.independentreserve.com/about. Independent Reserve Pty. Ltd., ABN 46 164 257 069, Level 26, 44 Market Street, Sydney. Order-book trading fee starts at 0.50% and steps down to 0.02% on 30-day AUD volume. The fees page does not split that rate into maker and taker. Crypto deposits are free. AUD bank-transfer deposits are free. The page says it keeps a 1:1 reserve and has an annual audit; no separate proof-of-reserves URL was opened. Mobile app is listed as a product feature. Trustpilot www.trustpilot.com/review/independentreserve.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 3.8 from 209 reviews, labelled Great. Country basis 2026-12-14: regulated-entity. Licence already on this listing: AUSTRAC (AU). That licence is treated as accepting residents of that country. Fees and the Sydney address structured on 14 December 2026 from https://www.independentreserve.com/fees and the about page. Order-book fee 0.50% down to 0.02%. Crypto deposits and AUD bank deposits are free."
   },
   "broker": {
     "id": "independent-reserve",
     "name": "Independent Reserve",
     "category": "crypto",
     "logo": "/brokers/independent-reserve.png",
-    "tagline": null,
-    "about": "Independent Reserve is a crypto exchange for buying and selling digital assets, from its own website.",
+    "tagline": "An Australian crypto exchange in Sydney. The order-book fee starts at 0.50% and steps down to 0.02%.",
+    "about": "Independent Reserve Pty Ltd, ABN 46 164 257 069, is at Level 26, 44 Market Street, Sydney. The fees page says the order-book trading fee starts at 0.50% and steps down to 0.02% on 30-day AUD volume. It does not split that rate into maker and taker. Crypto deposits are free. AUD bank-transfer deposits are free. The page says reserves are kept 1:1 and that there is an annual audit. No separate proof-of-reserves URL was opened. A mobile app is listed as a product feature.",
     "founded": null,
-    "headquarters": null,
+    "headquarters": "Level 26, 44 Market Street, Sydney, Australia",
     "min_deposit": null,
     "currency": "USD",
     "markets": [
@@ -26,8 +26,26 @@
       }
     ],
     "platforms": [],
-    "plans": [],
-    "costs": [],
+    "plans": [
+      {
+        "name": "Order book",
+        "price": "Not stated",
+        "billing_note": "Fees page, 14 December 2026: trading fee starts at 0.50% and steps down to 0.02% on 30-day AUD volume. Not split into maker and taker. No minimum deposit was stated.",
+        "highlight": null
+      }
+    ],
+    "costs": [
+      {
+        "title": "Order book",
+        "rows": [
+          {
+            "label": "Trading fee",
+            "value": "0.50% down to 0.02%",
+            "note": "By 30-day AUD volume. Not split into maker and taker. 14 December 2026."
+          }
+        ]
+      }
+    ],
     "leverage": [],
     "trustpilot": {
       "rating": 3.8,
@@ -42,6 +60,20 @@
     "countries_accepted": [
       "AU"
     ],
-    "country_basis": "regulated-entity"
+    "country_basis": "regulated-entity",
+    "company_registration": "ABN 46 164 257 069",
+    "other_fees": [
+      {
+        "label": "Crypto deposit",
+        "value": "Free",
+        "note": "Fees page, 14 December 2026."
+      },
+      {
+        "label": "AUD bank transfer deposit",
+        "value": "Free",
+        "note": "Same page."
+      }
+    ],
+    "spot_taker_fee": "0.50% to 0.02%"
   }
 }

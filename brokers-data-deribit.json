@@ -1,25 +1,35 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.deribit.com/ https://support.deribit.com/hc/en-us/articles/25944687804957-About-Us https://www.deribit.com/kb/fees. About page, updated 3 August 2026: Deribit is a cryptocurrency futures and options exchange, part of Coinbase, headquarters in Dubai. Products named: inverse options, futures and perpetuals for BTC and ETH; USDC-settled options, perpetuals and futures; spot markets; DVOL futures. Homepage links to iOS and Android apps. The fees page did not return a rate table. No licence number, minimum deposit, maker/taker rate, or UAE licence number was published on these pages. Trustpilot www.trustpilot.com/review/deribit.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 2.0 from 23 reviews, labelled Poor."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.deribit.com/ https://support.deribit.com/hc/en-us/articles/25944687804957-About-Us https://www.deribit.com/kb/fees. About page, updated 3 August 2026: Deribit is a cryptocurrency futures and options exchange, part of Coinbase, headquarters in Dubai. Products named: inverse options, futures and perpetuals for BTC and ETH; USDC-settled options, perpetuals and futures; spot markets; DVOL futures. Homepage links to iOS and Android apps. The fees page did not return a rate table. No licence number, minimum deposit, maker/taker rate, or UAE licence number was published on these pages. Trustpilot www.trustpilot.com/review/deribit.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 2.0 from 23 reviews, labelled Poor. About page structured on 14 December 2026. Updated 3 August 2026. Headquarters Dubai. Part of Coinbase. No fee table and no licence number."
   },
   "broker": {
     "id": "deribit",
     "name": "Deribit",
     "category": "crypto",
     "logo": "/brokers/deribit.png",
-    "tagline": null,
-    "about": "Deribit is a crypto derivatives exchange, from its own website.",
+    "tagline": "A crypto futures and options exchange. The about page, updated 3 August 2026, says the headquarters are in Dubai and that Deribit is part of Coinbase.",
+    "about": "Deribit's about page, updated 3 August 2026, describes it as a cryptocurrency futures and options exchange, part of Coinbase, with headquarters in Dubai. Products named are inverse options, futures and perpetuals for BTC and ETH, USDC-settled options, perpetuals and futures, spot markets, and DVOL futures. The homepage links to iOS and Android apps. The fees page did not return a rate table. No licence number, minimum deposit, maker or taker rate, or UAE licence number was published on these pages.",
     "founded": null,
-    "headquarters": null,
+    "headquarters": "Dubai, United Arab Emirates",
     "min_deposit": null,
     "currency": "USD",
     "markets": [
       "crypto"
     ],
     "regulators": [],
-    "platforms": [],
-    "plans": [],
+    "platforms": [
+      "Deribit iOS app",
+      "Deribit Android app"
+    ],
+    "plans": [
+      {
+        "name": "Derivatives and spot",
+        "price": "Not stated",
+        "billing_note": "Fees page, 14 December 2026, did not return a rate table. No minimum deposit was published.",
+        "highlight": null
+      }
+    ],
     "costs": [],
     "leverage": [],
     "trustpilot": {
@@ -32,6 +42,7 @@
     "affiliate_link": "",
     "logo_bg": "white",
     "mobile_app": true,
-    "futures_offered": true
+    "futures_offered": true,
+    "regulators_note": "About page updated 3 August 2026: headquarters in Dubai, and Deribit is part of Coinbase. No licence number and no UAE licence number were published on the pages read."
   }
 }

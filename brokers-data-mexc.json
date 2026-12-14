@@ -1,15 +1,15 @@
 {
   "_notes": {
     "last_verified": "2026-12-14",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.mexc.com/ https://www.mexc.com/fee https://www.mexc.com/proof-of-reserve. Homepage shows spot and futures markets and, for some highlighted pairs, maker 0% and taker 0%, described as 0-fee trading on hot pairs. The fee page does not publish a standard spot maker or taker rate and says rates may vary by event or region, so 0% is not recorded as the standard fee. Proof-of-reserves page says reserves are kept 1:1. No licence was on these pages. Trustpilot's page for mexc.com says the rating is unavailable because of a breach of Trustpilot's guidelines. Review count on the page was 1381. No score stored. Country basis 2026-12-14: https://www.mexc.com/terms (updated 9 December 2026) names prohibited jurisdictions including North Korea, Cuba, Sudan, Iran, Mainland China, Singapore, Malaysia, the United States, the United Kingdom, Hong Kong, Kazakhstan, Russia, Belarus, Canada, France and the Netherlands, and says the list is not exhaustive, so other countries stay not stated."
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Checked 2026-12-14: https://www.mexc.com/ https://www.mexc.com/fee https://www.mexc.com/proof-of-reserve. Homepage shows spot and futures markets and, for some highlighted pairs, maker 0% and taker 0%, described as 0-fee trading on hot pairs. The fee page does not publish a standard spot maker or taker rate and says rates may vary by event or region, so 0% is not recorded as the standard fee. Proof-of-reserves page says reserves are kept 1:1. No licence was on these pages. Trustpilot's page for mexc.com says the rating is unavailable because of a breach of Trustpilot's guidelines. Review count on the page was 1381. No score stored. Country basis 2026-12-14: https://www.mexc.com/terms (updated 9 December 2026) names prohibited jurisdictions including North Korea, Cuba, Sudan, Iran, Mainland China, Singapore, Malaysia, the United States, the United Kingdom, Hong Kong, Kazakhstan, Russia, Belarus, Canada, France and the Netherlands, and says the list is not exhaustive, so other countries stay not stated. Fee page structured on 14 December 2026 from https://www.mexc.com/fee. No standard spot rate is published. 0% on hot pairs is not stored as the standard fee. No licence was on these pages."
   },
   "broker": {
     "id": "mexc",
     "name": "MEXC",
     "category": "crypto",
     "logo": "/brokers/mexc.png",
-    "tagline": null,
-    "about": "MEXC is a crypto exchange for buying and selling digital assets, from its own website.",
+    "tagline": "A crypto exchange. The fee page does not publish a standard spot rate. Some highlighted pairs are shown at 0% maker and 0% taker.",
+    "about": "MEXC's homepage shows spot and futures markets. For some highlighted pairs it shows maker 0% and taker 0%, described as 0-fee trading on hot pairs. The fee page does not publish a standard spot maker or taker rate and says rates may vary by event or region, so 0% is not stored as the standard fee. The proof-of-reserves page says reserves are kept 1:1. No licence was on these pages.",
     "founded": null,
     "headquarters": null,
     "min_deposit": null,
@@ -19,8 +19,26 @@
     ],
     "regulators": [],
     "platforms": [],
-    "plans": [],
-    "costs": [],
+    "plans": [
+      {
+        "name": "Spot",
+        "price": "Not stated",
+        "billing_note": "Fee page, 14 December 2026: no standard maker or taker rate. Rates may vary by event or region. Highlighted pairs on the homepage are shown at 0% maker and 0% taker. That is not the standard fee.",
+        "highlight": null
+      }
+    ],
+    "costs": [
+      {
+        "title": "Spot",
+        "rows": [
+          {
+            "label": "Standard rate",
+            "value": "Not published",
+            "note": "The fee page says rates may vary by event or region. 0% on highlighted pairs is not stored as the standard fee."
+          }
+        ]
+      }
+    ],
     "leverage": [],
     "trustpilot": null,
     "website": "https://www.mexc.com/",
