@@ -27,7 +27,9 @@
       {
         "regulator": "FCA",
         "country": "GB",
-        "entity": "Equiti Capital UK Ltd"
+        "entity": "Equiti Capital UK Ltd",
+        "licence_number": "528328",
+        "register_url": "https://register.fca.org.uk/servlet/servlet.FileDownload?file=0150X000006gbb6"
       },
       {
         "regulator": "JSC",
@@ -48,13 +50,6 @@
         "regulator": "CySEC",
         "country": "CY",
         "entity": "Equiti Global Markets"
-      },
-      {
-        "regulator": "FCA",
-        "country": "GB",
-        "entity": "Equiti Capital UK Limited",
-        "licence_number": "528328",
-        "register_url": "https://register.fca.org.uk/servlet/servlet.FileDownload?file=0150X000006gbb6"
       }
     ],
     "platforms": [

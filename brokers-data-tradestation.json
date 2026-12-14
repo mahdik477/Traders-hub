@@ -24,7 +24,8 @@
         "regulator": "FINRA",
         "country": "US",
         "entity": "TradeStation Securities",
-        "register_url": "https://brokercheck.finra.org/firm/summary/39473"
+        "register_url": "https://brokercheck.finra.org/firm/summary/39473",
+        "licence_number": "39473"
       },
       {
         "regulator": "NFA",
@@ -36,13 +37,6 @@
         "regulator": "CFTC",
         "country": "US",
         "entity": "TradeStation Securities"
-      },
-      {
-        "regulator": "FINRA",
-        "country": "US",
-        "entity": "TradeStation Securities, Inc.",
-        "licence_number": "39473",
-        "register_url": "https://brokercheck.finra.org/firm/summary/39473"
       }
     ],
     "platforms": [

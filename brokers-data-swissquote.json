@@ -24,11 +24,6 @@
         "regulator": "FINMA",
         "country": "CH",
         "entity": "Swissquote Bank Ltd"
-      },
-      {
-        "regulator": "FINMA",
-        "country": "CH",
-        "entity": "Swissquote Bank Ltd"
       }
     ],
     "platforms": [

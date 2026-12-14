@@ -23,11 +23,6 @@
       {
         "regulator": "FINRA",
         "country": "US",
-        "entity": "Charles Schwab & Co., Inc."
-      },
-      {
-        "regulator": "FINRA",
-        "country": "US",
         "entity": "Charles Schwab & Co., Inc.",
         "licence_number": "5393",
         "register_url": "https://brokercheck.finra.org/firm/summary/5393"

@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-12-03",
-    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Trustpilot www.trustpilot.com/review/btse.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 2.0 from 26 reviews, labelled Poor."
+    "last_verified": "2026-12-14",
+    "source": "Official homepage checked on 2026-12-03. Fees, regulators and account terms were not copied onto this listing. Trustpilot www.trustpilot.com/review/btse.com page text on 2026-12-14 (a direct fetch was blocked, so the public profile page was read through a page reader): TrustScore 2.0 from 26 reviews, labelled Poor. Homepage opened in a browser on 14 December 2026: https://www.btse.com/. Spot, futures, convert and an app are named. No founded year, headquarters, minimum deposit, fee table or licence number was on the page."
   },
   "broker": {
     "id": "btse",
@@ -18,8 +18,18 @@
       "crypto"
     ],
     "regulators": [],
-    "platforms": [],
-    "plans": [],
+    "platforms": [
+      "BTSE app",
+      "BTSE website"
+    ],
+    "plans": [
+      {
+        "name": "Exchange account",
+        "price": "Not stated",
+        "billing_note": "Homepage, 14 December 2026: spot, futures, convert and earn products are named. No minimum deposit, trading fee, founded year, headquarters or licence number was on the page.",
+        "highlight": null
+      }
+    ],
     "costs": [],
     "leverage": [],
     "trustpilot": {
@@ -30,6 +40,8 @@
     },
     "website": "https://www.btse.com/",
     "affiliate_link": "",
-    "logo_bg": "white"
+    "logo_bg": "white",
+    "futures_offered": true,
+    "mobile_app": true
   }
 }
