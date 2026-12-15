@@ -118,14 +118,6 @@ function Matcher({ brokers }: { brokers: BrokerView[] }) {
       >
         Clear
       </button>
-      <p className="meta mt-4 max-w-2xl">
-        VT Markets and PU Prime are shown first because we have affiliate links with them and may earn a commission if
-        you sign up. It costs you nothing extra, and it is not a score of trading results. They also appear when they
-        match most of your answers but not all; any answer they miss is listed on the card. Every other broker is
-        alphabetical and is left out when a published fact says it does not fit. If a page did not say, the broker is
-        listed under &ldquo;Not enough data&rdquo; instead of being treated as a match. The $100 test is used only
-        when the minimum is published in US dollars, or is zero.
-      </p>
       {show && (
         <div className="max-w-none">
           <ResultList

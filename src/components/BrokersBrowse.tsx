@@ -43,7 +43,7 @@ export default function BrokersBrowse({ category }: { category: BrokerCategory }
       )}
 
       <div className="mt-6 flex flex-wrap gap-x-4 gap-y-2">
-        <Link href="/brokers/find-my-broker" className="inline-flex min-h-11 items-center text-sm font-medium text-foreground underline decoration-border-strong underline-offset-4 hover:text-accent">
+        <Link href="/brokers/find-my-broker" className="btn btn-primary">
           Find my broker
         </Link>
       </div>
