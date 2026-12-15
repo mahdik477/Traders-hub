@@ -129,11 +129,10 @@ function Matcher({ brokers }: { brokers: BrokerView[] }) {
       {show && (
         <div className="max-w-none">
           <ResultList
-            title="Suggested for you"
-            rows={result.suggested}
-            empty="Neither VT Markets nor PU Prime fits these answers."
+            title="Brokers that fit"
+            rows={[...result.suggested, ...result.fits]}
+            empty="No broker has a published yes for every answer."
           />
-          <ResultList title="Other brokers that fit" rows={result.fits} empty="No other broker has a published yes for every answer." />
           <ResultList
             title="Not enough data to check"
             rows={result.unknown}
