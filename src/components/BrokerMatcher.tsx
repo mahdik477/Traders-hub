@@ -1,14 +1,15 @@
 "use client";
 
-import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
+import BrokerCard from "@/components/BrokerListCard";
 import Picker from "@/components/Picker";
 import {
   EMPTY_BROKER_ANSWERS,
   brokerAnswersFromQuery,
   matchBrokers,
   type BrokerAnswers,
+  type BrokerMatch,
   type DepositChoice,
   type PlatformChoice,
   type TradeChoice,
@@ -44,8 +45,8 @@ function Matcher({ brokers }: { brokers: BrokerView[] }) {
   }
 
   return (
-    <div className="mt-8 max-w-3xl">
-      <form className="grid grid-cols-1 gap-4 sm:grid-cols-2" onSubmit={(event) => event.preventDefault()}>
+    <div className="mt-8">
+      <form className="grid max-w-3xl grid-cols-1 gap-4 sm:grid-cols-2" onSubmit={(event) => event.preventDefault()}>
         <Picker
           label="Where do you live?"
           value={answers.country}
@@ -118,59 +119,72 @@ function Matcher({ brokers }: { brokers: BrokerView[] }) {
         Clear
       </button>
       <p className="meta mt-4 max-w-2xl">
-        Results are alphabetical. A broker is left out only when a published fact says it does not fit. If the page
-        did not say, it is listed under &ldquo;Not enough data&rdquo; instead of being treated as a match. The $100
-        test is used only when the minimum is published in US dollars, or is zero.
+        VT Markets and PU Prime are shown first because we have affiliate links with them and may earn a commission if
+        you sign up. It costs you nothing extra, and it is not a score of trading results. They also appear when they
+        match most of your answers but not all; any answer they miss is listed on the card. Every other broker is
+        alphabetical and is left out when a published fact says it does not fit. If a page did not say, the broker is
+        listed under &ldquo;Not enough data&rdquo; instead of being treated as a match. The $100 test is used only
+        when the minimum is published in US dollars, or is zero.
       </p>
       {show && (
-        <>
-          <ResultList title="Brokers that fit" rows={result.fits} empty="No broker has a published yes for every answer." />
+        <div className="max-w-none">
+          <ResultList
+            title="Suggested for you"
+            rows={result.suggested}
+            empty="Neither VT Markets nor PU Prime fits these answers."
+          />
+          <ResultList title="Other brokers that fit" rows={result.fits} empty="No other broker has a published yes for every answer." />
           <ResultList
             title="Not enough data to check"
             rows={result.unknown}
-            empty="Every broker with a clear answer is in the list above, or none of the questions needed extra data."
+            empty="Every broker with a clear answer is in the lists above, or none of the questions needed extra data."
           />
-        </>
+        </div>
       )}
     </div>
   );
 }
 
-function ResultList({
-  title,
-  rows,
-  empty,
-}: {
-  title: string;
-  rows: { broker: BrokerView; lines: { text: string; state: "yes" | "unknown" }[] }[];
-  empty: string;
-}) {
+function ResultList({ title, rows, empty }: { title: string; rows: BrokerMatch[]; empty: string }) {
   return (
-    <section className="mt-8">
+    <section className="mt-10">
       <h2 className="text-base font-semibold text-foreground">
         {title} <span className="font-normal text-muted">({rows.length})</span>
       </h2>
       {rows.length === 0 ? (
         <p className="meta mt-2">{empty}</p>
       ) : (
-        <ul className="mt-3 divide-y divide-border rounded-lg border border-border">
-          {rows.map((row) => (
-            <li key={row.broker.id} className="px-4 py-3">
-              <Link href={`/brokers/${row.broker.id}`} className="font-medium text-foreground hover:text-accent">
-                {row.broker.name}
-              </Link>
-              <ul className="mt-1 space-y-1">
-                {row.lines.map((line) => (
-                  <li key={line.text} className="text-sm leading-6 text-muted">
-                    {line.state === "unknown" ? "Not enough data to check. " : ""}
-                    {line.text}
-                  </li>
-                ))}
-              </ul>
-            </li>
+        <ul className="listing-grid mt-4">
+          {rows.map((row, index) => (
+            <BrokerCard key={row.broker.id} broker={row.broker} index={index}>
+              <FitLines row={row} />
+            </BrokerCard>
           ))}
         </ul>
       )}
     </section>
+  );
+}
+
+/** Why a broker is in the list, one line per answer. */
+function FitLines({ row }: { row: BrokerMatch }) {
+  if (row.lines.length === 0) return null;
+  return (
+    <div className="mt-4 border-t border-border pt-3">
+      {row.partial && (
+        <p className="mb-2 text-xs font-semibold text-warning">Matches most of your answers, not all of them.</p>
+      )}
+      <ul className="space-y-1">
+        {row.lines.map((line) => (
+          <li key={line.text} className={`text-xs leading-5 ${line.state === "no" ? "text-warning" : "text-muted"}`}>
+            <span aria-hidden="true" className="mr-1.5 font-semibold">
+              {line.state === "yes" ? "✓" : line.state === "no" ? "✕" : "?"}
+            </span>
+            {line.state === "unknown" ? "Not enough data to check. " : line.state === "no" ? "Does not match: " : ""}
+            {line.text}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
