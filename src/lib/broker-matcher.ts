@@ -80,8 +80,9 @@ function depositCheck(broker: BrokerView, deposit: DepositChoice): CountryCheck 
     if (broker.currency !== "USD") return "unknown";
     return broker.minDeposit <= 100 ? "yes" : "no";
   }
+  // "$100 or more" is only a floor: a broker with a lower minimum still works.
   if (broker.currency !== "USD") return "unknown";
-  return broker.minDeposit >= 100 ? "yes" : "no";
+  return "yes";
 }
 
 type Check = { state: CountryCheck; yes: string; unknown: string; no: string; soft: boolean };
@@ -129,12 +130,12 @@ export function matchBrokers(
         yes:
           answers.deposit === "under-100"
             ? "Published minimum is $100 or less, or zero."
-            : "Published minimum is $100 or more.",
+            : "Published minimum is within a deposit of $100 or more.",
         unknown: "Minimum deposit was not published in US dollars, so the $100 test was not applied.",
         no:
           answers.deposit === "under-100"
             ? "Published minimum is above $100."
-            : "Published minimum is under $100.",
+            : "Published minimum is above $100.",
         soft: true,
       });
     }
