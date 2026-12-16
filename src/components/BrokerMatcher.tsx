@@ -121,27 +121,38 @@ function Matcher({ brokers }: { brokers: BrokerView[] }) {
       {show && (
         <div className="max-w-none">
           <ResultList
-            title="Brokers that fit"
-            rows={[...result.suggested, ...result.fits]}
-            empty="No broker has a published yes for every answer."
+            title="Recommended"
+            rows={result.recommended}
+            empty="No broker matches every answer. Try changing one, or see the solid fits below."
           />
-          <ResultList
-            title="Not enough data to check"
-            rows={result.unknown}
-            empty="Every broker with a clear answer is in the lists above, or none of the questions needed extra data."
-          />
+          {result.solid.length > 0 && (
+            <ResultList
+              title="Solid fit"
+              subtitle="Solid fit means conforms to 50% or more of your criteria."
+              rows={result.solid}
+            />
+          )}
         </div>
       )}
     </div>
   );
 }
 
-function ResultList({ title, rows, empty }: { title: string; rows: BrokerMatch[]; empty: string }) {
+function ResultList({
+  title,
+  subtitle,
+  rows,
+  empty,
+}: {
+  title: string;
+  subtitle?: string;
+  rows: BrokerMatch[];
+  empty?: string;
+}) {
   return (
     <section className="mt-10">
-      <h2 className="text-base font-semibold text-foreground">
-        {title} <span className="font-normal text-muted">({rows.length})</span>
-      </h2>
+      <h2 className="text-base font-semibold text-foreground">{title}</h2>
+      {subtitle && <p className="meta mt-1">{subtitle}</p>}
       {rows.length === 0 ? (
         <p className="meta mt-2">{empty}</p>
       ) : (
@@ -162,8 +173,10 @@ function FitLines({ row }: { row: BrokerMatch }) {
   if (row.lines.length === 0) return null;
   return (
     <div className="mt-4 border-t border-border pt-3">
-      {row.partial && (
-        <p className="mb-2 text-xs font-semibold text-warning">Matches most of your answers, not all of them.</p>
+      {!row.fits && (
+        <p className="mb-2 text-xs font-semibold text-foreground">
+          Matches {row.matched} of {row.answered} of your answers.
+        </p>
       )}
       <ul className="space-y-1">
         {row.lines.map((line) => (

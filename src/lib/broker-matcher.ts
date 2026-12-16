@@ -30,8 +30,9 @@ export type BrokerMatch = {
   lines: FitLine[];
   /** True when every answered question was a clear yes. */
   fits: boolean;
-  /** True when a featured broker is shown although some answers were a clear no. */
-  partial: boolean;
+  /** How many answered questions were a clear yes, out of `answered`. */
+  matched: number;
+  answered: number;
 };
 
 export function brokerAnswersFromQuery(params: { get(name: string): string | null }): BrokerAnswers {
@@ -88,22 +89,19 @@ function depositCheck(broker: BrokerView, deposit: DepositChoice): CountryCheck 
 type Check = { state: CountryCheck; yes: string; unknown: string; no: string; soft: boolean };
 
 /**
- * Turns the answers into three groups:
- *  - suggested: the brokers we feature (`ourChoice` in their data file, today VT Markets and
- *    PU Prime), always first. They are shown when they fit, when the facts are not published,
- *    and also when they miss a *minor* answer (deposit, platform, Islamic account) as long as
- *    they still match more than half of what was answered. A clear no on country or market
- *    always removes a broker, featured or not.
- *  - fits / unknown: everyone else, as before: a broker is dropped on any clear no, and the
- *    rest are alphabetical.
+ * Turns the answers into two groups:
+ *  - recommended: no clear "no" and either every answer is a clear yes, or the broker is one we
+ *    feature (`ourChoice` in its data file, today VT Markets and PU Prime). Featured brokers
+ *    come first.
+ *  - solid: everything else that still matches 50% or more of the answers. Featured first.
+ * A clear no on country or market always removes a broker. Unknown counts as "not a yes".
  */
 export function matchBrokers(
   brokers: BrokerView[],
   answers: BrokerAnswers,
-): { suggested: BrokerMatch[]; fits: BrokerMatch[]; unknown: BrokerMatch[] } {
-  const suggested: BrokerMatch[] = [];
-  const fits: BrokerMatch[] = [];
-  const unknown: BrokerMatch[] = [];
+): { recommended: BrokerMatch[]; solid: BrokerMatch[] } {
+  const recommended: BrokerMatch[] = [];
+  const solid: BrokerMatch[] = [];
   for (const broker of brokers) {
     const checks: Check[] = [];
     if (answers.country) {
@@ -160,29 +158,27 @@ export function matchBrokers(
     }
 
     if (checks.some((check) => check.state === "no" && !check.soft)) continue;
-    const softMisses = checks.filter((check) => check.state === "no").length;
+    const answered = checks.length;
+    const matched = checks.filter((check) => check.state === "yes").length;
+    const anyNo = checks.some((check) => check.state === "no");
     const featured = broker.ourChoice;
-    // Featured brokers may miss minor answers while still matching most of them.
-    if (softMisses > 0 && !(featured && softMisses * 2 < checks.length)) continue;
+    const fitsAll = matched === answered;
+    if (!fitsAll && matched * 2 < answered) continue;
 
     const lines: FitLine[] = checks.map((check) => ({
       text: check.state === "yes" ? check.yes : check.state === "no" ? check.no : check.unknown,
       state: check.state,
     }));
-    const row: BrokerMatch = {
-      broker,
-      lines,
-      fits: checks.every((check) => check.state === "yes"),
-      partial: softMisses > 0,
-    };
-    if (featured) suggested.push(row);
-    else if (row.fits) fits.push(row);
-    else unknown.push(row);
+    const row: BrokerMatch = { broker, lines, fits: fitsAll, matched, answered };
+    if (!anyNo && (fitsAll || featured)) recommended.push(row);
+    else solid.push(row);
   }
-  const byName = (a: BrokerMatch, b: BrokerMatch) => a.broker.name.localeCompare(b.broker.name);
-  const closeness = (m: BrokerMatch) => (m.partial ? 2 : m.fits ? 0 : 1);
-  suggested.sort((a, b) => closeness(a) - closeness(b) || compareRank(BROKER_RANK, a.broker, b.broker));
-  fits.sort(byName);
-  unknown.sort(byName);
-  return { suggested, fits, unknown };
+  const order = (a: BrokerMatch, b: BrokerMatch) => {
+    if (a.broker.ourChoice !== b.broker.ourChoice) return a.broker.ourChoice ? -1 : 1;
+    if (a.broker.ourChoice) return compareRank(BROKER_RANK, a.broker, b.broker);
+    return a.broker.name.localeCompare(b.broker.name);
+  };
+  recommended.sort(order);
+  solid.sort(order);
+  return { recommended, solid };
 }
