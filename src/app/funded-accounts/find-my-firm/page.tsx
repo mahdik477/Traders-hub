@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import FirmMatcher from "@/components/FirmMatcher";
 import PropFirmToolbar from "@/components/PropFirmToolbar";
 import { propFirms } from "@/lib/propfirms";
@@ -18,8 +19,7 @@ export default function FindMyFirmPage() {
         back={{ href: "/funded-accounts", label: "All firms" }}
         title={<>Find my firm</>}
         lede={<>Five quick questions. We filter the {propFirms.length} listed firms down to the ones whose published
-        plans fit your answers and show you exactly why each one is there. It&apos;s a filter, not a ranking —
-        we don&apos;t pick a &ldquo;best&rdquo; firm and we don&apos;t verify trading results.</>}
+        plans fit your answers and show you exactly why each one is there. We don&apos;t verify trading results.</>}
       />
       <div className="mt-6">
         <PropFirmToolbar current="/funded-accounts/find-my-firm" />
@@ -27,7 +27,12 @@ export default function FindMyFirmPage() {
       <FirmMatcher firms={propFirms} />
       <p className="meta mt-10 max-w-2xl">
         Prices, promotions, rules and country lists change often. Always check the firm&apos;s own website before
-        buying.
+        buying. Firms we have affiliate links with are listed first in each group, and we may earn a commission if you
+        sign up, at no extra cost to you. The order is not a score of trading results or payouts. See the{" "}
+        <Link href="/disclaimer" className="underline hover:text-foreground">
+          full disclaimer
+        </Link>
+        .
       </p>
     </>
   );

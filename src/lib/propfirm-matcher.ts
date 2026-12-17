@@ -2,11 +2,11 @@
 // published plans fit, with a short factual explanation for each. Pure
 // functions, browser-safe.
 //
-// Deliberately NOT a score or a ranking. A firm either has at least one
-// plan that fits every answer the visitor gave, or it doesn't; the result
-// is listed alphabetically (or by price, if the visitor asks) and every
-// reason is a fact we can point to in the firm's data file. Nothing here
-// says "best", and nothing here uses reviews, pass rates or payouts.
+// Not a score of trading results. Firms are grouped as Recommended (a plan fits every
+// answer) and Solid fit (50% or more of the answers). Firms we have an affiliate link with
+// come first inside each group, which the page and the disclaimer say; everyone else is
+// alphabetical or by price. Every reason is a fact from the firm's data file, and nothing
+// here uses reviews, pass rates or payouts.
 
 import type { DrawdownKind, FirmView } from "./propfirm-types";
 import { firmAvailability, type Availability } from "./countries";
@@ -65,8 +65,14 @@ export type FirmMatch = {
   plan: ResolvedPlan;
   /** How many plans (tier + size combinations) fit the answers. */
   fittingPlans: number;
+  /** Facts that match the answers (and the plan itself). */
   reasons: string[];
+  /** Answers this plan clearly misses. Empty for a full match. */
+  misses: string[];
   availability: Availability | null;
+  /** How many answered questions this firm clearly matches, out of `answered`. */
+  matched: number;
+  answered: number;
 };
 
 const QUERY_KEYS: Record<keyof MatcherAnswers, string> = {
@@ -112,55 +118,126 @@ function allPlanKeys(firm: FirmView): PlanKey[] {
   return keys;
 }
 
-function planFits(p: ResolvedPlan, a: MatcherAnswers, ctx: MoneyContext): boolean {
-  if (a.market && p.market.market !== a.market) return false;
-  if (a.size && p.account.size !== Number(a.size)) return false;
+type PlanCheck = { key: "market" | "size" | "budget" | "drawdown"; yes: boolean };
+
+/** Yes / no for every answered question this plan can be tested on. */
+function checkPlan(p: ResolvedPlan, a: MatcherAnswers, ctx: MoneyContext): PlanCheck[] {
+  const checks: PlanCheck[] = [];
+  if (a.market) checks.push({ key: "market", yes: p.market.market === a.market });
+  if (a.size) checks.push({ key: "size", yes: p.account.size === Number(a.size) });
   if (a.budget) {
     const max = Number(a.budget);
-    if (!Number.isFinite(max)) return true;
-    if (p.account.lowestPrice == null || ctx.toUsd(p.account.lowestPrice, p.firm.currency) > max) return false;
+    if (Number.isFinite(max)) {
+      const price = p.account.lowestPrice;
+      checks.push({ key: "budget", yes: price != null && ctx.toUsd(price, p.firm.currency) <= max });
+    }
   }
-  if (a.drawdown && p.tier.drawdownKind !== a.drawdown) return false;
-  return true;
+  if (a.drawdown) checks.push({ key: "drawdown", yes: p.tier.drawdownKind === a.drawdown });
+  return checks;
 }
 
+/**
+ * Splits firms into two groups, the same way the broker quiz does:
+ *  - recommended: has a plan that matches every answer, or is a firm we have an affiliate link
+ *    with and has no clear miss. Affiliate firms come first, closest match first.
+ *  - solid: still matches 50% or more of the answers. Affiliate firms first here too.
+ * A firm that doesn't accept the visitor's country, or has no plan in the chosen market, is
+ * always left out. Never a score of trading results, payouts or pass rates.
+ */
 export function matchFirms(
   firms: FirmView[],
   a: MatcherAnswers,
   sort: "name" | "price" = "name",
   ctx: MoneyContext = OWN_CURRENCY,
-): FirmMatch[] {
-  const out: FirmMatch[] = [];
+): { recommended: FirmMatch[]; solid: FirmMatch[] } {
+  const recommended: FirmMatch[] = [];
+  const solid: FirmMatch[] = [];
+  const answered = answeredCount(a);
   for (const firm of firms) {
     const availability = a.country ? firmAvailability(firm.countries, a.country) : null;
     if (availability?.status === "restricted") continue;
+    const countryYes = availability?.status === "available" ? 1 : 0;
 
-    const fitting = allPlanKeys(firm)
-      .map((k) => resolvePlan(k, firms))
-      .filter((p): p is ResolvedPlan => p != null && planFits(p, a, ctx));
-    if (fitting.length === 0) continue;
+    let best: { plan: ResolvedPlan; checks: PlanCheck[]; matched: number } | null = null;
+    let fittingPlans = 0;
+    for (const key of allPlanKeys(firm)) {
+      const plan = resolvePlan(key, firms);
+      if (!plan) continue;
+      const checks = checkPlan(plan, a, ctx);
+      if (checks.some((c) => c.key === "market" && !c.yes)) continue;
+      const matched = checks.filter((c) => c.yes).length + countryYes;
+      if (checks.every((c) => c.yes)) fittingPlans += 1;
+      const cheaper =
+        best != null &&
+        matched === best.matched &&
+        (plan.account.lowestPrice ?? Infinity) < (best.plan.account.lowestPrice ?? Infinity);
+      if (best == null || matched > best.matched || cheaper) best = { plan, checks, matched };
+    }
+    if (!best) continue;
 
-    const plan = [...fitting].sort(
-      (x, y) => (x.account.lowestPrice ?? Infinity) - (y.account.lowestPrice ?? Infinity),
-    )[0];
-    out.push({ firm, plan, fittingPlans: fitting.length, reasons: explain(plan, a, availability, ctx), availability });
+    const fitsAll = best.matched === answered;
+    if (!fitsAll && best.matched * 2 < answered) continue;
+    const anyNo = best.checks.some((c) => !c.yes);
+    const missed = new Set(best.checks.filter((c) => !c.yes).map((c) => c.key));
+    const row: FirmMatch = {
+      firm,
+      plan: best.plan,
+      fittingPlans: Math.max(fittingPlans, 1),
+      reasons: explain(best.plan, a, availability, ctx, missed),
+      misses: missReasons(best.plan, a, ctx, missed),
+      availability,
+      matched: best.matched,
+      answered,
+    };
+    if (!anyNo && (fitsAll || firm.affiliateLink != null)) recommended.push(row);
+    else solid.push(row);
   }
-  out.sort((x, y) =>
-    sort === "price"
+  const byOrder = (x: FirmMatch, y: FirmMatch) => {
+    const fx = x.firm.affiliateLink != null;
+    const fy = y.firm.affiliateLink != null;
+    if (fx !== fy) return fx ? -1 : 1;
+    if (fx) return y.matched - x.matched || x.firm.name.localeCompare(y.firm.name);
+    return sort === "price"
       ? priceInUsd(x, ctx) - priceInUsd(y, ctx) || x.firm.name.localeCompare(y.firm.name)
-      : x.firm.name.localeCompare(y.firm.name),
-  );
-  return out;
+      : x.firm.name.localeCompare(y.firm.name);
+  };
+  recommended.sort(byOrder);
+  solid.sort(byOrder);
+  return { recommended, solid };
 }
 
-/** Plain-English facts about why this plan fits — one line per answer the
- *  visitor actually gave, plus the loss limits in money. */
 function priceInUsd(m: FirmMatch, ctx: MoneyContext): number {
   const price = m.plan.account.lowestPrice;
   return price == null ? Infinity : ctx.toUsd(price, m.firm.currency);
 }
 
-function explain(p: ResolvedPlan, a: MatcherAnswers, availability: Availability | null, ctx: MoneyContext): string[] {
+/** Plain-English lines for the answers this plan clearly misses. */
+function missReasons(p: ResolvedPlan, a: MatcherAnswers, ctx: MoneyContext, missed: Set<string>): string[] {
+  const out: string[] = [];
+  if (missed.has("size")) out.push(`Not the account size you picked (this one is ${sizeLabel(p.account.size, p.firm.currency)}).`);
+  if (missed.has("budget")) {
+    const price = p.account.lowestPrice;
+    out.push(
+      price == null
+        ? "The firm's page doesn't show a price we could compare with your budget."
+        : `Above your ${ctx.format(Number(a.budget), "USD")} budget (${ctx.format(price, p.firm.currency)}).`,
+    );
+  }
+  if (missed.has("drawdown")) {
+    const dd = p.tier.rules.drawdownType;
+    out.push(`Drawdown type is ${dd ? `"${dd}"` : "not stated"}, not the type you picked.`);
+  }
+  return out;
+}
+
+/** Plain-English facts about this plan: one line per answer it matches, plus the loss limits. */
+function explain(
+  p: ResolvedPlan,
+  a: MatcherAnswers,
+  availability: Availability | null,
+  ctx: MoneyContext,
+  missed: Set<string>,
+): string[] {
   const cur = p.firm.currency;
   const price = p.account.lowestPrice;
   const period = p.tier.billing === "monthly" ? " a month" : "";
@@ -172,7 +249,7 @@ function explain(p: ResolvedPlan, a: MatcherAnswers, availability: Availability 
       price != null ? ` — ${ctx.format(price, cur)}${period}` : ""
     }${p.account.promoPrice != null ? ` with the current promo (full price ${ctx.format(p.account.standardPrice!, cur)})` : ""}.`,
   );
-  if (a.budget && price != null) {
+  if (a.budget && price != null && !missed.has("budget")) {
     reasons.push(`That's within your ${ctx.format(Number(a.budget), "USD")} budget${period ? " per month" : ""}.`);
   }
   const daily = ruleAmount(p, "dailyLoss");
@@ -184,9 +261,9 @@ function explain(p: ResolvedPlan, a: MatcherAnswers, availability: Availability 
   if (parts.length) reasons.push(`Loss limits on this size: ${parts.join(", ")}.`);
 
   const dd = p.tier.rules.drawdownType;
-  if (a.drawdown) {
+  if (a.drawdown && !missed.has("drawdown")) {
     reasons.push(`Drawdown type matches: the firm describes it as "${dd}".`);
-  } else if (dd) {
+  } else if (dd && !a.drawdown) {
     reasons.push(`Drawdown type: ${dd}.`);
   }
   if (availability) reasons.push(availability.reason + (p.firm.countries?.lastChecked ? ` (country list checked ${p.firm.countries.lastChecked}).` : ""));
