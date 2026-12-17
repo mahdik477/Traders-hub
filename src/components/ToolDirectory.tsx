@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useMemo, useState } from "react";
-import OurChoiceBadge from "@/components/OurChoiceBadge";
 import SaveButton from "@/components/SaveButton";
 import ToolLogo from "@/components/ToolLogo";
 import {
@@ -192,11 +191,6 @@ function ToolCard({
           <SaveButton kind="tool" id={tool.slug} name={tool.name} />
         </div>
       </div>
-      {tool.affiliateLink && (
-        <div className="mt-3 flex flex-wrap gap-1.5">
-          <OurChoiceBadge />
-        </div>
-      )}
 
       <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted">{tool.description}</p>
 

@@ -321,16 +321,11 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
                   </div>
                 )}
 
-                {(firm.reviewAlert || availability?.status === "unknown") && (
+                {availability?.status === "unknown" && (
                   <div className="mt-3 flex flex-wrap gap-1.5">
-                    {firm.reviewAlert && (
-                      <span className="badge badge-warning whitespace-normal">Payout complaints in recent reviews</span>
-                    )}
-                    {availability?.status === "unknown" && (
-                      <span className="pill whitespace-normal text-xs" title={availability.reason}>
-                        Country list not published
-                      </span>
-                    )}
+                    <span className="pill whitespace-normal text-xs" title={availability.reason}>
+                      Country list not published
+                    </span>
                   </div>
                 )}
 

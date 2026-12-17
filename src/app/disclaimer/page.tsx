@@ -52,9 +52,9 @@ export default function DisclaimerPage() {
             Some links on this site are affiliate links. If you sign up or buy
             through them, we may earn a commission at no extra cost to you. Some
             listings are sponsored, and these are always clearly labelled. Where
-            we list a broker first, for example VT Markets and PU Prime in the
-            Brokers page and the Find my broker results, it is because we have
-            affiliate links with them. The order is not a score of trading
+            we list a broker or a prop firm first, for example VT Markets and
+            PU Prime on the Brokers page and in the Find my broker and Find my
+            firm results, it is because we have affiliate links with them. The order is not a score of trading
             results.
           </p>
         </section>

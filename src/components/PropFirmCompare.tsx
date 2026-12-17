@@ -332,16 +332,6 @@ function buildGroups(): Group[] {
               <Dash />
             ),
         },
-        {
-          label: "Recent reviews", hint: "Whether we flagged payout complaints in recent public reviews.",
-          key: (p) => String(!!p.firm.reviewAlert),
-          render: (p) =>
-            p.firm.reviewAlert ? (
-              <span className="badge badge-warning whitespace-normal">Payout complaints in recent reviews</span>
-            ) : (
-              <span className="text-muted">No review alert — we don&apos;t verify payouts</span>
-            ),
-        },
         { label: "Data checked", hint: "When we last compared this with the firm's pricing page.", key: (p) => p.firm.lastVerified ?? "", render: (p) => (p.firm.lastVerified ? formatDate(p.firm.lastVerified) : <Dash />) },
       ],
     },
@@ -422,7 +412,6 @@ function PlanCard({
             <p className="truncate text-base font-semibold text-foreground">{p.firm.name}</p>
             <p className="meta flex flex-wrap items-center gap-1.5">
               <span className="pill text-[0.65rem]">{MARKET_LABELS[p.market.market]}</span>
-              {p.firm.reviewAlert && <span className="badge badge-warning text-[0.65rem]">Review alert</span>}
             </p>
           </div>
         </div>
@@ -624,7 +613,6 @@ function AddPlanControl({
           badge: { logo: f.logo, logoBg: f.logoBg },
           tags: f.markets.map((m) => MARKET_LABELS[m.market]),
           meta: cheapest ? `from ${format(cheapest.lowestPrice!, f.currency)}${cheapest.monthly ? "/month" : ""}` : undefined,
-          warning: f.reviewAlert ? "Payout complaints in recent reviews" : undefined,
           disabledNote: added.has(f.id) ? "Added" : undefined,
         };
       });

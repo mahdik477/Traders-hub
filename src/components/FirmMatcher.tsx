@@ -13,6 +13,7 @@ import {
   matchFirms,
   sizeOptions,
   type MatcherAnswers,
+  type FirmMatch,
   type MoneyContext,
 } from "@/lib/propfirm-matcher";
 import { countryOptions } from "@/lib/countries";
@@ -80,9 +81,11 @@ function Matcher({ firms, initial }: { firms: FirmView[]; initial: MatcherAnswer
     [convert, format],
   );
   const results = useMemo(
-    () => (showingResults ? matchFirms(firms, answers, sort, moneyContext) : []),
+    () => (showingResults ? matchFirms(firms, answers, sort, moneyContext) : { recommended: [], solid: [] }),
     [firms, answers, sort, showingResults, moneyContext],
   );
+  const totalResults = results.recommended.length + results.solid.length;
+
 
   function update(patch: Partial<MatcherAnswers>) {
     const next = { ...answers, ...patch };
@@ -261,12 +264,10 @@ function Matcher({ firms, initial }: { firms: FirmView[]; initial: MatcherAnswer
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <h2 className="section-title text-2xl">
-                {results.length === 0
-                  ? "No listed firm fits every answer"
-                  : `${results.length} firm${results.length === 1 ? "" : "s"} with a plan that fits`}
+                {totalResults === 0 ? "No listed firm fits these answers" : "Your matches"}
               </h2>
               <p className="meta mt-1">
-                Listed {sort === "name" ? "alphabetically" : "by price, lowest first"} — this is not a ranking, and we
+                Within each group, firms are listed {sort === "name" ? "alphabetically" : "by price, lowest first"}. We
                 don&apos;t verify trading results or payouts.
               </p>
             </div>
@@ -296,7 +297,7 @@ function Matcher({ firms, initial }: { firms: FirmView[]; initial: MatcherAnswer
 
           <AnswerChips answers={answers} countries={countries} onEdit={(i) => go(i)} />
 
-          {results.length === 0 ? (
+          {totalResults === 0 ? (
             <div className="mt-6 rounded-xl border border-dashed border-border-strong p-10 text-center">
               <p className="text-muted">Try loosening one answer — budget and account size are usually the tight ones.</p>
               <button type="button" onClick={() => go(0)} className="btn btn-primary mt-4">
@@ -304,10 +305,44 @@ function Matcher({ firms, initial }: { firms: FirmView[]; initial: MatcherAnswer
               </button>
             </div>
           ) : (
-            <ul className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
-              {results.map((r, i) => {
-                const visit = firmVisit(r.firm);
-                return (
+            <>
+              <ResultGroup title="Recommended" rows={results.recommended} empty="No firm matches every answer. See the solid fits below." />
+              {results.solid.length > 0 && (
+                <ResultGroup
+                  title="Solid fit"
+                  subtitle="Solid fit means conforms to 50% or more of your criteria."
+                  rows={results.solid}
+                />
+              )}
+            </>
+          )}
+        </section>
+      )}
+    </div>
+  );
+}
+
+function ResultGroup({ title, subtitle, rows, empty }: { title: string; subtitle?: string; rows: FirmMatch[]; empty?: string }) {
+  return (
+    <section className="mt-8">
+      <h3 className="text-lg font-semibold text-foreground">{title}</h3>
+      {subtitle && <p className="meta mt-1">{subtitle}</p>}
+      {rows.length === 0 ? (
+        <p className="meta mt-2">{empty}</p>
+      ) : (
+        <ul className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
+          {rows.map((r, i) => (
+            <ResultCard key={r.firm.id} r={r} i={i} />
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
+
+function ResultCard({ r, i }: { r: FirmMatch; i: number }) {
+  const visit = firmVisit(r.firm);
+  return (
                 <li
                   key={r.firm.id}
                   className="match-card lift-card relative flex flex-col rounded-xl border border-border bg-surface p-5"
@@ -322,11 +357,10 @@ function Matcher({ firms, initial }: { firms: FirmView[]; initial: MatcherAnswer
                         </Link>
                       </h3>
                       <p className="meta">
-                        {r.fittingPlans} plan{r.fittingPlans === 1 ? "" : "s"} fit your answers
+                        {r.misses.length === 0
+                          ? `${r.fittingPlans} plan${r.fittingPlans === 1 ? "" : "s"} fit your answers`
+                          : `Matches ${r.matched} of ${r.answered} of your answers`}
                       </p>
-                      {r.firm.reviewAlert && (
-                        <span className="badge badge-warning mt-2 whitespace-normal">Payout complaints in recent reviews</span>
-                      )}
                     </div>
                   </div>
                   <ul className="mt-4 space-y-1.5 text-sm text-foreground/90">
@@ -336,13 +370,18 @@ function Matcher({ firms, initial }: { firms: FirmView[]; initial: MatcherAnswer
                         <span>{reason}</span>
                       </li>
                     ))}
+                    {r.misses.map((miss) => (
+                      <li key={miss} className="flex gap-2 text-warning">
+                        <span aria-hidden="true" className="mt-0.5 w-4 shrink-0 text-center font-semibold">
+                          ✕
+                        </span>
+                        <span>
+                          <span className="sr-only">Does not match: </span>
+                          {miss}
+                        </span>
+                      </li>
+                    ))}
                   </ul>
-                  {r.firm.reviewAlert && (
-                    <p className="mt-3 rounded-lg border border-warning/40 bg-warning/10 px-3 py-2 text-xs text-foreground">
-                      <strong className="font-semibold text-warning">Recent reviews: </strong>
-                      {r.firm.reviewAlert.summary} Public reviews we haven&apos;t verified — read them yourself before buying.
-                    </p>
-                  )}
                   <div className="mt-5 flex flex-col gap-2 sm:flex-row">
                     <Link
                       href={`/funded-accounts/${r.firm.id}?market=${r.plan.market.market}&challenge=${encodeURIComponent(r.plan.challenge.label)}&size=${r.plan.account.size}`}
@@ -367,13 +406,6 @@ function Matcher({ firms, initial }: { firms: FirmView[]; initial: MatcherAnswer
                     )}
                   </div>
                 </li>
-                );
-              })}
-            </ul>
-          )}
-        </section>
-      )}
-    </div>
   );
 }
 

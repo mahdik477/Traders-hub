@@ -40,8 +40,6 @@ import {
   MonitorIcon,
   WaveStructureIcon,
   ShieldIcon,
-  UsersIcon,
-  TagIcon,
   LinkIcon,
   CheckIcon,
   PlayIcon,
@@ -337,29 +335,6 @@ const HOW_IT_WORKS = [
   },
 ];
 
-const WHY_POINTS = [
-  {
-    icon: ShieldIcon,
-    title: "We don't score anyone",
-    text: "No performance ratings, no win-rate claims, no \"best firm\" rankings. We show what each provider actually publishes and let you judge it.",
-  },
-  {
-    icon: UsersIcon,
-    title: "Not advice, not a broker",
-    text: "We're not a broker, a signal provider or a financial adviser. Nothing on this site tells you what to trade — it's here so you can decide for yourself.",
-  },
-  {
-    icon: TagIcon,
-    title: "Sponsored is always labelled",
-    text: "If a placement is sponsored, it says so — visibly, every time. Written in our own words, never a copied pitch.",
-  },
-  {
-    icon: LinkIcon,
-    title: "How we actually make money",
-    text: "Mainly affiliate commissions when you sign up through our links, plus clearly labelled sponsored spots. It costs you nothing extra.",
-  },
-];
-
 const FAQ = [
   {
     q: "How does Tola make money?",
@@ -647,42 +622,12 @@ export default function Home() {
       </section>
 
       {/* ---------------------------------------------------------------- */}
-      {/* Why Tola — the trust facts, presented as a real section        */}
-      {/* instead of a thin strip of text.                                  */}
-      {/* ---------------------------------------------------------------- */}
-      <ScrollReveal className="cv-auto">
-        <section aria-labelledby="why-heading" className="border-t border-border py-14">
-          <h2 id="why-heading" className="display-title section-title">
-            Why Tola
-          </h2>
-          <p className="prose-measure mt-2 text-muted">The short version of how this site works and why we built it this way.</p>
-
-          <ul className="listing-grid mt-8">
-            {WHY_POINTS.map(({ icon: Icon, title, text }) => (
-              <li
-                key={title}
-                className="flex gap-4 rounded-xl border border-border bg-surface p-5 transition-colors hover:border-accent/40"
-              >
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-accent/12 text-accent">
-                  <Icon className="size-5" />
-                </span>
-                <div>
-                  <p className="font-semibold text-foreground">{title}</p>
-                  <p className="mt-1 text-sm leading-relaxed text-muted">{text}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </section>
-      </ScrollReveal>
-
-      {/* ---------------------------------------------------------------- */}
       {/* FAQ — now an accordion instead of a flat wall of Q&As.            */}
       {/* ---------------------------------------------------------------- */}
       <ScrollReveal className="cv-auto">
         <section aria-labelledby="faq-heading" className="border-t border-border py-14">
           <h2 id="faq-heading" className="display-title section-title">
-            Questions people actually ask
+            FAQ
           </h2>
           <div className="prose-measure mt-6">
             <FaqDetails items={FAQ} />
@@ -698,28 +643,6 @@ export default function Home() {
             </Link>
             .
           </p>
-        </section>
-      </ScrollReveal>
-
-      {/* ---------------------------------------------------------------- */}
-      {/* Closing CTA band                                                  */}
-      {/* ---------------------------------------------------------------- */}
-      <ScrollReveal className="cv-auto">
-        <section className="relative overflow-hidden rounded-2xl border border-accent/30 bg-surface p-8 text-center shadow-glow sm:p-12">
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-br from-gold-fill/15 via-transparent to-transparent"
-          />
-          <PlayIcon className="mx-auto size-9 text-accent" />
-          <h2 className="section-title mt-4 text-2xl sm:text-3xl">Not sure where to start?</h2>
-          <p className="mx-auto mt-2 max-w-md text-muted">
-            Try a free strategy first — it&apos;s the fastest way to see what {SITE_NAME} actually
-            is before you dig into firms, courses or anything else.
-          </p>
-          <Link href="/strategies" className="btn btn-primary mt-6 inline-flex">
-            <CheckIcon className="size-4" />
-            Start with a free strategy
-          </Link>
         </section>
       </ScrollReveal>
     </div>
