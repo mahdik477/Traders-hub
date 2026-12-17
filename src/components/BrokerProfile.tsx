@@ -189,7 +189,7 @@ export default function BrokerProfile({ broker }: { broker: BrokerView }) {
                             <a
                               href={info.url}
                               target="_blank"
-                              rel="noopener noreferrer"
+                              rel={info.affiliate ? "sponsored noopener noreferrer" : "noopener noreferrer"}
                               className="inline-flex min-h-11 items-center text-sm text-muted underline underline-offset-2 hover:text-foreground"
                             >
                               Site
