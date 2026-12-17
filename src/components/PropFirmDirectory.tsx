@@ -24,6 +24,7 @@ import {
   type PlanKey,
 } from "@/lib/propfirm-compare";
 import CountrySwitch, { useCountry } from "@/components/CountrySwitch";
+import { collectDeals, type Deal } from "@/lib/deals";
 import { useCurrency } from "@/components/CurrencyProvider";
 import SaveButton from "@/components/SaveButton";
 import { firmAvailability } from "@/lib/countries";
@@ -59,6 +60,12 @@ function DirectoryFromAddress({ firms }: { firms: FirmView[] }) {
 function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilters: Filters }) {
   const [filters, setFilters] = useState<Filters>(initialFilters);
   const { code: currencyCode, toChosen, format } = useCurrency();
+  // The best current discount per firm, shown as a gold tag on its card.
+  const dealByFirm = new Map<string, Deal>();
+  for (const deal of collectDeals(firms)) {
+    const seen = dealByFirm.get(deal.firmId);
+    if (!seen || deal.maxDiscountPct > seen.maxDiscountPct) dealByFirm.set(deal.firmId, deal);
+  }
   // Plans ticked for the compare page. Each is the first plan of that firm
   // that matches the current filters, so "Compare" on a futures-filtered
   // list lines up futures plans, not whatever the firm lists first.
@@ -310,6 +317,14 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
                         </span>
                       ))}
                     </div>
+                    {dealByFirm.get(firm.id) && (
+                      <p className="mt-2">
+                        <span className="badge badge-promo whitespace-normal">
+                          {dealByFirm.get(firm.id)!.maxDiscountPct}% off
+                          {dealByFirm.get(firm.id)!.code ? ` with code ${dealByFirm.get(firm.id)!.code}` : ""}
+                        </span>
+                      </p>
+                    )}
                   </div>
                   <div className="relative z-10 -mr-1.5 -mt-1.5 shrink-0">
                     <SaveButton kind="firm" id={firm.id} name={firm.name} />

@@ -23,6 +23,8 @@ import FaqDetails from "@/components/FaqDetails";
 import AuroraHero, { WordReveal } from "@/components/hero/AuroraHero";
 import HeroSearchButton from "@/components/hero/HeroSearchButton";
 import Price from "@/components/Price";
+import DealsStrip from "@/components/DealsStrip";
+import { collectDeals } from "@/lib/deals";
 import CountUpStat from "@/components/CountUpStat";
 import SpotlightRow from "@/components/explore/SpotlightRow";
 import MiniCurriculumPath from "@/components/explore/MiniCurriculumPath";
@@ -523,6 +525,8 @@ export default function Home() {
       {/* separate "try the simulator" section — the candle preview below  */}
       {/* now carries that job for Strategies specifically.                */}
       {/* ---------------------------------------------------------------- */}
+      <DealsStrip deals={collectDeals(propFirms)} id="home-deals" className="border-t border-border py-14" />
+
       <section id="explore" aria-labelledby="explore-heading" className="scroll-mt-20 border-t border-border py-14">
         <h2 id="explore-heading" className="display-title section-title">
           Everything we offer

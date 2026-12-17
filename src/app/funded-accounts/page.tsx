@@ -6,6 +6,8 @@ import PropFirmToolbar from "@/components/PropFirmToolbar";
 import { propFirms } from "@/lib/propfirms";
 import { getSection } from "@/lib/sections";
 import PageIntro from "@/components/PageIntro";
+import DealsStrip from "@/components/DealsStrip";
+import { collectDeals } from "@/lib/deals";
 import { ChevronRightIcon } from "@/components/icons";
 
 const section = getSection("funded-accounts");
@@ -45,6 +47,8 @@ export default function FundedAccountsPage() {
           <ChevronRightIcon className="size-5" />
         </Link>
       </section>
+
+      <DealsStrip deals={collectDeals(propFirms)} limit={4} id="firms-deals" className="mt-6" />
 
       <div className="mt-6">
         <PropFirmToolbar />
