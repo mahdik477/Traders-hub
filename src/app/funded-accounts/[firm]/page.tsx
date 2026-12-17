@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { BackToFirmsLink, FirmPricingFromFilters } from "@/components/FirmPageFromFilters";
 import FirmBadge from "@/components/FirmBadge";
 import PropFirmNotes from "@/components/PropFirmNotes";
-import PropFirmReviewAlert from "@/components/PropFirmReviewAlert";
 import PropFirmReviews from "@/components/PropFirmReviews";
 import SaveButton from "@/components/SaveButton";
 import UsingButton from "@/components/UsingButton";
@@ -88,7 +87,6 @@ export default async function FirmPage({ params }: PageProps<"/funded-accounts/[
           ))}
         </dl>
       </header>
-      {firm.reviewAlert && <PropFirmReviewAlert alert={firm.reviewAlert} />}
 
       {/* What the firm is (left) and what you can do with it (right). */}
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_21rem] lg:items-start">

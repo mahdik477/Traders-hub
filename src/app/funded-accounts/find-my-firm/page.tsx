@@ -27,8 +27,7 @@ export default function FindMyFirmPage() {
       <FirmMatcher firms={propFirms} />
       <p className="meta mt-10 max-w-2xl">
         Prices, promotions, rules and country lists change often. Always check the firm&apos;s own website before
-        buying. Firms with many recent payout complaints in public reviews carry a warning; those reviews are not
-        verified by us.
+        buying.
       </p>
     </>
   );

@@ -25,7 +25,6 @@ export type Deal = {
   example: { size: number; promo: number; standard: number; monthly: boolean; plan: string } | null;
   /** YYYY-MM-DD we last checked the firm's pricing page. */
   lastVerified: string | null;
-  hasReviewAlert: boolean;
 };
 
 export function collectDeals(firms: FirmView[]): Deal[] {
@@ -70,7 +69,6 @@ export function collectDeals(firms: FirmView[]): Deal[] {
         discountedAccounts: count,
         example,
         lastVerified: firm.lastVerified,
-        hasReviewAlert: firm.reviewAlert != null,
       });
     }
   }

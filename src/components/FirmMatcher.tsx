@@ -324,9 +324,6 @@ function Matcher({ firms, initial }: { firms: FirmView[]; initial: MatcherAnswer
                       <p className="meta">
                         {r.fittingPlans} plan{r.fittingPlans === 1 ? "" : "s"} fit your answers
                       </p>
-                      {r.firm.reviewAlert && (
-                        <span className="badge badge-warning mt-2 whitespace-normal">Payout complaints in recent reviews</span>
-                      )}
                     </div>
                   </div>
                   <ul className="mt-4 space-y-1.5 text-sm text-foreground/90">
@@ -337,12 +334,6 @@ function Matcher({ firms, initial }: { firms: FirmView[]; initial: MatcherAnswer
                       </li>
                     ))}
                   </ul>
-                  {r.firm.reviewAlert && (
-                    <p className="mt-3 rounded-lg border border-warning/40 bg-warning/10 px-3 py-2 text-xs text-foreground">
-                      <strong className="font-semibold text-warning">Recent reviews: </strong>
-                      {r.firm.reviewAlert.summary} Public reviews we haven&apos;t verified — read them yourself before buying.
-                    </p>
-                  )}
                   <div className="mt-5 flex flex-col gap-2 sm:flex-row">
                     <Link
                       href={`/funded-accounts/${r.firm.id}?market=${r.plan.market.market}&challenge=${encodeURIComponent(r.plan.challenge.label)}&size=${r.plan.account.size}`}

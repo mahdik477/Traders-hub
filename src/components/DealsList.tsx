@@ -112,7 +112,6 @@ function DealCard({ deal: d, index }: { deal: Deal; index: number }) {
           <div className="mt-1 flex flex-wrap gap-1.5">
             <span className="pill">{MARKET_LABELS[d.market]}</span>
             <span className="badge badge-promo">{pct} off</span>
-            {d.hasReviewAlert && <span className="badge badge-warning whitespace-normal">Payout complaints in recent reviews</span>}
           </div>
         </div>
       </div>
