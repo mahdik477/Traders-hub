@@ -16,8 +16,7 @@ export default function CompareCoursesPage() {
         eyebrow="Courses"
         back={{ href: "/courses", label: "All courses" }}
         title={<>Compare courses</>}
-        lede={<>Side by side on pricing, markets, platforms and what&apos;s actually included. We don&apos;t
-        verify trading performance or results — ratings shown are from Trustpilot/Whop, not us.</>}
+        lede={<>Compare courses side by side on price, platforms and what&apos;s included.</>}
       />
       <CourseCompare courses={courses} providers={providers} />
     </>

@@ -14,14 +14,11 @@ export const metadata: Metadata = {
 
 export default function DealsPage() {
   const deals = collectDeals(propFirms);
-  const withCodes = deals.filter((d) => d.code).length;
   const newest = deals.map((d) => d.lastVerified).filter((d): d is string => !!d).sort().at(-1);
 
   return (
     <>
-      <PageIntro eyebrow="Prop firm deals" title={<>Deals &amp; promo codes</>} lede={<>{deals.length} active discounts across {new Set(deals.map((d) => d.firmId)).size} prop firms, {withCodes} of them
-        with a code to copy. Each one shows the date we last saw it on the firm&apos;s own pricing page — codes
-        expire without notice, so treat that date as the deal&apos;s shelf life.</>} />
+      <PageIntro eyebrow="Prop firm deals" title={<>Deals &amp; promo codes</>} lede={<>Current discounts and promo codes from prop firms, with the date we last saw each one. Codes can expire without notice.</>} />
       <div className="mt-6">
         <PropFirmToolbar current="/deals" />
       </div>

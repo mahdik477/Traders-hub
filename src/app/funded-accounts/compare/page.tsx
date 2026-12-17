@@ -18,9 +18,7 @@ export default function ComparePropFirmsPage() {
         eyebrow="Prop firm tools"
         back={{ href: "/funded-accounts", label: "All firms" }}
         title={<>Compare prop firms</>}
-        lede={<>Up to three plans side by side — price, targets, loss limits and the rules behind them, all
-        from each firm&apos;s own pricing page. Change the plan or account size in any column. We don&apos;t
-        rank firms or verify trading results.</>}
+        lede={<>Compare up to three plans side by side: price, targets, loss limits and rules.</>}
       />
       <div className="mt-6">
         <PropFirmNotes currencies={currencies} />

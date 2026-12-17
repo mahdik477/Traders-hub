@@ -2,14 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getSection } from "@/lib/sections";
 import { LEARN_TOPICS } from "@/lib/learn-topics";
-import TerminalStatPanel from "@/components/TerminalStatPanel";
-import IconPatternBackdrop from "@/components/IconPatternBackdrop";
 import { BookIcon, ChevronRightIcon } from "@/components/icons";
 import { DoneTick, ProgressSummary } from "@/components/ProgressBits";
 import PageIntro from "@/components/PageIntro";
 
 const section = getSection("learn");
-const totalMinutes = LEARN_TOPICS.reduce((sum, t) => sum + t.readMinutes, 0);
 
 export const metadata: Metadata = {
   title: section.title,
@@ -23,22 +20,7 @@ export default function LearnPage() {
         size="lg"
         eyebrow="Beginner guides"
         title={<>{section.title}</>}
-        lede={<>A 9-part walkthrough of everything a beginner actually needs: what you can trade, how
-            orders work, reading a chart, timeframes, analysis, risk, psychology and costs. No
-            account, no email, free. Go in order or jump straight to what you need.</>}
-        aside={
-          <TerminalStatPanel
-          caption="The course, at a glance"
-          backdrop={<IconPatternBackdrop icons={LEARN_TOPICS.map((t) => t.icon)} />}
-          stats={[
-            { label: "Parts", value: LEARN_TOPICS.length },
-            { label: "Minutes, start to finish", value: totalMinutes },
-            { label: "Quick-check quizzes", value: LEARN_TOPICS.length },
-            { label: "Account needed", value: 0 },
-          ]}
-          footnote="Every part is free and open — no signup wall, no paid tier."
-        />
-        }
+        lede={<>Free lessons on how trading works, for complete beginners. Go in order or jump to what you need.</>}
       >
         <div className="flex flex-wrap items-center gap-3">
             <Link href={`/learn/${LEARN_TOPICS[0].slug}`} className="btn btn-primary">

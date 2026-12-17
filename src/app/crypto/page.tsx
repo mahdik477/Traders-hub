@@ -22,7 +22,7 @@ export default function CryptoPage() {
         eyebrow="Markets"
         title={section.title}
         size="lg"
-        lede="What cryptocurrency is, in short pieces you can open, then major coins with the public price. Not a recommendation."
+        lede="What crypto is, explained simply, plus the main coins. Not a recommendation."
       />
       <CryptoTabs active="mainstream" />
       <CryptoSectionLinks />

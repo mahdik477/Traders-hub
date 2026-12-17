@@ -23,8 +23,7 @@ export default function MyHubPage() {
       <PageIntro
         eyebrow="Your account"
         title={<>My Hub</>}
-        lede={<>Your progress, what you&apos;re using and everything you&apos;ve saved — in one place. It works without an
-        account; create a free account, or sign in, to keep it on any device.</>}
+        lede={<>Your progress, what you use and what you&apos;ve saved, all in one place. Free account optional.</>}
       />
       <MyHub quizCount={strategies.length} firmNames={firmNames} />
     </>

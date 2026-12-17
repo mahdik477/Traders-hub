@@ -23,9 +23,7 @@ export default function DrawdownExplainedPage() {
         eyebrow="Prop firm tools"
         back={{ href: "/funded-accounts", label: "All firms" }}
         title={<>Drawdown, explained on a chart</>}
-        lede={<>&ldquo;Max loss&rdquo; sounds like one number, but <em>where the firm draws the line</em> depends on the
-        drawdown rule — and it&apos;s the single rule that catches most beginners out. Below, the same made-up
-        account runs under all three rules at once.</>}
+        lede={<>&ldquo;Max loss&rdquo; isn&apos;t one number. See how the three drawdown rules change it, using the same example account.</>}
       />
       <div className="mt-6">
         <PropFirmToolbar current="/funded-accounts/drawdown-explained" />

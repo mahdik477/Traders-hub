@@ -38,7 +38,7 @@ const faqs = [
 export default function SignalGroupsPage() {
   return (
     <>
-      <SignalGroupStage groups={signalGroups} lede={section.summary} />
+      <SignalGroupStage groups={signalGroups} lede="Find Telegram groups that share trade ideas. Filter by market, price and language." />
 
       <section aria-labelledby="signal-faq-heading" className="mt-16 grid grid-cols-1 gap-6 border-t border-border pt-10 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-4">

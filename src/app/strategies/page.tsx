@@ -18,9 +18,7 @@ export default function StrategiesPage() {
         size="lg"
         eyebrow="Trading strategies"
         title={<>{section.title}</>}
-        lede={<>{strategies.length} trading strategies explained in plain English — what each one is,
-            how it&apos;s traditionally traded, and a live chart you can click on, right on the
-            page. Never a claim that any of them will make you money.</>}
+        lede={<>Trading strategies explained simply, each with a practice chart and a short quiz.</>}
       >
         <div className="flex flex-wrap items-center gap-3">
             <a href="#browse" className="btn btn-primary">
