@@ -21,9 +21,7 @@ export default function CoursesPage() {
         size="lg"
         eyebrow="Trading education"
         title={<>{section.title}</>}
-        lede={<>What each course covers, how it&apos;s delivered and what it costs — plus independent
-            Trustpilot ratings, not just the provider&apos;s own claims. We don&apos;t verify
-            trading performance or results.</>}
+        lede={<>Compare trading courses by price, topic and what&apos;s included.</>}
       >
         <div className="flex flex-wrap items-center gap-3">
             <a href="#browse" className="btn btn-primary">

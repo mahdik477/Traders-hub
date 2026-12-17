@@ -17,9 +17,7 @@ export default function CostCalculatorPage() {
         eyebrow="Prop firm tools"
         back={{ href: "/funded-accounts", label: "All firms" }}
         title={<>Challenge cost calculator</>}
-        lede={<>The headline price is rarely the whole bill. Pick a plan, then add the things that only show up at
-        checkout or in the FAQ — resets, an activation fee, data feeds, a second attempt — and see the total.
-        It&apos;s a cost sum, not a forecast.</>}
+        lede={<>Add up what a challenge really costs, including resets and extra fees.</>}
       />
       <div className="mt-6">
         <PropFirmToolbar current="/funded-accounts/cost-calculator" />

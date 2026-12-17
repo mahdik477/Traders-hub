@@ -18,8 +18,7 @@ export default function FindMyFirmPage() {
         eyebrow="Prop firm tools"
         back={{ href: "/funded-accounts", label: "All firms" }}
         title={<>Find my firm</>}
-        lede={<>Five quick questions. We filter the {propFirms.length} listed firms down to the ones whose published
-        plans fit your answers and show you exactly why each one is there. We don&apos;t verify trading results.</>}
+        lede={<>Five quick questions to find firms that fit what you want.</>}
       />
       <div className="mt-6">
         <PropFirmToolbar current="/funded-accounts/find-my-firm" />

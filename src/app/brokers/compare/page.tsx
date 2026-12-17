@@ -28,7 +28,7 @@ export default async function CompareBrokersPage({
       <PageIntro
         eyebrow="Brokers"
         title="Compare brokers"
-        lede="Up to three listings, side by side. The order is the order in the link. It is not a ranking."
+        lede="Compare up to three brokers side by side."
         back={{ href: "/brokers", label: "All brokers" }}
       />
       {picked.length < 2 ? (

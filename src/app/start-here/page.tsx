@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import StartHerePath from "@/components/StartHerePath";
-import { START_HERE_PATH } from "@/lib/start-here";
 import PageIntro from "@/components/PageIntro";
 
 export const metadata: Metadata = {
@@ -11,12 +10,9 @@ export const metadata: Metadata = {
 };
 
 export default function StartHerePage() {
-  const steps = START_HERE_PATH.reduce((n, s) => n + s.steps.length, 0);
   return (
     <>
-      <PageIntro eyebrow="Guided path" title={<>New to trading? Start here.</>} lede={<>{steps} steps in a sensible order: the basics first, then practice on a chart, then — only then —
-        how funded accounts work. Skip anything you already know. Nothing here is advice, and nothing here
-        promises you&apos;ll make money; it&apos;s the order we&apos;d want to have learned things in.</>} />
+      <PageIntro eyebrow="Guided path" title={<>New to trading? Start here.</>} lede={<>A simple order to learn things in: the basics first, then practice, then funded accounts.</>} />
       <StartHerePath />
       <p className="meta mt-10 max-w-2xl">
         Finished? Browse the full{" "}

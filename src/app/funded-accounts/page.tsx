@@ -20,7 +20,7 @@ export default function FundedAccountsPage() {
 
   return (
     <>
-      <PageIntro eyebrow="Prop firms" title={<>{section.title}</>} lede={<>Compare prop firm challenges side by side: price, rules and profit split.</>} />
+      <PageIntro eyebrow="Prop firms" title={<>{section.title}</>} lede={<>Compare firms that fund traders: what they charge, their rules and how profits are shared.</>} />
 
       {/* Main action on the page: opens the existing 5-question quiz. The
           smaller "Find my firm" card in the toolbar below stays as a second way in. */}
