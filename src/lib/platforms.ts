@@ -3,7 +3,12 @@
 // the platform's own site, instead of repeating this in every data file.
 // A platform name not listed here just renders as a plain pill, no popover.
 
-export type PlatformInfo = { description: string; url: string };
+export type PlatformInfo = {
+  description: string;
+  url: string;
+  /** True when `url` is our affiliate link, so it is marked sponsored. */
+  affiliate?: boolean;
+};
 
 export const PLATFORMS: Record<string, PlatformInfo> = {
   "MetaTrader 4": {
@@ -29,7 +34,10 @@ export const PLATFORMS: Record<string, PlatformInfo> = {
   TradingView: {
     description:
       "A browser-based charting and social trading platform, popular for its large community of traders sharing ideas and scripts.",
-    url: "https://www.tradingview.com/",
+    // Our affiliate link: the same one as on the TradingView tool listing
+    // (tools-data-tradingview.json). Keep the two in step if it ever changes.
+    url: "https://www.tradingview.com/?aff_id=117284",
+    affiliate: true,
   },
   thinkorswim: {
     description:
