@@ -5,7 +5,6 @@ import BrokerReveal from "@/components/BrokerReveal";
 import StickyVisitBar from "@/components/StickyVisitBar";
 import ToolBackLink from "@/components/ToolBackLink";
 import ToolLogo from "@/components/ToolLogo";
-import OurChoiceBadge from "@/components/OurChoiceBadge";
 import SaveButton from "@/components/SaveButton";
 import UsingButton from "@/components/UsingButton";
 import TrackView from "@/components/TrackView";
@@ -75,11 +74,6 @@ export default async function ToolPage({ params }: PageProps<"/tools/[slug]">) {
           <div className="min-w-0 flex-1">
             <p className="pill">{TOOL_CATEGORY_LABELS[tool.category]}</p>
             <h1 className="page-title mt-3 break-words">{tool.name}</h1>
-            {tool.affiliateLink && (
-              <div className="mt-3">
-                <OurChoiceBadge />
-              </div>
-            )}
             <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted">{tool.description}</p>
           </div>
           <div className="flex shrink-0 flex-col gap-2 sm:self-start">
