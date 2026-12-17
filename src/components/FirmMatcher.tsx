@@ -24,6 +24,7 @@ import { useCurrency } from "@/components/CurrencyProvider";
 const plainSize = (s: number) => (s < 10_000 ? s.toLocaleString("en-US") : new Intl.NumberFormat("en-US", { notation: "compact" }).format(s));
 import { planToString } from "@/lib/propfirm-compare";
 import FirmBadge from "@/components/FirmBadge";
+import OurChoiceBadge from "@/components/OurChoiceBadge";
 import Picker from "@/components/Picker";
 import { flagEmoji } from "@/components/CountrySwitch";
 import VisitSiteLink from "@/components/VisitSiteLink";
@@ -363,6 +364,11 @@ function ResultCard({ r, i }: { r: FirmMatch; i: number }) {
                       </p>
                     </div>
                   </div>
+                  {r.firm.affiliateLink && (
+                    <div className="mt-3 flex flex-wrap gap-1.5">
+                      <OurChoiceBadge label="Recommended" />
+                    </div>
+                  )}
                   <ul className="mt-4 space-y-1.5 text-sm text-foreground/90">
                     {r.reasons.map((reason) => (
                       <li key={reason} className="flex gap-2">
