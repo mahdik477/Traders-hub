@@ -26,7 +26,7 @@ Section list lives in `src/lib/sections.ts` (header, homepage cards and
 
 | Section | Route | Status |
 |---|---|---|
-| Funded accounts (prop firms) | `/funded-accounts` | **live** — forex, futures and "both" firms (one `propfirms-data-<NAME>.json` each). Firms whose recent reviews show many payout complaints carry a dated `review_alert` (warning box + card badge) instead of being left out |
+| Funded accounts (prop firms) | `/funded-accounts` | **live** — forex, futures and "both" firms (one `propfirms-data-<NAME>.json` each). Some data files still record a dated `review_alert` (payout complaints in recent reviews), but the site no longer shows it: the warning box and badge were removed |
 | Courses | `/courses` | **live** — one `courses-data-<name>.json` per course |
 | Signal groups | `/signal-groups` | **live** — Telegram signal groups (one `signal-groups-data-<slug>.json` per group) with a detail page each |
 | Brokers | `/brokers` | **live** — CFD brokers (VT Markets, PU Prime); stock brokers and crypto exchanges are empty tabs |
@@ -78,7 +78,7 @@ in `src/lib/` → a directory page with filters → a detail page per listing.
   we don't verify, and we must be able to delist fast.
 - Every page carries the footer disclaimer (`SiteFooter.tsx`) — never remove it.
 - Sponsored listings must always be visibly labelled "Sponsored".
-- **Before going fully live:** get UAE legal advice on the prop firm `review_alert` warnings (UAE defamation law). Until then a red "Team reminder" shows in each warning box (`SHOW_LEGAL_REMINDER` in `src/components/PropFirmReviewAlert.tsx`); turn it off once cleared.
+- **Before going fully live:** get UAE legal advice before showing the prop firm `review_alert` findings again (UAE defamation law). The warning box was removed; the findings are still in the data files.
 - Testimonials must always show their source and the "not independently
   verified" note.
 - Descriptions are written **in our own words** — never copy text from a

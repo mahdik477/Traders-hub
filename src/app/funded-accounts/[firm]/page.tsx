@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { BackToFirmsLink, FirmPricingFromFilters } from "@/components/FirmPageFromFilters";
 import FirmBadge from "@/components/FirmBadge";
@@ -11,7 +12,10 @@ import AlertOptIn from "@/components/AlertOptIn";
 import OurChoiceBadge from "@/components/OurChoiceBadge";
 import Link from "next/link";
 import { CalculatorIcon, GridIcon, TagIcon } from "@/components/icons";
-import { MARKET_LABELS } from "@/components/PropFirmPricing";
+import { MARKET_LABELS } from "@/lib/propfirm-types";
+import VisitSiteLink from "@/components/VisitSiteLink";
+import CheckedDate from "@/components/CheckedDate";
+import { firmVisit } from "@/lib/firm-visit";
 import { formatDate } from "@/components/PropFirmReviews";
 import { defaultPlanFor, plansToQuery } from "@/lib/propfirm-compare";
 import { getPropFirm, propFirms } from "@/lib/propfirms";
@@ -45,6 +49,7 @@ export default async function FirmPage({ params }: PageProps<"/funded-accounts/[
   const firm = getPropFirm((await params).firm);
   if (!firm) notFound();
   const comparePlan = defaultPlanFor(firm);
+  const visit = firmVisit(firm);
 
   return (
     <>
@@ -69,16 +74,28 @@ export default async function FirmPage({ params }: PageProps<"/funded-accounts/[
           </div>
         </div>
         {firm.nameNote && <p className="meta mt-3 max-w-3xl">{firm.nameNote}</p>}
+        {/* The main actions sit in the top card so phones don't have to
+            scroll past the whole page to reach prices or the firm's site. */}
+        <div className="mt-4 flex flex-wrap gap-2">
+          <a href="#pricing-heading" className="btn btn-outline">
+            See prices and rules
+          </a>
+          {visit && (
+            <VisitSiteLink href={visit.href} sponsored={visit.sponsored} firmName={firm.name} />
+          )}
+        </div>
         <dl className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-4">
           {(
             [
               ["Markets", firm.markets.map((m) => MARKET_LABELS[m.market]).join(" & ")],
               ["Currency", firm.currency],
               firm.platforms?.length ? ["Platforms", firm.platforms.join(", ")] : null,
-              firm.lastVerified ? ["Data checked", formatDate(firm.lastVerified)] : null,
-            ] as Array<[string, string] | null>
+              firm.lastVerified
+                ? ["Data checked", <CheckedDate key="checked" iso={firm.lastVerified} label={formatDate(firm.lastVerified)} />]
+                : null,
+            ] as Array<[string, ReactNode] | null>
           )
-            .filter((row): row is [string, string] => row != null)
+            .filter((row): row is [string, ReactNode] => row != null)
             .map(([label, value]) => (
             <div key={label} className="min-w-0 bg-surface px-4 py-3">
               <dt className="eyebrow">{label}</dt>
@@ -142,7 +159,7 @@ export default async function FirmPage({ params }: PageProps<"/funded-accounts/[
       </div>
 
       <section aria-labelledby="pricing-heading" className="mt-12 scroll-mt-24">
-        <h2 id="pricing-heading" className="section-title">
+        <h2 id="pricing-heading" className="section-title scroll-mt-24">
           Pricing and rules
         </h2>
         <div className="mt-4">

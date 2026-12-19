@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 import type { FirmView } from "@/lib/propfirm-types";
-import { MARKET_LABELS } from "@/components/PropFirmPricing";
+import { MARKET_LABELS } from "@/lib/propfirm-types";
 import {
   allAccounts,
   EMPTY_FILTERS,

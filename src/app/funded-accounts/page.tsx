@@ -48,7 +48,7 @@ export default function FundedAccountsPage() {
         </Link>
       </section>
 
-      <DealsStrip deals={collectDeals(propFirms)} limit={4} id="firms-deals" className="mt-6" />
+      <DealsStrip deals={collectDeals(propFirms)} builtAt={new Date().toISOString()} limit={4} id="firms-deals" className="mt-6" />
 
       <div className="mt-6">
         <PropFirmToolbar />

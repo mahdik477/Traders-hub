@@ -204,3 +204,7 @@ export type ReviewAlert = {
   /** Link to the reviews (sorted newest first). */
   url: string | null;
 };
+
+// Display names for each market. Lives here (not in a "use client" component)
+// so server pages like /funded-accounts/[firm] can read the real values.
+export const MARKET_LABELS = { forex: "Forex", futures: "Futures", stocks: "Stocks" } as const;
