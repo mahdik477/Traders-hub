@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-10-20",
-    "source": "Live https://tradeify.co/ pricing table read in Chrome on 2026-10-20 (Growth, Select and Lightning tabs, every size, and the Select 40%/50% consistency switch), plus https://tradeify.co/become-an-affiliate (FAQ answers opened) and https://tradeify.co/affiliate-terms-and-conditions. Rules otherwise from official help-centre articles read via Internet Archive copies (June-Sept 2026), listed in git history.",
+    "last_verified": "2026-12-19",
+    "source": "Live https://tradeify.co/ pricing table re-read in the Claude browser on 2026-12-19 (Growth, Select and Lightning, every size): prices unchanged except Select 50K (now $174, $122 with code). Code is now DEC (30% off, banner says it ends 31 December). Select also offers a new 300K size and the page shows a 'Miami' plan option; neither added here. Earlier: Live https://tradeify.co/ pricing table read in Chrome on 2026-10-20 (Growth, Select and Lightning tabs, every size, and the Select 40%/50% consistency switch), plus https://tradeify.co/become-an-affiliate (FAQ answers opened) and https://tradeify.co/affiliate-terms-and-conditions. Rules otherwise from official help-centre articles read via Internet Archive copies (June-Sept 2026), listed in git history.",
     "pricing": "All prices USD, one-time payments (no subscription). standard = the struck-through list price on the live pricing table; promo = the price shown next to it with code GEMS (30% off). On 2026-10-20 the site banner read 'GET 30% OFF WITH CODE \"GEMS\" - ENDS 31 OCTOBER, 11:59PM EST', so GEMS was still live then (it was previously recorded as ending 15 Oct). Re-check after 31 Oct 2026. Select prices are for the default 40% consistency option; choosing 50% consistency costs $135 / $205 / $329 / $459 (GEMS $95 / $144 / $230 / $321). A 5-account bundle gives a further 5% off. All sales are final, no refunds.",
     "billing": "One-time purchase for every account type; no monthly fees and no activation fees on any current product. Growth and Select evaluations have no time limit. Reset fees (one-time, live pricing table 2026-10-03): Growth $60 / $95 / $169 / $229 (Pricing Reference article in June listed $60 / $95 / $155 / $215); Select $75 / $109 / $169 / $239 (Pricing Reference listed $60 for Select 25K). Select resets limited to 10 per evaluation per 30 days. Lightning Funded has no resets. Maximum 15 evaluation purchases per 30 days; maximum 5 sim funded accounts at once.",
     "rules_detail": "Growth evaluation: profit target, EOD trailing max drawdown, soft-breach daily loss limit (trading stops for the day, account not failed), no consistency rule in the evaluation, can pass in 1 trading day; the 35% consistency rule applies to funded payouts. Select evaluation: no daily loss limit, EOD trailing drawdown, 40% consistency rule in the evaluation only (optional 50% add-on), minimum 3 trading days; after passing the trader permanently picks Select Flex (payout every 5 winning days, no daily loss limit, no consistency) or Select Daily (daily payout eligibility after a buffer, daily loss limit $500 / $1,000 / $1,250 / $1,750). Lightning Funded: no evaluation, funded straight away; payout profit goal $1,500 / $3,000 / $6,000 / $9,000 for payout 1, then $1,000 / $2,000 / $3,500 / $4,500; consistency 20% for payout 1, 25% for payout 2, 30% after; no minimum trading days; daily loss limit none (25K) or $1,250 / $2,500 / $3,000. max_contracts = mini contracts (10 micros = 1 mini). Drawdown on all plans trails the end-of-day balance but is enforced in real time, and locks $100 above the starting balance once reached.",
@@ -142,7 +142,7 @@
     "markets": [
       {
         "market": "futures",
-        "promo_code": "GEMS",
+        "promo_code": "DEC",
         "programs": [
           {
             "program": "evaluation",
@@ -232,8 +232,8 @@
                     "max_loss": 2000,
                     "max_contracts": 4,
                     "payout_cap": null,
-                    "promo": 116,
-                    "standard": 165
+                    "promo": 122,
+                    "standard": 174
                   },
                   {
                     "size": 100000,
