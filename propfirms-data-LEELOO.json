@@ -10,11 +10,13 @@
     "rule_units": "Futures rules are fixed USD amounts per account size.",
     "null_means": "Not stated on an official LeeLoo page we could read.",
     "affiliate_program": "https://www.leelootrading.com/affiliate (2026-10-20): run on the Impact affiliate network. 10% commission on subscription purchases; monthly bonus rate 15% when referred revenue is $5,500-$10,499.99 and 20% from $10,500. 30-day cookie; banners, content and text links on your website (so websites are explicitly allowed); custom creatives possible. Payout method follows Impact's terms (not stated on the page). No country rules stated. Apply: join via Impact (search 'LeelooTrading'), or the older form at https://members.leelootrading.com/amember/aff/signup",
-    "company_check": "Google Maps search (2026-10-20) found no LeeLoo Trading listing (top result was an unrelated Dubai company)."
+    "company_check": "Google Maps search (2026-10-20) found no LeeLoo Trading listing (top result was an unrelated Dubai company).",
+    "hidden_reason": "Hidden 2026-12-19: leelootrading.com shows only a 'next chapter coming soon' page with no plans or prices. Remove firm.hidden once the site is back and re-check every price."
   },
   "firm": {
     "id": "leeloo-trading",
     "name": "LeeLoo Trading",
+    "hidden": true,
     "logo": "/funded-accounts/leeloo-trading-logo.png",
     "name_note": "The firm writes its name 'Leeloo'.",
     "about": "LeeLoo Trading is a Montana-based futures firm that sells monthly practice accounts from $25K to $300K. Traders who meet its targets can move to a 'Performance Account', which LeeLoo may run as a simulated account or copy to a live account at its discretion.",

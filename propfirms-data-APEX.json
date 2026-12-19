@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-10-20",
-    "source": "Live Apex Trader Funding pages read in Chrome on 2026-10-20: the homepage product picker (https://apextraderfunding.com/ - every type, fee option and size clicked through), https://apextraderfunding.com/help-center/getting-started/restricted-countries/, https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-payouts/, https://apextraderfunding.com/help-center/helpful-items/affiliate-program/ and https://apextraderfunding.com/help-center/additional-helpful-items/payout-method-information/. Earlier rules came from official help-center pages read via Internet Archive copies (Sept 2026), listed in git history.",
+    "last_verified": "2026-12-19",
+    "source": "Live https://apextraderfunding.com/ plan picker re-read in the Claude browser on 2026-12-19 (Tradovate; Intraday and EOD Trail; Standard and No Activation Fee; all four sizes, via the picker's own URL parameters) and /coupon-code/ (SAVENOW, 90% off evals, banner said it ends in under 2 days). Prices updated; rules unchanged. The picker also offers an Instant Funding type, not yet added here. Earlier: Live Apex Trader Funding pages read in Chrome on 2026-10-20: the homepage product picker (https://apextraderfunding.com/ - every type, fee option and size clicked through), https://apextraderfunding.com/help-center/getting-started/restricted-countries/, https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-payouts/, https://apextraderfunding.com/help-center/helpful-items/affiliate-program/ and https://apextraderfunding.com/help-center/additional-helpful-items/payout-method-information/. Earlier rules came from official help-center pages read via Internet Archive copies (Sept 2026), listed in git history.",
     "pricing": "All prices USD, one-time evaluation fees. standard = the crossed-out full price in the homepage product picker; promo = the price 'with Coupon Code' SAVENOW (90% off, all evaluations). The site banner said the coupon ends in about 3 days (seen 2026-10-20), so re-check prices after ~23 Oct 2026. Coupons do not apply to PA activation fees. Oddity as shown on the page: the 25K No-Activation-Fee Intraday account ($690) costs more than the 50K ($490) - confirmed visually on 2026-10-20. 5-packs are also sold (not listed here).",
     "rule_units": "Futures rules are fixed USD amounts per account size.",
     "null_means": "Field not confirmed on an official Apex page. Check the live product selector / help center before publishing.",
@@ -198,8 +198,8 @@
                     "max_loss": 2000,
                     "max_contracts": 6,
                     "payout_cap": null,
-                    "promo": 59,
-                    "standard": 590
+                    "promo": 59.9,
+                    "standard": 599
                   },
                   {
                     "size": 100000,
@@ -253,8 +253,8 @@
                     "max_loss": 2000,
                     "max_contracts": 6,
                     "payout_cap": null,
-                    "promo": 119,
-                    "standard": 1190
+                    "promo": 129,
+                    "standard": 1290
                   },
                   {
                     "size": 100000,
@@ -273,8 +273,8 @@
                     "max_loss": 4000,
                     "max_contracts": 12,
                     "payout_cap": null,
-                    "promo": 249,
-                    "standard": 2490
+                    "promo": 279,
+                    "standard": 2790
                   }
                 ]
               },
@@ -298,8 +298,8 @@
                     "max_loss": 1000,
                     "max_contracts": 4,
                     "payout_cap": null,
-                    "promo": 16.7,
-                    "standard": 167
+                    "promo": 21.9,
+                    "standard": 219
                   },
                   {
                     "size": 50000,
@@ -308,8 +308,8 @@
                     "max_loss": 2000,
                     "max_contracts": 6,
                     "payout_cap": null,
-                    "promo": 24.9,
-                    "standard": 249
+                    "promo": 26.9,
+                    "standard": 269
                   },
                   {
                     "size": 100000,
@@ -363,8 +363,8 @@
                     "max_loss": 2000,
                     "max_contracts": 6,
                     "payout_cap": null,
-                    "promo": 49,
-                    "standard": 490
+                    "promo": 95,
+                    "standard": 950
                   },
                   {
                     "size": 100000,
@@ -373,8 +373,8 @@
                     "max_loss": 3000,
                     "max_contracts": 8,
                     "payout_cap": null,
-                    "promo": 59,
-                    "standard": 590
+                    "promo": 79,
+                    "standard": 790
                   },
                   {
                     "size": 150000,

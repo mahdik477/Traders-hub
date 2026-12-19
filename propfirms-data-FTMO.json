@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-10-20",
-    "source": "Live https://ftmo.com/en/ pricing (#pricing-2-step and #pricing-1-step, all five sizes) read in Chrome on 2026-10-20, https://ftmo.com/en/affiliate-programme/ and Google Maps. Earlier: screenshots of the live pricing page (2026-09-30).",
+    "last_verified": "2026-12-19",
+    "source": "Live https://ftmo.com/en/ pricing (2-Step and 1-Step tabs, all five sizes) re-read in the Claude browser on 2026-12-19 - prices and rules unchanged from 2026-10-20 (2-Step $100K still EUR 439 on promo from EUR 540). The site now also shows an \"Instant\" tab, not yet added here. Earlier: Live https://ftmo.com/en/ pricing (#pricing-2-step and #pricing-1-step, all five sizes) read in Chrome on 2026-10-20, https://ftmo.com/en/affiliate-programme/ and Google Maps. Earlier: screenshots of the live pricing page (2026-09-30).",
     "pricing": "Fees in EUR. The USD/EUR/GBP buttons on the pricing table choose the account currency (e.g. a $100,000 account); the fee itself is still shown in euros, so the file stays in EUR. standard = list price, promo = discounted price where one is shown: on 2026-10-20 only the $100K had a discount (1-Step EUR 399 instead of 499, 2-Step EUR 439 instead of 540), no code needed. All prices unchanged from 2026-09-30.",
     "rule_units": "Forex rules are % of account size. Futures rules are fixed USD amounts.",
     "null_means": "Field not shown on the pricing page. Check the firm's 'View Rules' page before publishing.",

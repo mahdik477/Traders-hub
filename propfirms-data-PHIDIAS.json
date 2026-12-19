@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-10-20",
-    "source": "Live https://phidiaspropfirm.com/ account configurator read in Chrome on 2026-10-20 (Express to Live, Fundamental, Premium; every size; 'One-Time Payment'; platform choice does not change the price), /affiliate-program, Trustpilot (20 newest reviews) and Google Maps. Earlier sources listed in git history.",
+    "last_verified": "2026-12-19",
+    "source": "Live https://phidiaspropfirm.com/ account configurator re-read in the Claude browser on 2026-12-19 (Express to Live, Fundamental, Premium; every size; one-time payment): full prices unchanged; code is now SNOWBALL (up to 80% off, banner countdown ~4 days). 50K discounts are now 80% (were 85%). Earlier: Live https://phidiaspropfirm.com/ account configurator read in Chrome on 2026-10-20 (Express to Live, Fundamental, Premium; every size; 'One-Time Payment'; platform choice does not change the price), /affiliate-program, Trustpilot (20 newest reviews) and Google Maps. Earlier sources listed in git history.",
     "pricing": "Each account can be bought as a one-time payment with no fees after passing (recorded: standard = 'without code' price, promo = price with code BIG50 as displayed) or a cheaper evaluation fee plus an activation fee after passing (not recorded). Discount shown on 2026-10-20: 75-85% depending on size. The full one-time prices for Fundamental and Premium have risen a lot since 2026-10-11 (e.g. Premium 50K $275 -> $723) while the discounted prices stayed similar, and Fundamental is now labelled 'Professional Intraday'. A pop-up giveaway offers an 80% code in exchange for an email (not entered).",
     "rules_detail": "Express to Live: static drawdown, no daily loss limit, no consistency rule, no minimum days; hitting the target on the funded (Cash) account gives a bonus payout (80/20) and moves you to a live account. Fundamental: EOD trailing drawdown, no daily loss limit, no consistency rule in the evaluation, 30% max-day rule on the funded account, 3 minimum days, 10 funded days per payout. Premium: same targets and drawdowns, 1 minimum day, can hold overnight and over weekends, profit split rises 75% / 80% / 85% / 90% / 100% over payouts 1-5 (recorded as 100).",
     "not_listed": "The 10K Drawdown Challenge (entry-fee contest) is not listed.",
@@ -116,7 +116,7 @@
     "markets": [
       {
         "market": "futures",
-        "promo_code": "BIG50",
+        "promo_code": "SNOWBALL",
         "programs": [
           {
             "program": "evaluation",
@@ -151,7 +151,7 @@
                     "max_loss": 650,
                     "max_contracts": 5,
                     "payout_cap": null,
-                    "promo": 108.45,
+                    "promo": 144.6,
                     "standard": 723
                   },
                   {
@@ -196,7 +196,7 @@
                     "max_loss": 2500,
                     "max_contracts": 10,
                     "payout_cap": 2000,
-                    "promo": 87,
+                    "promo": 116,
                     "standard": 580
                   },
                   {
@@ -241,7 +241,7 @@
                     "max_loss": 2500,
                     "max_contracts": 10,
                     "payout_cap": 2000,
-                    "promo": 108.45,
+                    "promo": 144.6,
                     "standard": 723
                   },
                   {
