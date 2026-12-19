@@ -19,7 +19,7 @@ import {
   type ResolvedPlan,
 } from "@/lib/propfirm-compare";
 import { moneyRound, sizeLabel } from "@/lib/format-money";
-import { MARKET_LABELS } from "@/components/PropFirmPricing";
+import { MARKET_LABELS } from "@/lib/propfirm-types";
 import FirmBadge from "@/components/FirmBadge";
 import Picker, { type PickerOption } from "@/components/Picker";
 import { allAccounts } from "@/lib/propfirm-filters";

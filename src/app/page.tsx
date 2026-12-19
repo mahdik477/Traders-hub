@@ -371,10 +371,10 @@ const SECTION_COUNTS: Record<string, number> = {
   crypto: MAINSTREAM.length + MEMES.length,
 };
 
-// Hero line total = the section cards added up, minus Learn (those are our own
-// lessons, not third-party listings). Keeps the headline and the cards in step.
+// Hero line total = the section cards added up, minus Learn (our own lessons)
+// and Crypto (our own coin explainers). Neither is a third-party listing.
 const TOTAL_LISTINGS = Object.entries(SECTION_COUNTS)
-  .filter(([slug]) => slug !== "learn")
+  .filter(([slug]) => slug !== "learn" && slug !== "crypto")
   .reduce((sum, [, n]) => sum + n, 0);
 
 export default function Home() {
@@ -463,9 +463,6 @@ export default function Home() {
               <CompassIcon className="size-4" />
               New to trading? Start here
             </Link>
-            <Link href="/funded-accounts" className="btn btn-outline">
-              Browse prop firms
-            </Link>
           </div>
 
           <dl
@@ -532,14 +529,14 @@ export default function Home() {
       {/* separate "try the simulator" section — the candle preview below  */}
       {/* now carries that job for Strategies specifically.                */}
       {/* ---------------------------------------------------------------- */}
-      <DealsStrip deals={collectDeals(propFirms)} id="home-deals" className="border-t border-border py-14" />
+      <DealsStrip deals={collectDeals(propFirms)} builtAt={new Date().toISOString()} id="home-deals" className="border-t border-border py-14" />
 
       <section id="explore" aria-labelledby="explore-heading" className="scroll-mt-20 border-t border-border py-14">
         <h2 id="explore-heading" className="display-title section-title">
           Everything we offer
         </h2>
         <p className="prose-measure mt-2 text-muted">
-          One site, {countWord(sections.length)} ways to get your bearings — pick wherever you want to start.
+          Pick wherever you want to start.
         </p>
 
         <div className="mt-8 flex flex-col gap-5">

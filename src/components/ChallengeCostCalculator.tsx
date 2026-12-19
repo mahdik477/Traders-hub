@@ -7,7 +7,7 @@ import type { FirmView } from "@/lib/propfirm-types";
 import { defaultPlanFor, resolvePlan, type PlanKey } from "@/lib/propfirm-compare";
 import { sizeLabel } from "@/lib/format-money";
 import { useCurrency } from "@/components/CurrencyProvider";
-import { MARKET_LABELS } from "@/components/PropFirmPricing";
+import { MARKET_LABELS } from "@/lib/propfirm-types";
 import FirmBadge from "@/components/FirmBadge";
 import Picker from "@/components/Picker";
 

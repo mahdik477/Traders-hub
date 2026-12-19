@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { Deal } from "@/lib/deals";
 import { daysSince } from "@/lib/deals";
 import { sizeLabel } from "@/lib/format-money";
-import { MARKET_LABELS } from "@/components/PropFirmPricing";
+import { MARKET_LABELS } from "@/lib/propfirm-types";
 import CopyButton from "@/components/CopyButton";
 import FirmBadge from "@/components/FirmBadge";
 import { formatDate } from "@/components/PropFirmReviews";

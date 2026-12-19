@@ -1,27 +1,51 @@
+"use client";
+
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import CopyButton from "@/components/CopyButton";
 import FirmBadge from "@/components/FirmBadge";
 import { ChevronRightIcon, TagIcon } from "@/components/icons";
-import type { Deal } from "@/lib/deals";
+import { daysSince, type Deal } from "@/lib/deals";
+
+/** Deals not re-checked for longer than this are left out of the strip (the
+ *  full /deals page still lists them, with a "may have ended" warning). */
+const FRESH_DAYS = 30;
 
 // A short, eye-catching row of current deals with copy-able codes, for the
 // homepage and the Funded Accounts page. The full list (with example prices
 // and the date each deal was checked) is on /deals. Codes come first, then
 // alphabetical, so the row never reads as a ranking by size of discount.
+// Only recently checked deals are shown, and at most one card per firm.
 export default function DealsStrip({
-  deals,
+  deals: allDeals,
+  builtAt,
   limit = 4,
   id = "deals-strip",
   className = "",
 }: {
   deals: Deal[];
+  /** When the page was built (ISO). Used for the first render so the server
+   *  and browser agree; the visitor's own clock takes over after that. */
+  builtAt: string;
   limit?: number;
   id?: string;
   className?: string;
 }) {
+  const [now, setNow] = useState(() => new Date(builtAt));
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setNow(new Date());
+  }, []);
+  const deals = allDeals.filter((d) => {
+    const age = daysSince(d.lastVerified, now);
+    return age != null && age <= FRESH_DAYS;
+  });
   if (deals.length === 0) return null;
   const firms = new Set(deals.map((d) => d.firmId)).size;
-  const shown = deals.slice(0, limit);
+  const seen = new Set<string>();
+  const shown = deals
+    .filter((d) => (seen.has(d.firmId) ? false : (seen.add(d.firmId), true)))
+    .slice(0, limit);
   return (
     <section aria-labelledby={`${id}-heading`} data-tour="deals" className={className}>
       <div className="rounded-2xl border border-accent/40 bg-accent/10 p-5 sm:p-6">
@@ -35,8 +59,8 @@ export default function DealsStrip({
                 Deals &amp; promo codes
               </h2>
               <p className="mt-1 text-sm text-muted sm:text-base">
-                {deals.length} active discount{deals.length === 1 ? "" : "s"} across {firms} prop firm
-                {firms === 1 ? "" : "s"}. Copy a code and use it at checkout.
+                {deals.length} discount{deals.length === 1 ? "" : "s"} across {firms} prop firm
+                {firms === 1 ? "" : "s"}, checked in the last {FRESH_DAYS} days. Copy a code and use it at checkout.
               </p>
             </div>
           </div>
