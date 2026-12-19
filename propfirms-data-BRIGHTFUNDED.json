@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-10-20",
-    "source": "Live https://brightfunded.com/ pricing table read in Chrome on 2026-10-20 (1 Step, 2-Step Bright and 2-Step Classic tabs, all six sizes), https://brightfunded.com/affiliate and help-centre affiliate articles (9662025 who can become an affiliate, 9662092 payout methods, 9662070 promotion policy). Earlier sources (2026-10-11) listed in git history.",
+    "last_verified": "2026-12-19",
+    "source": "Live https://brightfunded.com/ plan picker (CFDs: 1-Step Daily, 2-Step Bright, Instant; all six sizes) re-read in the Claude browser on 2026-12-19. 2-Step Classic is gone; 1-Step is now '1-Step Daily' (no minimum days, daily payouts, same prices); 2-Step Bright minimum days now 3; new Instant plan added. Code BRIGHTMAS (30% off CFDs, 45% off futures). BrightFunded also now sells USD-priced futures plans (BrightCore/BrightPlus, 25K-150K) — not added here because this file is priced in EUR and the site has one currency per firm. Earlier: Live https://brightfunded.com/ pricing table read in Chrome on 2026-10-20 (1 Step, 2-Step Bright and 2-Step Classic tabs, all six sizes), https://brightfunded.com/affiliate and help-centre affiliate articles (9662025 who can become an affiliate, 9662092 payout methods, 9662070 promotion policy). Earlier sources (2026-10-11) listed in git history.",
     "pricing": "Prices are shown in EUR only on brightfunded.com (no currency switch; account sizes are in USD). standard = crossed-out price, promo = discounted price shown with the site-wide code DOUBLE25 (25% off, 'Double Up Offer', 2026-10-20). 1 Step and 2-Step Classic have identical prices: EUR 49 / 97 / 197 / 297 / 497 / 997 for $5K-$200K (promo 36.75 / 72.75 / 147.75 / 222.75 / 372.75 / 747.75). 2-Step Bright: EUR 47 / 87 / 187 / 277 / 477 / 947 (promo 35.25 / 65.25 / 140.25 / 207.75 / 357.75 / 710.25).",
     "promo_codes": "One site-wide code on 2026-10-20: DOUBLE25 (25% off every plan, plus a 15% evaluation profit reward and a free account on payout). The earlier per-plan RALLY codes are gone.",
     "account_sizes": "All three plans offer $5K, $10K, $25K, $50K, $100K and $200K, each with a price on the live table (2026-10-20).",
@@ -65,14 +65,14 @@
     "markets": [
       {
         "market": "forex",
-        "promo_code": "DOUBLE25",
+        "promo_code": "BRIGHTMAS",
         "programs": [
           {
             "program": "1-step",
             "tiers": [
               {
-                "tier": "1-Step",
-                "tagline": "Max loss trails your highest equity until you're 6% up",
+                "tier": "1-Step Daily",
+                "tagline": "Max loss trails your highest equity until you're 6% up · No minimum trading days · Daily payouts",
                 "rules": {
                   "unit": "percent",
                   "phase1_target": 10,
@@ -82,7 +82,7 @@
                   "max_loss": 6,
                   "drawdown_type": "trailing (locks at starting balance)",
                   "profit_split_max": 90,
-                  "min_trading_days": 5,
+                  "min_trading_days": 0,
                   "consistency": "none",
                   "trading_period": "unlimited",
                   "fee_refund": false
@@ -90,32 +90,32 @@
                 "accounts": [
                   {
                     "size": 5000,
-                    "promo": 36.75,
+                    "promo": 34.3,
                     "standard": 49
                   },
                   {
                     "size": 10000,
-                    "promo": 72.75,
+                    "promo": 67.9,
                     "standard": 97
                   },
                   {
                     "size": 25000,
-                    "promo": 147.75,
+                    "promo": 137.9,
                     "standard": 197
                   },
                   {
                     "size": 50000,
-                    "promo": 222.75,
+                    "promo": 207.9,
                     "standard": 297
                   },
                   {
                     "size": 100000,
-                    "promo": 372.75,
+                    "promo": 347.9,
                     "standard": 497
                   },
                   {
                     "size": 200000,
-                    "promo": 747.75,
+                    "promo": 697.9,
                     "standard": 997
                   }
                 ]
@@ -127,7 +127,7 @@
             "tiers": [
               {
                 "tier": "2-Step Bright",
-                "tagline": "Static drawdown · 4% daily, 8% max loss · 5 minimum trading days",
+                "tagline": "Static drawdown · 4% daily, 8% max loss · 3 minimum trading days",
                 "rules": {
                   "unit": "percent",
                   "phase1_target": 8,
@@ -137,7 +137,7 @@
                   "max_loss": 8,
                   "drawdown_type": "static",
                   "profit_split_max": 90,
-                  "min_trading_days": 5,
+                  "min_trading_days": 3,
                   "consistency": "none",
                   "trading_period": "unlimited",
                   "fee_refund": false
@@ -145,83 +145,88 @@
                 "accounts": [
                   {
                     "size": 5000,
-                    "promo": 35.25,
+                    "promo": 32.9,
                     "standard": 47
                   },
                   {
                     "size": 10000,
-                    "promo": 65.25,
+                    "promo": 60.9,
                     "standard": 87
                   },
                   {
                     "size": 25000,
-                    "promo": 140.25,
+                    "promo": 130.9,
                     "standard": 187
                   },
                   {
                     "size": 50000,
-                    "promo": 207.75,
+                    "promo": 193.9,
                     "standard": 277
                   },
                   {
                     "size": 100000,
-                    "promo": 357.75,
+                    "promo": 333.9,
                     "standard": 477
                   },
                   {
                     "size": 200000,
-                    "promo": 710.25,
+                    "promo": 662.9,
                     "standard": 947
                   }
                 ]
-              },
+              }
+            ]
+          },
+          {
+            "program": "instant",
+            "tiers": [
               {
-                "tier": "2-Step Classic",
-                "tagline": "Wider limits: 5% daily, 10% max loss",
+                "tier": "Instant",
+                "tagline": "Funded from day one, no evaluation · Max loss trails your balance · 15% best-day consistency rule",
                 "rules": {
                   "unit": "percent",
-                  "phase1_target": 10,
-                  "phase2_target": 5,
-                  "funded_target": "n/a",
-                  "daily_loss": 5,
-                  "max_loss": 10,
-                  "drawdown_type": "static",
+                  "phase1_target": "n/a",
+                  "phase2_target": "n/a",
+                  "funded_target": "none",
+                  "daily_loss": 3,
+                  "max_loss": 5,
+                  "drawdown_type": "trailing",
                   "profit_split_max": 90,
-                  "min_trading_days": 5,
-                  "consistency": "none",
+                  "min_trading_days": null,
+                  "consistency": "15% best day",
                   "trading_period": "unlimited",
                   "fee_refund": false
                 },
                 "accounts": [
                   {
                     "size": 5000,
-                    "promo": 36.75,
-                    "standard": 49
+                    "promo": 31.5,
+                    "standard": 45
                   },
                   {
                     "size": 10000,
-                    "promo": 72.75,
-                    "standard": 97
+                    "promo": 59.5,
+                    "standard": 85
                   },
                   {
                     "size": 25000,
-                    "promo": 147.75,
-                    "standard": 197
+                    "promo": 123.9,
+                    "standard": 177
                   },
                   {
                     "size": 50000,
-                    "promo": 222.75,
-                    "standard": 297
+                    "promo": 186.9,
+                    "standard": 267
                   },
                   {
                     "size": 100000,
-                    "promo": 372.75,
-                    "standard": 497
+                    "promo": 319.9,
+                    "standard": 457
                   },
                   {
                     "size": 200000,
-                    "promo": 747.75,
-                    "standard": 997
+                    "promo": 627.9,
+                    "standard": 897
                   }
                 ]
               }
