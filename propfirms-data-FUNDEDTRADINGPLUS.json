@@ -1,8 +1,8 @@
 {
   "_notes": {
-    "last_verified": "2026-10-20",
-    "source": "Live fundedtradingplus.com read in Chrome on 2026-10-20 (it no longer blocks a normal browser): /prop-trading-challenges/one-step, /two-step and /instant-funding (every size clicked), /about-us, /refund-policy, /affiliates (FAQ answers opened) and the site footer. Earlier sources (Internet Archive copies and the help centre, 2026-10-03) listed in git history.",
-    "pricing": "standard = the 'Total fee' list price on each program page; promo = the price 'with code' shown under it. The discount depends on account size, one code per size band (site banner, 2026-10-20): SIZE30 = 30% off $5K-$10K, SIZE25 = 25% off $25K-$50K, SIZE20 = 20% off $100K-$200K. Because the code differs by size, promo_code on the market is left null and the discount shows as 'current promo'. List prices unchanged since 2026-10-03. Prices include VAT.",
+    "last_verified": "2026-12-19",
+    "source": "Live fundedtradingplus.com /prop-trading-challenges/one-step, /two-step and /instant-funding re-read in the Claude browser on 2026-12-19 (every size clicked): 2-Step Classic list prices up, rules unchanged, code FTP35 (35%). Earlier: Live fundedtradingplus.com read in Chrome on 2026-10-20 (it no longer blocks a normal browser): /prop-trading-challenges/one-step, /two-step and /instant-funding (every size clicked), /about-us, /refund-policy, /affiliates (FAQ answers opened) and the site footer. Earlier sources (Internet Archive copies and the help centre, 2026-10-03) listed in git history.",
+    "pricing": "standard = the 'Total fee' list price on each program page; promo = the price 'with code' shown under it (code FTP35, 35% off all accounts except Activation accounts, site banner 2026-12-19). 2-Step Classic list prices rose on 2026-12-19 ($89/$169/$319/$549 -> $99/$219/$399/$649); 1-Step Express and Instant Funding list prices unchanged. Prices include VAT.",
     "billing": "All prices are one-time fees (the About page says no recurring monthly fees). Activation Accounts are paid in two parts: a $4 challenge fee up front (the 'standard' price here) and an activation fee only after passing, stored as funded_fee: $179 ($25K), $299 ($50K), $489 ($100K), $969 ($200K). No fee refund is stated for any program.",
     "add_ons": "Paid checkout add-ons: 1-Step and Instant - scaling plan to $5M (+15%), 90% starting split (+15%), payouts every 3 days (+15%). 2-Step - 9% max drawdown (+20%), 85% starting split (+15%). Not available on Activation Accounts.",
     "profit_split": "All programs start at 80%. The help centre says the split rises to 90% once the funded account reaches 20% profit, or from the start with a paid add-on. The 1-Step, 2-Step and Instant product pages say 'Up to 100% Reward Split', so profit_split_max is 100 for those; the help centre doesn't explain how 100% is reached. Activation Accounts stay at 80% (no increase).",
@@ -173,27 +173,27 @@
                 "accounts": [
                   {
                     "size": 10000,
-                    "promo": 69.3,
+                    "promo": 64.35,
                     "standard": 99
                   },
                   {
                     "size": 25000,
-                    "promo": 149.25,
+                    "promo": 129.35,
                     "standard": 199
                   },
                   {
                     "size": 50000,
-                    "promo": 261.75,
+                    "promo": 226.85,
                     "standard": 349
                   },
                   {
                     "size": 100000,
-                    "promo": 439.2,
+                    "promo": 356.85,
                     "standard": 549
                   },
                   {
                     "size": 200000,
-                    "promo": 799.2,
+                    "promo": 649.35,
                     "standard": 999
                   }
                 ]
@@ -223,23 +223,23 @@
                 "accounts": [
                   {
                     "size": 10000,
-                    "promo": 62.3,
-                    "standard": 89
+                    "promo": 64.35,
+                    "standard": 99
                   },
                   {
                     "size": 25000,
-                    "promo": 126.75,
-                    "standard": 169
+                    "promo": 142.35,
+                    "standard": 219
                   },
                   {
                     "size": 50000,
-                    "promo": 239.25,
-                    "standard": 319
+                    "promo": 259.35,
+                    "standard": 399
                   },
                   {
                     "size": 100000,
-                    "promo": 439.2,
-                    "standard": 549
+                    "promo": 421.85,
+                    "standard": 649
                   }
                 ]
               }
@@ -268,34 +268,35 @@
                 "accounts": [
                   {
                     "size": 5000,
-                    "promo": 174.3,
+                    "promo": 161.85,
                     "standard": 249
                   },
                   {
                     "size": 10000,
-                    "promo": 300.3,
+                    "promo": 278.85,
                     "standard": 429
                   },
                   {
                     "size": 25000,
-                    "promo": 824.25,
+                    "promo": 714.35,
                     "standard": 1099
                   },
                   {
                     "size": 50000,
-                    "promo": 1649.25,
+                    "promo": 1429.35,
                     "standard": 2199
                   },
                   {
                     "size": 100000,
-                    "promo": 3599.2,
+                    "promo": 2924.35,
                     "standard": 4499
                   }
                 ]
               }
             ]
           }
-        ]
+        ],
+        "promo_code": "FTP35"
       }
     ]
   }
