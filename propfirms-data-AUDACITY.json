@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-10-20",
-    "source": "Live https://audacity.capital/ pricing widget read in Chrome on 2026-10-20 with USD selected (Ability Challenge, Ability One and FTP tabs, all sizes), https://audacity.capital/affiliates-and-partners/ and Google Maps. Earlier sources (2026-10-11) listed in git history.",
+    "last_verified": "2026-12-19",
+    "source": "Live https://audacity.capital/ pricing widget re-read in the Claude browser on 2026-12-19 (USD; Ability Challenge, Ability One and FTP tabs, all sizes): full prices unchanged; 'Early Christmas' 20% off with code EARLY replaces the October discount. Ability One now shows no minimum trading days and a 50% consistency rule on the live account; FTP shows up to 85% split, 35% consistency, no minimum days. Earlier: Live https://audacity.capital/ pricing widget read in Chrome on 2026-10-20 with USD selected (Ability Challenge, Ability One and FTP tabs, all sizes), https://audacity.capital/affiliates-and-partners/ and Google Maps. Earlier sources (2026-10-11) listed in git history.",
     "pricing": "Prices in USD (USD selected; the site also offers GBP and EUR). standard = full (crossed-out) price, promo = discounted price shown in the pricing widget on 2026-10-20. Each program had its own code, so promo_code on the market is null and the codes are recorded here: Ability Challenge (2 steps) HALLOWEEN, 35% off ('No tricks - 35% off Ability 2 Steps'); Ability One and FTP: 14th, 14% off ('Celebrating 14 years'). The earlier 14% Ability Challenge prices are replaced by the 35% ones.",
     "ftp_price_conflict": "Settled 2026-10-20: the live FTP tab shows the $5K at $119 (promo $102), so $119 is correct; the 'From $199' comparison table was out of date.",
     "ability_one_sizes": "Live widget 2026-10-20 offers Ability One at $5K-$100K only (no $200K).",
@@ -59,7 +59,7 @@
     "markets": [
       {
         "market": "forex",
-        "promo_code": null,
+        "promo_code": "EARLY",
         "programs": [
           {
             "program": "2-step",
@@ -84,32 +84,32 @@
                 "accounts": [
                   {
                     "size": 5000,
-                    "promo": 32,
+                    "promo": 39,
                     "standard": 49
                   },
                   {
                     "size": 10000,
-                    "promo": 51,
+                    "promo": 63,
                     "standard": 79
                   },
                   {
                     "size": 25000,
-                    "promo": 127,
+                    "promo": 156,
                     "standard": 195
                   },
                   {
                     "size": 50000,
-                    "promo": 214,
+                    "promo": 263,
                     "standard": 329
                   },
                   {
                     "size": 100000,
-                    "promo": 357,
+                    "promo": 439,
                     "standard": 549
                   },
                   {
                     "size": 200000,
-                    "promo": 682,
+                    "promo": 839,
                     "standard": 1049
                   }
                 ]
@@ -131,35 +131,35 @@
                   "max_loss": 6,
                   "drawdown_type": "static",
                   "profit_split_max": 90,
-                  "min_trading_days": 3,
-                  "consistency": "none",
+                  "min_trading_days": 0,
+                  "consistency": "50% (funded only)",
                   "trading_period": "unlimited",
                   "fee_refund": true
                 },
                 "accounts": [
                   {
                     "size": 5000,
-                    "promo": 59,
+                    "promo": 55,
                     "standard": 69
                   },
                   {
                     "size": 10000,
-                    "promo": 85,
+                    "promo": 79,
                     "standard": 99
                   },
                   {
                     "size": 25000,
-                    "promo": 214,
+                    "promo": 199,
                     "standard": 249
                   },
                   {
                     "size": 50000,
-                    "promo": 343,
+                    "promo": 319,
                     "standard": 399
                   },
                   {
                     "size": 100000,
-                    "promo": 601,
+                    "promo": 559,
                     "standard": 699
                   }
                 ]
@@ -180,31 +180,31 @@
                   "daily_loss": 5,
                   "max_loss": 10,
                   "drawdown_type": "static",
-                  "profit_split_max": 80,
-                  "min_trading_days": 5,
-                  "consistency": "none",
+                  "profit_split_max": 85,
+                  "min_trading_days": 0,
+                  "consistency": "35%",
                   "trading_period": "n/a",
                   "fee_refund": null
                 },
                 "accounts": [
                   {
                     "size": 5000,
-                    "promo": 102,
+                    "promo": 95,
                     "standard": 119
                   },
                   {
                     "size": 10000,
-                    "promo": 240,
+                    "promo": 223,
                     "standard": 279
                   },
                   {
                     "size": 25000,
-                    "promo": 386,
+                    "promo": 359,
                     "standard": 449
                   },
                   {
                     "size": 50000,
-                    "promo": 1117,
+                    "promo": 1039,
                     "standard": 1299
                   }
                 ]
