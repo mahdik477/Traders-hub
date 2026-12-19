@@ -1,7 +1,7 @@
 {
   "group": {
     "slug": "forex-gold",
-    "name": "FOREX\\Gold تحلیل و سیگنال",
+    "name": "Forex/Gold تحلیل و سیگنال",
     "description": "A Telegram channel for gold and indices. It was listed as a free channel, and a paid tier was not stated. The listing language is Persian.",
     "markets": [
       "gold",

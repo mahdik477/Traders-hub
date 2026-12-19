@@ -1,7 +1,7 @@
 {
   "group": {
     "slug": "trading-ninjafx",
-    "name": "Trading_ninjafx",
+    "name": "Trading ninjafx",
     "description": "A Telegram channel for forex majors. It was listed as a free channel, and a paid tier was not stated. The channel mentions prop firms. This site has not checked the calls against any firm's rules.",
     "markets": [
       "forex-majors"

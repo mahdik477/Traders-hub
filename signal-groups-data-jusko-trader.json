@@ -1,7 +1,7 @@
 {
   "group": {
     "slug": "jusko-trader",
-    "name": "Jusko Trader 🐋",
+    "name": "Jusko Trader",
     "description": "A Telegram channel for crypto. A free feed and a paid VIP are both listed. The VIP price was not stated.",
     "markets": [
       "crypto"

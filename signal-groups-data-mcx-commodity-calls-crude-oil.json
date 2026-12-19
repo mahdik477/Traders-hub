@@ -1,7 +1,7 @@
 {
   "group": {
     "slug": "mcx-commodity-calls-crude-oil",
-    "name": "MCX COMMODITY CALLS ( CRUDE OIL )",
+    "name": "MCX COMMODITY CALLS (CRUDE OIL)",
     "description": "A Telegram channel for oil and other commodities. It was listed as a free channel. Education is included on the listing.",
     "markets": [
       "oil"

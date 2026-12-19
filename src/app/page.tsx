@@ -358,22 +358,29 @@ const FAQ = [
   },
 ];
 
-const TOTAL_LISTINGS =
-  propFirms.length + courses.length + providers.length + brokers.length + tools.length + strategies.length + signalGroups.length;
+// "N listed" on each homepage section card. Computed from the data at build
+// time, so it stays right as files are added or removed.
+const SECTION_COUNTS: Record<string, number> = {
+  learn: LEARN_TOPICS.length,
+  "funded-accounts": propFirms.length,
+  courses: courses.length + providers.length,
+  "signal-groups": signalGroups.length,
+  brokers: brokers.length,
+  tools: tools.length,
+  strategies: strategies.length,
+  crypto: MAINSTREAM.length + MEMES.length,
+};
+
+// Hero line total = the section cards added up, minus Learn (those are our own
+// lessons, not third-party listings). Keeps the headline and the cards in step.
+const TOTAL_LISTINGS = Object.entries(SECTION_COUNTS)
+  .filter(([slug]) => slug !== "learn")
+  .reduce((sum, [, n]) => sum + n, 0);
 
 export default function Home() {
   const liveSections = sections.filter((s) => s.status === "live");
 
-  const sectionCounts: Record<string, number> = {
-    learn: LEARN_TOPICS.length,
-    "funded-accounts": propFirms.length,
-    courses: courses.length + providers.length,
-    "signal-groups": signalGroups.length,
-    brokers: brokers.length,
-    tools: tools.length,
-    strategies: strategies.length,
-    crypto: MAINSTREAM.length + MEMES.length,
-  };
+  const sectionCounts = SECTION_COUNTS;
 
   const sectionSnapshots: Record<string, ReactNode> = {
     learn: <LearnSnapshotList />,
@@ -475,7 +482,7 @@ export default function Home() {
             ))}
           </dl>
           <p className="hero-intro meta mt-3 font-mono text-[0.7rem]" style={{ animationDelay: "520ms" }}>
-            {TOTAL_LISTINGS}+ listings · zero performance scores · zero rankings
+            {TOTAL_LISTINGS} listings · zero performance scores · zero rankings
           </p>
         </div>
       </AuroraHero>
