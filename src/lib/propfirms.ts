@@ -95,6 +95,8 @@ type RawFile = {
   firm: {
     id: string;
     name: string;
+    /** True to take the firm off the site (data kept). */
+    hidden?: boolean;
     founded?: number | null;
     hq?: string | null;
     website?: string | null;
@@ -152,7 +154,7 @@ function loadFirms(): FirmView[] {
     .filter((f) => DATA_FILE_PATTERN.test(f))
     .sort();
 
-  const firms = files.map((file) => {
+  const firms = files.flatMap((file) => {
     let data: RawFile;
     try {
       data = JSON.parse(readFileSync(path.join(/*turbopackIgnore: true*/ dir, file), "utf-8"));
@@ -169,7 +171,10 @@ function loadFirms(): FirmView[] {
         `Prop firm data file "${file}": "id" must use only lowercase letters, numbers and dashes.`,
       );
     }
-    return buildFirm(data.firm, data._notes?.last_verified ?? null);
+    // "hidden": true takes a firm off the site without deleting its data, e.g.
+    // while its own website is down. Remove the flag to bring it back.
+    if (data.firm.hidden === true) return [];
+    return [buildFirm(data.firm, data._notes?.last_verified ?? null)];
   });
 
   const ids = firms.map((f) => f.id);
