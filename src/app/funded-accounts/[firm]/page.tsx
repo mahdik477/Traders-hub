@@ -159,7 +159,7 @@ export default async function FirmPage({ params }: PageProps<"/funded-accounts/[
       </div>
 
       <section aria-labelledby="pricing-heading" className="mt-12 scroll-mt-24">
-        <h2 id="pricing-heading" className="section-title">
+        <h2 id="pricing-heading" className="section-title scroll-mt-24">
           Pricing and rules
         </h2>
         <div className="mt-4">
