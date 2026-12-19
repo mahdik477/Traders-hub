@@ -1,7 +1,7 @@
 {
   "group": {
     "slug": "chartly-darmowa-grupa",
-    "name": "@Chartly - darmowa grupa",
+    "name": "Chartly (free group)",
     "description": "A Telegram channel for gold, forex majors, and forex minors & exotics. It was listed as a free channel, and a paid tier was not stated.",
     "markets": [
       "gold",

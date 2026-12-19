@@ -1,7 +1,7 @@
 {
   "group": {
     "slug": "nimcy-gold-trader",
-    "name": "📊 Nimcy Gold Trader 📊",
+    "name": "Nimcy Gold Trader",
     "description": "A Telegram channel for gold. It was listed as a free channel.",
     "markets": [
       "gold"

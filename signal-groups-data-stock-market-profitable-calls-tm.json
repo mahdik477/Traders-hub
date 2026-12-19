@@ -1,7 +1,7 @@
 {
   "group": {
     "slug": "stock-market-profitable-calls-tm",
-    "name": "Stock Market Profitable Calls TM",
+    "name": "Stock Market Profitable Calls",
     "description": "A Telegram channel for stocks & options. It was listed as a free channel, and a paid tier was not stated. Education is included on the listing.",
     "markets": [
       "stocks-options"

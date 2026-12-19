@@ -1,7 +1,7 @@
 {
   "group": {
     "slug": "labfx-signals",
-    "name": "LABFX Signals 🎯",
+    "name": "LABFX Signals",
     "description": "A Telegram channel for forex majors and forex minors & exotics. A free feed and a paid VIP are both listed. The VIP price was not stated.",
     "markets": [
       "forex-majors",
