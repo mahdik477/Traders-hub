@@ -1,8 +1,8 @@
 {
   "_notes": {
-    "last_verified": "2026-10-20",
-    "source": "Live plan pages read in Chrome on 2026-10-20: https://myfundedfutures.com/plans/builder, /rapid, /rapid-eod, /pro (every size), homepage banner, and help article 'Becoming an Affiliate with MyFundedFutures'. List prices unchanged.",
-    "pricing": "standard = the plan's listed one-time price (crossed out). promo = 'Starting at' price with code CLUB (40% off any plan, banner 2026-10-20), now shown for every size. New customers can get 50% off their first evaluation instead (not applied here).",
+    "last_verified": "2026-12-20",
+    "source": "Plan pages re-read on 2026-12-20 (builder, rapid, rapid-eod, pro; prices from the pages' own plan data). Code CLUB (40% off) still live. Rapid EOD list prices rose: 25K $162, 50K $275; other plans unchanged. A new 'Signature' plan page exists but shows no prices yet, so it is not listed. Earlier: Live plan pages read in Chrome on 2026-10-20: https://myfundedfutures.com/plans/builder, /rapid, /rapid-eod, /pro (every size), homepage banner, and help article 'Becoming an Affiliate with MyFundedFutures'. List prices unchanged.",
+    "pricing": "standard = the plan's listed one-time price (crossed out). promo = 'Starting at' price with code CLUB (40% off any plan, banner 2026-10-20, still shown 2026-12-20), now shown for every size. New customers can get 50% off their first evaluation instead (not applied here).",
     "billing": "All new evaluations bought on or after 25 August 2026 are a one-time payment with no renewal ('One-time purchase, nothing to cancel'). Older monthly subscriptions continue as 'legacy' subscriptions. No activation fee on any plan. Resets are sold separately (reset prices not read). New one-time accounts close after 7 calendar days without a trade (evaluation and sim funded).",
     "builder_50k_add_on": "Builder 50K is also sold with a smaller $1,500 max loss (floor $48,500) for $125 (40% off: $75). Everything else is the same. The table shows the default $2,000 version.",
     "daily_loss": "Builder: soft-pause daily loss limit ($600 / $1,000 / $1,750 / $2,500) - hitting it stops trading for the rest of the session but does not fail the account. Rapid, Rapid EOD and Pro: the firm states there is no daily loss limit (recorded as 'none').",
@@ -303,8 +303,8 @@
                     "max_loss": 1000,
                     "max_contracts": 2,
                     "payout_cap": "none",
-                    "promo": 87,
-                    "standard": 145
+                    "promo": 97,
+                    "standard": 162
                   },
                   {
                     "size": 50000,
@@ -313,8 +313,8 @@
                     "max_loss": 2000,
                     "max_contracts": 3,
                     "payout_cap": "none",
-                    "promo": 135,
-                    "standard": 225
+                    "promo": 165,
+                    "standard": 275
                   }
                 ]
               },
