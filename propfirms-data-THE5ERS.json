@@ -1,18 +1,19 @@
 {
   "_notes": {
-    "last_verified": "2026-10-20",
-    "source": "Live program pages read in Chrome on 2026-10-20 (every size clicked): https://the5ers.com/hyper-growth/, /high-stakes/, /bootcamp/ ($20K checked; page title still '$95' for $100K), /summer-plan/ (1 Step and 2 Steps tabs, all sizes), /refer-a-trader/ and Google Maps. All existing prices unchanged.",
+    "last_verified": "2026-12-20",
+    "source": "Program pages re-read on 2026-12-20: https://the5ers.com/hyper-growth/ (from $52), /high-stakes/ (from $19), /bootcamp/ ($22 entry for $20K, page title $95 for $100K) - unchanged; /winter-plan/ new (added); /summer-plan/ no longer in the menu and self-contradictory (removed). Earlier: Live program pages read in Chrome on 2026-10-20 (every size clicked): https://the5ers.com/hyper-growth/, /high-stakes/, /bootcamp/ ($20K checked; page title still '$95' for $100K), /summer-plan/ (1 Step and 2 Steps tabs, all sizes), /refer-a-trader/ and Google Maps. All existing prices unchanged.",
     "pricing": "standard = the single price shown on each program's pricing table. The5ers' tables show one current price per size (no crossed-out price is displayed), so promo is null. The site's page code also holds older prices/targets (e.g. High Stakes $2.5K was $22 with an 8% Phase 1 target, Hyper Growth $5K was $260) that are no longer displayed; these were ignored. Re-verify before publishing.",
-    "billing": "All prices are one-time fees, no monthly subscription. Bootcamp is paid in two parts: an entry fee (the price shown here) plus a further fee when the trader reaches the funded (Pro Trader) stage: $50 for the $20K plan, $205 for the $100K plan, $350 for the $250K plan. High Stakes fee is refunded after reaching funded (hub credits after each phase). Summer Plan fee is refunded from the 3rd payout. Hyper Growth and Bootcamp fees are non-refundable.",
-    "summer_plan": "Summer Plan still on sale on 2026-10-20, marked 'Limited Time Only' (1 Step $100K $249; 2 Steps $100K 10/5 $149 and 8/5 $179). The 2 Steps option now also offers $200K: 10/5 $249 and 8/5 $279 (added). Max 2 accounts per Summer option. Funded payout cap $2,000 per cycle shown for $100K. Remove these tiers when the promotion ends.",
+    "billing": "All prices are one-time fees, no monthly subscription. Bootcamp is paid in two parts: an entry fee (the price shown here) plus a further fee when the trader reaches the funded (Pro Trader) stage: $50 for the $20K plan, $205 for the $100K plan, $350 for the $250K plan. High Stakes fee is refunded after reaching funded (hub credits after each phase). Winter Plan: 70% of the fee back as Hub Credits (store credit) with the 3rd payout. Hyper Growth and Bootcamp fees are non-refundable.",
+    "summer_plan": "Checked 2026-12-20: the site menu now links the Winter Plan instead of the Summer Plan. The Summer page is still reachable but its prices contradict each other (1 Step shown as both $179 and $249; a 2 Steps table shows $99), so the Summer tiers were removed rather than guessed. Earlier (2026-10-20): 1 Step $100K $249; 2 Steps 10/5 $149 / 8/5 $179 ($200K: $249 / $279).",
     "high_stakes_sizes": "High Stakes rules differ by size: $2.5K-$25K have 5% daily / 10% max loss; $50K and $100K have 4% daily / 8% max loss, with funded payout caps of $3,000 ($50K) and $4,000 ($100K). Split into two tiers for that reason.",
     "bootcamp_sizes": "Bootcamp sizes are the funded (Pro Trader) account size. Steps 1-3 run on smaller balances: $20K plan = $5K/$10K/$15K, $100K plan = $25K/$50K/$75K, $250K plan = $100K/$150K/$200K. Each step has a 6% target and 5% max loss with no daily limit. Funded stage: 5% target for scaling, 4% max loss, 3% daily pause.",
-    "daily_loss": "Hyper Growth evaluation uses a 3% 'daily pause' that disables the account for the rest of the day rather than closing it. High Stakes and Summer Plan daily loss is calculated from the higher of the day's starting equity or balance.",
+    "daily_loss": "Hyper Growth evaluation uses a 3% 'daily pause' that disables the account for the rest of the day rather than closing it. High Stakes and Winter Plan daily loss is calculated from the higher of the day's starting equity or balance.",
     "futures_not_included": "The5ers also sells a futures program (Day Trade and Swing, $25K and $50K, plus a futures Summer Plan) at https://the5ers.com/futures/ . Only the $25K Day Trade table could be read ($59, 6% evaluation target, 4% EOD max loss, 40% per-position consistency), so futures is not included in this file yet.",
     "rule_units": "Forex rules are % of account size.",
     "null_means": "Not stated on the firm's official program pages. Check the5ers.com program pages or help.the5ers.com before publishing.",
     "company_check": "https://the5ers.com/about-the5ers/ (checked 2026-10-11): 'Founded 2016'. Footer: operated by Five Percent Online Ltd, registered in the UK (company number 12553363), registered office Enstar House, 168 Praed Street, London W2 1RH.",
-    "affiliate_program": "https://the5ers.com/refer-a-trader/ (2026-10-20): affiliate program for affiliates, influencers and educators, run through The5ers hub (sign up, then the affiliate tab); 'high commissions', a rewards programme for consistency, dashboard and affiliate kit. Commission %, cookie length, payout method and country rules not stated on the page."
+    "affiliate_program": "https://the5ers.com/refer-a-trader/ (2026-10-20): affiliate program for affiliates, influencers and educators, run through The5ers hub (sign up, then the affiliate tab); 'high commissions', a rewards programme for consistency, dashboard and affiliate kit. Commission %, cookie length, payout method and country rules not stated on the page.",
+    "winter_plan": "Winter Plan read 2026-12-20 at https://the5ers.com/winter-plan/ ('Limited time only'): 2 steps, 10% then 5% target, 10% max loss, 3% daily loss (closes the account), no time limit, no consistency rule in the evaluation, 50% consistency on the Pro account. One-time fee $89 ($50K) or $139 ($100K). No scaling; payout cap and split grow with profitable days, up to 100% split and $3,000 per payout on $100K ($1,500 on $50K). Up to 2 x $50K and 2 x $100K at once. 70% of the fee comes back as Hub Credits (store credit, not cash) with the 3rd payout, so fee_refund = false."
   },
   "firm": {
     "id": "the5ers",
@@ -129,30 +130,6 @@
                     "standard": 329
                   }
                 ]
-              },
-              {
-                "tier": "Summer Plan",
-                "tagline": "Seasonal plan · $100K only",
-                "rules": {
-                  "unit": "percent",
-                  "phase1_target": 10,
-                  "phase2_target": "n/a",
-                  "funded_target": "n/a",
-                  "daily_loss": 3,
-                  "max_loss": 6,
-                  "profit_split_max": 75,
-                  "min_trading_days": null,
-                  "consistency": "50% per day",
-                  "trading_period": "unlimited",
-                  "fee_refund": true
-                },
-                "accounts": [
-                  {
-                    "size": 100000,
-                    "promo": null,
-                    "standard": 249
-                  }
-                ]
               }
             ]
           },
@@ -228,8 +205,8 @@
                 ]
               },
               {
-                "tier": "Summer 10/5",
-                "tagline": "Seasonal plan · $100K only",
+                "tier": "Winter Plan",
+                "tagline": "Seasonal plan · $50K or $100K · no scaling · 50% consistency once funded",
                 "rules": {
                   "unit": "percent",
                   "phase1_target": 10,
@@ -237,51 +214,22 @@
                   "funded_target": "n/a",
                   "daily_loss": 3,
                   "max_loss": 10,
-                  "profit_split_max": 80,
+                  "profit_split_max": 100,
                   "min_trading_days": null,
                   "consistency": "50% per day (funded only)",
                   "trading_period": "unlimited",
-                  "fee_refund": true
+                  "fee_refund": false
                 },
                 "accounts": [
                   {
-                    "size": 100000,
+                    "size": 50000,
                     "promo": null,
-                    "standard": 149
+                    "standard": 89
                   },
-                  {
-                    "size": 200000,
-                    "promo": null,
-                    "standard": 249
-                  }
-                ]
-              },
-              {
-                "tier": "Summer 8/5",
-                "tagline": "Seasonal plan · $100K only",
-                "rules": {
-                  "unit": "percent",
-                  "phase1_target": 8,
-                  "phase2_target": 5,
-                  "funded_target": "n/a",
-                  "daily_loss": 3,
-                  "max_loss": 10,
-                  "profit_split_max": 80,
-                  "min_trading_days": null,
-                  "consistency": "50% per day (funded only)",
-                  "trading_period": "unlimited",
-                  "fee_refund": true
-                },
-                "accounts": [
                   {
                     "size": 100000,
                     "promo": null,
-                    "standard": 179
-                  },
-                  {
-                    "size": 200000,
-                    "promo": null,
-                    "standard": 279
+                    "standard": 139
                   }
                 ]
               }
