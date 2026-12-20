@@ -1,8 +1,8 @@
 {
   "_notes": {
-    "last_verified": "2026-10-20",
-    "source": "Live site read in Chrome on 2026-10-20 - elitetraderfunding.com now redirects to elitetraderfunding.app: plan cards on https://elitetraderfunding.app/evaluations (all six plan tabs clicked through), /about, /affiliates, /help/refund-policy, /help/consistency-rule-and-active-trade-days-atd-explained, /help/how-the-1-step-plan-works. Earlier help-centre pages (2026-10-11) listed in git history; Trustpilot https://www.trustpilot.com/review/elitetraderfunding.com.",
-    "pricing": "All prices USD. standard = the full monthly price on each plan card; promo = the sale price shown next to it (90% off; a site pop-up says 'Start for 90% off and keep saving every month', ending in about 12 days as of 2026-10-20). No code is shown, so promo_code is null and the discount shows as 'current promo'. Evaluations auto-renew every 30 days until passed. After passing: activation fee $87/month, or a one-time activation fee of $177 (1-Step 50K, EOD 50K, all Static), $247 (1-Step 100K/150K), $257 (EOD 100K). Reset fee $47.",
+    "last_verified": "2026-12-20",
+    "source": "Live https://elitetraderfunding.app/evaluations re-read in the Claude browser on 2026-12-20 (1 Step, End of Day and Static tabs, every card): prices and rules unchanged; code JINGLE90 (90% off). Earlier: Live site read in Chrome on 2026-10-20 - elitetraderfunding.com now redirects to elitetraderfunding.app: plan cards on https://elitetraderfunding.app/evaluations (all six plan tabs clicked through), /about, /affiliates, /help/refund-policy, /help/consistency-rule-and-active-trade-days-atd-explained, /help/how-the-1-step-plan-works. Earlier help-centre pages (2026-10-11) listed in git history; Trustpilot https://www.trustpilot.com/review/elitetraderfunding.com.",
+    "pricing": "All prices USD. standard = the full monthly price on each plan card; promo = the sale price shown next to it (90% off). On 2026-12-20 the site banner ('ELITEMAS') names code JINGLE90: 90% off Live Trailing, Static, End of Day and Diamond Hands evaluations. Evaluations auto-renew every 30 days until passed. After passing: activation fee $87/month, or a one-time activation fee of $177 (1-Step 50K, EOD 50K, all Static), $247 (1-Step 100K/150K), $257 (EOD 100K). Reset fee $47.",
     "rules_detail": "From the plan cards (2026-10-20): 1-Step: profit target $3,000 / $6,000 / $9,000, max loss $2,000 / $3,000 / $5,000 trailing open and realised profit, no daily loss limit, 5 min trade days. End of Day: target $3,000 / $6,000, max loss $2,000 / $3,500 trailing end-of-day realised profit, daily loss limit $1,100 / $2,200 (hard breach), 5 min trade days. 150K EOD no longer shown. Static: target $1,000 / $2,000 / $4,000, static max drawdown $500 / $1,000 / $2,000 (never trails), no daily loss limit, 5 min trade days. Payout days: 8 Active Trade Days (ATDs) for the first payout; for evaluations bought from 2 Oct 2026 an ATD needs at least $250 realised profit and at least 30% of the best day ($125 for 10K/25K Static). That ATD rule is ETF's consistency mechanism, not a single consistency %, so consistency_pct stays null. Profit split: traders keep up to 100% of simulated profits up to a $25,000 lifetime reward cap, then move to live (help centre).",
     "payout_caps": "First reward-cycle maximum recorded; caps rise in later cycles (e.g. 1-Step 50K: $1,000 / $1,250 / $1,500 / $1,750; Static and EOD 50K: $1,250 / $1,500 / $1,750 / $2,000).",
     "payout_wording": "The help centre has a '48-Hour Reward Guarantee' article (a promise about payout processing time). We don't repeat that wording.",
@@ -80,7 +80,7 @@
     "markets": [
       {
         "market": "futures",
-        "promo_code": null,
+        "promo_code": "JINGLE90",
         "programs": [
           {
             "program": "evaluation",

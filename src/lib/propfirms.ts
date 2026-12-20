@@ -173,7 +173,10 @@ function loadFirms(): FirmView[] {
     }
     // "hidden": true takes a firm off the site without deleting its data, e.g.
     // while its own website is down. Remove the flag to bring it back.
-    if (data.firm.hidden === true) return [];
+    if (data.firm.hidden === true) {
+      hiddenFirmList.push({ id: data.firm.id, name: data.firm.name });
+      return [];
+    }
     return [buildFirm(data.firm, data._notes?.last_verified ?? null)];
   });
 
@@ -537,8 +540,15 @@ function capitalise(s: string) {
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
+// Firms whose data file says "hidden": true. Kept (id + name only) so pages
+// like My Hub can still show a readable name for something a person saved
+// before the firm was taken off the site.
+const hiddenFirmList: { id: string; name: string }[] = [];
+
 // Read once when the module loads (build time for a static page).
 export const propFirms: FirmView[] = loadFirms();
+
+export const hiddenFirms: readonly { id: string; name: string }[] = hiddenFirmList;
 
 export function getPropFirm(id: string): FirmView | undefined {
   return propFirms.find((f) => f.id === id);
