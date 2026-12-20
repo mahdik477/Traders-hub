@@ -40,7 +40,15 @@ const STACK_GROUPS: { kind: StackKind; title: string; empty: string; browse: str
   { kind: "tool", title: "Tools", empty: "Nothing ticked here", browse: "/tools" },
 ];
 
-export default function MyHub({ quizCount, firmNames }: { quizCount: number; firmNames: Record<string, string> }) {
+export default function MyHub({
+  quizCount,
+  firmNames,
+  unlistedFirms,
+}: {
+  quizCount: number;
+  firmNames: Record<string, string>;
+  unlistedFirms: Record<string, string>;
+}) {
   const { status, user, supabase, signOut } = useAuth();
   const saved = savedStore.use();
   const recents = recentsStore.use();
@@ -61,6 +69,17 @@ export default function MyHub({ quizCount, firmNames }: { quizCount: number; fir
 
   const lookup = useMemo(() => new Map((catalog ?? []).map((c) => [`${c.kind}:${c.id}`, c])), [catalog]);
   const resolve = (kind: string, id: string) => lookup.get(`${kind}:${id}`) ?? null;
+  // What to show when a saved id isn't in the catalog: the firm's name if we
+  // know it, and "no longer listed" (no link) for firms taken off the site.
+  const fallbackFor = (kind: string, id: string): Fallback => {
+    const unlisted = kind === "firm" && Object.hasOwn(unlistedFirms, id);
+    return {
+      kind,
+      id,
+      title: kind === "firm" ? (firmNames[id] ?? (unlisted ? unlistedFirms[id] : undefined)) : undefined,
+      unlisted,
+    };
+  };
   const loading = !catalog && !catalogFailed;
 
   const savedByKind = CATALOG_KIND_ORDER.map((kind) => ({ kind, items: saved.filter((s) => s.kind === kind) })).filter(
@@ -211,7 +230,7 @@ export default function MyHub({ quizCount, firmNames }: { quizCount: number; fir
                   <ItemRow
                     key={id}
                     item={resolve("strategy", id)}
-                    fallback={{ kind: "strategy", id }}
+                    fallback={fallbackFor("strategy", id)}
                     loading={loading}
                     action={
                       quizDoneSet.has(id) ? (
@@ -255,7 +274,7 @@ export default function MyHub({ quizCount, firmNames }: { quizCount: number; fir
                             key={s.id}
                             compact
                             item={resolve(s.kind, s.id)}
-                            fallback={{ kind: s.kind, id: s.id, title: s.kind === "firm" ? firmNames[s.id] : undefined }}
+                            fallback={fallbackFor(s.kind, s.id)}
                             loading={loading}
                             action={
                               <button
@@ -292,7 +311,7 @@ export default function MyHub({ quizCount, firmNames }: { quizCount: number; fir
                           <ItemRow
                             key={`${s.kind}:${s.id}`}
                             item={resolve(s.kind, s.id)}
-                            fallback={{ kind: s.kind, id: s.id }}
+                            fallback={fallbackFor(s.kind, s.id)}
                             loading={loading}
                             action={
                               <button
@@ -348,7 +367,7 @@ export default function MyHub({ quizCount, firmNames }: { quizCount: number; fir
                   <ItemRow
                     key={a.firmId}
                     item={resolve("firm", a.firmId)}
-                    fallback={{ kind: "firm", id: a.firmId, title: firmNames[a.firmId] }}
+                    fallback={fallbackFor("firm", a.firmId)}
                     loading={loading}
                     action={
                       <button
@@ -373,7 +392,7 @@ export default function MyHub({ quizCount, firmNames }: { quizCount: number; fir
                   <ItemRow
                     key={`${r.kind}:${r.id}`}
                     item={resolve(r.kind, r.id)}
-                    fallback={{ kind: r.kind, id: r.id }}
+                    fallback={fallbackFor(r.kind, r.id)}
                     loading={loading}
                     action={<span className="meta whitespace-nowrap">{relativeTime(r.viewedAt)}</span>}
                   />
@@ -523,6 +542,8 @@ function Empty({ text, href, action }: { text: string; href: string; action: str
   );
 }
 
+type Fallback = { kind: string; id: string; title?: string; unlisted?: boolean };
+
 function ItemRow({
   item,
   fallback,
@@ -531,7 +552,7 @@ function ItemRow({
   compact = false,
 }: {
   item: CatalogItem | null;
-  fallback: { kind: string; id: string; title?: string };
+  fallback: Fallback;
   loading: boolean;
   action: ReactNode;
   compact?: boolean;
@@ -549,16 +570,24 @@ function ItemRow({
           {loading ? "" : title.slice(0, 2)}
         </span>
       )}
-      <Link href={href} className="group min-w-0 flex-1 hover:text-accent">
-        {loading && !item ? (
-          <span className="skeleton block h-4 w-40 rounded" />
-        ) : (
-          <>
-            <span className="block truncate font-semibold">{title}</span>
-            {item?.subtitle && !compact && <span className="meta block truncate">{item.subtitle}</span>}
-          </>
-        )}
-      </Link>
+      {!item && !loading && fallback.unlisted ? (
+        // Taken off the site: no page to link to.
+        <div className="min-w-0 flex-1">
+          <span className="block truncate font-semibold">{title}</span>
+          <span className="meta block truncate">No longer listed on the site</span>
+        </div>
+      ) : (
+        <Link href={href} className="group min-w-0 flex-1 hover:text-accent">
+          {loading && !item ? (
+            <span className="skeleton block h-4 w-40 rounded" />
+          ) : (
+            <>
+              <span className="block truncate font-semibold">{title}</span>
+              {item?.subtitle && !compact && <span className="meta block truncate">{item.subtitle}</span>}
+            </>
+          )}
+        </Link>
+      )}
       {action}
     </li>
   );

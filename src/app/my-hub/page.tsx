@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import MyHub from "@/components/MyHub";
-import { propFirms } from "@/lib/propfirms";
+import { hiddenFirms, propFirms } from "@/lib/propfirms";
 import { strategies } from "@/lib/strategies";
 import { SITE_NAME } from "@/lib/sections";
 import PageIntro from "@/components/PageIntro";
@@ -18,6 +18,8 @@ export const metadata: Metadata = {
 // slot today (all 58 have interactive pages).
 export default function MyHubPage() {
   const firmNames = Object.fromEntries(propFirms.map((f) => [f.id, f.name]));
+  // Firms taken off the site: shown by name, without a link, if someone saved them.
+  const unlistedFirms = Object.fromEntries(hiddenFirms.map((f) => [f.id, f.name]));
   return (
     <>
       <PageIntro
@@ -25,7 +27,7 @@ export default function MyHubPage() {
         title={<>My Hub</>}
         lede={<>Your progress, what you use and what you&apos;ve saved, all in one place. Free account optional.</>}
       />
-      <MyHub quizCount={strategies.length} firmNames={firmNames} />
+      <MyHub quizCount={strategies.length} firmNames={firmNames} unlistedFirms={unlistedFirms} />
     </>
   );
 }

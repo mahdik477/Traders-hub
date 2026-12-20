@@ -299,6 +299,8 @@ function checkPropFirm(file, data) {
   if (!f) return err(file, `missing top-level "firm"`);
   if (!/^[a-z0-9-]+$/.test(f.id ?? "")) err(file, `firm.id must be lowercase letters, numbers and dashes (got "${f.id}")`);
   if (!f.name) err(file, `firm.name is missing`);
+  if (f.hidden !== undefined && typeof f.hidden !== "boolean")
+    err(file, `firm.hidden must be true or false (got ${JSON.stringify(f.hidden)}) - only true takes the firm off the site`);
   if (!f.about) warn(file, `firm.about is empty - add a short description in our own words`);
   checkCurrency(file, f.currency);
   checkLink(file, "firm.website", f.website);
