@@ -2,7 +2,7 @@
   "_notes": {
     "last_verified": "2026-12-20",
     "source": "Live https://funderpro.com/ pricing re-read on 2026-12-20 (Challenge: One Phase, Classic, Pro - every size; Instant Program - every size): prices unchanged. New banner code CLASSIC20 (20% off all Challenges) added to the Challenge plans. Earlier: Live https://funderpro.com/ pricing read in Chrome on 2026-10-20 (Challenge: One Phase, Classic, Pro - every size; Instant Program - every size) - prices unchanged from 2026-10-11. Also /become-a-funderpro-affiliate/, Trustpilot (20 newest reviews) and Google Maps. Earlier sources listed in git history.",
-    "pricing": "standard = price shown on the pricing table (re-read 2026-12-20, unchanged). promo = 20% off with code CLASSIC20 ('20% OFF all Challenges', homepage banner 2026-12-20), worked out from the list price; applied to the three Challenge plans (One Phase, Classic, Pro) only, not the Instant Program. The table labels the price 'will be processed with 1st reward' without saying whether it is refunded, so fee_refund stays as recorded.",
+    "pricing": "standard = price shown on the pricing table (re-read 2026-12-20, unchanged). Homepage banner on 2026-12-20: code CLASSIC20, '20% OFF all Challenges'. The code is recorded on the three Challenge plans (One Phase, Classic, Pro), not the Instant Program. The site does not show the discounted prices, so promo stays null until a checkout confirms them (20% off would be e.g. $69 -> $55.20). The table labels the price 'will be processed with 1st reward' without saying whether it is refunded, so fee_refund stays as recorded.",
     "rules_detail": "One Phase: 10% target, 3% daily / 6% max loss (the site says 'No Trailing Drawdown'), consistency rule in the evaluation only (percentage not shown), 80% split. Classic: 10% then 5%, 5% daily / 10% max, 4 minimum trading days per phase, no consistency rule, 80% split. Pro: 10% then 8%, 5% daily / 10% max, consistency rule in both evaluation phases (percentage not shown), up to 90% split, on-demand or weekly rewards. Instant: 3% daily / 6% max, 15% consistency, 80% split (90% as an add-on). Weekend holding needs a paid add-on on all challenges.",
     "not_listed": "FunderPro Futures (funderprofutures.com) is a separate site and not listed here.",
     "countries": "The support article says the list of restricted countries is in the FAQ or terms; not found on a page we could read.",
@@ -84,37 +84,37 @@
                 "accounts": [
                   {
                     "size": 5000,
-                    "promo": 55.2,
+                    "promo": null,
                     "standard": 69
                   },
                   {
                     "size": 10000,
-                    "promo": 87.2,
+                    "promo": null,
                     "standard": 109
                   },
                   {
                     "size": 25000,
-                    "promo": 175.2,
+                    "promo": null,
                     "standard": 219
                   },
                   {
                     "size": 50000,
-                    "promo": 255.2,
+                    "promo": null,
                     "standard": 319
                   },
                   {
                     "size": 100000,
-                    "promo": 431.2,
+                    "promo": null,
                     "standard": 539
                   },
                   {
                     "size": 150000,
-                    "promo": 639.2,
+                    "promo": null,
                     "standard": 799
                   },
                   {
                     "size": 200000,
-                    "promo": 791.2,
+                    "promo": null,
                     "standard": 989
                   }
                 ],
@@ -145,37 +145,37 @@
                 "accounts": [
                   {
                     "size": 5000,
-                    "promo": 55.2,
+                    "promo": null,
                     "standard": 69
                   },
                   {
                     "size": 10000,
-                    "promo": 87.2,
+                    "promo": null,
                     "standard": 109
                   },
                   {
                     "size": 25000,
-                    "promo": 175.2,
+                    "promo": null,
                     "standard": 219
                   },
                   {
                     "size": 50000,
-                    "promo": 255.2,
+                    "promo": null,
                     "standard": 319
                   },
                   {
                     "size": 100000,
-                    "promo": 431.2,
+                    "promo": null,
                     "standard": 539
                   },
                   {
                     "size": 150000,
-                    "promo": 639.2,
+                    "promo": null,
                     "standard": 799
                   },
                   {
                     "size": 200000,
-                    "promo": 791.2,
+                    "promo": null,
                     "standard": 989
                   }
                 ],
@@ -201,37 +201,37 @@
                 "accounts": [
                   {
                     "size": 5000,
-                    "promo": 60,
+                    "promo": null,
                     "standard": 75
                   },
                   {
                     "size": 10000,
-                    "promo": 103.2,
+                    "promo": null,
                     "standard": 129
                   },
                   {
                     "size": 25000,
-                    "promo": 191.2,
+                    "promo": null,
                     "standard": 239
                   },
                   {
                     "size": 50000,
-                    "promo": 335.2,
+                    "promo": null,
                     "standard": 419
                   },
                   {
                     "size": 100000,
-                    "promo": 527.2,
+                    "promo": null,
                     "standard": 659
                   },
                   {
                     "size": 150000,
-                    "promo": 783.2,
+                    "promo": null,
                     "standard": 979
                   },
                   {
                     "size": 200000,
-                    "promo": 1055.2,
+                    "promo": null,
                     "standard": 1319
                   }
                 ],

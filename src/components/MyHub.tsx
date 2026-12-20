@@ -71,12 +71,20 @@ export default function MyHub({
   const resolve = (kind: string, id: string) => lookup.get(`${kind}:${id}`) ?? null;
   // What to show when a saved id isn't in the catalog: the firm's name if we
   // know it, and "no longer listed" (no link) for firms taken off the site.
+  const nameOf = (kind: string, id: string) => resolve(kind, id)?.title ?? fallbackFor(kind, id).title ?? id;
   const fallbackFor = (kind: string, id: string): Fallback => {
     const unlisted = kind === "firm" && Object.hasOwn(unlistedFirms, id);
     return {
       kind,
       id,
-      title: kind === "firm" ? (firmNames[id] ?? (unlisted ? unlistedFirms[id] : undefined)) : undefined,
+      title:
+        kind !== "firm"
+          ? undefined
+          : Object.hasOwn(firmNames, id)
+            ? firmNames[id]
+            : unlisted
+              ? unlistedFirms[id]
+              : undefined,
       unlisted,
     };
   };
@@ -280,6 +288,7 @@ export default function MyHub({
                               <button
                                 type="button"
                                 onClick={() => toggleStack(s.kind, s.id)}
+                                aria-label={`Remove ${nameOf(s.kind, s.id)}`}
                                 className="inline-flex min-h-11 items-center text-xs text-muted underline hover:text-foreground"
                               >
                                 Remove
@@ -317,6 +326,7 @@ export default function MyHub({
                               <button
                                 type="button"
                                 onClick={() => toggleSaved(s.kind as SavedKind, s.id)}
+                                aria-label={`Remove ${nameOf(s.kind, s.id)}`}
                                 className="inline-flex min-h-11 items-center text-xs text-muted underline hover:text-foreground"
                               >
                                 Remove
@@ -373,6 +383,7 @@ export default function MyHub({
                       <button
                         type="button"
                         onClick={() => setAlertPref(a.firmId, false)}
+                        aria-label={`Turn off alerts for ${nameOf("firm", a.firmId)}`}
                         className="inline-flex min-h-11 items-center text-xs text-muted underline hover:text-foreground"
                       >
                         Turn off
@@ -570,7 +581,7 @@ function ItemRow({
           {loading ? "" : title.slice(0, 2)}
         </span>
       )}
-      {!item && !loading && fallback.unlisted ? (
+      {!item && fallback.unlisted ? (
         // Taken off the site: no page to link to.
         <div className="min-w-0 flex-1">
           <span className="block truncate font-semibold">{title}</span>

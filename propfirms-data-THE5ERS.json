@@ -206,7 +206,7 @@
               },
               {
                 "tier": "Winter Plan",
-                "tagline": "Seasonal plan · $50K or $100K · no scaling · 50% consistency once funded",
+                "tagline": "Seasonal plan · $50K or $100K · no scaling · split rises to 100% over time · 70% of fee back as store credit",
                 "rules": {
                   "unit": "percent",
                   "phase1_target": 10,
