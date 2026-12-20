@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-10-20",
-    "source": "Live product pages read in Chrome on 2026-10-20, clicking every size (and the daily-loss option where offered): fundingpips.com/1-step-flex, /2-step-standard, /2-step-pro, /2-step-flex, /zero; help.fundingpips.com article '2 Step Pro Model' (minimum trading days). Earlier help-centre sources listed in git history.",
+    "last_verified": "2026-12-19",
+    "source": "Live https://fundingpips.com/ pricing builder re-read in the Claude browser on 2026-12-19 (Zero, 1 Step Flex, 2 Step Standard/Flex/Pro; every size, default daily-loss option): all prices unchanged; Zero now shows 7 profitable days minimum and up to 100% split. Earlier: Live product pages read in Chrome on 2026-10-20, clicking every size (and the daily-loss option where offered): fundingpips.com/1-step-flex, /2-step-standard, /2-step-pro, /2-step-flex, /zero; help.fundingpips.com article '2 Step Pro Model' (minimum trading days). Earlier help-centre sources listed in git history.",
     "pricing": "standard = the price shown on each product page for the selected size (no crossed-out prices shown on 2026-10-20, so promo is null). A site-wide banner reads 'Use Code FP: 20% OFF New Users | 5% OFF Existing Users'; no discounted price is displayed, so it is not recorded as a promo. Prices that changed since 2026-10-02: Standard 5% $44/$80/$216 -> $39/$72/$195 (5K/10K/25K); Pro $33/$62/$149 -> $29/$55/$145; Flex $39/$70/$188 -> $35/$64/$175. Reward cycle choice does not change the price.",
     "billing": "One-time challenge fee per account. No monthly subscription or activation fee is mentioned on the official pages. On 2 Step Standard only, the fee is refunded with the 4th reward on the Master Account; this refund does not apply to 1 Step Flex, 2 Step Pro, 2 Step Flex or Zero.",
     "two_step_pro_min_days": "Settled 2026-10-20: the product page shows 0 minimum trading days per phase, and the help centre now says new and reset accounts need 0 (accounts bought before 26 Aug 2026 keep 1 day). min_trading_days = 0.",
@@ -13,7 +13,8 @@
     "null_means": "Not stated (or stated inconsistently) on the official pages checked. See the notes above before publishing.",
     "company_check": "https://fundingpips.com/ footer (checked 2026-10-11): 'Building Traders Globally Since 2022'; 'Registered Address of FundingPips: Premises NO. 19948-001, IFZA Business Park, DDP Dubai, UAE'. Trading entity FundingPips Corp (Comoros, HY01223081).",
     "two_step_standard_3pct": "3% daily-loss prices read directly from the live page (3% option selected, checked it stayed selected): $32 / $59 / $160 / $288 / $544. With 3% daily loss the page shows 0 minimum trading days (5% option: 3 days).",
-    "affiliate_program": "help.fundingpips.com 'Become an Affiliate' (2026-10-20): starts at 5% commission plus a 5% discount code for your audience; tiers by referred users - Market Maker 24-99 users 6%, Trade Master 100-299 7%, Market Leader 300-599 8%, Prime Partner 600+ 10%. Applies to purchases on all FundingPips models. Cookie: yes, but the length is not stated (page says check the Affiliate Dashboard). Minimum claim $50 via the Rewards page; payout method not stated. Requirement: you must buy a challenge to get an affiliate link. FundingPips does not accept UAE residents as customers, so a UAE-based affiliate likely cannot join. Comparison sites are not mentioned. Apply: buy any challenge in the FundingPips app, then use the Affiliate Dashboard."
+    "affiliate_program": "help.fundingpips.com 'Become an Affiliate' (2026-10-20): starts at 5% commission plus a 5% discount code for your audience; tiers by referred users - Market Maker 24-99 users 6%, Trade Master 100-299 7%, Market Leader 300-599 8%, Prime Partner 600+ 10%. Applies to purchases on all FundingPips models. Cookie: yes, but the length is not stated (page says check the Affiliate Dashboard). Minimum claim $50 via the Rewards page; payout method not stated. Requirement: you must buy a challenge to get an affiliate link. FundingPips does not accept UAE residents as customers, so a UAE-based affiliate likely cannot join. Comparison sites are not mentioned. Apply: buy any challenge in the FundingPips app, then use the Affiliate Dashboard.",
+    "promo_2026_12_19": "Site banner on 2026-12-19: 'Christmas Sale', 20% off all accounts with code XMAS20, applied at checkout. Cards show full prices only, so promo stays null. A new 1-Step 'Labs001' plan ($100K for $99, daily rewards) is advertised but not listed here."
   },
   "firm": {
     "id": "fundingpips",
@@ -363,8 +364,8 @@
                   "daily_loss": 3,
                   "max_loss": 5,
                   "drawdown_type": "trailing (locks at starting balance)",
-                  "profit_split_max": 95,
-                  "min_trading_days": null,
+                  "profit_split_max": 100,
+                  "min_trading_days": 7,
                   "consistency": "15% (payouts)",
                   "trading_period": "unlimited",
                   "fee_refund": false

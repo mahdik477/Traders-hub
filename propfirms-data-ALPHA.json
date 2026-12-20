@@ -1,15 +1,16 @@
 {
   "_notes": {
-    "last_verified": "2026-10-20",
-    "source": "Live https://alphafunded.com/ challenge builder read in Chrome on 2026-10-20 (Forex: every funding model, plan and size; Futures: Flex, Daily, Instant Funding, both rule stages) and https://alphafunded.com/affiliates. Earlier: screenshots (2026-09-30) and help-centre rule pages (2026-10-02).",
-    "pricing": "promo = the 'Current offer' price, standard = the crossed-out price, both from the live challenge builder on 2026-10-20. The discount is built into the site price (banner 'Get Up To 60% Off'); no code is needed or shown, so promo_code is null on both markets. Forex: 50% off up to $200K, 60% off $300K+. Futures: 60% off. Buying 2-4 accounts together gives an extra 5-15% off each. The futures code FALL is no longer shown.",
+    "last_verified": "2026-12-19",
+    "source": "Live https://alphafunded.com/ challenge builder re-read in the Claude browser on 2026-12-19 (Forex: 1 Step Lite/PRO, 2 Step Classic/Standard, Instant Standard/PRO, every size; Futures: Evaluations Flex/Daily and Instant Flex/Zero/Daily, every size). Code XMAS (60% off). Earlier: Live https://alphafunded.com/ challenge builder read in Chrome on 2026-10-20 (Forex: every funding model, plan and size; Futures: Flex, Daily, Instant Funding, both rule stages) and https://alphafunded.com/affiliates. Earlier: screenshots (2026-09-30) and help-centre rule pages (2026-10-02).",
+    "pricing": "promo = the 'Current XMAS offer' price, standard = the crossed-out price, both from the live challenge builder on 2026-12-19 (60% off every plan with code XMAS, which the site now names). The $10K forex size is no longer offered. Futures Flex and Instant Flex prices are shown with the daily loss limit ON (the site default); the 100% profit split is a paid add-on.",
     "rule_units": "Forex rules are % of account size. Futures rules are fixed USD amounts.",
     "null_means": "Field not shown on the pricing page. Check the firm's 'View Rules' page before publishing.",
     "rules_source": "Rules checked against Alpha Funded help-center rule pages on 2026-10-02 (1-Step Lite/PRO, 2-Step Classic/Standard/PRO, Instant Standard/PRO, Futures Instant Funding). Instant PRO: 7 profitable days applies to purchases from 2026-10-01.",
     "company_check": "Checked 2026-10-11. alphafunded.com (site code: forex checkout platform selector offers TradeLocker and Match-Trader) and help centre https://faq.alphafunded.com/en/articles/16783963-futures-tradesea-access-how-to (futures accounts use Rithmic credentials on Tradesea). No official page states a founding date or HQ: the homepage only says 'Approved lifetime payouts since 2022', which isn't a founding date, and the legal pages (/terms, /legal-disclosure) are rendered by script and couldn't be read. founded/hq left null. NOTE: the help centre article https://faq.alphafunded.com/en/articles/15363590-what-is-alpha-futures calls the futures side 'Alpha Trader Futures (Alpha Futures)' and the sitemap uses the brand name 'Alpha Trader'. Re-checked 2026-10-20: homepage says 'Approved lifetime payouts since 2022' (payouts, not a founding date), so founded stays null. No Google Maps listing for Alpha Funded found.",
     "changes_2026_10_20": "Instant Funding Standard now also sells a $500K account ($6,000, offer $2,400). Futures 'PRO' is no longer offered; a new futures 'Daily' plan has replaced it (50K/100K at the same prices as the old PRO, 150K now $625). Futures Flex 300K and 450K now show 15 minis max (was 30 / 45). Instant Funding Standard consistency now 'Up to 40%' at payout (was 20%).",
     "futures_daily": "Futures Daily (2026-10-20): evaluation profit target $3,000 / $6,000 / $9,000, EOD trailing max drawdown $1,500 / $3,000 / $4,500, daily loss $1,000 / $1,500 / $2,250, 50% consistency in the evaluation. Funded stage: no consistency, 100% profit split, daily payouts, max withdrawal $750 / $1,500 / $2,250 (recorded as payout_cap). Minimum trading days not shown, so null.",
-    "affiliate_program": "https://alphafunded.com/affiliates (2026-10-20): marginal commission ladder on monthly referred revenue - 15% on the first $50K, 20% on $50K-$100K, 25% above $100K. Unique referral code and trackable links; dashboard shows coupon performance. Commission clears after a 14-day refund window; cash withdrawals through RISE (subject to approval), or balance can be spent on Alpha products. Cookie length: not stated. No country or comparison-site rules stated. Apply: https://alphafunded.com/affiliate/login?mode=register"
+    "affiliate_program": "https://alphafunded.com/affiliates (2026-10-20): marginal commission ladder on monthly referred revenue - 15% on the first $50K, 20% on $50K-$100K, 25% above $100K. Unique referral code and trackable links; dashboard shows coupon performance. Commission clears after a 14-day refund window; cash withdrawals through RISE (subject to approval), or balance can be spent on Alpha products. Cookie length: not stated. No country or comparison-site rules stated. Apply: https://alphafunded.com/affiliate/login?mode=register",
+    "changes_2026_12_19": "Forex: 10K size removed; 2-Step PRO removed; 2-Step Classic now $350-$3,600 with no minimum days and no consistency rule; 2-Step Standard phase 1 target now 8%; Instant PRO split 90%. Futures: Flex and Daily repriced; max contracts now 4 / 8 / 12 / 15 / 15; Daily split 90% (100% add-on); the single 'Instant Funding' plan replaced by Instant Flex, Instant Zero and Instant Daily. A futures-evaluation 'Elite' plan shown in the builder ($50K-$150K, 10% max loss, no contract limit shown) was not added because its rules look like a forex plan; re-check before adding."
   },
   "firm": {
     "id": "alpha-funded",
@@ -113,28 +114,23 @@
                 },
                 "accounts": [
                   {
-                    "size": 10000,
-                    "promo": 60,
-                    "standard": 120
-                  },
-                  {
                     "size": 25000,
-                    "promo": 175,
+                    "promo": 140,
                     "standard": 350
                   },
                   {
                     "size": 50000,
-                    "promo": 350,
+                    "promo": 280,
                     "standard": 700
                   },
                   {
                     "size": 100000,
-                    "promo": 450,
+                    "promo": 360,
                     "standard": 900
                   },
                   {
                     "size": 200000,
-                    "promo": 900,
+                    "promo": 720,
                     "standard": 1800
                   },
                   {
@@ -167,28 +163,23 @@
                 },
                 "accounts": [
                   {
-                    "size": 10000,
-                    "promo": 47.5,
-                    "standard": 95
-                  },
-                  {
                     "size": 25000,
-                    "promo": 137.5,
+                    "promo": 110,
                     "standard": 275
                   },
                   {
                     "size": 50000,
-                    "promo": 275,
+                    "promo": 220,
                     "standard": 550
                   },
                   {
                     "size": 100000,
-                    "promo": 400,
+                    "promo": 320,
                     "standard": 800
                   },
                   {
                     "size": 200000,
-                    "promo": 800,
+                    "promo": 640,
                     "standard": 1600
                   },
                   {
@@ -220,142 +211,29 @@
                   "max_loss": 10,
                   "profit_split_max": 100,
                   "min_trading_days": 0,
-                  "consistency": "30% (payouts)",
-                  "trading_period": "unlimited",
-                  "fee_refund": true
-                },
-                "accounts": [
-                  {
-                    "size": 10000,
-                    "promo": 39.5,
-                    "standard": 79
-                  },
-                  {
-                    "size": 25000,
-                    "promo": 124.5,
-                    "standard": 249
-                  },
-                  {
-                    "size": 50000,
-                    "promo": 174.5,
-                    "standard": 349
-                  },
-                  {
-                    "size": 100000,
-                    "promo": 350,
-                    "standard": 700
-                  },
-                  {
-                    "size": 200000,
-                    "promo": 600,
-                    "standard": 1200
-                  },
-                  {
-                    "size": 300000,
-                    "promo": 760,
-                    "standard": 1900
-                  },
-                  {
-                    "size": 400000,
-                    "promo": 960,
-                    "standard": 2400
-                  }
-                ]
-              },
-              {
-                "tier": "Standard",
-                "tagline": "100% Profit Split",
-                "rules": {
-                  "unit": "percent",
-                  "phase1_target": 10,
-                  "phase2_target": 5,
-                  "funded_target": "n/a",
-                  "daily_loss": 5,
-                  "max_loss": 10,
-                  "profit_split_max": 100,
-                  "min_trading_days": 3,
-                  "consistency": "none",
-                  "trading_period": null,
-                  "fee_refund": true
-                },
-                "accounts": [
-                  {
-                    "size": 10000,
-                    "promo": 50,
-                    "standard": 100
-                  },
-                  {
-                    "size": 25000,
-                    "promo": 150,
-                    "standard": 300
-                  },
-                  {
-                    "size": 50000,
-                    "promo": 250,
-                    "standard": 500
-                  },
-                  {
-                    "size": 100000,
-                    "promo": 400,
-                    "standard": 800
-                  },
-                  {
-                    "size": 200000,
-                    "promo": 800,
-                    "standard": 1600
-                  },
-                  {
-                    "size": 300000,
-                    "promo": 960,
-                    "standard": 2400
-                  },
-                  {
-                    "size": 400000,
-                    "promo": 1280,
-                    "standard": 3200
-                  }
-                ]
-              },
-              {
-                "tier": "PRO",
-                "tagline": "Weekly Payouts",
-                "rules": {
-                  "unit": "percent",
-                  "phase1_target": 8,
-                  "phase2_target": 4,
-                  "funded_target": "n/a",
-                  "daily_loss": 3,
-                  "max_loss": 5,
-                  "profit_split_max": 80,
-                  "min_trading_days": 2,
                   "consistency": "none",
                   "trading_period": "unlimited",
                   "fee_refund": true
                 },
                 "accounts": [
                   {
-                    "size": 10000,
-                    "promo": 60,
-                    "standard": 120
-                  },
-                  {
                     "size": 25000,
-                    "promo": 175,
+                    "promo": 140,
                     "standard": 350
                   },
                   {
                     "size": 50000,
-                    "promo": 300,
+                    "promo": 240,
                     "standard": 600
                   },
                   {
                     "size": 100000,
-                    "promo": 450,
+                    "promo": 360,
                     "standard": 900
                   },
                   {
                     "size": 200000,
-                    "promo": 900,
+                    "promo": 720,
                     "standard": 1800
                   },
                   {
@@ -367,6 +245,55 @@
                     "size": 400000,
                     "promo": 1440,
                     "standard": 3600
+                  }
+                ]
+              },
+              {
+                "tier": "Standard",
+                "tagline": "100% Profit Split",
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": 8,
+                  "phase2_target": 5,
+                  "funded_target": "n/a",
+                  "daily_loss": 5,
+                  "max_loss": 10,
+                  "profit_split_max": 100,
+                  "min_trading_days": 3,
+                  "consistency": "none",
+                  "trading_period": "unlimited",
+                  "fee_refund": true
+                },
+                "accounts": [
+                  {
+                    "size": 25000,
+                    "promo": 120,
+                    "standard": 300
+                  },
+                  {
+                    "size": 50000,
+                    "promo": 200,
+                    "standard": 500
+                  },
+                  {
+                    "size": 100000,
+                    "promo": 320,
+                    "standard": 800
+                  },
+                  {
+                    "size": 200000,
+                    "promo": 640,
+                    "standard": 1600
+                  },
+                  {
+                    "size": 300000,
+                    "promo": 960,
+                    "standard": 2400
+                  },
+                  {
+                    "size": 400000,
+                    "promo": 1280,
+                    "standard": 3200
                   }
                 ]
               }
@@ -393,28 +320,23 @@
                 },
                 "accounts": [
                   {
-                    "size": 10000,
-                    "promo": 74.5,
-                    "standard": 149
-                  },
-                  {
                     "size": 25000,
-                    "promo": 149.5,
+                    "promo": 119.6,
                     "standard": 299
                   },
                   {
                     "size": 50000,
-                    "promo": 224.5,
+                    "promo": 179.6,
                     "standard": 449
                   },
                   {
                     "size": 100000,
-                    "promo": 450,
+                    "promo": 360,
                     "standard": 900
                   },
                   {
                     "size": 200000,
-                    "promo": 900,
+                    "promo": 720,
                     "standard": 1800
                   },
                   {
@@ -444,7 +366,7 @@
                   "funded_target": null,
                   "daily_loss": 3,
                   "max_loss": 5,
-                  "profit_split_max": 80,
+                  "profit_split_max": 90,
                   "min_trading_days": 7,
                   "consistency": "none",
                   "trading_period": "unlimited",
@@ -452,28 +374,23 @@
                 },
                 "accounts": [
                   {
-                    "size": 10000,
-                    "promo": 149,
-                    "standard": 298
-                  },
-                  {
                     "size": 25000,
-                    "promo": 299,
+                    "promo": 239.2,
                     "standard": 598
                   },
                   {
                     "size": 50000,
-                    "promo": 449,
+                    "promo": 359.2,
                     "standard": 898
                   },
                   {
                     "size": 100000,
-                    "promo": 749,
+                    "promo": 599.2,
                     "standard": 1498
                   },
                   {
                     "size": 200000,
-                    "promo": 1350,
+                    "promo": 1080,
                     "standard": 2700
                   },
                   {
@@ -490,19 +407,20 @@
               }
             ]
           }
-        ]
+        ],
+        "promo_code": "XMAS"
       },
       {
         "market": "futures",
         "partner": "Tradesea",
-        "promo_code": null,
+        "promo_code": "XMAS",
         "programs": [
           {
             "program": "evaluation",
             "tiers": [
               {
                 "tier": "Flex",
-                "tagline": "Balanced evaluation rules",
+                "tagline": "Optional daily loss limit (price shown with it on) · 50% consistency in the evaluation",
                 "rules": {
                   "unit": "usd",
                   "consistency_pct": 50,
@@ -515,30 +433,30 @@
                     "profit_target": 3000,
                     "daily_loss": 1500,
                     "max_loss": 2500,
-                    "max_contracts": 5,
+                    "max_contracts": 4,
                     "payout_cap": 2500,
-                    "promo": 119.6,
-                    "standard": 299
+                    "promo": 153.56,
+                    "standard": 383.9
                   },
                   {
                     "size": 100000,
                     "profit_target": 6000,
                     "daily_loss": 3000,
                     "max_loss": 5000,
-                    "max_contracts": 10,
+                    "max_contracts": 8,
                     "payout_cap": 5000,
-                    "promo": 199.6,
-                    "standard": 499
+                    "promo": 241.56,
+                    "standard": 603.9
                   },
                   {
                     "size": 150000,
                     "profit_target": 9000,
                     "daily_loss": 4500,
                     "max_loss": 7500,
-                    "max_contracts": 15,
+                    "max_contracts": 12,
                     "payout_cap": 7500,
-                    "promo": 279.6,
-                    "standard": 699
+                    "promo": 329.56,
+                    "standard": 823.9
                   },
                   {
                     "size": 300000,
@@ -547,8 +465,8 @@
                     "max_loss": 15000,
                     "max_contracts": 15,
                     "payout_cap": 15000,
-                    "promo": 559.6,
-                    "standard": 1399
+                    "promo": 643.06,
+                    "standard": 1607.65
                   },
                   {
                     "size": 450000,
@@ -557,20 +475,20 @@
                     "max_loss": 22500,
                     "max_contracts": 15,
                     "payout_cap": 22500,
-                    "promo": 839.6,
-                    "standard": 2099
+                    "promo": 951.06,
+                    "standard": 2377.65
                   }
                 ]
               },
               {
                 "tier": "Daily",
-                "tagline": "EOD trailing drawdown · 50% consistency in the evaluation only · Daily payouts and 100% split once funded",
+                "tagline": "EOD trailing drawdown · 50% consistency in the evaluation only · Daily payouts once funded (100% split is a paid add-on)",
                 "rules": {
                   "unit": "usd",
                   "drawdown_type": "EOD trailing",
                   "consistency_pct": 50,
                   "min_trading_days": null,
-                  "profit_split_max": 100
+                  "profit_split_max": 90
                 },
                 "accounts": [
                   {
@@ -578,30 +496,30 @@
                     "profit_target": 3000,
                     "daily_loss": 1000,
                     "max_loss": 1500,
-                    "max_contracts": 5,
+                    "max_contracts": 4,
                     "payout_cap": 750,
-                    "promo": 100,
-                    "standard": 250
+                    "promo": 138,
+                    "standard": 345
                   },
                   {
                     "size": 100000,
                     "profit_target": 6000,
                     "daily_loss": 1500,
                     "max_loss": 3000,
-                    "max_contracts": 10,
+                    "max_contracts": 8,
                     "payout_cap": 1500,
-                    "promo": 150,
-                    "standard": 375
+                    "promo": 195.5,
+                    "standard": 488.75
                   },
                   {
                     "size": 150000,
                     "profit_target": 9000,
                     "daily_loss": 2250,
                     "max_loss": 4500,
-                    "max_contracts": 15,
+                    "max_contracts": 12,
                     "payout_cap": 2250,
-                    "promo": 250,
-                    "standard": 625
+                    "promo": 310.5,
+                    "standard": 776.25
                   }
                 ]
               }
@@ -611,44 +529,168 @@
             "program": "instant",
             "tiers": [
               {
-                "tier": "Instant Funding",
-                "tagline": "Trade funded from day one",
+                "tier": "Instant Flex",
+                "tagline": "Funded from day one · Optional daily loss limit (price shown with it on) · No consistency rule · Payouts every 7 days",
                 "rules": {
                   "unit": "usd",
-                  "consistency_pct": 20,
-                  "min_trading_days": 0,
+                  "consistency_pct": 0,
+                  "min_trading_days": null,
                   "profit_split_max": 90
                 },
                 "accounts": [
                   {
                     "size": 50000,
                     "profit_target": "n/a",
-                    "daily_loss": null,
-                    "max_loss": 1500,
-                    "max_contracts": 5,
-                    "payout_cap": 1250,
-                    "promo": 239.6,
-                    "standard": 599
+                    "daily_loss": 1500,
+                    "max_loss": 2500,
+                    "max_contracts": 4,
+                    "payout_cap": null,
+                    "promo": 355.87,
+                    "standard": 889.68
                   },
                   {
                     "size": 100000,
                     "profit_target": "n/a",
-                    "daily_loss": null,
-                    "max_loss": 3000,
-                    "max_contracts": 10,
-                    "payout_cap": 2500,
-                    "promo": 319.6,
-                    "standard": 799
+                    "daily_loss": 3000,
+                    "max_loss": 5000,
+                    "max_contracts": 8,
+                    "payout_cap": null,
+                    "promo": 553.87,
+                    "standard": 1384.68
                   },
                   {
                     "size": 150000,
                     "profit_target": "n/a",
-                    "daily_loss": null,
-                    "max_loss": 4500,
+                    "daily_loss": 4500,
+                    "max_loss": 7500,
+                    "max_contracts": 12,
+                    "payout_cap": null,
+                    "promo": 817.87,
+                    "standard": 2044.68
+                  },
+                  {
+                    "size": 300000,
+                    "profit_target": "n/a",
+                    "daily_loss": 9000,
+                    "max_loss": 15000,
                     "max_contracts": 15,
-                    "payout_cap": 3750,
-                    "promo": 399.6,
-                    "standard": 999
+                    "payout_cap": null,
+                    "promo": 1635.74,
+                    "standard": 4089.36
+                  },
+                  {
+                    "size": 450000,
+                    "profit_target": "n/a",
+                    "daily_loss": 13500,
+                    "max_loss": 22500,
+                    "max_contracts": 15,
+                    "payout_cap": null,
+                    "promo": 2453.62,
+                    "standard": 6134.04
+                  }
+                ]
+              },
+              {
+                "tier": "Instant Zero",
+                "tagline": "Funded from day one · 20% consistency rule · Payouts every 5 days",
+                "rules": {
+                  "unit": "usd",
+                  "consistency_pct": 20,
+                  "min_trading_days": null,
+                  "profit_split_max": 90
+                },
+                "accounts": [
+                  {
+                    "size": 50000,
+                    "profit_target": "n/a",
+                    "daily_loss": 750,
+                    "max_loss": 5000,
+                    "max_contracts": 4,
+                    "payout_cap": null,
+                    "promo": 259.6,
+                    "standard": 649
+                  },
+                  {
+                    "size": 100000,
+                    "profit_target": "n/a",
+                    "daily_loss": 1500,
+                    "max_loss": 10000,
+                    "max_contracts": 8,
+                    "payout_cap": null,
+                    "promo": 339.6,
+                    "standard": 849
+                  },
+                  {
+                    "size": 150000,
+                    "profit_target": "n/a",
+                    "daily_loss": 2250,
+                    "max_loss": 15000,
+                    "max_contracts": 12,
+                    "payout_cap": null,
+                    "promo": 419.6,
+                    "standard": 1049
+                  },
+                  {
+                    "size": 300000,
+                    "profit_target": "n/a",
+                    "daily_loss": 4500,
+                    "max_loss": 30000,
+                    "max_contracts": 15,
+                    "payout_cap": null,
+                    "promo": 824.2,
+                    "standard": 2060.5
+                  },
+                  {
+                    "size": 450000,
+                    "profit_target": "n/a",
+                    "daily_loss": 6750,
+                    "max_loss": 45000,
+                    "max_contracts": 15,
+                    "payout_cap": null,
+                    "promo": 1223.8,
+                    "standard": 3059.5
+                  }
+                ]
+              },
+              {
+                "tier": "Instant Daily",
+                "tagline": "Funded from day one · No consistency rule · Daily payouts",
+                "rules": {
+                  "unit": "usd",
+                  "consistency_pct": 0,
+                  "min_trading_days": null,
+                  "profit_split_max": 90
+                },
+                "accounts": [
+                  {
+                    "size": 50000,
+                    "profit_target": "n/a",
+                    "daily_loss": 750,
+                    "max_loss": 1500,
+                    "max_contracts": 4,
+                    "payout_cap": null,
+                    "promo": 549,
+                    "standard": 1372.5
+                  },
+                  {
+                    "size": 100000,
+                    "profit_target": "n/a",
+                    "daily_loss": 1500,
+                    "max_loss": 3000,
+                    "max_contracts": 8,
+                    "payout_cap": null,
+                    "promo": 999,
+                    "standard": 2497.5
+                  },
+                  {
+                    "size": 150000,
+                    "profit_target": "n/a",
+                    "daily_loss": 2250,
+                    "max_loss": 4500,
+                    "max_contracts": 12,
+                    "payout_cap": null,
+                    "promo": 1499,
+                    "standard": 3747.5
                   }
                 ]
               }

@@ -1,8 +1,8 @@
 {
   "_notes": {
-    "last_verified": "2026-10-20",
-    "source": "Live https://fxify.com/ read in Chrome on 2026-10-20: the site's own pricing table data (pricingTableData: every program, account type, size, price and rule row) and the promotions banner - all prices unchanged from 2026-10-03. Other sources listed in git history.",
-    "pricing": "All prices USD, one-time fees. standard = the price on the live pricing table; no crossed-out prices are shown, so promo = null. Codes on 2026-10-20: REWARD25 (25% off all programs except Instant Lite, expires 1 Nov 2026), ONESTEP35 (35% off One Phase, new traders only) and FUNDED40 (flash sale, 40% off Instant Funding except Lite, expires 2 Nov 2026). promo_code records REWARD25.",
+    "last_verified": "2026-12-19",
+    "source": "Live https://fxify.com/ re-read in the Claude browser on 2026-12-19 from the site's own pricingTableData (One Phase, Two Phase Classic/Standard/Pro, Three Phase, Instant Funding Standard/Lite, every size): all prices unchanged. Promo banner now: 'Holiday sale' 30% off all programs except Instant Lite with code MERRY30 (plus ONESTEP35 for new customers on One Step); discounted prices are not listed, so promo stays null. The Lightning Challenge no longer appears in the pricing table (a 'Pass Now, Pay Later' option does); kept here until confirmed. Earlier: Live https://fxify.com/ read in Chrome on 2026-10-20: the site's own pricing table data (pricingTableData: every program, account type, size, price and rule row) and the promotions banner - all prices unchanged from 2026-10-03. Other sources listed in git history.",
+    "pricing": "All prices USD, one-time fees. standard = the price on the live pricing table; no discounted prices are listed, so promo = null. Codes on 2026-12-19: MERRY30 (30% off all programs except Instant Lite; recorded as promo_code) and ONESTEP35 (35% off One Phase, new customers).",
     "billing": "One-time assessment fee per account. The FAQ text on the program pages says 'We do not have any hidden fees' and that the fee is reimbursed with the first payout on request for 1, 2 and 3 Phase plans.",
     "rules_detail": "One Phase: 10% target, 3% daily loss (from previous day's 5pm EST balance), 6% trailing max drawdown, min 5 trading days, unlimited time. Two Phase Standard: 10% then 5%, 4% daily, 10% trailing, min 5 days per phase, drawdown locks on payout. Two Phase Classic: 5% then 10% (shown in that order on the official table), 4% daily, 10% static, 25% consistency rule on the funded account only. Two Phase Pro: 4% then 8%, 4% daily, 8% static, no consistency rule, $4,000 maximum gain per day (account goes read-only for the day), min 3 trading days that each need +0.5% profit, withdrawals every 10 days. Three Phase: 5% / 5% / 5%, 5% daily, 5% static, min 5 days per phase. Lightning Challenge: 5% target, 3% daily, 4% trailing, min 3 and MAXIMUM 5 trading days, 30% consistency rule, stop loss required on every trade, MT5 only. Instant Funding Standard: no target, 8% daily and 8% trailing drawdown (as shown on the table), no EAs, no weekend holding, no news trading. Instant Funding Lite: 3% daily, 4% trailing, 20% consistency rule.",
     "min_days_unclear": "Two Phase Classic: the pricing data lists both '4 days' and '5 days' for minimum trading days, so min_trading_days = null. Instant Funding: the data has three feature blocks for two account types ('N/A', 'N/A' and '5 trading days'), so it's unclear which applies to Lite; both left null.",
@@ -116,7 +116,7 @@
     "markets": [
       {
         "market": "forex",
-        "promo_code": "REWARD25",
+        "promo_code": "MERRY30",
         "programs": [
           {
             "program": "1-step",
@@ -531,7 +531,7 @@
               },
               {
                 "tier": "Instant Funding Lite",
-                "tagline": "One-time fee · No evaluation · Lower price, tighter limits · Not included in the REWARD25 code",
+                "tagline": "One-time fee · No evaluation · Lower price, tighter limits · Not included in the REWARD25 code · Code MERRY30 does not apply",
                 "billing": "one-time",
                 "rules": {
                   "unit": "percent",

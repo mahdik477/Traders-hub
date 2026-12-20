@@ -1,7 +1,7 @@
 {
   "_notes": {
-    "last_verified": "2026-10-20",
-    "source": "Live configurators read in Chrome on 2026-10-20: https://e8markets.com/ (Classic Markets: E8 One, E8 Pro, E8 Signature, every size) and https://e8futures.com/ (E8 Signature, E8 Zero MAX, E8 Zero Starter, every size; rules per size from the server-rendered configurator pages, default 80% payout configuration), help.e8markets.com affiliate article and https://e8markets.com/legal/affiliate. Earlier sources listed in git history.",
+    "last_verified": "2026-12-19",
+    "source": "Live https://e8markets.com/ configurator (E8 One / E8 Pro / E8 Classic) and https://e8futures.com/ (Signature / Zero MAX / Zero Starter) re-read in the Claude browser on 2026-12-19. Forex: E8 Signature removed from the site, new E8 Classic added (2K-50K, 5% static, 2% daily or none, 8% target, 80% split); E8 One and E8 Pro full prices unchanged; code now SANTA (35% off One/Pro, 15% off Classic). Futures unchanged (code E8: 25% off Signature, 35% off Zero). Earlier: Live configurators read in Chrome on 2026-10-20: https://e8markets.com/ (Classic Markets: E8 One, E8 Pro, E8 Signature, every size) and https://e8futures.com/ (E8 Signature, E8 Zero MAX, E8 Zero Starter, every size; rules per size from the server-rendered configurator pages, default 80% payout configuration), help.e8markets.com affiliate article and https://e8markets.com/legal/affiliate. Earlier sources listed in git history.",
     "pricing": "standard = price without a code (crossed out), promo = first-order price with code E8 as displayed on 2026-10-20: Classic Markets E8 One and E8 Pro 30% off, E8 Signature 50% off; futures Signature 25% off, Zero MAX and Zero Starter 35% off. The code is first order only. A separate 'Winter ARC' code E8ARC ('up to 50% off', until 25 Oct 2026) was also advertised; not applied here. E8 One and E8 Pro prices are for the default configuration (E8 One: 6% drawdown, 80% payout; E8 Pro: 8% drawdown, 80% payout). Swap-free adds 10%; cTrader costs an extra $10 on accounts under $100.",
     "billing": "All E8 challenges are a one-time fee. The configurator shows 'No Activation Fee'. No monthly subscription. Fee refund only if the account is unused, under 30 days old and not paid in crypto (refund policy); E8 says it does not refund the fee with the first payout, so fee_refund = false.",
     "rule_units": "Forex rules are % of account size. Futures rules are fixed USD amounts.",
@@ -109,7 +109,7 @@
     "markets": [
       {
         "market": "forex",
-        "promo_code": "E8",
+        "promo_code": "SANTA",
         "programs": [
           {
             "program": "1-step",
@@ -134,49 +134,49 @@
                 "accounts": [
                   {
                     "size": 5000,
-                    "promo": 34,
+                    "promo": 32,
                     "standard": 48
                   },
                   {
                     "size": 10000,
-                    "promo": 62,
+                    "promo": 58,
                     "standard": 88
                   },
                   {
                     "size": 25000,
-                    "promo": 132,
+                    "promo": 123,
                     "standard": 188
                   },
                   {
                     "size": 50000,
-                    "promo": 202,
+                    "promo": 188,
                     "standard": 288
                   },
                   {
                     "size": 100000,
-                    "promo": 342,
+                    "promo": 318,
                     "standard": 488
                   },
                   {
                     "size": 200000,
-                    "promo": 559,
+                    "promo": 519,
                     "standard": 798
                   },
                   {
                     "size": 400000,
-                    "promo": 1119,
+                    "promo": 1039,
                     "standard": 1598
                   },
                   {
                     "size": 500000,
-                    "promo": 1399,
+                    "promo": 1299,
                     "standard": 1998
                   }
                 ]
               },
               {
                 "tier": "E8 Pro",
-                "tagline": "One-time fee · Static drawdown · No consistency rule · Payouts can be requested daily",
+                "tagline": "One-time fee · Static drawdown · No consistency rule · Payouts can be requested daily · Daily profit cap once funded",
                 "rules": {
                   "unit": "percent",
                   "phase1_target": 8,
@@ -194,83 +194,88 @@
                 "accounts": [
                   {
                     "size": 5000,
-                    "promo": 23,
+                    "promo": 21,
                     "standard": 32
                   },
                   {
                     "size": 10000,
-                    "promo": 48,
+                    "promo": 45,
                     "standard": 68
                   },
                   {
                     "size": 25000,
-                    "promo": 104,
+                    "promo": 97,
                     "standard": 148
                   },
                   {
                     "size": 50000,
-                    "promo": 160,
+                    "promo": 149,
                     "standard": 228
                   },
                   {
                     "size": 100000,
-                    "promo": 342,
+                    "promo": 318,
                     "standard": 488
                   },
                   {
                     "size": 200000,
-                    "promo": 699,
+                    "promo": 649,
                     "standard": 998
                   },
                   {
                     "size": 400000,
-                    "promo": 1469,
+                    "promo": 1364,
                     "standard": 2098
                   },
                   {
                     "size": 500000,
-                    "promo": 1819,
+                    "promo": 1689,
                     "standard": 2598
                   }
                 ]
               },
               {
-                "tier": "E8 Signature",
-                "tagline": "One-time fee · End-of-day drawdown of 3-4% depending on size · Payout caps apply",
+                "tier": "E8 Classic",
+                "tagline": "One-time fee · 5% static drawdown · Choose a 2% daily drawdown or none (price shown with 2%) · Payouts can be requested daily",
                 "rules": {
                   "unit": "percent",
-                  "phase1_target": 6,
+                  "phase1_target": 8,
                   "phase2_target": "n/a",
                   "funded_target": "n/a",
-                  "daily_loss": "none",
-                  "max_loss": null,
-                  "drawdown_type": "EOD",
+                  "daily_loss": 2,
+                  "max_loss": 5,
+                  "drawdown_type": "static",
                   "profit_split_max": 80,
                   "min_trading_days": 0,
-                  "consistency": "35% (payouts)",
+                  "consistency": "none",
                   "trading_period": "unlimited",
                   "fee_refund": false
                 },
                 "accounts": [
                   {
+                    "size": 2000,
+                    "promo": 25,
+                    "standard": 29
+                  },
+                  {
+                    "size": 5000,
+                    "promo": 51,
+                    "standard": 59
+                  },
+                  {
+                    "size": 10000,
+                    "promo": 102,
+                    "standard": 119
+                  },
+                  {
                     "size": 25000,
-                    "promo": 60,
-                    "standard": 120
+                    "promo": 195,
+                    "standard": 229
                   },
                   {
                     "size": 50000,
-                    "promo": 80,
-                    "standard": 160
-                  },
-                  {
-                    "size": 100000,
-                    "promo": 140,
-                    "standard": 280
-                  },
-                  {
-                    "size": 150000,
-                    "promo": 225,
-                    "standard": 450
+                    "promo": 382,
+                    "standard": 449
                   }
                 ]
               }

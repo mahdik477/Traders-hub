@@ -1,9 +1,9 @@
 {
   "_notes": {
-    "last_verified": "2026-10-20",
-    "source": "Live https://fundedfuturesnetwork.com/accounts read in Chrome on 2026-10-20 (MAX Standard and Steady, every size, Nexus and Rithmic/Onyx platform options), /affiliate-program and Google Maps. Earlier sources (2026-10-11) listed in git history.",
-    "pricing": "standard = full one-time evaluation price (crossed out). promo = the discounted price shown on 2026-10-20 with the Rithmic/Onyx platform selected: 50% off (plus 'Buy 1, Get 1 Free' on Onyx). With the Nexus Trader / Nexus Connect platform the discount is 70% (e.g. MAX Standard 50K $53.40, Steady 25K $44.70). The discount is applied through a creator's referral code pre-applied on every visit (see promo_code_note). Steady now shows discounted prices too: $74.50 / $114.50 / $154 / $292.50 / $375. Full prices unchanged.",
-    "promo_code_note": "FFN's site pre-applies KSWART, a referral code belonging to a named creator. We decided (2026-10-11) not to display another affiliate's code, so promo_code is null and the discount shows as 'current promo'.",
+    "last_verified": "2026-12-19",
+    "source": "Live https://fundedfuturesnetwork.com/accounts re-read in the Claude browser on 2026-12-19 (MAX Standard and STEADY, every size, Rithmic and Nexus platforms): every full price up , code NEXUS. Earlier: Live https://fundedfuturesnetwork.com/accounts read in Chrome on 2026-10-20 (MAX Standard and Steady, every size, Nexus and Rithmic/Onyx platform options), /affiliate-program and Google Maps. Earlier sources (2026-10-11) listed in git history.",
+    "pricing": "standard = full one-time evaluation price (crossed out). promo = the discounted price shown on 2026-12-19 with the Rithmic/Onyx platform selected (50% off with code NEXUS). With Nexus Trader / Nexus Connect the discount is 70% (e.g. MAX Standard 50K $54.90). All full prices rose by $5 since 2026-10-20.",
+    "promo_code_note": "On 2026-12-19 the site applies its own code NEXUS ('70% OFF Nexus Accounts' banner): 70% off on Nexus Trader / Nexus Connect, 50% off on Rithmic/Onyx and DeepCharts. It is the firm's platform promotion, not a creator's code, so it is shown. Earlier (2026-10-11) the site pre-applied a creator's referral code, which we chose not to show.",
     "billing": "One-time evaluation fee, no activation fee after passing. Evaluation reset fee: MAX Standard $100; Steady $114 / $180 / $270 / $480 / $620. One-time funded reset before any payout: $475 / $625 / $1,250 / $1,875 / $3,125.",
     "skip_the_eval": "Optional 'Skip the Eval' add-on is sold per size at checkout (MAX Standard $279-$2,550, Steady $299-$2,700). Not listed as a separate program.",
     "rules_detail": "Both plans: EOD trailing drawdown that locks at starting balance + $100 on the funded account; same-day payouts; $500 minimum payout; live review after 4 payouts on one account or 10 since the last review; per-user cap of $10,000 per payout across all accounts. MAX Standard: daily loss limit in evaluation and funded, 5 minimum trading days ($100-$300 profit each, by size), 40% consistency in evaluation and funded, 80% split. Steady: no daily loss limit (the page says 'None'), 2 minimum trading days ($100-$350 each), 52% consistency in the evaluation, no consistency rule on the funded account, 90% split, 5 winning days per payout.",
@@ -65,7 +65,7 @@
     "markets": [
       {
         "market": "futures",
-        "promo_code": null,
+        "promo_code": "NEXUS",
         "programs": [
           {
             "program": "evaluation",
@@ -90,8 +90,8 @@
                     "max_loss": 1500,
                     "max_contracts": 3,
                     "payout_cap": 1000,
-                    "promo": 74,
-                    "standard": 148
+                    "promo": 76.5,
+                    "standard": 153
                   },
                   {
                     "size": 50000,
@@ -100,8 +100,8 @@
                     "max_loss": 2000,
                     "max_contracts": 4,
                     "payout_cap": 1500,
-                    "promo": 89,
-                    "standard": 178
+                    "promo": 91.5,
+                    "standard": 183
                   },
                   {
                     "size": 100000,
@@ -110,8 +110,8 @@
                     "max_loss": 3600,
                     "max_contracts": 10,
                     "payout_cap": 2000,
-                    "promo": 174,
-                    "standard": 348
+                    "promo": 176.5,
+                    "standard": 353
                   },
                   {
                     "size": 150000,
@@ -120,8 +120,8 @@
                     "max_loss": 5000,
                     "max_contracts": 15,
                     "payout_cap": 2500,
-                    "promo": 204,
-                    "standard": 408
+                    "promo": 206.5,
+                    "standard": 413
                   },
                   {
                     "size": 250000,
@@ -130,8 +130,8 @@
                     "max_loss": 6000,
                     "max_contracts": 20,
                     "payout_cap": 3000,
-                    "promo": 329,
-                    "standard": 658
+                    "promo": 331.5,
+                    "standard": 663
                   }
                 ]
               },
@@ -155,8 +155,8 @@
                     "max_loss": 1200,
                     "max_contracts": 3,
                     "payout_cap": 1000,
-                    "promo": 74.5,
-                    "standard": 149
+                    "promo": 77,
+                    "standard": 154
                   },
                   {
                     "size": 50000,
@@ -165,8 +165,8 @@
                     "max_loss": 2000,
                     "max_contracts": 4,
                     "payout_cap": 1500,
-                    "promo": 114.5,
-                    "standard": 229
+                    "promo": 117,
+                    "standard": 234
                   },
                   {
                     "size": 100000,
@@ -175,8 +175,8 @@
                     "max_loss": 3200,
                     "max_contracts": 10,
                     "payout_cap": 2000,
-                    "promo": 154,
-                    "standard": 308
+                    "promo": 156.5,
+                    "standard": 313
                   },
                   {
                     "size": 150000,
@@ -185,8 +185,8 @@
                     "max_loss": 4700,
                     "max_contracts": 15,
                     "payout_cap": 2500,
-                    "promo": 292.5,
-                    "standard": 585
+                    "promo": 295,
+                    "standard": 590
                   },
                   {
                     "size": 250000,
@@ -195,8 +195,8 @@
                     "max_loss": 5500,
                     "max_contracts": 20,
                     "payout_cap": 3000,
-                    "promo": 375,
-                    "standard": 750
+                    "promo": 377.5,
+                    "standard": 755
                   }
                 ]
               }

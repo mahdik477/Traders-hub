@@ -1,8 +1,8 @@
 {
   "_notes": {
-    "last_verified": "2026-10-20",
-    "source": "Live https://takeprofittrader.com/ plan cards read in Chrome on 2026-10-20 - monthly prices unchanged ($150 / $170 / $245 / $330 / $360). Also /affiliate and /terms. Earlier sources listed in git history.",
-    "pricing": "standard = the monthly Test subscription price from the official plan data ($150 / $170 / $245 / $330 / $360 for 25K / 50K / 75K / 100K / 150K). The plan data has no separate discounted price, so promo is null. A promo code NOFEE40 was advertised on the homepage banner on 2026-10-03: 40% off the monthly Test price for the life of that test, plus the $130 PRO activation fee waived. The help centre gives only one worked example ($50K test for $102 with NOFEE40); per-size promo prices are not shown, so they are not calculated or listed. Earlier codes (NOFEE30, NOFEE50, 50AND3) were time-limited and have ended.",
+    "last_verified": "2026-12-19",
+    "source": "Live https://takeprofittrader.com/ plan cards re-read in the Claude browser on 2026-12-19 (Intraday, Classic and EOD paths; $25K, $50K and $150K each): rebuilt. The firm replaced its single 5-size Test with three paths in three sizes (75K and 100K are gone). Code NOFEE40: 40% off the monthly price plus no activation fee. Test reset prices: Intraday $59/$89/$199, Classic $79/$99/$249, EOD $89/$109/$269. The consistency percentage in the Test is not printed on the cards ('Yes'); 50% kept from the October check. Earlier: Live https://takeprofittrader.com/ plan cards read in Chrome on 2026-10-20 - monthly prices unchanged ($150 / $170 / $245 / $330 / $360). Also /affiliate and /terms. Earlier sources listed in git history.",
+    "pricing": "standard = monthly Test price on the plan cards (2026-12-19: Classic, Intraday and EOD paths in 25K / 50K / 150K); promo = the price with code NOFEE40 (40% off the monthly price plus the PRO activation fee waived). The old single 5-size Test plan is gone.",
     "billing": "The Test is a monthly subscription that rebills on the same calendar day each month until the trader passes or cancels; it does not cancel automatically after a rule break. On passing, the subscription stops and a one-time $130 PRO activation fee is charged (waived on accounts bought with some promo codes). No monthly fees in PRO. Test resets cost $79 / $99 / $139 / $169 / $199 (25K-150K) and do not change the renewal date. Simulated commissions of $4.50 (mini) / $1.50 (micro) per round trip apply in Test and PRO.",
     "daily_loss": "The plan cards show the Daily Loss Limit as 'Removed' and the homepage comparison table lists the daily loss rule as 'None' for Test, PRO and PRO+, so daily_loss = \"none\". (PRO+ Development accounts, which TPT may assign at its discretion, have a soft-breach daily loss limit that pauses trading.)",
     "drawdown": "Test: end-of-day trailing drawdown (updates at 5 PM ET) that stops trailing at the starting balance. PRO: intraday trailing drawdown of the same amount. PRO+: end-of-day drawdown.",
@@ -202,8 +202,98 @@
             "program": "evaluation",
             "tiers": [
               {
-                "tier": "Test",
-                "tagline": "Monthly subscription · $130 PRO activation fee after passing · 50% consistency rule in the Test only · 80% split in PRO, 90% in invite-only live PRO+",
+                "tier": "Classic",
+                "tagline": "Monthly · EOD drawdown in the Test, intraday in PRO · 50% consistency in the Test only · 80% split in PRO, 90% in live PRO+ · Code NOFEE40 also waives the PRO activation fee",
+                "billing": "monthly",
+                "rules": {
+                  "unit": "usd",
+                  "drawdown_type": "EOD (Test), intraday (PRO)",
+                  "consistency_pct": 50,
+                  "min_trading_days": 3,
+                  "profit_split_max": 90,
+                  "fee_refund": false
+                },
+                "accounts": [
+                  {
+                    "size": 25000,
+                    "profit_target": 1500,
+                    "daily_loss": "none",
+                    "max_loss": 1000,
+                    "max_contracts": 3,
+                    "payout_cap": "none",
+                    "promo": 90,
+                    "standard": 150
+                  },
+                  {
+                    "size": 50000,
+                    "profit_target": 3000,
+                    "daily_loss": "none",
+                    "max_loss": 2000,
+                    "max_contracts": 6,
+                    "payout_cap": "none",
+                    "promo": 102,
+                    "standard": 170
+                  },
+                  {
+                    "size": 150000,
+                    "profit_target": 9000,
+                    "daily_loss": "none",
+                    "max_loss": 4500,
+                    "max_contracts": 12,
+                    "payout_cap": "none",
+                    "promo": 279,
+                    "standard": 465
+                  }
+                ]
+              },
+              {
+                "tier": "Intraday",
+                "tagline": "Lowest-priced path at this firm · Intraday trailing drawdown throughout · 50% consistency in the Test only · Code NOFEE40 also waives the PRO activation fee",
+                "billing": "monthly",
+                "rules": {
+                  "unit": "usd",
+                  "drawdown_type": "Intraday trailing",
+                  "consistency_pct": 50,
+                  "min_trading_days": 3,
+                  "profit_split_max": 90,
+                  "fee_refund": false
+                },
+                "accounts": [
+                  {
+                    "size": 25000,
+                    "profit_target": 1500,
+                    "daily_loss": "none",
+                    "max_loss": 1000,
+                    "max_contracts": 3,
+                    "payout_cap": "none",
+                    "promo": 66,
+                    "standard": 110
+                  },
+                  {
+                    "size": 50000,
+                    "profit_target": 3000,
+                    "daily_loss": "none",
+                    "max_loss": 2000,
+                    "max_contracts": 6,
+                    "payout_cap": "none",
+                    "promo": 90,
+                    "standard": 150
+                  },
+                  {
+                    "size": 150000,
+                    "profit_target": 9000,
+                    "daily_loss": "none",
+                    "max_loss": 4500,
+                    "max_contracts": 12,
+                    "payout_cap": "none",
+                    "promo": 216,
+                    "standard": 360
+                  }
+                ]
+              },
+              {
+                "tier": "EOD",
+                "tagline": "End-of-day drawdown throughout plus a fixed daily loss limit · PRO daily profit limit $5,000 · Code NOFEE40 also waives the PRO activation fee",
                 "billing": "monthly",
                 "rules": {
                   "unit": "usd",
@@ -217,58 +307,39 @@
                   {
                     "size": 25000,
                     "profit_target": 1500,
-                    "daily_loss": "none",
-                    "max_loss": 1500,
+                    "daily_loss": 500,
+                    "max_loss": 1000,
                     "max_contracts": 3,
                     "payout_cap": "none",
-                    "promo": null,
-                    "standard": 150
+                    "promo": 96,
+                    "standard": 160
                   },
                   {
                     "size": 50000,
                     "profit_target": 3000,
-                    "daily_loss": "none",
+                    "daily_loss": 1000,
                     "max_loss": 2000,
                     "max_contracts": 6,
                     "payout_cap": "none",
-                    "promo": null,
-                    "standard": 170
-                  },
-                  {
-                    "size": 75000,
-                    "profit_target": 4500,
-                    "daily_loss": "none",
-                    "max_loss": 2500,
-                    "max_contracts": 9,
-                    "payout_cap": "none",
-                    "promo": null,
-                    "standard": 245
-                  },
-                  {
-                    "size": 100000,
-                    "profit_target": 6000,
-                    "daily_loss": "none",
-                    "max_loss": 3000,
-                    "max_contracts": 12,
-                    "payout_cap": "none",
-                    "promo": null,
-                    "standard": 330
+                    "promo": 125.4,
+                    "standard": 209
                   },
                   {
                     "size": 150000,
                     "profit_target": 9000,
-                    "daily_loss": "none",
+                    "daily_loss": 2500,
                     "max_loss": 4500,
-                    "max_contracts": 15,
+                    "max_contracts": 12,
                     "payout_cap": "none",
-                    "promo": null,
-                    "standard": 360
+                    "promo": 299.4,
+                    "standard": 499
                   }
                 ]
               }
             ]
           }
-        ]
+        ],
+        "promo_code": "NOFEE40"
       }
     ]
   }

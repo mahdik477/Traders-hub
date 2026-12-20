@@ -1,8 +1,8 @@
 {
   "_notes": {
-    "last_verified": "2026-10-20",
-    "source": "Live https://www.goatfundedtrader.com/ read in Chrome on 2026-10-20: pricing widget (2-Step GOAT $5K/$100K/$150K confirmed on screen) and the page's own pricing script (all list prices - identical to 2026-10-11), /affiliate, Trustpilot (20 newest reviews) and Google Maps. Earlier sources listed in git history.",
-    "pricing": "standard = list price from the page's pricing script; promo = the price the same script displays: list price minus the site-wide 45% (code GFT45), rounded, except 2-Step GOAT 5K, 2-Step Standard 5K and Instant HERO 5K, which the script fixes at $17. The page's static placeholder text didn't match the script for one size, so confirm prices with a screenshot. A separate 50% code (FIRSTGFT) is for first-time customers. Re-checked 2026-10-20: list prices unchanged and GFT45 (45% off all accounts) still shown, so promo prices stand. Also shown: code FIRST / FIRSTGFT, 50% off a new customer's first account (not applied here), and a limited-time '2-Step' $100K promo account at $99 (list $478, added to the site 2026-10-19) - not listed.",
+    "last_verified": "2026-12-19",
+    "source": "Live https://www.goatfundedtrader.com/ account picker re-read in the Claude browser on 2026-12-19 (1 step: GOAT; 2 step: GOAT and PREMIUM; Instant: DAILY, HERO, GOAT, PREMIUM; every size, default options): every price rebuilt. Codes: XMAS50 (50% off 1 and 2 step) and XMAS55 (55% off instant), replacing GFT45. 2-Step 'Standard' is now called PREMIUM on the site (new prices, 85% split, selectable daily loss). New Instant Daily tier added. The picker's $99 100K 2-step 'Limited Time' special is not recorded. Earlier: Live https://www.goatfundedtrader.com/ read in Chrome on 2026-10-20: pricing widget (2-Step GOAT $5K/$100K/$150K confirmed on screen) and the page's own pricing script (all list prices - identical to 2026-10-11), /affiliate, Trustpilot (20 newest reviews) and Google Maps. Earlier sources listed in git history.",
+    "pricing": "standard = list price from the account picker; promo = the discounted price the picker shows with the current code (2026-12-19): XMAS50, 50% off 1-step and 2-step plans (market code); XMAS55, 55% off Instant plans (set per tier). These replace GFT45.",
     "rules_detail": "1-Step: 10% target, 3% daily (accounts bought from 1 Aug 2026), 6% static max loss, 3 profitable days, $3,000 daily profit cap on the funded account. 2-Step GOAT: 8% then 6%, 4% daily, 10% static, 3 profitable days per phase. 2-Step Standard: 10% then 5%, 5% daily, 10% static. Instant GOAT: 3% daily and 6% max (both trailing), 15% consistency, 5 profitable days per payout, 2% floating-loss limit. Instant HERO: 3% / 5% trailing, 15% consistency, 6 profitable days, 1% floating-loss limit, 90% split (100% add-on). Instant Premium: 3% daily, 6% intraday trailing, no consistency rule, 5 profitable days, 80% split. Funded accounts on evaluation models need 4 profitable days per payout for accounts bought from late July 2026.",
     "fee_refund": "Homepage pricing card: 'One-time 100% refundable fee' for challenges; the conditions are not stated. Instant: not stated (null).",
     "not_listed": "GOAT Blitz (sold only on some weekends), 2-Step PRO, 3-Step (retired), Goat Stride and $1 GOAT promotions are not listed.",
@@ -90,14 +90,14 @@
     "markets": [
       {
         "market": "forex",
-        "promo_code": "GFT45",
+        "promo_code": "XMAS50",
         "programs": [
           {
             "program": "1-step",
             "tiers": [
               {
                 "tier": "1-Step",
-                "tagline": "Static max loss · No consistency rule",
+                "tagline": "Static max loss · Daily loss 3% (or 2% as an option) · No consistency rule",
                 "rules": {
                   "unit": "percent",
                   "phase1_target": 10,
@@ -115,33 +115,33 @@
                 "accounts": [
                   {
                     "size": 5000,
-                    "promo": 41,
-                    "standard": 74.0
+                    "promo": 34,
+                    "standard": 57
                   },
                   {
                     "size": 10000,
-                    "promo": 63,
-                    "standard": 114.0
+                    "promo": 45,
+                    "standard": 90
                   },
                   {
                     "size": 25000,
-                    "promo": 118,
-                    "standard": 214.0
+                    "promo": 82,
+                    "standard": 163
                   },
                   {
                     "size": 50000,
-                    "promo": 173,
-                    "standard": 314.0
+                    "promo": 123,
+                    "standard": 247
                   },
                   {
                     "size": 100000,
-                    "promo": 292,
-                    "standard": 530.0
+                    "promo": 207,
+                    "standard": 413
                   },
                   {
                     "size": 200000,
-                    "promo": 503,
-                    "standard": 914.0
+                    "promo": 373,
+                    "standard": 747
                   }
                 ]
               }
@@ -170,48 +170,48 @@
                 "accounts": [
                   {
                     "size": 5000,
-                    "promo": 17,
-                    "standard": 36.0
+                    "promo": 22,
+                    "standard": 37
                   },
                   {
                     "size": 10000,
-                    "promo": 36,
-                    "standard": 65.0
+                    "promo": 39,
+                    "standard": 78
                   },
                   {
                     "size": 25000,
-                    "promo": 87,
-                    "standard": 158.0
+                    "promo": 88,
+                    "standard": 176
                   },
                   {
                     "size": 50000,
-                    "promo": 169,
-                    "standard": 308.0
+                    "promo": 173,
+                    "standard": 346
                   },
                   {
                     "size": 100000,
-                    "promo": 263,
-                    "standard": 478.0
+                    "promo": 261,
+                    "standard": 521
                   },
                   {
                     "size": 150000,
-                    "promo": 417,
-                    "standard": 758.0
+                    "promo": 421,
+                    "standard": 842
                   }
                 ]
               },
               {
-                "tier": "2-Step Standard",
-                "tagline": "5% daily loss · No consistency rule",
+                "tier": "2-Step Premium",
+                "tagline": "Pick a 3%, 4% or 5% daily loss and a 5% or 6% phase-2 target · prices shown are for the default options · 85% split",
                 "rules": {
                   "unit": "percent",
                   "phase1_target": 10,
                   "phase2_target": 5,
                   "funded_target": "n/a",
-                  "daily_loss": 5,
+                  "daily_loss": 3,
                   "max_loss": 10,
                   "drawdown_type": "static",
-                  "profit_split_max": 80,
+                  "profit_split_max": 85,
                   "min_trading_days": 3,
                   "consistency": "none",
                   "trading_period": "unlimited",
@@ -220,33 +220,33 @@
                 "accounts": [
                   {
                     "size": 5000,
-                    "promo": 17,
-                    "standard": 52.0
+                    "promo": 16,
+                    "standard": 27
                   },
                   {
                     "size": 10000,
-                    "promo": 50,
-                    "standard": 90.0
+                    "promo": 25,
+                    "standard": 50
                   },
                   {
                     "size": 25000,
-                    "promo": 129,
-                    "standard": 234.0
+                    "promo": 67,
+                    "standard": 133
                   },
                   {
                     "size": 50000,
-                    "promo": 197,
-                    "standard": 358.0
+                    "promo": 117,
+                    "standard": 233
                   },
                   {
                     "size": 100000,
-                    "promo": 345,
-                    "standard": 628.0
+                    "promo": 225,
+                    "standard": 450
                   },
                   {
                     "size": 200000,
-                    "promo": 659,
-                    "standard": 1198.0
+                    "promo": 475,
+                    "standard": 950
                   }
                 ]
               }
@@ -255,6 +255,57 @@
           {
             "program": "instant",
             "tiers": [
+              {
+                "tier": "Instant Daily",
+                "tagline": "No evaluation · 3% trailing max loss, no daily loss limit · 30-day account lifespan · Daily payouts",
+                "rules": {
+                  "unit": "percent",
+                  "phase1_target": "n/a",
+                  "phase2_target": "n/a",
+                  "funded_target": null,
+                  "daily_loss": "none",
+                  "max_loss": 3,
+                  "drawdown_type": "trailing",
+                  "profit_split_max": 80,
+                  "min_trading_days": 0,
+                  "consistency": "none",
+                  "trading_period": "30 days",
+                  "fee_refund": null
+                },
+                "accounts": [
+                  {
+                    "size": 1000,
+                    "promo": 14,
+                    "standard": 28
+                  },
+                  {
+                    "size": 2500,
+                    "promo": 31,
+                    "standard": 68
+                  },
+                  {
+                    "size": 5000,
+                    "promo": 58,
+                    "standard": 128
+                  },
+                  {
+                    "size": 10000,
+                    "promo": 103,
+                    "standard": 228
+                  },
+                  {
+                    "size": 25000,
+                    "promo": 238,
+                    "standard": 528
+                  },
+                  {
+                    "size": 50000,
+                    "promo": 412,
+                    "standard": 916
+                  }
+                ],
+                "promo_code": "XMAS55"
+              },
               {
                 "tier": "Instant GOAT",
                 "tagline": "No evaluation · Trailing daily and max loss · 15% consistency",
@@ -275,45 +326,46 @@
                 "accounts": [
                   {
                     "size": 5000,
-                    "promo": 59,
-                    "standard": 108.0
+                    "promo": 49,
+                    "standard": 108
                   },
                   {
                     "size": 10000,
-                    "promo": 87,
-                    "standard": 158.0
+                    "promo": 76,
+                    "standard": 170
                   },
                   {
                     "size": 25000,
-                    "promo": 175,
-                    "standard": 318.0
+                    "promo": 154,
+                    "standard": 343
                   },
                   {
                     "size": 50000,
-                    "promo": 268,
-                    "standard": 488.0
+                    "promo": 237,
+                    "standard": 527
                   },
                   {
                     "size": 100000,
-                    "promo": 448,
-                    "standard": 815.0
+                    "promo": 396,
+                    "standard": 880
                   },
                   {
                     "size": 200000,
-                    "promo": 915,
-                    "standard": 1663.0
+                    "promo": 808,
+                    "standard": 1796
                   },
                   {
                     "size": 300000,
-                    "promo": 1319,
-                    "standard": 2398.0
+                    "promo": 1165,
+                    "standard": 2589
                   },
                   {
                     "size": 400000,
-                    "promo": 1649,
-                    "standard": 2998.0
+                    "promo": 1457,
+                    "standard": 3237
                   }
-                ]
+                ],
+                "promo_code": "XMAS55"
               },
               {
                 "tier": "Instant HERO",
@@ -336,49 +388,50 @@
                   {
                     "size": 5000,
                     "promo": 17,
-                    "standard": 58.0
+                    "standard": 28
                   },
                   {
                     "size": 10000,
-                    "promo": 59,
-                    "standard": 107.0
+                    "promo": 48,
+                    "standard": 107
                   },
                   {
                     "size": 15000,
-                    "promo": 86,
-                    "standard": 157.0
+                    "promo": 71,
+                    "standard": 157
                   },
                   {
                     "size": 25000,
-                    "promo": 132,
-                    "standard": 240.0
+                    "promo": 108,
+                    "standard": 240
                   },
                   {
                     "size": 50000,
-                    "promo": 196,
-                    "standard": 357.0
+                    "promo": 161,
+                    "standard": 357
                   },
                   {
                     "size": 100000,
-                    "promo": 361,
-                    "standard": 657.0
+                    "promo": 296,
+                    "standard": 657
                   },
                   {
                     "size": 200000,
-                    "promo": 636,
-                    "standard": 1157.0
+                    "promo": 521,
+                    "standard": 1157
                   },
                   {
                     "size": 300000,
-                    "promo": 915,
-                    "standard": 1663.0
+                    "promo": 748,
+                    "standard": 1663
                   },
                   {
                     "size": 400000,
-                    "promo": 1282,
-                    "standard": 2330.0
+                    "promo": 1049,
+                    "standard": 2330
                   }
-                ]
+                ],
+                "promo_code": "XMAS55"
               },
               {
                 "tier": "Instant Premium",
@@ -400,40 +453,41 @@
                 "accounts": [
                   {
                     "size": 5000,
-                    "promo": 87,
-                    "standard": 158.0
+                    "promo": 67,
+                    "standard": 148
                   },
                   {
                     "size": 10000,
-                    "promo": 163,
-                    "standard": 297.0
+                    "promo": 148,
+                    "standard": 330
                   },
                   {
                     "size": 15000,
-                    "promo": 218,
-                    "standard": 397.0
+                    "promo": 216,
+                    "standard": 480
                   },
                   {
                     "size": 25000,
-                    "promo": 310,
-                    "standard": 563.0
+                    "promo": 298,
+                    "standard": 663
                   },
                   {
                     "size": 50000,
-                    "promo": 447,
-                    "standard": 813.0
+                    "promo": 418,
+                    "standard": 930
                   },
                   {
                     "size": 100000,
-                    "promo": 722,
-                    "standard": 1313.0
+                    "promo": 666,
+                    "standard": 1480
                   },
                   {
                     "size": 150000,
-                    "promo": 1172,
-                    "standard": 2130.0
+                    "promo": 1116,
+                    "standard": 2480
                   }
-                ]
+                ],
+                "promo_code": "XMAS55"
               }
             ]
           }

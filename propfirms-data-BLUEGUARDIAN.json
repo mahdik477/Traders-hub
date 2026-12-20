@@ -1,11 +1,11 @@
 {
   "_notes": {
-    "last_verified": "2026-10-20",
-    "source": "Live https://blueguardian.com/ plan selector read in Chrome on 2026-10-20 (CFD and Futures, every plan; each size button shows the discounted and full price), https://blueguardian.com/affiliates, help.blueguardian.com 'How to become an Affiliate?', Trustpilot (20 newest reviews) and Google Maps. Earlier sources (2026-10-11) listed in git history.",
-    "pricing": "standard = original price, promo = discounted price as displayed on each size button (25% off with code SPOOKY, shown site-wide on 2026-10-20; it replaced BG25). Prices are the same on every platform. A few promo prices moved by $1 against the earlier page data (rounding), Futures Reserve 50K changed from $112/$84 to $125/$94, and the Instant $300K is no longer offered (removed).",
+    "last_verified": "2026-12-19",
+    "source": "Live https://blueguardian.com/ plan selector re-read in the Claude browser on 2026-12-19 (CFD: Instant, 1 Step Standard, 1 Step Nano, 2 Step Standard, 2 Step Nano; Futures: Elite, Reserve, Zero, Direct; every size clicked for the futures rules). Futures rebuilt: Standard and Express are gone, Elite and Zero are new. CFD rules unchanged, all CFD prices changed. Code DECEMBER (40% off). Earlier: Live https://blueguardian.com/ plan selector read in Chrome on 2026-10-20 (CFD and Futures, every plan; each size button shows the discounted and full price), https://blueguardian.com/affiliates, help.blueguardian.com 'How to become an Affiliate?', Trustpilot (20 newest reviews) and Google Maps. Earlier sources (2026-10-11) listed in git history.",
+    "pricing": "standard = crossed-out price, promo = discounted price shown on each size button (40% off with code DECEMBER, shown site-wide on 2026-12-19; the banner also mentions DIRECT45 for futures Direct, not applied here because the page shows the DECEMBER price). Prices are the same on every platform. Instant 300K not offered.",
     "profit_split": "profit_split_max = the standard split without paid add-ons (help centre): Instant 80% (90% add-on), 1-Step Standard 85% (90% add-on), 1-Step Nano 85% (100% add-on), 2-Step Standard 85% (90% add-on), 2-Step Nano 80%. Futures 90%.",
-    "rules_detail": "Forex daily loss resets at 5pm EST from the higher of balance or equity. Minimum days are profitable days: Instant 5 (before payout), 1-Step and 2-Step Standard 3, 1-Step Nano none in the evaluation and 5 on the funded account, 2-Step Nano none. Consistency: Instant 20%; 1-Step Nano 50%; 2-Step Nano 50% on the funded account only. Futures: Standard has no consistency rule in the evaluation and 40% on the funded account; Reserve and Express have 40% in the evaluation only; Direct (no evaluation) uses 20% / 25% / 30% for payouts 1 / 2 / 3+, and a profit goal of $1,500 / $3,000 / $6,000 / $9,000 for the first payout.",
-    "payout_caps": "Futures Standard: first payout cap recorded ($1,500-$4,000), then $2,000-$4,500. Express: maximum daily payout ($600-$2,500). Reserve: flat cap per payout. Direct: no cap shown.",
+    "rules_detail": "Forex daily loss resets at 5pm EST from the higher of balance or equity. Minimum days are profitable days: Instant 5 (before payout), 1-Step and 2-Step Standard 3, 1-Step Nano none in the evaluation and 5 on the funded account, 2-Step Nano none. Consistency: Instant 20%; 1-Step Nano 50%; 2-Step Nano 50% on the funded account only. Futures (2026-12-19): Elite has no consistency rule in the evaluation and 40% when funded, soft-breach daily loss limit (none on 25K), payouts every 3 days; Reserve and Zero have 40% in the evaluation only; Reserve is shown with its daily-loss-limit option (cheaper than no limit); Zero has no daily loss limit and no payout cap; Direct (no evaluation) uses 20% / 25% / 30% for payouts 1 / 2 / 3+, with a first-payout profit goal of $1,500 / $3,000 / $6,000 / $9,000 and $1,000 / $2,000 / $4,000 / $6,000 after.",
+    "payout_caps": "Futures Elite: first payout cap recorded ($1,500 / $2,500 / $3,000 / $4,000), later payouts $2,000 / $3,000 / $3,500 / $4,500. Reserve: flat cap per payout ($1,000 / $2,000 / $2,500 / $3,000). Zero: no cap. Direct: no cap shown.",
     "not_listed": "Fast Track, Buy Now Pay Later, Instant Starter and legacy plans (1-Step Pro, 2-Step Pro, 3-Step) are not listed.",
     "payout_wording": "The site advertises a '24hr payout guarantee' (processing speed). We don't repeat this wording.",
     "company": "Footer: products and payment processing provided by Iconic Exchange FZCO, IFZA Business Park, DDP Dubai, UAE. No founding date stated on an official page.",
@@ -75,14 +75,14 @@
     "markets": [
       {
         "market": "forex",
-        "promo_code": "SPOOKY",
+        "promo_code": "DECEMBER",
         "programs": [
           {
             "program": "1-step",
             "tiers": [
               {
                 "tier": "1-Step Standard",
-                "tagline": "Trailing max loss \u00b7 90% split as a paid add-on",
+                "tagline": "Trailing max loss · 90% split as a paid add-on",
                 "rules": {
                   "unit": "percent",
                   "phase1_target": 9,
@@ -100,39 +100,39 @@
                 "accounts": [
                   {
                     "size": 5000,
-                    "promo": 30,
-                    "standard": 40
+                    "promo": 28,
+                    "standard": 46.67
                   },
                   {
                     "size": 10000,
-                    "promo": 50,
-                    "standard": 66
+                    "promo": 46.2,
+                    "standard": 77
                   },
                   {
                     "size": 25000,
-                    "promo": 101,
-                    "standard": 134
+                    "promo": 93.8,
+                    "standard": 156.33
                   },
                   {
                     "size": 50000,
-                    "promo": 150,
-                    "standard": 200
+                    "promo": 140,
+                    "standard": 233.33
                   },
                   {
                     "size": 100000,
-                    "promo": 299,
-                    "standard": 398
+                    "promo": 278.6,
+                    "standard": 464.33
                   },
                   {
                     "size": 200000,
-                    "promo": 552,
-                    "standard": 736
+                    "promo": 515.2,
+                    "standard": 858.67
                   }
                 ]
               },
               {
                 "tier": "1-Step Nano",
-                "tagline": "Cheapest 1-step \u00b7 50% consistency rule \u00b7 100% split as a paid add-on",
+                "tagline": "Cheapest 1-step · 50% consistency rule · 100% split as a paid add-on",
                 "rules": {
                   "unit": "percent",
                   "phase1_target": 10,
@@ -150,33 +150,33 @@
                 "accounts": [
                   {
                     "size": 5000,
-                    "promo": 20,
-                    "standard": 26.66
+                    "promo": 18.66,
+                    "standard": 31.1
                   },
                   {
                     "size": 10000,
-                    "promo": 29,
-                    "standard": 38.66
+                    "promo": 27.06,
+                    "standard": 45.1
                   },
                   {
                     "size": 25000,
-                    "promo": 59,
-                    "standard": 78.66
+                    "promo": 55.06,
+                    "standard": 91.77
                   },
                   {
                     "size": 50000,
-                    "promo": 120,
-                    "standard": 160
+                    "promo": 112,
+                    "standard": 186.67
                   },
                   {
                     "size": 100000,
-                    "promo": 240,
-                    "standard": 320
+                    "promo": 224,
+                    "standard": 373.33
                   },
                   {
                     "size": 200000,
-                    "promo": 439,
-                    "standard": 585
+                    "promo": 409.5,
+                    "standard": 682.5
                   }
                 ]
               }
@@ -187,7 +187,7 @@
             "tiers": [
               {
                 "tier": "2-Step Standard",
-                "tagline": "Static max loss \u00b7 90% split as a paid add-on",
+                "tagline": "Static max loss · 90% split as a paid add-on",
                 "rules": {
                   "unit": "percent",
                   "phase1_target": 8,
@@ -205,39 +205,39 @@
                 "accounts": [
                   {
                     "size": 5000,
-                    "promo": 24,
-                    "standard": 32
+                    "promo": 22.4,
+                    "standard": 37.33
                   },
                   {
                     "size": 10000,
-                    "promo": 56,
-                    "standard": 75
+                    "promo": 52.5,
+                    "standard": 87.5
                   },
                   {
                     "size": 25000,
-                    "promo": 116,
-                    "standard": 154
+                    "promo": 107.8,
+                    "standard": 179.67
                   },
                   {
                     "size": 50000,
-                    "promo": 174,
-                    "standard": 232
+                    "promo": 162.4,
+                    "standard": 270.67
                   },
                   {
                     "size": 100000,
-                    "promo": 347,
-                    "standard": 463
+                    "promo": 324.1,
+                    "standard": 540.17
                   },
                   {
                     "size": 200000,
-                    "promo": 698,
-                    "standard": 930
+                    "promo": 651,
+                    "standard": 1085
                   }
                 ]
               },
               {
                 "tier": "2-Step Nano",
-                "tagline": "Cheapest 2-step \u00b7 50% consistency rule on the funded account",
+                "tagline": "Cheapest 2-step · 50% consistency rule on the funded account",
                 "rules": {
                   "unit": "percent",
                   "phase1_target": 8,
@@ -255,23 +255,23 @@
                 "accounts": [
                   {
                     "size": 25000,
-                    "promo": 50,
-                    "standard": 66.66
+                    "promo": 46.66,
+                    "standard": 77.77
                   },
                   {
                     "size": 50000,
-                    "promo": 95,
-                    "standard": 127
+                    "promo": 88.9,
+                    "standard": 148.17
                   },
                   {
                     "size": 100000,
-                    "promo": 179,
-                    "standard": 239
+                    "promo": 167.3,
+                    "standard": 278.83
                   },
                   {
                     "size": 200000,
-                    "promo": 345,
-                    "standard": 460
+                    "promo": 322,
+                    "standard": 536.67
                   }
                 ]
               }
@@ -282,7 +282,7 @@
             "tiers": [
               {
                 "tier": "Instant",
-                "tagline": "No evaluation \u00b7 20% consistency \u00b7 90% split as a paid add-on",
+                "tagline": "No evaluation · 20% consistency · 90% split as a paid add-on",
                 "rules": {
                   "unit": "percent",
                   "phase1_target": "n/a",
@@ -300,38 +300,38 @@
                 "accounts": [
                   {
                     "size": 5000,
-                    "promo": 54,
-                    "standard": 72
+                    "promo": 50.4,
+                    "standard": 84
                   },
                   {
                     "size": 10000,
-                    "promo": 75,
-                    "standard": 100
+                    "promo": 70,
+                    "standard": 116.67
                   },
                   {
                     "size": 25000,
-                    "promo": 156,
-                    "standard": 208
+                    "promo": 145.6,
+                    "standard": 242.67
                   },
                   {
                     "size": 50000,
-                    "promo": 243,
-                    "standard": 324
+                    "promo": 226.8,
+                    "standard": 378
                   },
                   {
                     "size": 100000,
-                    "promo": 467,
-                    "standard": 623
+                    "promo": 436.1,
+                    "standard": 726.83
                   },
                   {
                     "size": 200000,
-                    "promo": 716,
-                    "standard": 954
+                    "promo": 728,
+                    "standard": 1213.33
                   },
                   {
                     "size": 400000,
-                    "promo": 1650,
-                    "standard": 2200
+                    "promo": 1540,
+                    "standard": 2566.67
                   }
                 ]
               }
@@ -341,14 +341,14 @@
       },
       {
         "market": "futures",
-        "promo_code": "SPOOKY",
+        "promo_code": "DECEMBER",
         "programs": [
           {
             "program": "evaluation",
             "tiers": [
               {
-                "tier": "Standard",
-                "tagline": "One-time fee \u00b7 No consistency rule in the evaluation, 40% when funded \u00b7 No daily loss limit on 25K",
+                "tier": "Elite",
+                "tagline": "One-time fee · No consistency rule in the evaluation, 40% when funded · Payouts every 3 days · Daily loss limit is a soft breach (none on 25K)",
                 "billing": "one-time",
                 "rules": {
                   "unit": "usd",
@@ -366,8 +366,8 @@
                     "max_loss": 1000,
                     "max_contracts": 1,
                     "payout_cap": 1500,
-                    "promo": 116,
-                    "standard": 154
+                    "promo": 99,
+                    "standard": 165
                   },
                   {
                     "size": 50000,
@@ -376,8 +376,8 @@
                     "max_loss": 2000,
                     "max_contracts": 4,
                     "payout_cap": 2500,
-                    "promo": 157,
-                    "standard": 209
+                    "promo": 139,
+                    "standard": 231.67
                   },
                   {
                     "size": 100000,
@@ -386,8 +386,8 @@
                     "max_loss": 3500,
                     "max_contracts": 8,
                     "payout_cap": 3000,
-                    "promo": 248,
-                    "standard": 330
+                    "promo": 219,
+                    "standard": 365
                   },
                   {
                     "size": 150000,
@@ -396,14 +396,69 @@
                     "max_loss": 5000,
                     "max_contracts": 12,
                     "payout_cap": 4000,
-                    "promo": 318,
-                    "standard": 424
+                    "promo": 299,
+                    "standard": 498.33
                   }
                 ]
               },
               {
                 "tier": "Reserve",
-                "tagline": "One-time fee \u00b7 No daily loss limit \u00b7 40% consistency in the evaluation only",
+                "tagline": "One-time fee · Price shown with the daily loss limit option (a no-limit option costs more) · 40% consistency in the evaluation only · Flat payout cap",
+                "billing": "one-time",
+                "rules": {
+                  "unit": "usd",
+                  "drawdown_type": "EOD trailing",
+                  "consistency_pct": 40,
+                  "min_trading_days": null,
+                  "profit_split_max": 90,
+                  "fee_refund": null
+                },
+                "accounts": [
+                  {
+                    "size": 25000,
+                    "profit_target": 1500,
+                    "daily_loss": 600,
+                    "max_loss": 1000,
+                    "max_contracts": 2,
+                    "payout_cap": 1000,
+                    "promo": 54,
+                    "standard": 90
+                  },
+                  {
+                    "size": 50000,
+                    "profit_target": 3000,
+                    "daily_loss": 1200,
+                    "max_loss": 2000,
+                    "max_contracts": 4,
+                    "payout_cap": 2000,
+                    "promo": 89,
+                    "standard": 148.33
+                  },
+                  {
+                    "size": 100000,
+                    "profit_target": 6000,
+                    "daily_loss": 1700,
+                    "max_loss": 3000,
+                    "max_contracts": 8,
+                    "payout_cap": 2500,
+                    "promo": 159,
+                    "standard": 265
+                  },
+                  {
+                    "size": 150000,
+                    "profit_target": 9000,
+                    "daily_loss": 3000,
+                    "max_loss": 4500,
+                    "max_contracts": 12,
+                    "payout_cap": 3000,
+                    "promo": 224,
+                    "standard": 373.33
+                  }
+                ]
+              },
+              {
+                "tier": "Zero",
+                "tagline": "One-time fee · No daily loss limit · 40% consistency in the evaluation only · Daily payouts with no payout cap",
                 "billing": "one-time",
                 "rules": {
                   "unit": "usd",
@@ -420,9 +475,9 @@
                     "daily_loss": "none",
                     "max_loss": 1000,
                     "max_contracts": 2,
-                    "payout_cap": 1000,
-                    "promo": 48,
-                    "standard": 64
+                    "payout_cap": "none",
+                    "promo": 84,
+                    "standard": 140
                   },
                   {
                     "size": 50000,
@@ -430,84 +485,29 @@
                     "daily_loss": "none",
                     "max_loss": 2000,
                     "max_contracts": 4,
-                    "payout_cap": 2000,
-                    "promo": 94,
-                    "standard": 125
+                    "payout_cap": "none",
+                    "promo": 119,
+                    "standard": 198.33
                   },
                   {
                     "size": 100000,
                     "profit_target": 6000,
                     "daily_loss": "none",
                     "max_loss": 3000,
-                    "max_contracts": 8,
-                    "payout_cap": 2500,
-                    "promo": 111,
-                    "standard": 148
+                    "max_contracts": 6,
+                    "payout_cap": "none",
+                    "promo": 184,
+                    "standard": 306.67
                   },
                   {
                     "size": 150000,
                     "profit_target": 9000,
                     "daily_loss": "none",
                     "max_loss": 4500,
-                    "max_contracts": 12,
-                    "payout_cap": 3000,
-                    "promo": 222,
-                    "standard": 296
-                  }
-                ]
-              },
-              {
-                "tier": "Express",
-                "tagline": "One-time fee \u00b7 Daily payouts \u00b7 40% consistency in the evaluation only",
-                "billing": "one-time",
-                "rules": {
-                  "unit": "usd",
-                  "drawdown_type": "EOD trailing",
-                  "consistency_pct": 40,
-                  "min_trading_days": null,
-                  "profit_split_max": 90,
-                  "fee_refund": null
-                },
-                "accounts": [
-                  {
-                    "size": 25000,
-                    "profit_target": 1500,
-                    "daily_loss": "none",
-                    "max_loss": 1000,
-                    "max_contracts": 1,
-                    "payout_cap": 600,
-                    "promo": 65,
-                    "standard": 86
-                  },
-                  {
-                    "size": 50000,
-                    "profit_target": 3000,
-                    "daily_loss": 1000,
-                    "max_loss": 2000,
-                    "max_contracts": 4,
-                    "payout_cap": 1100,
-                    "promo": 98,
-                    "standard": 130
-                  },
-                  {
-                    "size": 100000,
-                    "profit_target": 6000,
-                    "daily_loss": 1500,
-                    "max_loss": 3000,
-                    "max_contracts": 8,
-                    "payout_cap": 1500,
-                    "promo": 154,
-                    "standard": 205
-                  },
-                  {
-                    "size": 150000,
-                    "profit_target": 9000,
-                    "daily_loss": 2250,
-                    "max_loss": 4500,
-                    "max_contracts": 12,
-                    "payout_cap": 2500,
-                    "promo": 240,
-                    "standard": 320
+                    "max_contracts": 10,
+                    "payout_cap": "none",
+                    "promo": 254,
+                    "standard": 423.33
                   }
                 ]
               }
@@ -518,7 +518,7 @@
             "tiers": [
               {
                 "tier": "Direct",
-                "tagline": "No evaluation \u00b7 Consistency 20% for the first payout, rising to 30%",
+                "tagline": "No evaluation · Consistency 20% for the first payout, rising to 30% · Profit goal before each payout",
                 "billing": "one-time",
                 "rules": {
                   "unit": "usd",
@@ -536,8 +536,8 @@
                     "max_loss": 1500,
                     "max_contracts": 1,
                     "payout_cap": null,
-                    "promo": 263,
-                    "standard": 350
+                    "promo": 219,
+                    "standard": 365
                   },
                   {
                     "size": 50000,
@@ -546,8 +546,8 @@
                     "max_loss": 2000,
                     "max_contracts": 4,
                     "payout_cap": null,
-                    "promo": 339,
-                    "standard": 452
+                    "promo": 349,
+                    "standard": 581.67
                   },
                   {
                     "size": 100000,
@@ -557,7 +557,7 @@
                     "max_contracts": 8,
                     "payout_cap": null,
                     "promo": 449,
-                    "standard": 598.67
+                    "standard": 748.33
                   },
                   {
                     "size": 150000,
@@ -566,8 +566,8 @@
                     "max_loss": 4500,
                     "max_contracts": 12,
                     "payout_cap": null,
-                    "promo": 539,
-                    "standard": 718.67
+                    "promo": 549,
+                    "standard": 915
                   }
                 ]
               }
