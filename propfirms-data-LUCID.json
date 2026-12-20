@@ -227,7 +227,7 @@
               },
               {
                 "tier": "LucidPro",
-                "tagline": "No activation fee · Pass in 1 day · Price shown with daily loss limit and on-demand payouts on (options change the price)",
+                "tagline": "No activation fee · 1 trading day minimum · Price shown with daily loss limit and on-demand payouts on (options change the price)",
                 "billing": "one-time",
                 "rules": {
                   "unit": "usd",

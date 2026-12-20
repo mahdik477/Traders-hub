@@ -2,7 +2,7 @@
   "_notes": {
     "last_verified": "2026-12-19",
     "source": "Live https://www.goatfundedtrader.com/ account picker re-read in the Claude browser on 2026-12-19 (1 step: GOAT; 2 step: GOAT and PREMIUM; Instant: DAILY, HERO, GOAT, PREMIUM; every size, default options): every price rebuilt. Codes: XMAS50 (50% off 1 and 2 step) and XMAS55 (55% off instant), replacing GFT45. 2-Step 'Standard' is now called PREMIUM on the site (new prices, 85% split, selectable daily loss). New Instant Daily tier added. The picker's $99 100K 2-step 'Limited Time' special is not recorded. Earlier: Live https://www.goatfundedtrader.com/ read in Chrome on 2026-10-20: pricing widget (2-Step GOAT $5K/$100K/$150K confirmed on screen) and the page's own pricing script (all list prices - identical to 2026-10-11), /affiliate, Trustpilot (20 newest reviews) and Google Maps. Earlier sources listed in git history.",
-    "pricing": "standard = list price from the page's pricing script; promo = the price the same script displays: list price minus the site-wide 45% (code GFT45), rounded, except 2-Step GOAT 5K, 2-Step Standard 5K and Instant HERO 5K, which the script fixes at $17. The page's static placeholder text didn't match the script for one size, so confirm prices with a screenshot. A separate 50% code (FIRSTGFT) is for first-time customers. Re-checked 2026-10-20: list prices unchanged and GFT45 (45% off all accounts) still shown, so promo prices stand. Also shown: code FIRST / FIRSTGFT, 50% off a new customer's first account (not applied here), and a limited-time '2-Step' $100K promo account at $99 (list $478, added to the site 2026-10-19) - not listed.",
+    "pricing": "standard = list price from the account picker; promo = the discounted price the picker shows with the current code (2026-12-19): XMAS50, 50% off 1-step and 2-step plans (market code); XMAS55, 55% off Instant plans (set per tier). These replace GFT45.",
     "rules_detail": "1-Step: 10% target, 3% daily (accounts bought from 1 Aug 2026), 6% static max loss, 3 profitable days, $3,000 daily profit cap on the funded account. 2-Step GOAT: 8% then 6%, 4% daily, 10% static, 3 profitable days per phase. 2-Step Standard: 10% then 5%, 5% daily, 10% static. Instant GOAT: 3% daily and 6% max (both trailing), 15% consistency, 5 profitable days per payout, 2% floating-loss limit. Instant HERO: 3% / 5% trailing, 15% consistency, 6 profitable days, 1% floating-loss limit, 90% split (100% add-on). Instant Premium: 3% daily, 6% intraday trailing, no consistency rule, 5 profitable days, 80% split. Funded accounts on evaluation models need 4 profitable days per payout for accounts bought from late July 2026.",
     "fee_refund": "Homepage pricing card: 'One-time 100% refundable fee' for challenges; the conditions are not stated. Instant: not stated (null).",
     "not_listed": "GOAT Blitz (sold only on some weekends), 2-Step PRO, 3-Step (retired), Goat Stride and $1 GOAT promotions are not listed.",
@@ -257,7 +257,7 @@
             "tiers": [
               {
                 "tier": "Instant Daily",
-                "tagline": "No evaluation · 3% trailing max loss, no daily loss limit · 30-day account lifespan · Daily payouts · Discounted price is with code XMAS55",
+                "tagline": "No evaluation · 3% trailing max loss, no daily loss limit · 30-day account lifespan · Daily payouts",
                 "rules": {
                   "unit": "percent",
                   "phase1_target": "n/a",
@@ -303,11 +303,12 @@
                     "promo": 412,
                     "standard": 916
                   }
-                ]
+                ],
+                "promo_code": "XMAS55"
               },
               {
                 "tier": "Instant GOAT",
-                "tagline": "No evaluation · Trailing daily and max loss · 15% consistency · Discounted price is with code XMAS55",
+                "tagline": "No evaluation · Trailing daily and max loss · 15% consistency",
                 "rules": {
                   "unit": "percent",
                   "phase1_target": "n/a",
@@ -363,11 +364,12 @@
                     "promo": 1457,
                     "standard": 3237
                   }
-                ]
+                ],
+                "promo_code": "XMAS55"
               },
               {
                 "tier": "Instant HERO",
-                "tagline": "No evaluation · 5% trailing max loss · 100% split as a paid add-on · Discounted price is with code XMAS55",
+                "tagline": "No evaluation · 5% trailing max loss · 100% split as a paid add-on",
                 "rules": {
                   "unit": "percent",
                   "phase1_target": "n/a",
@@ -428,11 +430,12 @@
                     "promo": 1049,
                     "standard": 2330
                   }
-                ]
+                ],
+                "promo_code": "XMAS55"
               },
               {
                 "tier": "Instant Premium",
-                "tagline": "No evaluation · No consistency rule · Discounted price is with code XMAS55",
+                "tagline": "No evaluation · No consistency rule",
                 "rules": {
                   "unit": "percent",
                   "phase1_target": "n/a",
@@ -483,7 +486,8 @@
                     "promo": 1116,
                     "standard": 2480
                   }
-                ]
+                ],
+                "promo_code": "XMAS55"
               }
             ]
           }
