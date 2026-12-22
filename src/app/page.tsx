@@ -103,11 +103,18 @@ function fundedAccountsSnapshot(): SnapshotItem[] {
       name: firm.name,
       logo: firm.logo,
       logoBg: firm.logoBg,
-      primary: cheapest ? money(cheapest.lowestPrice!, firm.currency) + (cheapest.monthly ? "/mo" : "") : null,
+      // Full price, not the code price: discounts sit on the firm's page under the full price.
+      primary: cheapest
+        ? money(cheapest.standardPrice ?? cheapest.lowestPrice!, firm.currency) + (cheapest.monthly ? "/mo" : "")
+        : null,
       price: cheapest
-        ? { amount: cheapest.lowestPrice!, currency: firm.currency, suffix: cheapest.monthly ? "/mo" : "" }
+        ? {
+            amount: cheapest.standardPrice ?? cheapest.lowestPrice!,
+            currency: firm.currency,
+            suffix: cheapest.monthly ? "/mo" : "",
+          }
         : undefined,
-      secondary: splits.length > 0 ? `up to ${Math.max(...splits)}% split` : null,
+      secondary: splits.length > 0 ? `you keep up to ${Math.max(...splits)}%` : null,
     };
   });
 }
@@ -267,7 +274,7 @@ const EXPLORE_META: Record<
   },
   "funded-accounts": {
     icon: ShieldIcon,
-    blurb: "Evaluation fees, account sizes, drawdown rules and profit splits — pulled from each firm's own pricing page, not a sales call.",
+    blurb: "Evaluation fees, account sizes, drawdown rules and profit splits — taken from each firm's own pricing page, not from sales copy.",
   },
   courses: {
     icon: BookIcon,
@@ -619,7 +626,7 @@ function SnapshotList({ items }: { items: SnapshotItem[] }) {
         const row = (
           <>
             <FirmBadge name={item.name} logo={item.logo} logoBg={item.logoBg} />
-            <span className="min-w-0 flex-1 truncate font-semibold">{item.name}</span>
+            <span className="min-w-0 flex-1 line-clamp-2 break-words font-semibold leading-snug">{item.name}</span>
             {(item.primary || item.price || item.secondary) && (
               <span className="shrink-0 text-right">
                 {item.price ? (

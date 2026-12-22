@@ -138,8 +138,8 @@ function DealCard({ deal: d, index }: { deal: Deal; index: number }) {
       {d.example && (
         <p className="mt-4 text-sm text-foreground/90">
           <span className="font-semibold">Example: </span>
-          {d.example.plan}, {sizeLabel(d.example.size, d.currency)} — {format(d.example.promo, d.currency)}
-          {period} <span className="text-subtle line-through">{format(d.example.standard, d.currency)}{period}</span>
+          {d.example.plan}, {sizeLabel(d.example.size, d.currency)} — {format(d.example.standard, d.currency)}
+          {period}, <span className="font-semibold text-accent">{format(d.example.promo, d.currency)}{period} with the code</span>
           {d.discountedAccounts > 1 && (
             <span className="text-muted">
               {" "}
@@ -152,12 +152,12 @@ function DealCard({ deal: d, index }: { deal: Deal; index: number }) {
       <p className={`meta mt-3 ${stale ? "text-warning" : ""}`}>
         {d.lastVerified ? (
           <>
-            Verified on the firm&apos;s pricing page {formatDate(d.lastVerified)}
+            Seen on the firm&apos;s pricing page {formatDate(d.lastVerified)}
             {age != null && ` (${age === 0 ? "today" : `${age} day${age === 1 ? "" : "s"} ago`})`}.
             {stale && " Over a month old — the code may have ended, so check before you rely on it."}
           </>
         ) : (
-          "Verification date not recorded for this firm."
+          "Date last seen not recorded for this firm."
         )}
       </p>
 

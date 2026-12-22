@@ -348,10 +348,17 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
                   {cheapest && (
                     <>
                       <div className="eyebrow">From</div>
-                      <div className="figure-lg mt-1 text-accent">
-                        {format(cheapest.lowestPrice!, firm.currency)}
-                        {cheapest.monthly && <span className="ml-1 text-sm font-medium text-muted">/month</span>}
+                      {/* Full price first, discount underneath with its code. */}
+                      <div className="figure-lg mt-1 text-foreground">
+                        {format(cheapest.standardPrice ?? cheapest.lowestPrice!, firm.currency)}
+                        <span className="ml-1 text-sm font-medium text-muted">{cheapest.monthly ? "/month" : "one-time"}</span>
                       </div>
+                      {cheapest.promoPrice != null && cheapest.standardPrice != null && (
+                        <p className="mt-0.5 text-sm font-semibold text-accent">
+                          {format(cheapest.promoPrice, firm.currency)}
+                          {cheapest.monthly ? "/month" : ""} {cheapest.discountLabel ?? "with the current promo"}
+                        </p>
+                      )}
                     </>
                   )}
                   {(splits.length > 0 || (minSize != null && maxSize != null) || matches.length > 0) && (
@@ -363,12 +370,12 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
                           : [splits.length > 0, minSize != null && maxSize != null, matches.length > 0].filter(Boolean)
                                 .length === 2
                             ? "grid-cols-2"
-                            : "grid-cols-[1fr_1.4fr_1fr]"
+                            : "grid-cols-2 sm:grid-cols-[1fr_1.4fr_1fr]"
                       }`}
                     >
                       {splits.length > 0 && (
                         <div className="stat-cell">
-                          <dt className="eyebrow">Max split</dt>
+                          <dt className="eyebrow">You keep up to</dt>
                           <dd className="stat-value">{Math.max(...splits)}%</dd>
                         </div>
                       )}
@@ -385,7 +392,7 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
                         </div>
                       )}
                       {matches.length > 0 && (
-                        <div className="stat-cell">
+                        <div className="stat-cell max-sm:hidden">
                           <dt className="eyebrow">Accounts</dt>
                           <dd className="stat-value">{matches.length}</dd>
                         </div>
@@ -395,7 +402,7 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
 
                   {/* The whole card is clickable through the name link's overlay. */}
                   <div className="relative z-10 mt-4 flex gap-2">
-                    <Link href={`/funded-accounts/${firm.id}${query}`} className="btn btn-soft min-w-0 flex-1 whitespace-nowrap px-3">
+                    <Link href={`/funded-accounts/${firm.id}${query}`} className="btn btn-soft min-w-0 flex-1 whitespace-nowrap px-3 max-sm:hidden">
                       View challenges
                       <span className="sr-only"> — {firm.name}</span>
                       <span aria-hidden="true">→</span>
@@ -416,6 +423,16 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
                       {inCompare ? "Comparing" : "Compare"}
                       <span className="sr-only"> — {firm.name}</span>
                     </button>
+                    {/* Phones: one row of buttons keeps the card short; the card itself opens the firm page. */}
+                    {visit && (
+                      <VisitSiteLink
+                        href={visit.href}
+                        firmName={firm.name}
+                        sponsored={visit.sponsored}
+                        variant="outline"
+                        className="min-w-0 flex-1 sm:hidden"
+                      />
+                    )}
                   </div>
                   {visit && (
                     <VisitSiteLink
@@ -423,7 +440,7 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
                       firmName={firm.name}
                       sponsored={visit.sponsored}
                       variant="outline"
-                      className="relative z-10 mt-2 w-full"
+                      className="relative z-10 mt-2 w-full max-sm:hidden"
                     />
                   )}
                 </div>

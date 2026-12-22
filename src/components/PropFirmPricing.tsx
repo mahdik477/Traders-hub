@@ -144,12 +144,15 @@ export default function PropFirmPricing({
                     {p.full == null ? (
                       <CellValue value={null} rowLabel="Price" />
                     ) : p.discounted ? (
+                      // Full price first, discount underneath with its code.
                       <>
-                        <div className="figure text-accent">{p.discountedAmount != null ? format(p.discountedAmount, firm.currency) + p.period : p.discounted}</div>
+                        <div className="figure text-foreground">
+                          <span className="sr-only">Full price </span>
+                          {p.fullAmount != null ? format(p.fullAmount, firm.currency) + p.period : p.full}
+                        </div>
                         <div className="mt-1.5 flex flex-col items-center gap-1">
-                          <span className="text-xs text-subtle line-through">
-                            <span className="sr-only">Full price </span>
-                            {p.fullAmount != null ? format(p.fullAmount, firm.currency) + p.period : p.full}
+                          <span className="text-sm font-semibold text-accent">
+                            {p.discountedAmount != null ? format(p.discountedAmount, firm.currency) + p.period : p.discounted}
                           </span>
                           <span className="badge badge-promo">{p.discountLabel}</span>
                         </div>

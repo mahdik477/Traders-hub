@@ -24,8 +24,8 @@ export async function GET(_req: Request, ctx: RouteContext<"/api/og/firm/[id]">)
 
   const facts = [
     markets,
-    cheapest ? `From ${money(cheapest.lowestPrice!, firm.currency)}${cheapest.monthly ? "/mo" : ""}` : null,
-    splits.length ? `Up to ${Math.max(...splits)}% split` : null,
+    cheapest ? `From ${money(cheapest.standardPrice ?? cheapest.lowestPrice!, firm.currency)}${cheapest.monthly ? "/mo" : ""}` : null,
+    splits.length ? `You keep up to ${Math.max(...splits)}%` : null,
   ].filter((x): x is string => !!x);
 
   return ogCard({
