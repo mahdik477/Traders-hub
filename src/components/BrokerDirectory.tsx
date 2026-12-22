@@ -274,7 +274,14 @@ function Directory({ brokers, initialQuery }: { brokers: BrokerView[]; initialQu
           </button>
         )}
       </div>
-      <details className="group mt-2 max-w-2xl">
+      {/* One short line up top; the full ordering note sits under the list. */}
+      <p className="meta mt-2 max-w-2xl">
+        Recommended = a broker we partner with and may earn a commission from; partners are listed first.{" "}
+        <a href="#broker-order" className="underline underline-offset-2 hover:text-foreground">
+          How this list is ordered
+        </a>
+      </p>
+      <details className="group mt-1 max-w-2xl">
         <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 text-xs text-muted underline underline-offset-2 hover:text-foreground [&::-webkit-details-marker]:hidden">
           <span aria-hidden="true">ⓘ</span> How the country filter works
         </summary>
@@ -330,7 +337,7 @@ function Directory({ brokers, initialQuery }: { brokers: BrokerView[]; initialQu
         </div>
       )}
       {/* How the list is ordered sits under the list, so the top of the page stays short. */}
-      <p className="meta mt-8 max-w-2xl border-t border-border pt-4">
+      <p id="broker-order" className="meta mt-8 max-w-2xl scroll-mt-24 border-t border-border pt-4">
         Order: brokers we partner with (marked Recommended; we may earn a commission from them) always stay at the
         top, under every sort. The rest follow a fixed default order, or the Sort you pick. Neither is a score.
       </p>
