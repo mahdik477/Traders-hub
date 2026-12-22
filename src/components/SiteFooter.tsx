@@ -28,6 +28,15 @@ export default function SiteFooter() {
           <Link href="/privacy" className="underline hover:text-foreground">
             View our privacy policy
           </Link>
+          <Link href="/terms" className="underline hover:text-foreground">
+            Terms of use
+          </Link>
+          <Link href="/about" className="underline hover:text-foreground">
+            About
+          </Link>
+          <Link href="/contact" className="underline hover:text-foreground">
+            Contact
+          </Link>
           <TourLink />
         </p>
         <p className="text-xs text-subtle">

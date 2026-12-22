@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE_NAME } from "@/lib/sections";
+import { BUSINESS, placeholder } from "@/lib/business";
 import PageIntro from "@/components/PageIntro";
 
 export const metadata: Metadata = { title: "Privacy Policy" };
@@ -16,6 +17,8 @@ export const metadata: Metadata = { title: "Privacy Policy" };
 //   * no marketing or alert emails are sent yet (only account emails: sign-in link, confirm
 //     address, password reset); the alert tick is a recorded preference only.
 // Update this page the day any of that changes (an email tool, analytics…).
+const privacyEmail = BUSINESS.privacyEmail ?? BUSINESS.contactEmail;
+
 export default function PrivacyPage() {
   return (
     <div className="max-w-3xl">
@@ -232,10 +235,15 @@ export default function PrivacyPage() {
           <h2 className="section-title text-foreground">Contact us</h2>
           <p className="mt-2">
             For any question about this policy, or to exercise any of the rights above, contact us at{" "}
-            <a href="mailto:privacy@tradox.io" className="text-accent hover:underline">
-              privacy@tradox.io
-            </a>
-            . (Placeholder address — replace with the real contact inbox before launch.)
+            {privacyEmail ? (
+              <a href={`mailto:${privacyEmail}`} className="text-accent hover:underline">
+                {privacyEmail}
+              </a>
+            ) : (
+              placeholder(null, "Privacy email")
+            )}
+            . This site is operated by {placeholder(BUSINESS.legalName, "Business name")}, which is responsible for your
+            data under this policy.
           </p>
         </section>
       </div>
