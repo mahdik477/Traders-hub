@@ -543,7 +543,7 @@ export default function Home() {
       {/* separate "try the simulator" section — the candle preview below  */}
       {/* now carries that job for Strategies specifically.                */}
       {/* ---------------------------------------------------------------- */}
-      <DealsStrip deals={collectDeals(propFirms)} builtAt={new Date().toISOString()} id="home-deals" className="border-t border-border py-14" />
+      <DealsStrip deals={collectDeals(propFirms)} builtAt={new Date().toISOString()} id="home-deals" className="border-t border-border py-14" variant="cards-desktop" />
 
       <section id="explore" aria-labelledby="explore-heading" className="scroll-mt-20 border-t border-border py-14">
         <h2 id="explore-heading" className="display-title section-title">

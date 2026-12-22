@@ -22,6 +22,7 @@ export default function DealsStrip({
   limit = 4,
   id = "deals-strip",
   className = "",
+  variant = "cards",
 }: {
   deals: Deal[];
   /** When the page was built (ISO). Used for the first render so the server
@@ -30,6 +31,10 @@ export default function DealsStrip({
   limit?: number;
   id?: string;
   className?: string;
+  /** "cards": the code cards everywhere. "line": one short row that links to
+   *  /deals (keeps listings near the top). "cards-desktop": cards on wider
+   *  screens, the short row on phones. */
+  variant?: "cards" | "line" | "cards-desktop";
 }) {
   const [now, setNow] = useState(() => new Date(builtAt));
   useEffect(() => {
@@ -46,16 +51,41 @@ export default function DealsStrip({
   const shown = deals
     .filter((d) => (seen.has(d.firmId) ? false : (seen.add(d.firmId), true)))
     .slice(0, limit);
+  const summary = `${deals.length} discount${deals.length === 1 ? "" : "s"} across ${firms} prop firm${firms === 1 ? "" : "s"}, checked in the last ${FRESH_DAYS} days.`;
+  const line = (
+    <Link
+      href="/deals"
+      className="lift-card flex min-h-12 items-center gap-3 rounded-xl border border-accent/40 bg-accent/10 px-4 py-2.5 text-sm"
+    >
+      <TagIcon className="size-4 shrink-0 text-accent" />
+      <span className="min-w-0 flex-1">
+        <span id={`${id}-heading`} className="font-semibold text-foreground">
+          Deals &amp; promo codes
+        </span>
+        <span className="block text-xs text-muted">{summary}</span>
+      </span>
+      <span className="shrink-0 font-semibold text-accent">See all</span>
+      <ChevronRightIcon className="size-4 shrink-0 text-accent" />
+    </Link>
+  );
+  if (variant === "line") {
+    return (
+      <section aria-labelledby={`${id}-heading`} data-tour="deals" className={className}>
+        {line}
+      </section>
+    );
+  }
   return (
     <section aria-labelledby={`${id}-heading`} data-tour="deals" className={className}>
-      <div className="rounded-2xl border border-accent/40 bg-accent/10 p-5 sm:p-6">
+      {variant === "cards-desktop" && <div className="sm:hidden">{line}</div>}
+      <div className={`rounded-2xl border border-accent/40 bg-accent/10 p-5 sm:p-6 ${variant === "cards-desktop" ? "max-sm:hidden" : ""}`}>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex min-w-0 items-start gap-3">
             <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-gold-fill text-gold-ink">
               <TagIcon className="size-5" />
             </span>
             <div className="min-w-0">
-              <h2 id={`${id}-heading`} className="section-title text-xl sm:text-2xl">
+              <h2 id={variant === "cards-desktop" ? undefined : `${id}-heading`} className="section-title text-xl sm:text-2xl">
                 Deals &amp; promo codes
               </h2>
               <p className="mt-1 text-sm text-muted sm:text-base">
