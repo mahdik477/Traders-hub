@@ -274,11 +274,7 @@ function Directory({ brokers, initialQuery }: { brokers: BrokerView[]; initialQu
           </button>
         )}
       </div>
-      <p className="meta mt-2 max-w-2xl">
-        Order: brokers we partner with (marked Recommended; we may earn a commission from them) always stay at the
-        top, under every sort. The rest follow a fixed default order, or the Sort you pick. Neither is a score.
-      </p>
-      <details className="group mt-1 max-w-2xl">
+      <details className="group mt-2 max-w-2xl">
         <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 text-xs text-muted underline underline-offset-2 hover:text-foreground [&::-webkit-details-marker]:hidden">
           <span aria-hidden="true">ⓘ</span> How the country filter works
         </summary>
@@ -333,6 +329,11 @@ function Directory({ brokers, initialQuery }: { brokers: BrokerView[]; initialQu
           </button>
         </div>
       )}
+      {/* How the list is ordered sits under the list, so the top of the page stays short. */}
+      <p className="meta mt-8 max-w-2xl border-t border-border pt-4">
+        Order: brokers we partner with (marked Recommended; we may earn a commission from them) always stay at the
+        top, under every sort. The rest follow a fixed default order, or the Sort you pick. Neither is a score.
+      </p>
     </div>
   );
 }
