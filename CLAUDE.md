@@ -26,10 +26,10 @@ Section list lives in `src/lib/sections.ts` (header, homepage cards and
 
 | Section | Route | Status |
 |---|---|---|
-| Funded accounts (prop firms) | `/funded-accounts` | **live** — forex, futures and "both" firms (one `propfirms-data-<NAME>.json` each). Some data files still record a dated `review_alert` (payout complaints in recent reviews), but the site no longer shows it: the warning box and badge were removed |
+| Prop firms (funded accounts; shown as "Prop Firms") | `/funded-accounts` | **live** — forex, futures and "both" firms (one `propfirms-data-<NAME>.json` each). Some data files still record a dated `review_alert` (payout complaints in recent reviews), but the site no longer shows it: the warning box and badge were removed |
 | Courses | `/courses` | **live** — one `courses-data-<name>.json` per course |
 | Signal groups | `/signal-groups` | **live** — Telegram signal groups (one `signal-groups-data-<slug>.json` per group) with a detail page each |
-| Brokers | `/brokers` | **live** — CFD brokers (VT Markets, PU Prime); stock brokers and crypto exchanges are empty tabs |
+| Brokers | `/brokers` | **live** — three tabs: CFD brokers, stock brokers and crypto exchanges (one `brokers-data-<slug>.json` each, `category` picks the tab). VT Markets and PU Prime are partners and are listed first |
 | Tools | `/tools` | **live** — 15 tools (charting, indicators, backtesting, journals, automation, VPS, scanners, copiers) |
 | Strategies | `/strategies` | **live** — 58 strategies in one `strategies-data.json`; every one has an interactive page with a simulator and quiz |
 | Learn | `/learn` | **live** — 9 hand-written beginner topics (`src/lib/learn-topics.ts`) |
