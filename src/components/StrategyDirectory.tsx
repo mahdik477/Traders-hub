@@ -126,15 +126,10 @@ function Directory({
       <FilterPanel activeCount={chips.filter((chip) => chip.key !== "search").length}>
       <form
         aria-label="Filter strategies"
-        className="kit-panel grid grid-cols-1 gap-3 p-3 sm:grid-cols-2 sm:p-4 lg:grid-cols-4"
+        className="kit-panel grid grid-cols-1 gap-3 p-3 sm:grid-cols-3 sm:p-4"
         onSubmit={(e) => e.preventDefault()}
       >
-        <Select
-          label="Tier"
-          value={filters.tier}
-          onChange={(v) => updateFilters({ tier: v })}
-          options={(["free", "intermediate", "advanced"] as const).map((t) => [t, STRATEGY_TIER_LABELS[t]])}
-        />
+        {/* No "Tier" filter while every strategy is open to everyone. */}
         <Select
           label="Market"
           value={filters.market}
@@ -148,11 +143,11 @@ function Directory({
           options={(["beginner", "intermediate", "advanced"] as const).map((d) => [d, STRATEGY_DIFFICULTY_LABELS[d]])}
         />
         <Select
-          label="Controversial methods"
+          label="Debated methods"
           anyLabel="Show all"
           value={filters.controversial}
           onChange={(v) => updateFilters({ controversial: v })}
-          options={[["hide", "Hide controversial"]]}
+          options={[["hide", "Hide methods many traders doubt"]]}
         />
       </form>
       </FilterPanel>
@@ -251,11 +246,8 @@ function StrategyCard({ strategy: s, listingQuery }: { strategy: StrategyView; l
         <p className="mt-4 line-clamp-2 text-sm leading-relaxed text-muted">{s.publicTeaser}</p>
 
         <div className="mt-auto pt-5">
+          {/* The pricing tier isn't shown while every strategy is open to everyone. */}
           <div className="flex flex-wrap items-end justify-between gap-3 border-t border-border pt-4">
-            <div>
-              <div className="eyebrow">Tier</div>
-              <div className="figure-lg mt-1 text-accent">{STRATEGY_TIER_LABELS[s.tier]}</div>
-            </div>
             <div className="flex flex-wrap gap-1.5">
               <span className="pill">{STRATEGY_DIFFICULTY_LABELS[s.difficulty]}</span>
               {s.controversyFlag && (
@@ -319,6 +311,6 @@ function activeFilterChips(f: Filters): { key: keyof Filters; label: string }[] 
     chips.push({ key: "difficulty", label: STRATEGY_DIFFICULTY_LABELS[f.difficulty as keyof typeof STRATEGY_DIFFICULTY_LABELS] });
   if (f.category)
     chips.push({ key: "category", label: STRATEGY_CATEGORY_LABELS[f.category as keyof typeof STRATEGY_CATEGORY_LABELS] });
-  if (f.controversial) chips.push({ key: "controversial", label: "Hiding controversial" });
+  if (f.controversial) chips.push({ key: "controversial", label: "Hiding debated methods" });
   return chips;
 }
