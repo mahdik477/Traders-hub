@@ -22,6 +22,7 @@ import ScrollReveal from "@/components/ScrollReveal";
 import FaqDetails from "@/components/FaqDetails";
 import AuroraHero, { WordReveal } from "@/components/hero/AuroraHero";
 import HeroSearchButton from "@/components/hero/HeroSearchButton";
+import TourLink from "@/components/TourLink";
 import Price from "@/components/Price";
 import DealsStrip from "@/components/DealsStrip";
 import { collectDeals } from "@/lib/deals";
@@ -466,10 +467,16 @@ export default function Home() {
             <HeroSearchButton />
           </div>
           <div className="hero-intro mt-4 flex flex-wrap items-center justify-center gap-3" style={{ animationDelay: "340ms" }}>
-            <Link href="/start-here" className="btn btn-primary">
+            <Link href="/start-here" className="btn btn-primary" data-tour="start-here">
               <CompassIcon className="size-4" />
               New to trading? Start here
             </Link>
+          </div>
+          <div className="hero-intro mt-2">
+            <TourLink
+              label="Take a 1-minute tour"
+              className="inline-flex min-h-11 items-center rounded-full px-3 text-sm text-muted underline underline-offset-4 hover:text-foreground"
+            />
           </div>
 
           <dl

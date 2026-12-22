@@ -3,7 +3,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 
 // The homepage hero's background: three slow aurora blobs, a faint glowing
-// grid and a price line that draws itself once — all CSS/SVG, no WebGL, no
+// grid and a flat, sideways line that draws itself once — all CSS/SVG, no WebGL, no
 // animation library. Everything that moves animates only `transform` and
 // `opacity`, so a mid-range phone composites it without repainting.
 //
@@ -13,12 +13,14 @@ import { useEffect, useRef, type ReactNode } from "react";
 // get the same composition, perfectly still — handled in CSS, so nothing
 // here ever has to decide what the visitor can tolerate.
 
-// A synthetic price walk, fixed (not random) so the HTML is identical on
+// A synthetic line, fixed (not random) so the HTML is identical on
 // every build and there's nothing to hydrate. Purely decorative.
+// It wanders sideways and ends about where it started: an "up and to the
+// right" line on a trading site reads as a promise of gains.
 const LINE_POINTS = [
-  [0, 300], [60, 288], [120, 296], [180, 262], [240, 270], [300, 236], [360, 248], [420, 206],
-  [480, 222], [540, 180], [600, 196], [660, 150], [720, 168], [780, 118], [840, 136], [900, 92],
-  [960, 108], [1020, 70], [1080, 84], [1140, 48], [1200, 60],
+  [0, 200], [60, 186], [120, 204], [180, 176], [240, 192], [300, 214], [360, 196], [420, 170],
+  [480, 188], [540, 210], [600, 194], [660, 166], [720, 182], [780, 206], [840, 190], [900, 172],
+  [960, 198], [1020, 214], [1080, 192], [1140, 180], [1200, 196],
 ];
 const LINE_PATH = LINE_POINTS.map(([x, y], i) => `${i === 0 ? "M" : "L"}${x} ${y}`).join(" ");
 const AREA_PATH = `${LINE_PATH} L1200 340 L0 340 Z`;
@@ -54,7 +56,7 @@ export default function AuroraHero({ children }: { children: ReactNode }) {
           </defs>
           <path d={AREA_PATH} fill="url(#hero-area)" className="hero-line-area" />
           <path d={LINE_PATH} fill="none" stroke="var(--color-gold)" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" pathLength={1} className="hero-line-path" />
-          <circle cx="1200" cy="60" r="5" fill="var(--color-gold-bright)" className="hero-line-dot" />
+          <circle cx="1200" cy="196" r="5" fill="var(--color-gold-bright)" className="hero-line-dot" />
         </svg>
         <span className="hero-fade absolute inset-x-0 bottom-0 h-40" />
       </div>
