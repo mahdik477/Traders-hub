@@ -4,8 +4,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { X } from "lucide-react";
 
-// Guided tour of the homepage. Runs only when someone asks for it: the
-// "Take a 1-minute tour" chip under the hero, the footer link, or ?tour=1.
+// Guided tour of the homepage. Starts by itself about a second after load,
+// but only for a browser that has never finished or skipped it. It can also
+// be started from the "Take a 1-minute tour" chip, the footer link, or ?tour=1.
 // Built by hand (no library): it is one small file, it only runs in the
 // browser, and there is nothing extra to download or keep updated.
 //
@@ -25,6 +26,10 @@ type Step = {
 };
 
 const STEPS: Step[] = [
+  {
+    title: "Welcome!",
+    text: "A one-minute tour will show you around. We compare prop firms, courses, signal groups, brokers and tools in one place. We're not a broker and don't give financial advice.",
+  },
   {
     title: "Main navigation",
     text: "Every section lives here: Learn, Prop firms, Courses, Signal groups, Brokers, Tools and Strategies. On a phone, scroll the row sideways.",
@@ -48,11 +53,26 @@ const STEPS: Step[] = [
 
 const STORAGE_KEY = "hub_tour_v1";
 export const START_TOUR_EVENT = "tradox:start-tour";
+const AUTO_START_DELAY = 1000;
 const SPOT_PAD = 6;
 const GAP = 12;
 const EDGE = 12;
 
-// Remembered per browser (kept so finishing or skipping is still recorded).
+// Remembered per browser. If localStorage is blocked (private windows, strict
+// settings) fall back to sessionStorage so the tour doesn't nag on every page
+// load, and never throw.
+function hasSeenTour(): boolean {
+  try {
+    return window.localStorage.getItem(STORAGE_KEY) !== null;
+  } catch {
+    try {
+      return window.sessionStorage.getItem(STORAGE_KEY) !== null;
+    } catch {
+      return false;
+    }
+  }
+}
+
 function markTourSeen() {
   try {
     window.localStorage.setItem(STORAGE_KEY, "1");
@@ -130,15 +150,15 @@ export default function SiteTour() {
       const query = params.toString();
       window.history.replaceState(null, "", `${window.location.pathname}${query ? `?${query}` : ""}${window.location.hash}`);
     }
-    // The tour no longer starts by itself: it runs when someone asks for it
-    // (the "Take a 1-minute tour" chip, the footer link, or ?tour=1).
-    if (!forced.current) return;
+    // First-time visitors get the tour by itself; after they finish
+    // or skip it, it only runs when asked (the chip, the footer link, ?tour=1).
+    if (!forced.current && hasSeenTour()) return;
     const timer = window.setTimeout(
       () => {
         forced.current = false;
         start();
       },
-      400,
+      forced.current ? 400 : AUTO_START_DELAY,
     );
     return () => window.clearTimeout(timer);
   }, [pathname, start]);
