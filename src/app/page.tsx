@@ -95,7 +95,8 @@ function fundedAccountsSnapshot(): SnapshotItem[] {
     const cheapest = accounts
       .filter((a) => a.lowestPrice != null)
       .reduce<(typeof accounts)[number] | null>(
-        (best, a) => (best == null || a.lowestPrice! < best.lowestPrice! ? a : best),
+        (best, a) =>
+          best == null || (a.standardPrice ?? a.lowestPrice!) < (best.standardPrice ?? best.lowestPrice!) ? a : best,
         null,
       );
     const splits = accounts.map((a) => a.profitSplit).filter((s): s is number => s != null);

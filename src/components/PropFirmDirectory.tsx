@@ -285,10 +285,12 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
       ) : (
         <ul className="listing-grid mt-5">
           {matchingFirms.map(({ firm, matches, availability }) => {
+            // "From" is the lowest full price (the code price sits underneath it).
+            const fullOf = (a: (typeof matches)[number]) => a.standardPrice ?? a.lowestPrice!;
             const cheapest = matches
               .filter((a) => a.lowestPrice != null)
               .reduce<(typeof matches)[number] | null>(
-                (best, a) => (best == null || a.lowestPrice! < best.lowestPrice! ? a : best),
+                (best, a) => (best == null || fullOf(a) < fullOf(best) ? a : best),
                 null,
               );
             const splits = matches.map((a) => a.profitSplit).filter((s): s is number => s != null);
@@ -356,7 +358,8 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
                       {cheapest.promoPrice != null && cheapest.standardPrice != null && (
                         <p className="mt-0.5 text-sm font-semibold text-accent">
                           {format(cheapest.promoPrice, firm.currency)}
-                          {cheapest.monthly ? "/month" : ""} {cheapest.discountLabel ?? "with the current promo"}
+                          {cheapest.monthly ? "/month" : ""}{" "}
+                          {cheapest.discountLabel?.startsWith("with code") ? cheapest.discountLabel : "with the current promo"}
                         </p>
                       )}
                     </>

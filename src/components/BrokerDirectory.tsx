@@ -126,7 +126,10 @@ function Directory({ brokers, initialQuery }: { brokers: BrokerView[]; initialQu
   const chips = activeFilterChips(filters);
   const listingQuery = currentListingQuery(filters, sort, compare);
   const shown = matching.slice(0, visibleCount);
-  const moreOpen = Boolean(filters.regulator || filters.minRating || filters.tier || filters.platform || filters.islamic || filters.aed);
+  // Starts open when a rarer filter is already in use (e.g. from a shared link); after that the visitor decides.
+  const [moreOpen, setMoreOpen] = useState(() =>
+    Boolean(filters.regulator || filters.minRating || filters.tier || filters.platform || filters.islamic || filters.aed),
+  );
 
   return (
     <div>
@@ -183,7 +186,11 @@ function Directory({ brokers, initialQuery }: { brokers: BrokerView[]; initialQu
           ]}
         />
         {/* The rarer filters stay folded away so beginners see four choices, not ten. */}
-        <details className="group col-span-full" open={moreOpen}>
+        <details
+          className="group col-span-full"
+          open={moreOpen}
+          onToggle={(e) => setMoreOpen(e.currentTarget.open)}
+        >
           <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 text-sm font-medium text-muted hover:text-foreground [&::-webkit-details-marker]:hidden">
             More filters
             <span aria-hidden="true" className="transition-transform group-open:rotate-180">▾</span>
@@ -268,8 +275,8 @@ function Directory({ brokers, initialQuery }: { brokers: BrokerView[]; initialQu
         )}
       </div>
       <p className="meta mt-2 max-w-2xl">
-        Order: partner brokers (marked Recommended) first, then a fixed default order. It is not a score. Use Sort
-        to order by deposit or Trustpilot.
+        Order: brokers we partner with (marked Recommended; we may earn a commission from them) always stay at the
+        top, under every sort. The rest follow a fixed default order, or the Sort you pick. Neither is a score.
       </p>
       <details className="group mt-1 max-w-2xl">
         <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 text-xs text-muted underline underline-offset-2 hover:text-foreground [&::-webkit-details-marker]:hidden">

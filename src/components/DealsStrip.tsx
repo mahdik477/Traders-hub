@@ -51,7 +51,7 @@ export default function DealsStrip({
   const shown = deals
     .filter((d) => (seen.has(d.firmId) ? false : (seen.add(d.firmId), true)))
     .slice(0, limit);
-  const summary = `${deals.length} discount${deals.length === 1 ? "" : "s"} across ${firms} prop firm${firms === 1 ? "" : "s"}, checked in the last ${FRESH_DAYS} days.`;
+  const summary = `${deals.length} discount${deals.length === 1 ? "" : "s"} across ${firms} prop firm${firms === 1 ? "" : "s"}, seen in the last ${FRESH_DAYS} days.`;
   const line = (
     <Link
       href="/deals"
@@ -90,7 +90,7 @@ export default function DealsStrip({
               </h2>
               <p className="mt-1 text-sm text-muted sm:text-base">
                 {deals.length} discount{deals.length === 1 ? "" : "s"} across {firms} prop firm
-                {firms === 1 ? "" : "s"}, checked in the last {FRESH_DAYS} days. Copy a code and use it at checkout.
+                {firms === 1 ? "" : "s"}, seen in the last {FRESH_DAYS} days. Copy a code and use it at checkout.
               </p>
             </div>
           </div>

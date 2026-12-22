@@ -45,7 +45,7 @@ export default function PrivacyPage() {
           <p className="mt-2">
             Nothing is sent to us. The site remembers a few preferences in your own browser&apos;s local
             storage so they&apos;re there next visit: the country you picked on
-            Funded Accounts, listings you&apos;ve saved, pages you&apos;ve viewed recently, Learn parts and
+            Prop Firms, listings you&apos;ve saved, pages you&apos;ve viewed recently, Learn parts and
             quizzes you&apos;ve marked done, any price-alert boxes you&apos;ve ticked, and the firms, brokers,
             courses and tools you&apos;ve marked as ones you use (&ldquo;I use this&rdquo;). That data never
             leaves your device unless you sign in; clearing your browser&apos;s site data removes it.

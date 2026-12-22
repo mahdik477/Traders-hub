@@ -107,7 +107,7 @@ export default function PropFirmPricing({
         )}
         {unstated.length > 0 && (
           <p className="meta mt-2">
-            Not stated on the firm&apos;s own pages: {unstated.map((row) => row.label.toLowerCase()).join(", ")}.
+            Not stated on the firm&apos;s own pages: {unstated.map((row) => row.label).join(", ")}.
           </p>
         )}
         {cols > 1 && <p className="meta mt-3 sm:hidden">Scroll sideways to see every account size →</p>}

@@ -41,7 +41,7 @@ const CATEGORY_ORDER: StrategyCategory[] = [
 
 // Same filter-bar pattern as CourseDirectory/PropFirmDirectory: state saved
 // in the address so a trip into a strategy page and back keeps the filters.
-// Only 5 of the research doc's ~11 facets became real filter controls (tier,
+// Only 5 of the research doc's ~11 facets became real filter controls (tier — its control is hidden for now, a ?tier= link still works —
 // market, difficulty, style, controversy) — execution type, data requirement,
 // platform testability and independent-evidence rating still exist in the
 // data but aren't surfaced in the UI, to keep the bar usable on a phone and
@@ -202,7 +202,7 @@ function Directory({
 // Same card as CourseDirectory/PropFirmDirectory (kit-panel + listing-card,
 // logo/name/badge row, market pills, blurb, a divider with one headline
 // stat, then a soft primary button and a quiet secondary) so the three
-// listing pages read as one design. The headline stat here is the tier —
+// listing pages read as one design. The tier is not shown while everything is free —
 // strategies have no price, and a rating would read as a performance
 // score, which this site never shows.
 function StrategyCard({ strategy: s, listingQuery }: { strategy: StrategyView; listingQuery: string }) {
