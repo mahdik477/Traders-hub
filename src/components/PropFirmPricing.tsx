@@ -34,6 +34,18 @@ export default function PropFirmPricing({
   const challenge = pick(market.challenges, (c) => c.key === selection.challenge);
   const tier = pick(challenge.tiers, (t) => t.name === selection.tier);
 
+  // Split the rule rows so the table only shows what changes between sizes:
+  //  - rows that don't apply at all (every cell "N/A") are left out;
+  //  - rows the firm doesn't state for any size go in one short note;
+  //  - rows that are the same for every size sit in a list above the table.
+  const cols = tier.sizes.length;
+  const shownRows = tier.rows.filter((row) => !row.values.every((v) => v === "N/A"));
+  const unstated = shownRows.filter((row) => row.values.every((v) => v == null));
+  const known = shownRows.filter((row) => !row.values.every((v) => v == null));
+  const sameForAll =
+    cols > 1 ? known.filter((row) => row.values.every((v) => v === row.values[0])) : [];
+  const varying = known.filter((row) => !sameForAll.includes(row));
+
   // Column hover highlight sits on top of the alternating row shades.
   const colClass = (i: number) => (hoveredCol === i ? "bg-accent/10" : "");
 
@@ -78,7 +90,27 @@ export default function PropFirmPricing({
             .filter(Boolean)
             .join(" · ")}
         </p>
-        <p className="meta mt-3 sm:hidden">Scroll sideways to see every account size →</p>
+        {sameForAll.length > 0 && (
+          <div className="mt-4 rounded-xl border border-border bg-surface p-4">
+            <p className="eyebrow">Same for every account size</p>
+            <dl className="mt-2 grid grid-cols-1 gap-x-6 gap-y-2 text-sm sm:grid-cols-2 lg:grid-cols-3">
+              {sameForAll.map((row) => (
+                <div key={row.label} className="flex items-baseline justify-between gap-3 border-b border-border/60 pb-1.5">
+                  <dt className="text-muted">{row.label}</dt>
+                  <dd className="text-right font-medium text-foreground">
+                    <CellValue value={row.values[0]} rowLabel={row.label} />
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        )}
+        {unstated.length > 0 && (
+          <p className="meta mt-2">
+            Not stated on the firm&apos;s own pages: {unstated.map((row) => row.label.toLowerCase()).join(", ")}.
+          </p>
+        )}
+        {cols > 1 && <p className="meta mt-3 sm:hidden">Scroll sideways to see every account size →</p>}
 
         <div className="mt-3 max-w-full overflow-x-auto rounded-xl border border-border">
           <table
@@ -108,27 +140,8 @@ export default function PropFirmPricing({
               </tr>
             </thead>
             <tbody>
-              {tier.rows.map((row) => (
-                <tr key={row.label} className="odd:bg-surface even:bg-background">
-                  <th
-                    scope="row"
-                    className="sticky left-0 z-10 whitespace-nowrap bg-inherit px-4 py-3 text-left font-medium text-muted shadow-[inset_-1px_0_0_var(--color-border)]"
-                  >
-                    {row.label}
-                  </th>
-                  {row.values.map((v, i) => (
-                    <td
-                      key={i}
-                      onMouseEnter={() => setHoveredCol(i)}
-                      className={`whitespace-nowrap px-4 py-3 text-center transition-colors ${colClass(i)}`}
-                    >
-                      <CellValue value={v} rowLabel={row.label} />
-                    </td>
-                  ))}
-                </tr>
-              ))}
-              {/* Price row: stands out from the rules above it */}
-              <tr className="border-t-2 border-border-strong bg-surface-2">
+              {/* Price row first: it is what people came for. */}
+              <tr className="border-b-2 border-border-strong bg-surface-2">
                 <th
                   scope="row"
                   className="sticky left-0 z-10 whitespace-nowrap bg-surface-2 px-4 py-4 text-left text-base font-bold text-accent shadow-[inset_-1px_0_0_var(--color-border)]"
@@ -163,6 +176,25 @@ export default function PropFirmPricing({
                   </td>
                 ))}
               </tr>
+              {varying.map((row) => (
+                <tr key={row.label} className="odd:bg-surface even:bg-background">
+                  <th
+                    scope="row"
+                    className="sticky left-0 z-10 whitespace-nowrap bg-inherit px-4 py-3 text-left font-medium text-muted shadow-[inset_-1px_0_0_var(--color-border)]"
+                  >
+                    {row.label}
+                  </th>
+                  {row.values.map((v, i) => (
+                    <td
+                      key={i}
+                      onMouseEnter={() => setHoveredCol(i)}
+                      className={`whitespace-nowrap px-4 py-3 text-center transition-colors ${colClass(i)}`}
+                    >
+                      <CellValue value={v} rowLabel={row.label} />
+                    </td>
+                  ))}
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
