@@ -36,6 +36,12 @@ export type Account = {
   tier: string;
   size: number;
   lowestPrice: number | null;
+  /** Full (undiscounted) price. */
+  standardPrice: number | null;
+  /** Discounted price, null when there's no promo on this size. */
+  promoPrice: number | null;
+  /** e.g. "with code XMAS" or "current promo" — null when there's no promo. */
+  discountLabel: string | null;
   /** The price is a monthly subscription. */
   monthly: boolean;
   profitSplit: number | null;
@@ -46,13 +52,16 @@ export function allAccounts(firm: FirmView): Account[] {
   return firm.markets.flatMap((m) =>
     m.challenges.flatMap((c) =>
       c.tiers.flatMap((t) =>
-        t.accounts.map((a) => ({
+        t.accounts.map((a, i) => ({
           market: m.market,
           challengeKey: c.key,
           challengeLabel: c.label,
           tier: t.name,
           size: a.size,
           lowestPrice: a.lowestPrice,
+          standardPrice: a.standardPrice,
+          promoPrice: a.promoPrice,
+          discountLabel: t.prices[i]?.discountLabel ?? null,
           monthly: a.monthly,
           profitSplit: t.profitSplit,
           feeRefund: t.feeRefund,

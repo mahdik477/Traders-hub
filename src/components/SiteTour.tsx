@@ -4,8 +4,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { X } from "lucide-react";
 
-// First-visit guided tour. Starts by itself on the homepage about a second
-// after load, but only for a browser that has never finished or skipped it.
+// Guided tour of the homepage. Runs only when someone asks for it: the
+// "Take a 1-minute tour" chip under the hero, the footer link, or ?tour=1.
 // Built by hand (no library): it is one small file, it only runs in the
 // browser, and there is nothing extra to download or keep updated.
 //
@@ -26,53 +26,19 @@ type Step = {
 
 const STEPS: Step[] = [
   {
-    title: "Welcome!",
-    text: "A one-minute tour will show you around. We compare funded accounts, signal groups, brokers, courses and tools in one place. We're not a broker and don't give financial advice.",
-  },
-  {
     title: "Main navigation",
-    text: "Everything lives here. Let's look at each section.",
+    text: "Every section lives here: Learn, Prop firms, Courses, Signal groups, Brokers, Tools and Strategies. On a phone, scroll the row sideways.",
     targets: ['[data-tour="nav"]'],
   },
   {
-    title: "Funded Accounts",
-    text: "Compare prop firms by fee, account size, drawdown rules, profit split and platform.",
+    title: "Prop firms",
+    text: "Compare firms that fund traders by fee, account size, drawdown rules and how profits are shared.",
     targets: ['[data-tour="nav-funded-accounts"]'],
   },
   {
-    title: "Signal Groups",
-    text: "Browse Telegram signal groups by asset and price. We don't show or verify performance.",
-    targets: ['[data-tour="nav-signal-groups"]'],
-  },
-  {
-    title: "Brokers",
-    text: "Compare brokers side by side, including their regulation status.",
-    targets: ['[data-tour="nav-brokers"]'],
-  },
-  {
-    title: "Strategies",
-    text: "Technical strategies explained simply: how they work and where they tend to struggle.",
-    targets: ['[data-tour="nav-strategies"]'],
-  },
-  {
-    title: "Tools",
-    text: "Charting and strategy tools, all in one place.",
-    targets: ['[data-tour="nav-tools"]'],
-  },
-  {
-    title: "Courses",
-    text: "Compare trading courses by price, topic and level.",
-    targets: ['[data-tour="nav-courses"]'],
-  },
-  {
-    title: "Learn",
-    text: "Free beginner guides and explainers that build the basics, one topic at a time.",
-    targets: ['[data-tour="nav-learn"]'],
-  },
-  {
     title: "Not sure where to start?",
-    text: "Follow the guided path from the basics to funded accounts. You can also take the quiz at the top of the Funded Accounts page.",
-    targets: ['[data-tour="start-here"]', '[data-tour="nav-funded-accounts"]'],
+    text: "Follow the guided path: the basics first, then practice on the strategy simulators.",
+    targets: ['[data-tour="start-here"]', '[data-tour="nav-learn"]'],
   },
   {
     title: "That's the tour",
@@ -82,26 +48,11 @@ const STEPS: Step[] = [
 
 const STORAGE_KEY = "hub_tour_v1";
 export const START_TOUR_EVENT = "tradox:start-tour";
-const AUTO_START_DELAY = 1000;
 const SPOT_PAD = 6;
 const GAP = 12;
 const EDGE = 12;
 
-// Remembered per browser. If localStorage is blocked (private windows, strict
-// settings) fall back to sessionStorage so the tour doesn't nag on every page
-// load, and never throw.
-function hasSeenTour(): boolean {
-  try {
-    return window.localStorage.getItem(STORAGE_KEY) !== null;
-  } catch {
-    try {
-      return window.sessionStorage.getItem(STORAGE_KEY) !== null;
-    } catch {
-      return false;
-    }
-  }
-}
-
+// Remembered per browser (kept so finishing or skipping is still recorded).
 function markTourSeen() {
   try {
     window.localStorage.setItem(STORAGE_KEY, "1");
@@ -179,13 +130,15 @@ export default function SiteTour() {
       const query = params.toString();
       window.history.replaceState(null, "", `${window.location.pathname}${query ? `?${query}` : ""}${window.location.hash}`);
     }
-    if (!forced.current && hasSeenTour()) return;
+    // The tour no longer starts by itself: it runs when someone asks for it
+    // (the "Take a 1-minute tour" chip, the footer link, or ?tour=1).
+    if (!forced.current) return;
     const timer = window.setTimeout(
       () => {
         forced.current = false;
         start();
       },
-      forced.current ? 400 : AUTO_START_DELAY,
+      400,
     );
     return () => window.clearTimeout(timer);
   }, [pathname, start]);

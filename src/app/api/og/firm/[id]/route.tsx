@@ -18,14 +18,14 @@ export async function GET(_req: Request, ctx: RouteContext<"/api/og/firm/[id]">)
   if (!firm) notFound();
 
   const accounts = allAccounts(firm);
-  const cheapest = accounts.filter((a) => a.lowestPrice != null).sort((a, b) => a.lowestPrice! - b.lowestPrice!)[0];
+  const cheapest = accounts.filter((a) => a.lowestPrice != null).sort((a, b) => (a.standardPrice ?? a.lowestPrice!) - (b.standardPrice ?? b.lowestPrice!))[0];
   const splits = accounts.map((a) => a.profitSplit).filter((s): s is number => s != null);
   const markets = firm.markets.map((m) => (m.market === "forex" ? "Forex" : m.market === "stocks" ? "Stocks" : "Futures")).join(" & ");
 
   const facts = [
     markets,
-    cheapest ? `From ${money(cheapest.lowestPrice!, firm.currency)}${cheapest.monthly ? "/mo" : ""}` : null,
-    splits.length ? `Up to ${Math.max(...splits)}% split` : null,
+    cheapest ? `From ${money(cheapest.standardPrice ?? cheapest.lowestPrice!, firm.currency)}${cheapest.monthly ? "/mo" : ""}` : null,
+    splits.length ? `You keep up to ${Math.max(...splits)}%` : null,
   ].filter((x): x is string => !!x);
 
   return ogCard({

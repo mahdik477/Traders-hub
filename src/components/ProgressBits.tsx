@@ -29,12 +29,16 @@ export function ProgressSummary({
   ids,
   noun,
   className = "",
+  hideWhenEmpty = false,
 }: {
   kind: ProgressKind;
   ids: string[];
   /** e.g. "parts" or "quizzes" */
   noun: string;
   className?: string;
+  /** Show nothing until the person has finished at least one (so a first
+   *  visit isn't greeted by an empty progress box). */
+  hideWhenEmpty?: boolean;
 }) {
   const progress = useProgress();
   const { status } = useAuth();
@@ -42,6 +46,7 @@ export function ProgressSummary({
   const done = ids.filter((id) => progress.some((e) => e.kind === kind && e.id === id)).length;
   const total = ids.length;
   const pct = total ? Math.round((done / total) * 100) : 0;
+  if (hideWhenEmpty && done === 0) return null;
 
   return (
     <div className={`rounded-xl border border-border bg-surface p-4 ${className}`} aria-live="polite">

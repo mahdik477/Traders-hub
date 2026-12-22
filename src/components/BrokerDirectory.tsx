@@ -126,13 +126,17 @@ function Directory({ brokers, initialQuery }: { brokers: BrokerView[]; initialQu
   const chips = activeFilterChips(filters);
   const listingQuery = currentListingQuery(filters, sort, compare);
   const shown = matching.slice(0, visibleCount);
+  // Starts open when a rarer filter is already in use (e.g. from a shared link); after that the visitor decides.
+  const [moreOpen, setMoreOpen] = useState(() =>
+    Boolean(filters.regulator || filters.minRating || filters.tier || filters.platform || filters.islamic || filters.aed),
+  );
 
   return (
     <div>
       <FilterPanel activeCount={chips.length}>
       <form
         aria-label="Filter brokers"
-        className="grid grid-cols-1 gap-3 border-b border-border pb-5 sm:grid-cols-2 lg:grid-cols-5"
+        className="grid grid-cols-1 gap-3 border-b border-border pb-5 sm:grid-cols-2 lg:grid-cols-4"
         onSubmit={(e) => e.preventDefault()}
       >
         <Select
@@ -140,73 +144,6 @@ function Directory({ brokers, initialQuery }: { brokers: BrokerView[]; initialQu
           value={filters.market}
           onChange={(v) => updateFilters({ market: v })}
           options={marketOptions.map((m) => [m, BROKER_MARKET_LABELS[m]])}
-        />
-        <Select
-          label="Regulator"
-          anyLabel="Any"
-          value={filters.regulator}
-          onChange={(v) => updateFilters({ regulator: v })}
-          options={regulatorOptions.map((r) => [r, r])}
-        />
-        <label className="flex flex-col gap-1">
-          <span className="eyebrow">Deposit up to</span>
-          <input
-            type="number"
-            inputMode="decimal"
-            min={0}
-            placeholder="Any"
-            value={filters.maxDeposit}
-            onChange={(e) => updateFilters({ maxDeposit: e.target.value })}
-            className="field"
-          />
-        </label>
-        <Select
-          label="Trustpilot"
-          anyLabel="Any"
-          value={filters.minRating}
-          onChange={(v) => updateFilters({ minRating: v })}
-          options={RATING_OPTIONS.map((r) => [r, `${r}+ stars`])}
-        />
-        <Select
-          label="Sort"
-          anyLabel="Name"
-          value={sort === "name" ? "" : sort}
-          onChange={(v) => updateSort(sortFromQuery(v || "name"))}
-          options={[
-            ["deposit", "Lowest min. deposit"],
-            ["rating", "Trustpilot score"],
-          ]}
-        />
-        <Select
-          label="Regulator tier"
-          anyLabel="Any"
-          value={filters.tier}
-          onChange={(v) => updateFilters({ tier: v })}
-          options={[
-            ["tier-1", "Tier-1"],
-            ["offshore", "Offshore"],
-          ]}
-        />
-        <Select
-          label="Platform"
-          anyLabel="Any"
-          value={filters.platform}
-          onChange={(v) => updateFilters({ platform: v })}
-          options={PLATFORM_FILTERS.map((item) => [item.id, item.label])}
-        />
-        <Select
-          label="Islamic account"
-          anyLabel="Any"
-          value={filters.islamic}
-          onChange={(v) => updateFilters({ islamic: v })}
-          options={[["yes", "Published as available"]]}
-        />
-        <Select
-          label="AED"
-          anyLabel="Any"
-          value={filters.aed}
-          onChange={(v) => updateFilters({ aed: v })}
-          options={[["yes", "AED listed"]]}
         />
         <Picker
           label="Country"
@@ -225,6 +162,87 @@ function Directory({ brokers, initialQuery }: { brokers: BrokerView[]; initialQu
             })),
           ]}
         />
+
+        <label className="flex flex-col gap-1">
+          <span className="eyebrow">Deposit up to</span>
+          <input
+            type="number"
+            inputMode="decimal"
+            min={0}
+            placeholder="Any"
+            value={filters.maxDeposit}
+            onChange={(e) => updateFilters({ maxDeposit: e.target.value })}
+            className="field"
+          />
+        </label>
+        <Select
+          label="Sort"
+          anyLabel="Name"
+          value={sort === "name" ? "" : sort}
+          onChange={(v) => updateSort(sortFromQuery(v || "name"))}
+          options={[
+            ["deposit", "Lowest min. deposit"],
+            ["rating", "Trustpilot score"],
+          ]}
+        />
+        {/* The rarer filters stay folded away so beginners see four choices, not ten. */}
+        <details
+          className="group col-span-full"
+          open={moreOpen}
+          onToggle={(e) => setMoreOpen(e.currentTarget.open)}
+        >
+          <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 text-sm font-medium text-muted hover:text-foreground [&::-webkit-details-marker]:hidden">
+            More filters
+            <span aria-hidden="true" className="transition-transform group-open:rotate-180">▾</span>
+          </summary>
+          <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            <Select
+              label="Regulator"
+              anyLabel="Any"
+              value={filters.regulator}
+              onChange={(v) => updateFilters({ regulator: v })}
+              options={regulatorOptions.map((r) => [r, r])}
+            />
+            <Select
+              label="Trustpilot"
+              anyLabel="Any"
+              value={filters.minRating}
+              onChange={(v) => updateFilters({ minRating: v })}
+              options={RATING_OPTIONS.map((r) => [r, `${r}+ stars`])}
+            />
+            <Select
+              label="Regulator tier"
+              anyLabel="Any"
+              value={filters.tier}
+              onChange={(v) => updateFilters({ tier: v })}
+              options={[
+                ["tier-1", "Tier-1"],
+                ["offshore", "Offshore"],
+              ]}
+            />
+            <Select
+              label="Platform"
+              anyLabel="Any"
+              value={filters.platform}
+              onChange={(v) => updateFilters({ platform: v })}
+              options={PLATFORM_FILTERS.map((item) => [item.id, item.label])}
+            />
+            <Select
+              label="Islamic account"
+              anyLabel="Any"
+              value={filters.islamic}
+              onChange={(v) => updateFilters({ islamic: v })}
+              options={[["yes", "Published as available"]]}
+            />
+            <Select
+              label="AED"
+              anyLabel="Any"
+              value={filters.aed}
+              onChange={(v) => updateFilters({ aed: v })}
+              options={[["yes", "AED listed"]]}
+            />
+          </div>
+        </details>
       </form>
       </FilterPanel>
 
@@ -257,11 +275,20 @@ function Directory({ brokers, initialQuery }: { brokers: BrokerView[]; initialQu
         )}
       </div>
       <p className="meta mt-2 max-w-2xl">
-        Choosing a country keeps brokers whose sign-up form offers that country, or whose own pages name a
-        local company that takes residents there. A country on a published refusal list is left out. Brokers
-        with neither a sign-up list nor a local licence are hidden. That is not a yes or a no. Trustpilot
-        figures are that site&apos;s review scores, not trading results. Default order is the name.
+        Order: brokers we partner with (marked Recommended; we may earn a commission from them) always stay at the
+        top, under every sort. The rest follow a fixed default order, or the Sort you pick. Neither is a score.
       </p>
+      <details className="group mt-1 max-w-2xl">
+        <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 text-xs text-muted underline underline-offset-2 hover:text-foreground [&::-webkit-details-marker]:hidden">
+          <span aria-hidden="true">ⓘ</span> How the country filter works
+        </summary>
+        <p className="meta mt-1">
+          Choosing a country keeps brokers whose sign-up form offers that country, or whose own pages name a
+          local company that takes residents there. A country on a published refusal list is left out. Brokers
+          with neither a sign-up list nor a local licence are hidden. That is not a yes or a no. Trustpilot
+          figures are that site&apos;s review scores, not trading results.
+        </p>
+      </details>
 
       {compared.length > 0 && (
         <ComparePanel

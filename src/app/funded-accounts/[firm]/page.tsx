@@ -89,7 +89,8 @@ export default async function FirmPage({ params }: PageProps<"/funded-accounts/[
             [
               ["Markets", firm.markets.map((m) => MARKET_LABELS[m.market]).join(" & ")],
               ["Currency", firm.currency],
-              firm.platforms?.length ? ["Platforms", firm.platforms.join(", ")] : null,
+              // Non-breaking hyphens keep names like "Match-Trader" on one line.
+              firm.platforms?.length ? ["Platforms", firm.platforms.join(", ").replaceAll("-", "\u2011")] : null,
               firm.lastVerified
                 ? ["Data checked", <CheckedDate key="checked" iso={firm.lastVerified} label={formatDate(firm.lastVerified)} />]
                 : null,
@@ -105,8 +106,21 @@ export default async function FirmPage({ params }: PageProps<"/funded-accounts/[
         </dl>
       </header>
 
+      {/* Prices come straight after the top card: that is what people came for. */}
+      <section aria-labelledby="pricing-heading" className="mt-8 scroll-mt-24">
+        <h2 id="pricing-heading" className="section-title scroll-mt-24">
+          Pricing and rules
+        </h2>
+        <div className="mt-4">
+          <PropFirmNotes currencies={[firm.currency]} />
+        </div>
+        <div className="mt-6">
+          <FirmPricingFromFilters firm={firm} />
+        </div>
+      </section>
+
       {/* What the firm is (left) and what you can do with it (right). */}
-      <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_21rem] lg:items-start">
+      <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_21rem] lg:items-start">
         <div className="min-w-0 [&>*:first-child]:mt-0 [&>*]:max-w-none">
           {(firm.about || firm.aboutNote) && (
             <section aria-labelledby="about-heading" className="kit-panel p-5 sm:p-6">
@@ -158,17 +172,6 @@ export default async function FirmPage({ params }: PageProps<"/funded-accounts/[
         </aside>
       </div>
 
-      <section aria-labelledby="pricing-heading" className="mt-12 scroll-mt-24">
-        <h2 id="pricing-heading" className="section-title scroll-mt-24">
-          Pricing and rules
-        </h2>
-        <div className="mt-4">
-          <PropFirmNotes currencies={[firm.currency]} />
-        </div>
-        <div className="mt-6">
-          <FirmPricingFromFilters firm={firm} />
-        </div>
-      </section>
     </>
   );
 }

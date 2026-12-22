@@ -51,7 +51,7 @@ export const START_HERE_PATH: PathStage[] = [
     eyebrow: "Stage 2 · Practise on a chart",
     title: "Three free strategies with live simulators",
     blurb: "See a setup happen on made-up data, then pass the quiz. Nothing here promises results — it's about recognising what you're looking at.",
-    href: "/strategies?tier=free",
+    href: "/strategies",
     steps: FIRST_STRATEGIES.map((s) => ({
       title: s.title,
       detail: s.detail,

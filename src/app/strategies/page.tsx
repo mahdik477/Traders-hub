@@ -34,7 +34,7 @@ export default function StrategiesPage() {
       <div id="browse" className="mt-6 scroll-mt-20 border-t border-border pt-10">
         <h2 className="section-title flex items-center gap-2">
           <CheckIcon className="size-5 text-accent" />
-          Browse the library
+          All strategies
         </h2>
         <p className="meta mt-1.5 max-w-2xl">
           Educational write-ups only, never financial advice. The free tier is open to everyone;
@@ -44,7 +44,7 @@ export default function StrategiesPage() {
           </Link>{" "}
           for the full picture.
         </p>
-        <ProgressSummary kind="quiz" ids={strategies.map((s) => s.slug)} noun="quizzes" className="mt-4 max-w-xl" />
+        <ProgressSummary kind="quiz" ids={strategies.map((s) => s.slug)} noun="quizzes" className="mt-4 max-w-xl" hideWhenEmpty />
         <div className="mt-6">
           <StrategyDirectory strategies={strategiesInDisplayOrder} />
         </div>

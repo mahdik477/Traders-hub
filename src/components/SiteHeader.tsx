@@ -24,11 +24,14 @@ export default function SiteHeader() {
             priority
             className="size-10 rounded-xl sm:size-11"
           />
-          <span className="site-wordmark text-sm font-semibold tracking-[0.16em] uppercase">{SITE_NAME}</span>
+          <span className="site-wordmark text-sm font-semibold tracking-[0.16em] uppercase sm:max-xl:sr-only">{SITE_NAME}</span>
         </Link>
         <div className="flex items-center gap-2 sm:order-3">
           <SiteSearch />
-          <CurrencySelect />
+          {/* On phones the currency picker sits in the footer instead. */}
+          <div className="max-sm:hidden">
+            <CurrencySelect />
+          </div>
           <ProfileMenu />
         </div>
         <nav aria-label="Main" data-tour="nav" className="order-last w-full min-w-0 sm:order-2 sm:w-auto sm:flex-1">

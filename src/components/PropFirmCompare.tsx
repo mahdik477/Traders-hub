@@ -425,12 +425,21 @@ function PlanCard({
         </button>
       </div>
 
-      <p className="mt-3 flex items-baseline gap-2">
-        <span className="figure-lg text-3xl text-accent">{price != null ? format(price, p.firm.currency) + period : "—"}</span>
-        {p.account.promoPrice != null && p.account.standardPrice != null && (
-          <span className="text-xs text-subtle line-through">{format(p.account.standardPrice, p.firm.currency)}{period}</span>
-        )}
-      </p>
+      {p.account.promoPrice != null && p.account.standardPrice != null ? (
+        // Full price first, discount underneath with its code.
+        <p className="mt-3">
+          <span className="figure-lg text-3xl text-foreground">{format(p.account.standardPrice, p.firm.currency)}{period}</span>
+          <span className="mt-1 block text-sm font-semibold text-accent">
+            {format(p.account.promoPrice, p.firm.currency)}
+            {period}
+            {p.market.promoCode ? ` with code ${p.market.promoCode}` : " with the current promo"}
+          </span>
+        </p>
+      ) : (
+        <p className="mt-3">
+          <span className="figure-lg text-3xl text-accent">{price != null ? format(price, p.firm.currency) + period : "—"}</span>
+        </p>
+      )}
       <p className="meta">
         {p.challenge.label}
         {p.challenge.tiers.length > 1 && ` · ${p.tier.name}`} · {sizeLabel(p.account.size, p.firm.currency)}
@@ -461,22 +470,29 @@ function PriceCell({ plan: p }: { plan: ResolvedPlan }) {
   const { format } = useCurrency();
   const period = tier.billing === "monthly" ? "/month" : "";
   if (account.lowestPrice == null) return <Dash />;
+  if (account.promoPrice != null && account.standardPrice != null) {
+    // Full price first, discount underneath with its code.
+    return (
+      <div>
+        <div className="figure-lg text-foreground">
+          <span className="sr-only">Full price </span>
+          {format(account.standardPrice, firm.currency)}
+          {period}
+        </div>
+        <div className="mt-1 text-sm font-semibold text-accent">
+          {format(account.promoPrice, firm.currency)}
+          {period}
+        </div>
+        <span className="badge badge-promo mt-1 whitespace-normal">{market.promoCode ? `with code ${market.promoCode}` : "current promo"}</span>
+      </div>
+    );
+  }
   return (
     <div>
       <div className="figure-lg text-accent">
         {format(account.lowestPrice, firm.currency)}
         {period}
       </div>
-      {account.promoPrice != null && account.standardPrice != null && (
-        <>
-          <div className="mt-1 text-xs text-subtle line-through">
-            <span className="sr-only">Full price </span>
-            {format(account.standardPrice, firm.currency)}
-            {period}
-          </div>
-          <span className="badge badge-promo mt-1 whitespace-normal">{market.promoCode ? `with code ${market.promoCode}` : "current promo"}</span>
-        </>
-      )}
     </div>
   );
 }

@@ -305,10 +305,10 @@ function Stage({ groups, lede }: { groups: SignalGroupView[]; lede: string }) {
             <div className="max-w-xl">
               <p className="eyebrow">Markets</p>
               <h2 id="sg-markets-heading" className="sg-display mt-2 text-[1.75rem] sm:text-4xl">
-                One room at a time
+                Pick a market
               </h2>
               <p className="mt-3 text-base leading-7 text-muted">
-                Pick a market. Each room shows nine groups, then the next nine. Nothing here is a score of results.
+                Pick a market to see its groups, nine at a time. Nothing here is a score of results.
               </p>
             </div>
             <div className="sg-gallery mt-8">

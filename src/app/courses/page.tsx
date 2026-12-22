@@ -4,7 +4,6 @@ import CourseDirectory from "@/components/CourseDirectory";
 import { courses } from "@/lib/courses";
 import { providers } from "@/lib/providers";
 import { getSection } from "@/lib/sections";
-import { BookIcon } from "@/components/icons";
 import PageIntro from "@/components/PageIntro";
 
 const section = getSection("courses");
@@ -24,10 +23,6 @@ export default function CoursesPage() {
         lede={<>Compare trading courses by price, topic and what&apos;s included.</>}
       >
         <div className="flex flex-wrap items-center gap-3">
-            <a href="#browse" className="btn btn-primary">
-              <BookIcon className="size-4" />
-              Browse all courses
-            </a>
             <Link href="/strategies" className="btn btn-outline">
               Prefer to learn for free? Try a strategy
             </Link>

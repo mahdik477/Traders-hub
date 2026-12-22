@@ -783,6 +783,11 @@ input.signal-filter-search {
   .hero-intro {
     animation: hero-in 680ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
+  /* The top of the homepage shows straight away: fading it in left the first
+     second of a visit looking like an empty dark screen. */
+  .hero-copy .hero-intro {
+    animation: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1412,7 +1417,7 @@ input.signal-filter-search {
   }
   .hero-line-dot {
     opacity: 0;
-    transform-origin: 1200px 60px;
+    transform-origin: 1200px 196px;
     animation: hero-dot-in 500ms var(--ease-spring) 1700ms forwards;
   }
 }
@@ -1447,9 +1452,9 @@ input.signal-filter-search {
 
 @media (prefers-reduced-motion: no-preference) {
   .hero-word {
-    opacity: 0.35;
-    transform: translateY(0.3em);
-    animation: hero-word-in 640ms var(--ease-out) forwards;
+    opacity: 0.85;
+    transform: translateY(0.15em);
+    animation: hero-word-in 320ms var(--ease-out) forwards;
     animation-delay: calc(var(--i, 0) * 70ms);
   }
 }

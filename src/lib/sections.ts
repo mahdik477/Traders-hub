@@ -22,7 +22,7 @@ export const sections: Section[] = [
   },
   {
     slug: "funded-accounts",
-    title: "Funded Accounts",
+    title: "Prop Firms",
     summary:
       "Compare prop firms side by side: fees, account sizes, drawdown rules, profit splits, platforms and evaluation steps.",
     status: "live",

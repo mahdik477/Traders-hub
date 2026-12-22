@@ -1,5 +1,6 @@
 import Link from "next/link";
 import TourLink from "@/components/TourLink";
+import CurrencySelect from "@/components/CurrencySelect";
 import { SITE_NAME } from "@/lib/sections";
 
 // Shown on every page. The disclaimer line is required on every page
@@ -8,6 +9,11 @@ export default function SiteFooter() {
   return (
     <footer className="site-footer mt-16 border-t border-border bg-surface">
       <div className="container-page flex flex-col gap-3 py-8">
+        {/* Phones: the currency picker lives here so the header stays uncluttered. */}
+        <div className="flex items-center gap-3 sm:hidden">
+          <span className="meta">Show prices in</span>
+          <CurrencySelect />
+        </div>
         <p className="meta max-w-3xl">
           <strong className="font-semibold text-foreground">Disclaimer:</strong> {SITE_NAME}{" "}
           is a discovery and comparison platform for informational purposes

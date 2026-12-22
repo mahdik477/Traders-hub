@@ -22,6 +22,7 @@ import ScrollReveal from "@/components/ScrollReveal";
 import FaqDetails from "@/components/FaqDetails";
 import AuroraHero, { WordReveal } from "@/components/hero/AuroraHero";
 import HeroSearchButton from "@/components/hero/HeroSearchButton";
+import TourLink from "@/components/TourLink";
 import Price from "@/components/Price";
 import DealsStrip from "@/components/DealsStrip";
 import { collectDeals } from "@/lib/deals";
@@ -94,7 +95,8 @@ function fundedAccountsSnapshot(): SnapshotItem[] {
     const cheapest = accounts
       .filter((a) => a.lowestPrice != null)
       .reduce<(typeof accounts)[number] | null>(
-        (best, a) => (best == null || a.lowestPrice! < best.lowestPrice! ? a : best),
+        (best, a) =>
+          best == null || (a.standardPrice ?? a.lowestPrice!) < (best.standardPrice ?? best.lowestPrice!) ? a : best,
         null,
       );
     const splits = accounts.map((a) => a.profitSplit).filter((s): s is number => s != null);
@@ -103,11 +105,18 @@ function fundedAccountsSnapshot(): SnapshotItem[] {
       name: firm.name,
       logo: firm.logo,
       logoBg: firm.logoBg,
-      primary: cheapest ? money(cheapest.lowestPrice!, firm.currency) + (cheapest.monthly ? "/mo" : "") : null,
+      // Full price, not the code price: discounts sit on the firm's page under the full price.
+      primary: cheapest
+        ? money(cheapest.standardPrice ?? cheapest.lowestPrice!, firm.currency) + (cheapest.monthly ? "/mo" : "")
+        : null,
       price: cheapest
-        ? { amount: cheapest.lowestPrice!, currency: firm.currency, suffix: cheapest.monthly ? "/mo" : "" }
+        ? {
+            amount: cheapest.standardPrice ?? cheapest.lowestPrice!,
+            currency: firm.currency,
+            suffix: cheapest.monthly ? "/mo" : "",
+          }
         : undefined,
-      secondary: splits.length > 0 ? `up to ${Math.max(...splits)}% split` : null,
+      secondary: splits.length > 0 ? `you keep up to ${Math.max(...splits)}%` : null,
     };
   });
 }
@@ -267,7 +276,7 @@ const EXPLORE_META: Record<
   },
   "funded-accounts": {
     icon: ShieldIcon,
-    blurb: "Evaluation fees, account sizes, drawdown rules and profit splits — pulled from each firm's own pricing page, not a sales call.",
+    blurb: "Evaluation fees, account sizes, drawdown rules and profit splits — taken from each firm's own pricing page, not from sales copy.",
   },
   courses: {
     icon: BookIcon,
@@ -459,10 +468,16 @@ export default function Home() {
             <HeroSearchButton />
           </div>
           <div className="hero-intro mt-4 flex flex-wrap items-center justify-center gap-3" style={{ animationDelay: "340ms" }}>
-            <Link href="/start-here" className="btn btn-primary">
+            <Link href="/start-here" className="btn btn-primary" data-tour="start-here">
               <CompassIcon className="size-4" />
               New to trading? Start here
             </Link>
+          </div>
+          <div className="hero-intro mt-2">
+            <TourLink
+              label="Take a 1-minute tour"
+              className="inline-flex min-h-11 items-center rounded-full px-3 text-sm text-muted underline underline-offset-4 hover:text-foreground"
+            />
           </div>
 
           <dl
@@ -529,7 +544,7 @@ export default function Home() {
       {/* separate "try the simulator" section — the candle preview below  */}
       {/* now carries that job for Strategies specifically.                */}
       {/* ---------------------------------------------------------------- */}
-      <DealsStrip deals={collectDeals(propFirms)} builtAt={new Date().toISOString()} id="home-deals" className="border-t border-border py-14" />
+      <DealsStrip deals={collectDeals(propFirms)} builtAt={new Date().toISOString()} id="home-deals" className="border-t border-border py-14" variant="cards-desktop" />
 
       <section id="explore" aria-labelledby="explore-heading" className="scroll-mt-20 border-t border-border py-14">
         <h2 id="explore-heading" className="display-title section-title">
@@ -619,7 +634,7 @@ function SnapshotList({ items }: { items: SnapshotItem[] }) {
         const row = (
           <>
             <FirmBadge name={item.name} logo={item.logo} logoBg={item.logoBg} />
-            <span className="min-w-0 flex-1 truncate font-semibold">{item.name}</span>
+            <span className="min-w-0 flex-1 line-clamp-2 break-words font-semibold leading-snug">{item.name}</span>
             {(item.primary || item.price || item.secondary) && (
               <span className="shrink-0 text-right">
                 {item.price ? (

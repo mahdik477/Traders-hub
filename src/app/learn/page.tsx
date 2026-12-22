@@ -35,7 +35,7 @@ export default function LearnPage() {
 
       <div className="mt-6 border-t border-border pt-10">
         <h2 className="section-title">The 9 parts</h2>
-        <ProgressSummary kind="learn" ids={LEARN_TOPICS.map((t) => t.slug)} noun="parts" className="mt-4 max-w-xl" />
+        <ProgressSummary kind="learn" ids={LEARN_TOPICS.map((t) => t.slug)} noun="parts" className="mt-4 max-w-xl" hideWhenEmpty />
         <p className="mt-2 max-w-xl text-muted">Built to go in order, but every part stands on its own if you already know the earlier ones.</p>
 
         <ol className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">

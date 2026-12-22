@@ -73,10 +73,14 @@ export function QuoteLine({ id, quote, variant }: { id: SignalMarket; quote: Mar
           <span className="sg-quote-main">
             <span className="sg-ticker">{TICKER[id]}</span>
             <span className={`sg-quote-price${flash ? ` is-${flash}` : ""}`}>{formatPrice(id, quote.price)}</span>
-            <span className={`sg-change ${changeClass(quote.changePct)}`}>{formatChange(quote.changePct)}</span>
+            {/* While a market is closed the window reaches back past the weekend, so a
+                "24 hours" change would be misleading. Show it only while trading. */}
+            {!closed && <span className={`sg-change ${changeClass(quote.changePct)}`}>{formatChange(quote.changePct)}</span>}
           </span>
           <span className="sr-only">
-            {`${TICKER[id]}. ${quote.changePct < 0 ? "Down" : "Up"} ${Math.abs(quote.changePct).toFixed(2)} percent in 24 hours.`}
+            {closed
+              ? `${TICKER[id]}.`
+              : `${TICKER[id]}. ${quote.changePct < 0 ? "Down" : "Up"} ${Math.abs(quote.changePct).toFixed(2)} percent in 24 hours.`}
             {closed ? " Market closed." : ""}
             {quote.delayed ? " Price delayed." : ""}
           </span>

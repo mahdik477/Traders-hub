@@ -10,7 +10,7 @@ import { toggleStack, useIsInStack, type StackKind } from "@/lib/local-store";
 // in (see AccountSync). Sits next to the Save button on detail pages.
 
 const LABELS: Record<StackKind, { off: string; on: string }> = {
-  firm: { off: "I have an account here", on: "You have an account here" },
+  firm: { off: "I use this firm", on: "You use this firm" },
   broker: { off: "I trade with this broker", on: "You trade with this broker" },
   course: { off: "I'm taking this course", on: "You're taking this course" },
   tool: { off: "I use this tool", on: "You use this tool" },

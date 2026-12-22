@@ -34,10 +34,9 @@ export default function ToolsPage() {
     <>
       <PageIntro eyebrow="Trading tools" title={<>{section.title}</>} lede={<>Compare the tools traders use, like charts, journals, backtesting and hosting.</>} />
 
-      <dl className="mt-6 grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-3">
+      <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border">
         <Fact value={String(tools.length)} label="Tools listed" />
         <Fact value={String(categoryCount)} label="Categories" />
-        <Fact value="Not scored" label="Trading results" />
       </dl>
 
       <p className="meta mt-4 max-w-2xl">
