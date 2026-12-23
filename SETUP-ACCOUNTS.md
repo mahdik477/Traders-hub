@@ -1,7 +1,7 @@
 # Setting up sign-in (Supabase) — click by click
 
 This turns on the optional account features: **Sign in with Google**, **sign in
-with an email link**, saved listings that follow you across devices, My Hub,
+with an emailed code**, saved listings that follow you across devices, My Hub,
 learning progress and the price-alert opt-in list.
 
 Until you finish these steps the site hides every sign-in control and works
@@ -64,30 +64,28 @@ No coding.
    need it. If it ever ends up in a file or chat, go to the same page and
    click **Rotate**.
 
-## Part 4 — Turn on the email link sign-in (3 min)
+## Part 4 — Turn on the email code sign-in (3 min)
 
 1. Sidebar → **Authentication** → **Sign In / Providers** (older dashboards:
    **Providers**).
 2. **Email** is on by default. Click it and make sure:
    - **Enable Email provider** — on
-   - **Confirm email** — on (this is what makes the link work)
+   - **Confirm email** — on (new people must enter the emailed code)
    - **Secure email change** — on
    Click **Save**.
 3. Sidebar → **Authentication** → **URL Configuration**:
-   - **Site URL:** your live address, e.g. `https://tradox.vercel.app` (or
+   - **Site URL:** your live address, e.g. `https://tolatrade.com` (or
      your real domain once you have one). No trailing slash.
    - **Redirect URLs** → **Add URL**, one at a time:
-     - `https://tradox.vercel.app/auth/callback`  ← use your real address
+     - `https://tolatrade.com/auth/callback`  ← use your real address
      - `https://*-YOUR-TEAM.vercel.app/auth/callback`  ← lets preview
        deployments sign in too; copy the exact pattern from a preview link
      - `http://localhost:3000/auth/callback`  ← for testing on your own computer
    Click **Save**.
-4. Optional but recommended, **Authentication → Emails** (older: Email
-   Templates) → **Magic Link**: change the subject to something like
-   "Your Tola sign-in link" and keep the `{{ .ConfirmationURL }}` placeholder
-   in the body. Supabase's free plan sends only a handful of emails per hour;
-   if the site gets busy you will need to connect an email service here
-   (**Authentication → SMTP Settings**) — that's a later job.
+4. **Required:** follow `supabase/templates/README.md` to paste in our email
+   templates (they carry the code people type on the site) and to connect
+   Resend so emails reach everyone. Supabase's own sender only delivers to
+   our team.
 
 ## Part 5 — Create the Google sign-in keys (10 min)
 
@@ -114,7 +112,7 @@ Do this in Google Cloud, then paste the result into Supabase.
    - **Application type:** Web application
    - **Name:** Tola web
    - **Authorized JavaScript origins:** your site URL (e.g.
-     `https://tradox.vercel.app`) and `http://localhost:3000`.
+     `https://tolatrade.com`) and `http://localhost:3000`.
    - **Authorized redirect URIs:** this one is **Supabase's** address, not
      yours. Get it from Supabase: **Authentication → Sign In / Providers →
      Google** — it shows a **Callback URL (for OAuth)** like
@@ -142,7 +140,7 @@ Do this in Google Cloud, then paste the result into Supabase.
    to **Deployments** → the latest one → **⋯** → **Redeploy**.
 
    Optional: `NEXT_PUBLIC_SITE_URL` = your public address (e.g.
-   `https://tradox.io`). It is used for share-image links. Without it the
+   `https://tolatrade.com`). It is used for share-image links. Without it the
    site uses the Vercel production URL automatically.
 
 ## Part 7 — Add the variables for your own computer (2 min)
@@ -158,8 +156,8 @@ Do this in Google Cloud, then paste the result into Supabase.
 1. Open the site. A **Sign in** button should now appear in the header (top
    right) and a **My Hub** tab in the phone bottom bar.
 2. Click **Sign in → Create an account** (this opens `/sign-up`) **→ Email me
-   a sign-up link**, use your own address, open the email, click the link. You
-   should land back on the site, see the **"One quick check — I'm 18 or
+   a sign-up code**, use your own address, open the email, type the code on the
+   site. You should then see the **"One quick check — I'm 18 or
    over"** box, confirm it, and then see your initial in the header.
    (The **Sign in** page itself never creates an account from a typed email
    address — that is on purpose, so a typo can't make one.)
@@ -183,7 +181,7 @@ Added 12 November 2026. Do these once, in this order:
    make sure email/password sign-in is enabled, set **minimum password
    length to 10**, and turn on **leaked-password protection** if your plan
    offers it. **Keep "Confirm email" on — never switch it off.** It is what
-   makes a password sign-up wait for the emailed link, and what stops the
+   makes a password sign-up wait for the emailed code, and what stops the
    Create account page from revealing which email addresses already have an
    account. Check **Email OTP Expiration** is 3600 seconds (1 hour) — our
    emails and the sign-in and sign-up pages say "expires in 1 hour".
@@ -198,10 +196,10 @@ Added 12 November 2026. Do these once, in this order:
    and some plans only let you edit templates once a custom sender (SMTP) is
    connected. If the template editor is locked or "Too many requests" shows
    up while testing, that's why — setting up a sender is a founder decision.
-5. **Test:** create an account with an email link (`/sign-up`) in a private
+5. **Test:** create an account with an email code (`/sign-up`) in a private
    window → you should land on "Choose a password" → set one → sign out →
    sign in (`/sign-in`) with the Password tab → try "Forgot password?" → the
-   reset email arrives and the link lets you choose a new one.
+   reset email arrives and its code lets you choose a new one.
 
 ## Part 10 — Separate Sign in and Create account pages
 
@@ -209,9 +207,9 @@ Added 15 November 2026. Nothing to change in Supabase — this is how the two
 pages behave, and what to test after the update goes live:
 
 - **`/sign-up` (Create your account)** is for new people. Google, an email
-  link, or **Create a password** (10+ characters; the "Confirm signup" email
-  is sent and the account works once its link is opened).
-- **`/sign-in`** is for people coming back. Its email link is sent **only if
+  code, or **Create a password** (10+ characters; the "Confirm signup" email
+  is sent and the account works once its code is entered).
+- **`/sign-in`** is for people coming back. Its email code is sent **only if
   the address already has an account** — a mistyped address no longer creates
   an empty account.
 - **Neither page says whether an address has an account.** Both always show
@@ -221,19 +219,19 @@ pages behave, and what to test after the update goes live:
 
 Test with two addresses, one that has an account (A) and one that doesn't (B):
 
-1. `/sign-in` → email link → **B**: "Check your inbox" appears, **no email
+1. `/sign-in` → email code → **B**: "Check your inbox" appears, **no email
    arrives**, and no new user shows up in Supabase → Authentication → Users.
-2. `/sign-in` → email link → **A**: same screen, the email arrives and signs
-   you in.
+2. `/sign-in` → email code → **A**: same screen, the email arrives and its code
+   signs you in.
 3. `/sign-up` → Password → **B** + a 10+ character password: "Check your
-   inbox", the "Confirm your email" message arrives, its link signs you in,
+   inbox", the "Confirm your email" message arrives, its code signs you in,
    and the 18+ box appears. Sign out, then sign in with that password.
 4. `/sign-up` → Password → **A** + any password: the same "Check your inbox"
-   screen. A normal sign-in link arrives; A's real password is unchanged.
+   screen. A normal sign-in code arrives; A's real password is unchanged.
 5. **Security check.** `/sign-up` → Password → a brand-new address + password
    "one"; do **not** open the email. Wait a minute, then (ideally in a
    different browser) `/sign-up` → Password → the same address + password
-   "two". Open the newest email: you should be asked to **choose a password**.
+   "two". Enter the code from the newest email: you should be asked to **choose a password**.
    Sign out and try signing in with "one" — **it must fail**. If "one" works,
    tell the developer straight away.
 6. Open a firm page while signed out → price-alert box → "create a free
@@ -249,13 +247,13 @@ Test with two addresses, one that has an account (A) and one that doesn't (B):
   **Authentication → Logs**.
 - **After confirming, a password sign-up is asked to "Choose a password"
   again** → that is the safety step: the password is only kept if it was typed
-  in the same browser that opens the email, on the first sign-up for that
+  in the same browser that enters the code, on the first sign-up for that
   address. Anything else is cancelled so a stranger can't pre-set a password
   on someone's address.
-- **Email link says "expired" or "didn't work"** → the Redirect URL in Part 4
-  step 3 doesn't match your site's address exactly, or the link was opened on a
-  different device/browser from the one that requested it (links are tied to
-  the browser that asked). Request a new one.
+- **"That code didn't work"** → it's older than an hour, already used, or not
+  from the newest email. Ask for a new one.
+- **The email has a link but no code** → the templates in
+  `supabase/templates/` haven't been pasted into Supabase yet.
 - **Google shows "redirect_uri_mismatch"** → the redirect URI in Google Cloud
   (Part 5 step 4) must be Supabase's `/auth/v1/callback` address, not the
   site's.

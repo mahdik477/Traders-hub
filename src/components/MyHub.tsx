@@ -426,7 +426,7 @@ export default function MyHub({
               </p>
               {user.hasPassword && !changingPassword ? (
                 <>
-                  <p className="meta mt-2">Set. You can sign in with your email and password, Google or an email link.</p>
+                  <p className="meta mt-2">Set. You can sign in with your email and password, Google or an email code.</p>
                   <button type="button" onClick={() => setChangingPassword(true)} className="btn btn-outline mt-3 w-full">
                     Change password
                   </button>

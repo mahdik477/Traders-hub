@@ -5,7 +5,7 @@ import PageIntro from "@/components/PageIntro";
 
 export const metadata: Metadata = {
   title: "Create an account",
-  description: `Create a free ${SITE_NAME} account with Google, an email link or a password to keep your saved listings, comparisons and learning progress across devices.`,
+  description: `Create a free ${SITE_NAME} account with Google, an email code or a password to keep your saved listings, comparisons and learning progress across devices.`,
   robots: { index: false },
 };
 

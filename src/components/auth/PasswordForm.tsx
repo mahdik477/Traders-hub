@@ -6,7 +6,7 @@ import { PasswordInput, PasswordStrengthHint } from "@/components/auth/PasswordI
 import { passwordProblem } from "@/lib/password-rules";
 
 // Choose / change a password for the signed-in person. Used on the
-// /welcome/password screen (straight after the email link) and in My Hub.
+// /welcome/password screen (straight after the emailed code) and in My Hub.
 // The password goes to Supabase Auth, which stores it hashed — we never
 // keep, log or show it. Marks the account with has_password so we know not
 // to ask again. The rules themselves live in src/lib/password-rules.ts.
@@ -51,7 +51,7 @@ export default function PasswordForm({
           : /same|different from the old/i.test(error.message)
             ? "That's your current password — choose a new one."
             : /reauth|recent/i.test(error.message)
-              ? "For safety, sign in again with an email link, then set your password."
+              ? "For safety, sign in again with an email code, then set your password."
               : "We couldn't save that password. Try again in a moment.",
       );
       return;
@@ -65,7 +65,7 @@ export default function PasswordForm({
   if (saved && !onDone) {
     return (
       <p role="status" className="rounded-xl border border-success/40 bg-success/10 p-3 text-sm text-foreground">
-        Password saved. You can now sign in with your email and password, or keep using email links.
+        Password saved. You can now sign in with your email and password, or keep using email codes.
       </p>
     );
   }

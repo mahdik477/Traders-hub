@@ -6,9 +6,9 @@ code sends email.
 
 | File | Supabase template | Subject line to paste |
 |---|---|---|
-| `magic-link.html` | Magic Link | `Your Tola sign-in link` |
-| `confirm-signup.html` | Confirm signup | `Confirm your email for Tola` |
-| `reset-password.html` | Reset Password | `Choose a new Tola password` |
+| `magic-link.html` | Magic Link | `Your Tola sign-in code` |
+| `confirm-signup.html` | Confirm signup | `Your Tola sign-up code` |
+| `reset-password.html` | Reset Password | `Your Tola password reset code` |
 
 `preview.html` shows all three side by side — open it in a browser to check
 how they look. It is for us only and is never sent.
@@ -21,10 +21,10 @@ how they look. It is for us only and is never sent.
    to the HTML/source view, delete what's there, paste the whole file, **Save**.
 3. **Authentication → URL Configuration**: make sure **Site URL** is your live
    site address and **Redirect URLs** includes
-   `http://localhost:3000/auth/callback` and
-   `https://<your-domain>/auth/callback` (plus your Vercel preview pattern,
-   e.g. `https://*-mahdik477.vercel.app/auth/callback`).
-4. Send yourself a link from `/sign-up` (new address) and from `/sign-in`
+   `http://localhost:3000/auth/callback**` and
+   `https://tolatrade.com/auth/callback**` (plus your Vercel preview pattern,
+   e.g. `https://*-mahdik477.vercel.app/auth/callback**`).
+4. Send yourself a code from `/sign-up` (new address) and from `/sign-in`
    (an address that already has an account) and check both on your phone and
    laptop. `/sign-in` sends nothing to an address without an account.
 
@@ -33,17 +33,32 @@ how they look. It is for us only and is never sent.
 - Inline styles only, tables for layout — email apps ignore `<style>`, CSS
   variables and web fonts.
 - No images (they're often blocked) and no tracking pixels.
-- Keep `{{ .ConfirmationURL }}` in both the button and the plain link, and
-  keep the disclaimer line in the footer.
+- Keep `{{ .Token }}` (the code) and the disclaimer line in the footer.
+  Don't add `{{ .ConfirmationURL }}` back: some email apps open links by
+  themselves to scan them, which uses up the code before it can be typed.
 - These are account emails, not marketing — never add offers or promotions.
   Any marketing email would need an unsubscribe link and an opt-in (see
   CLAUDE.md).
 - Regenerate all three from one layout rather than hand-editing one, so they
   stay consistent.
 
-## Before launch
+## Sending from our own domain (Resend)
 
-Supabase's built-in sender only allows a few emails an hour and comes from a
-generic Supabase address. Before real users arrive, connect your own sender
-(Authentication → Emails → SMTP settings, e.g. with Resend or Postmark) so
-emails come from your domain. That's a new tool, so the founders decide.
+Supabase's built-in sender only delivers to our own team, a few emails an
+hour. Real sign-ups need Resend connected:
+
+1. Resend → **Domains**: `tolatrade.com` must say **Verified**.
+2. Connect Resend to Supabase, one of two ways:
+   - Resend → **Settings → Integrations → Supabase**, and follow the steps; or
+   - by hand: Resend → **API Keys** → create one with **Sending access** only,
+     then Supabase → **Authentication → Emails → SMTP Settings**: sender email
+     `login@tolatrade.com`, sender name `Tola`, host `smtp.resend.com`, port
+     `465`, username `resend`, password = that key. Paste the key only there,
+     never into chat, a file or GitHub.
+3. Supabase → **Authentication → Sign In / Providers → Email**: **Email OTP
+   length** 6 and **Email OTP expiration** 3600 seconds.
+4. Supabase → **Authentication → Rate Limits**: raise emails per hour if
+   needed. Resend's free plan allows 100 emails a day.
+
+**The site and these templates must change together.** The site asks for a
+code, so an old template that only has a link leaves people stuck.
