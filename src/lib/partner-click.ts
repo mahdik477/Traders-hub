@@ -11,6 +11,7 @@ export const PARTNER_CLICK_PREFIX = "/partner-click/";
 export function partnerClickPath(name: string): string {
   const slug = name
     .toLowerCase()
+    .replace(/['’]/g, "")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
   return `${PARTNER_CLICK_PREFIX}${slug || "unknown"}`;

@@ -59,7 +59,7 @@ export default function PrivacyPage() {
             Prop Firms, listings you&apos;ve saved, pages you&apos;ve viewed recently, Learn parts and
             quizzes you&apos;ve marked done, any price-alert boxes you&apos;ve ticked, and the firms, brokers,
             courses and tools you&apos;ve marked as ones you use (&ldquo;I use this&rdquo;). Those preferences never
-            leave your device unless you sign in; clearing your browser&apos;s site data removes it.
+            leave your device unless you sign in; clearing your browser&apos;s site data removes them.
           </p>
           <h3 className="mt-4 font-semibold text-foreground">With an account</h3>
           <p className="mt-2">
@@ -167,7 +167,8 @@ export default function PrivacyPage() {
             as any website host does.
           </p>
           <p className="mt-2">
-            Vercel also runs the visit and partner-click counting described above, on our behalf. When you
+            As well as the providers listed above, Vercel processes data on our behalf when it counts visits and
+            partner clicks. When you
             open a partner link you leave {SITE_NAME}, and that company&apos;s own privacy policy applies. The
             link contains our partner code, so the company can tell you came from us.
           </p>
@@ -176,10 +177,15 @@ export default function PrivacyPage() {
         <section>
           <h2 className="section-title text-foreground">How long we keep it</h2>
           <p className="mt-2">
-            For as long as your account exists. Delete your account (see below) and everything about you
+            Account data: for as long as your account exists. Delete your account (see below) and everything about you
             is removed from our database immediately — the deletion cascades through every table. If
             you simply stop using the site, we may delete accounts that have been inactive for a long
             time; we&apos;ll say so here before we start doing that.
+          </p>
+          <p className="mt-2">
+            Visit and partner-click counts: Vercel discards the visitor session after 24 hours. The counts
+            themselves are kept for longer, for as long as our Vercel plan stores them, and aren&apos;t
+            linked to your account.
           </p>
         </section>
 
