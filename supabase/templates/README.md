@@ -22,7 +22,7 @@ how they look. It is for us only and is never sent.
 3. **Authentication → URL Configuration**: make sure **Site URL** is your live
    site address and **Redirect URLs** includes
    `http://localhost:3000/auth/callback**` and
-   `https://tolatrade.com/auth/callback**` (plus your Vercel preview pattern,
+   `https://www.tolatrade.com/auth/callback**` (plus your Vercel preview pattern,
    e.g. `https://*-mahdik477.vercel.app/auth/callback**`).
 4. Send yourself a code from `/sign-up` (new address) and from `/sign-in`
    (an address that already has an account) and check both on your phone and

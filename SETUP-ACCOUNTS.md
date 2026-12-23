@@ -74,10 +74,10 @@ No coding.
    - **Secure email change** — on
    Click **Save**.
 3. Sidebar → **Authentication** → **URL Configuration**:
-   - **Site URL:** your live address, e.g. `https://tolatrade.com` (or
+   - **Site URL:** your live address, e.g. `https://www.tolatrade.com` (or
      your real domain once you have one). No trailing slash.
    - **Redirect URLs** → **Add URL**, one at a time:
-     - `https://tolatrade.com/auth/callback`  ← use your real address
+     - `https://www.tolatrade.com/auth/callback`  ← use your real address
      - `https://*-YOUR-TEAM.vercel.app/auth/callback`  ← lets preview
        deployments sign in too; copy the exact pattern from a preview link
      - `http://localhost:3000/auth/callback`  ← for testing on your own computer
@@ -112,7 +112,7 @@ Do this in Google Cloud, then paste the result into Supabase.
    - **Application type:** Web application
    - **Name:** TolaTrade web
    - **Authorized JavaScript origins:** your site URL (e.g.
-     `https://tolatrade.com`) and `http://localhost:3000`.
+     `https://www.tolatrade.com`) and `http://localhost:3000`.
    - **Authorized redirect URIs:** this one is **Supabase's** address, not
      yours. Get it from Supabase: **Authentication → Sign In / Providers →
      Google** — it shows a **Callback URL (for OAuth)** like
@@ -140,7 +140,7 @@ Do this in Google Cloud, then paste the result into Supabase.
    to **Deployments** → the latest one → **⋯** → **Redeploy**.
 
    Optional: `NEXT_PUBLIC_SITE_URL` = your public address (e.g.
-   `https://tolatrade.com`). It is used for share-image links. Without it the
+   `https://www.tolatrade.com`). It is used for share-image links. Without it the
    site uses the Vercel production URL automatically.
 
 ## Part 7 — Add the variables for your own computer (2 min)
