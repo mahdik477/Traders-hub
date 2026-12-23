@@ -8,8 +8,7 @@ import { useAuth } from "@/components/auth/AuthProvider";
 import { PasswordInput, PasswordStrengthHint } from "@/components/auth/PasswordInput";
 import { passwordProblem } from "@/lib/password-rules";
 import { loadSupabaseBrowser } from "@/lib/supabase/client";
-import { PW_OWNER_COOKIE, PW_SKIP_COOKIE, safeNextPath } from "@/lib/supabase/config";
-import { settleSignIn } from "@/lib/supabase/first-sign-in";
+import { PW_OWNER_COOKIE, safeNextPath } from "@/lib/supabase/config";
 import { SITE_NAME } from "@/lib/sections";
 
 // The card on /sign-in and /sign-up. Both pages offer the same three ways
@@ -91,13 +90,6 @@ export default function AuthPanel({ intent }: { intent: AuthIntent }) {
 function PanelFromAddress({ intent }: { intent: AuthIntent }) {
   const params = useSearchParams();
   return <Panel intent={intent} next={safeNextPath(params.get("next"))} errorKey={params.get("error")} />;
-}
-
-function readCookie(name: string): string | undefined {
-  return document.cookie
-    .split("; ")
-    .find((c) => c.startsWith(`${name}=`))
-    ?.slice(name.length + 1);
 }
 
 function GoogleMark() {
@@ -414,35 +406,28 @@ function AuthCard({ intent, next, errorKey, loading }: { intent: AuthIntent; nex
       setError("Enter the whole code from the email.");
       return;
     }
-    const supabase = await loadSupabaseBrowser();
-    if (!supabase) return;
     setBusy("code");
     setError(null);
-    const { data, error } = await supabase.auth.verifyOtp({
-      email: address,
-      token: code,
-      type: sent === "reset" ? "recovery" : "email",
-    });
-    if (error) {
-      setBusy(null);
-      setError(
-        error.name === "AuthRetryableFetchError"
-          ? NETWORK_PROBLEM
-          : error.code === "over_request_rate_limit" || error.status === 429
-            ? BUSY_PROBLEM
-            : "That code didn't work. Check it matches the newest email, or ask for a new one.",
-      );
+    const reply: { path?: string; problem?: string } = await fetch("/auth/verify-code", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: address, code, reset: sent === "reset", next }),
+    })
+      .then((r) => r.json())
+      .catch(() => ({ problem: "network" }));
+    if (reply.path) {
+      // A full page load, so the whole site picks up the new session.
+      window.location.assign(reply.path);
       return;
     }
-    const { path, claimed } = await settleSignIn(supabase, data.user, {
-      ownerCookie: readCookie(PW_OWNER_COOKIE),
-      skippedPassword: readCookie(PW_SKIP_COOKIE) === "1",
-      next: sent === "reset" ? `/welcome/password?reset=1&next=${encodeURIComponent(next)}` : next,
-    });
-    if (claimed && data.user) {
-      document.cookie = `${PW_OWNER_COOKIE}=${data.user.id}; Max-Age=3600; Path=/; SameSite=Lax`;
-    }
-    router.push(path);
+    setBusy(null);
+    setError(
+      reply.problem === "network"
+        ? NETWORK_PROBLEM
+        : reply.problem === "busy"
+          ? BUSY_PROBLEM
+          : "That code didn't work. Check it matches the newest email, or ask for a new one.",
+    );
   }
 
   function submit(e: React.FormEvent) {

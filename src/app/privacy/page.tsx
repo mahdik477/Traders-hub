@@ -178,7 +178,9 @@ export default function PrivacyPage() {
             while signed in and choose &ldquo;Delete my account&rdquo;. It asks you to confirm, then
             removes your user id, email, confirmation time and every saved item, comparison, progress
             tick and alert preference, the firms, brokers, courses and tools you&apos;ve marked as ones you
-            use, and your password if you set one. There&apos;s no waiting period and nothing is kept in an archive.
+            use, and your password if you set one. There&apos;s no waiting period, and we don&apos;t keep an archive copy. The one
+            exception is Resend&apos;s own delivery records of account emails already sent to you, which it
+            keeps for a limited time.
             Anything stored only in your browser stays until you clear that browser&apos;s site data.
           </p>
         </section>

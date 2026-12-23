@@ -47,7 +47,8 @@ how they look. It is for us only and is never sent.
 Supabase's built-in sender only delivers to our own team, a few emails an
 hour. Real sign-ups need Resend connected:
 
-1. Resend → **Domains**: `tolatrade.com` must say **Verified**.
+1. Resend → **Domains**: `tolatrade.com` must say **Verified**, with open
+   tracking and click tracking both **off** (the privacy page says so).
 2. Connect Resend to Supabase, one of two ways:
    - Resend → **Settings → Integrations → Supabase**, and follow the steps; or
    - by hand: Resend → **API Keys** → create one with **Sending access** only,
@@ -59,6 +60,8 @@ hour. Real sign-ups need Resend connected:
    length** 6 and **Email OTP expiration** 3600 seconds.
 4. Supabase → **Authentication → Rate Limits**: raise emails per hour if
    needed. Resend's free plan allows 100 emails a day.
+   Codes are checked by our server, so if people see "Too many requests"
+   when typing a code, raise **token verifications** on the same page.
 
 **The site and these templates must change together.** The site asks for a
 code, so an old template that only has a link leaves people stuck.

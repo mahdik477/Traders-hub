@@ -2,8 +2,9 @@ import type { SupabaseClient, User } from "@supabase/supabase-js";
 
 // What happens straight after someone proves an address is theirs. Shared by
 // the two ways that can happen, so the safety step can't be forgotten in one:
-//   * typing the emailed code (AuthPanel.tsx, in the browser);
-//   * Google, or a link from an older email (/auth/callback, on the server).
+//   * typing the emailed code (/auth/verify-code);
+//   * Google, or a link from an older email (/auth/callback).
+// Both run on the server, so closing the tab can't interrupt it.
 //
 // SECURITY — don't remove the "untrusted password" step below.
 // Anyone can type someone else's address on /sign-up together with a
@@ -46,10 +47,9 @@ export async function settleSignIn(
   const typedHere = !!user && ownerCookie === user.id;
 
   if (user && firstConfirmation && !typedHere) {
-    const { error } = await supabase.auth.updateUser({
-      password: unknowablePassword(),
-      data: { has_password: false },
-    });
+    const cancel = () => supabase.auth.updateUser({ password: unknowablePassword(), data: { has_password: false } });
+    let { error } = await cancel();
+    if (error) ({ error } = await cancel()); // one retry, in case of a blip
     if (error) {
       // Couldn't cancel it — make choosing a new password the next step
       // (no "Skip"), which replaces whatever was there.
