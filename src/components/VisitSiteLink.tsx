@@ -1,6 +1,7 @@
 // "Visit site" button. Callers pass an affiliate link when we earn from the
 // listing, or a firm's ordinary website when there is no affiliate link.
-// rel="sponsored" is only for the paid links.
+// rel="sponsored" and data-partner (click counting, see SiteAnalytics) are
+// only for the paid links.
 export default function VisitSiteLink({
   href,
   firmName,
@@ -22,6 +23,7 @@ export default function VisitSiteLink({
     <a
       href={href}
       target="_blank"
+      data-partner={sponsored ? firmName : undefined}
       rel={sponsored ? "noopener sponsored" : "noopener noreferrer"}
       className={`btn ${variant === "primary" ? "btn-primary" : "btn-outline"} ${className}`}
     >

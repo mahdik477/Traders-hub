@@ -6,6 +6,7 @@ import CurrencyProvider from "@/components/CurrencyProvider";
 import BottomNav from "@/components/BottomNav";
 import RegisterServiceWorker from "@/components/RegisterServiceWorker";
 import ScrollProgress from "@/components/ScrollProgress";
+import SiteAnalytics from "@/components/SiteAnalytics";
 import SiteTour from "@/components/SiteTour";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
@@ -103,6 +104,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <BottomNav />
           <SiteTour />
           <RegisterServiceWorker />
+          <SiteAnalytics />
           </CurrencyProvider>
         </AuthProvider>
       </body>

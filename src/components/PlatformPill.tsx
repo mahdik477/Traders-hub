@@ -25,6 +25,7 @@ export default function PlatformPill({ name }: { name: string }) {
         <a
           href={info.url}
           target="_blank"
+          data-partner={info.affiliate ? name : undefined}
           rel={info.affiliate ? "sponsored noopener" : "noopener"}
           className="mt-2 inline-block font-semibold underline underline-offset-2"
         >

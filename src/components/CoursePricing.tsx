@@ -12,11 +12,14 @@ export default function CoursePricing({
   courseName,
   visitHref,
   linkLabel = "Visit site",
+  sponsored = true,
 }: {
   tiers: PricingTier[];
   courseName: string;
   visitHref: string | null;
   linkLabel?: string;
+  /** False when the course has no affiliate link, only its ordinary website. */
+  sponsored?: boolean;
 }) {
   const highlightedIndex = tiers.findIndex((t) => t.highlight);
   const [selected, setSelected] = useState(highlightedIndex >= 0 ? highlightedIndex : 0);
@@ -70,7 +73,7 @@ export default function CoursePricing({
             Selected: <span className="font-medium text-foreground">{selectedTier.name}</span>,{" "}
             {selectedTier.price}
           </p>
-          <VisitSiteLink href={selectedHref} firmName={courseName} variant="outline" label={linkLabel} />
+          <VisitSiteLink href={selectedHref} firmName={courseName} variant="outline" label={linkLabel} sponsored={sponsored} />
         </div>
       )}
     </div>
