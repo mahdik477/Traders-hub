@@ -32,13 +32,8 @@ const STEPS: Step[] = [
   },
   {
     title: "Main navigation",
-    text: "Every section lives here: Learn, Prop firms, Courses, Signal groups, Brokers, Tools and Strategies. On a phone, scroll the row sideways.",
+    text: "Every section lives here: Learn, Prop firms, Courses, Signal groups, Brokers, Crypto, Tools and Strategies. On a phone, scroll the row sideways or tap Explore at the bottom.",
     targets: ['[data-tour="nav"]'],
-  },
-  {
-    title: "Prop firms",
-    text: "Compare firms that fund traders by fee, account size, drawdown rules and how profits are shared.",
-    targets: ['[data-tour="nav-funded-accounts"]'],
   },
   {
     title: "Not sure where to start?",
