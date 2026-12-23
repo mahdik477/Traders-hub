@@ -14,7 +14,7 @@ export default function OurChoiceBadge({
     <span className={compact ? "our-choice-badge our-choice-prominent" : "our-choice-badge"}>
       {compact ? <StarMark /> : <BookmarkMark />}
       <span>{label}</span>
-      <span className="sr-only">. Featured listing on Tola, not a score of trading results.</span>
+      <span className="sr-only">. Featured listing on TolaTrade, not a score of trading results.</span>
     </span>
   );
 }

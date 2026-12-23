@@ -346,7 +346,7 @@ const HOW_IT_WORKS = [
 
 const FAQ = [
   {
-    q: "How does Tola make money?",
+    q: "How does TolaTrade make money?",
     a: "Mainly affiliate commissions when you sign up with a firm, course or tool through our links, plus clearly labelled sponsored placements. It costs you nothing extra — most of these are the same prices you'd get going direct.",
   },
   {
@@ -456,7 +456,7 @@ export default function Home() {
             className="hero-title hero-title-gold mt-5 max-w-full text-balance font-bold leading-[0.98] tracking-[-0.04em]"
             style={{ fontFamily: "var(--font-heading)" }}
           >
-            <WordReveal text="Tola" />
+            <WordReveal text="TolaTrade" />
           </h1>
           {/* Thin gold rule with a small diamond: a quiet underline for the name. */}
           <div className="hero-intro hero-rule mt-4" aria-hidden="true" style={{ animationDelay: "120ms" }} />

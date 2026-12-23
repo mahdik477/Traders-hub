@@ -26,7 +26,7 @@ No coding.
    GitHub or Google.
 2. Click **New project**.
 3. Fill in:
-   - **Organization:** pick yours (or create one called "Tola").
+   - **Organization:** pick yours (or create one called "TolaTrade").
    - **Name:** `tradox`
    - **Database password:** click **Generate a password**, then **copy it into
      your password manager**. You will almost never need it, but you cannot see
@@ -92,12 +92,12 @@ No coding.
 Do this in Google Cloud, then paste the result into Supabase.
 
 1. Go to <https://console.cloud.google.com> and sign in.
-2. Top bar → project picker → **New project** → name it `Tola` → **Create**,
+2. Top bar → project picker → **New project** → name it `TolaTrade` → **Create**,
    then make sure it's selected in the picker.
 3. Left menu → **APIs & Services** → **OAuth consent screen** (may be called
    **Google Auth Platform → Branding**):
    - **User type:** External → **Create**.
-   - **App name:** Tola. **User support email:** your team email.
+   - **App name:** TolaTrade. **User support email:** your team email.
    - **App logo:** optional (use `public/brand/tola-mark.png`).
    - **App domain → Application home page:** your site URL.
    - **Authorized domains:** add your site's domain (e.g. `vercel.app`, or your
@@ -110,7 +110,7 @@ Do this in Google Cloud, then paste the result into Supabase.
 4. Left menu → **APIs & Services** → **Credentials** → **Create credentials** →
    **OAuth client ID**:
    - **Application type:** Web application
-   - **Name:** Tola web
+   - **Name:** TolaTrade web
    - **Authorized JavaScript origins:** your site URL (e.g.
      `https://tolatrade.com`) and `http://localhost:3000`.
    - **Authorized redirect URIs:** this one is **Supabase's** address, not
@@ -126,7 +126,7 @@ Do this in Google Cloud, then paste the result into Supabase.
 
 ## Part 6 — Add the variables to Vercel (3 min)
 
-1. Go to <https://vercel.com>, open the Tola project → **Settings** →
+1. Go to <https://vercel.com>, open the TolaTrade project → **Settings** →
    **Environment Variables**.
 2. Add two variables. For each, tick **Production**, **Preview** and
    **Development** so every deployment gets them:
@@ -265,7 +265,7 @@ Test with two addresses, one that has an account (A) and one that doesn't (B):
 ## Before telling the public
 
 - Replace the placeholder privacy contact address on `/privacy`
-  (`privacy@tradox.io`) with a real inbox you check.
+  (`privacy@tolatrade.com`) with a real inbox you check.
 - Have the privacy policy reviewed by a lawyer (it already says so).
 - Decide who on the team can log into Supabase and Google Cloud; use the
   password manager for both.

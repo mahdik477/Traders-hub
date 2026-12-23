@@ -1,4 +1,4 @@
--- Tola account tables. Run this once in the Supabase SQL editor
+-- TolaTrade account tables. Run this once in the Supabase SQL editor
 -- (Dashboard → SQL Editor → New query → paste → Run). Safe to re-run.
 --
 -- Principles:

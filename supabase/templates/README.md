@@ -1,4 +1,4 @@
-# Tola email templates (Supabase Auth)
+# TolaTrade email templates (Supabase Auth)
 
 Branded versions of the emails Supabase sends when someone signs up or signs in. They are
 **not used until a founder pastes them into Supabase** — nothing in the site
@@ -6,9 +6,9 @@ code sends email.
 
 | File | Supabase template | Subject line to paste |
 |---|---|---|
-| `magic-link.html` | Magic Link | `Your Tola sign-in code` |
-| `confirm-signup.html` | Confirm signup | `Your Tola sign-up code` |
-| `reset-password.html` | Reset Password | `Your Tola password reset code` |
+| `magic-link.html` | Magic Link | `Your TolaTrade sign-in code` |
+| `confirm-signup.html` | Confirm signup | `Your TolaTrade sign-up code` |
+| `reset-password.html` | Reset Password | `Your TolaTrade password reset code` |
 
 `preview.html` shows all three side by side — open it in a browser to check
 how they look. It is for us only and is never sent.
@@ -52,7 +52,7 @@ hour. Real sign-ups need Resend connected:
    - Resend → **Settings → Integrations → Supabase**, and follow the steps; or
    - by hand: Resend → **API Keys** → create one with **Sending access** only,
      then Supabase → **Authentication → Emails → SMTP Settings**: sender email
-     `login@tolatrade.com`, sender name `Tola`, host `smtp.resend.com`, port
+     `login@tolatrade.com`, sender name `TolaTrade`, host `smtp.resend.com`, port
      `465`, username `resend`, password = that key. Paste the key only there,
      never into chat, a file or GitHub.
 3. Supabase → **Authentication → Sign In / Providers → Email**: **Email OTP

@@ -3,7 +3,7 @@
 @AGENTS.md
 
 ## What this is
-Traders Hub is a UAE-based discovery site for **beginner traders**: it helps them
+TolaTrade (tolatrade.com; repo name Traders Hub) is a UAE-based discovery site for **beginner traders**: it helps them
 find and compare prop firms (funded accounts), courses, signal groups, brokers,
 tools and strategies in one place. We are NOT a broker, NOT a signal provider and
 NOT a financial adviser. Positioning: **discovery, not verification**. We earn

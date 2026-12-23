@@ -1,4 +1,4 @@
-# Tola design system — "Aurora Terminal"
+# TolaTrade design system — "Aurora Terminal"
 
 This is the reference for the UI overhaul. The **homepage** (`src/app/page.tsx`)
 is built in this direction; every other page still wears the previous styling

@@ -238,8 +238,8 @@ export default function PrivacyPage() {
           <h2 className="section-title text-foreground">Contact us</h2>
           <p className="mt-2">
             For any question about this policy, or to exercise any of the rights above, contact us at{" "}
-            <a href="mailto:privacy@tradox.io" className="text-accent hover:underline">
-              privacy@tradox.io
+            <a href="mailto:privacy@tolatrade.com" className="text-accent hover:underline">
+              privacy@tolatrade.com
             </a>
             . (Placeholder address — replace with the real contact inbox before launch.)
           </p>
