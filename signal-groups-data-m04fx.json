@@ -2,11 +2,13 @@
   "group": {
     "slug": "m04fx",
     "name": "m.04fx | Markets",
-    "description": "Telegram channel sharing market perspectives and trading setups.",
+    "description": "Telegram channel sharing swing-trading perspectives on gold (XAUUSD) only.",
     "markets": [
-      "forex-majors"
+      "gold"
     ],
-    "styles": [],
+    "styles": [
+      "swing"
+    ],
     "price": "free",
     "price_label": "Free",
     "member_count": "42 members",
@@ -26,15 +28,15 @@
     "member_count_type": "subscribers",
     "member_count_source": "https://t.me/m04fx",
     "price_seen": "Free public channel · paid tiers not stated",
-    "trading_style_seen": null,
+    "trading_style_seen": "swing",
     "signals_per_day_seen": null,
     "language_seen": "English",
     "last_public_post_utc": null,
-    "market_evidence": "Listed for forex. The public channel name is m.04fx | Markets; the bio does not name specific pairs.",
+    "market_evidence": "Updated 23 Dec 2026: the listing is gold (XAUUSD) only, swing trading. The public channel name is m.04fx | Markets.",
     "telegram_title_seen": "m.04fx | Markets",
     "source_urls": [
       "https://t.me/m04fx"
     ],
-    "research_notes": "Checked 23 Dec 2026. Public Telegram channel with 42 subscribers. Bio: trading through my lens. Description written in our own words. Trading style, posting rate, extras and logo were not stated, so those fields are left empty or null."
+    "research_notes": "Checked 23 Dec 2026. Public Telegram channel with 42 subscribers. Bio: trading through my lens. Description written in our own words. Style and market updated from the later listing note: swing trading, XAUUSD/gold only. Posting rate, extras and logo were not stated, so those fields are left empty or null."
   }
 }
