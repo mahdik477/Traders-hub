@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { ExternalLink } from "lucide-react";
+import OurChoiceBadge from "@/components/OurChoiceBadge";
 import SignalGroupBackLink from "@/components/SignalGroupBackLink";
+import SignalGroupBonusNote from "@/components/SignalGroupBonusNote";
 import SignalGroupLogo from "@/components/SignalGroupLogo";
 import SignalGroupRiskDisclaimer from "@/components/SignalGroupRiskDisclaimer";
 import SaveButton from "@/components/SaveButton";
@@ -46,6 +48,11 @@ export default function SignalGroupDetail({ group }: { group: SignalGroupView })
               <h1 className="break-words text-[1.75rem] font-semibold leading-tight tracking-tight text-foreground sm:text-[2rem] sm:leading-10">
                 {group.name}
               </h1>
+              {group.recommended && (
+                <div className="mt-2">
+                  <OurChoiceBadge compact />
+                </div>
+              )}
               <p className="mt-1 text-sm text-muted">Telegram signal group</p>
               <p className="mt-1 text-xs leading-5 text-muted">
                 This is the group&apos;s own name. It is not a result we checked.
@@ -79,6 +86,11 @@ export default function SignalGroupDetail({ group }: { group: SignalGroupView })
           About
         </h2>
         <p className="mt-2 break-words text-sm leading-6 text-muted sm:text-[0.9375rem]">{summary.text}</p>
+        {group.depositBonusNote && (
+          <div className="mt-4">
+            <SignalGroupBonusNote note={group.depositBonusNote} />
+          </div>
+        )}
         {summary.generated && (
           <p className="meta mt-3">
             No description was recorded for this group. This summary uses only the fields on the listing. It is

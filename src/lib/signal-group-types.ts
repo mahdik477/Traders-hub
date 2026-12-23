@@ -90,7 +90,17 @@ export type SignalGroupView = {
   checkedOn: string | null;
   /** Lower numbers are listed first. */
   rank: number;
+  /** Featured listing. Recommended groups stay first and show the site badge. */
+  recommended: boolean;
+  /** Optional callout on the card and detail page. Null when the listing has none. */
+  depositBonusNote: string | null;
 };
+
+/** Recommended listings stay first. Everyone else keeps rank, then name. */
+export function compareSignalGroupsListed(a: SignalGroupView, b: SignalGroupView): number {
+  if (a.recommended !== b.recommended) return a.recommended ? -1 : 1;
+  return a.rank - b.rank || a.name.localeCompare(b.name);
+}
 
 /** "2026-10-27" → "27 Oct 2026". Null when the value is missing or not a date. */
 export function formatSignalDate(iso: string | null | undefined): string | null {

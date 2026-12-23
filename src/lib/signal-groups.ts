@@ -10,6 +10,7 @@ import {
   SIGNAL_MARKET_LABELS,
   SIGNAL_PRICE_LABELS,
   SIGNAL_STYLE_LABELS,
+  compareSignalGroupsListed,
   type SignalExtra,
   type SignalGroupView,
   type SignalMarket,
@@ -35,6 +36,8 @@ type RawFile = {
     telegram_url?: string | null;
     logo?: string | null;
     rank?: number | null;
+    recommended?: boolean | null;
+    deposit_bonus_note?: string | null;
   };
 };
 
@@ -73,7 +76,7 @@ function loadSignalGroups(): { groups: SignalGroupView[]; lastVerified: string |
   if (duplicate) throw new Error(`Two signal group files use the slug "${duplicate}".`);
 
   return {
-    groups: groups.sort((a, b) => a.rank - b.rank || a.name.localeCompare(b.name)),
+    groups: groups.sort(compareSignalGroupsListed),
     lastVerified: lastVerified || null,
   };
 }
@@ -109,6 +112,8 @@ function buildGroup(file: string, group: RawFile["group"], checkedOn: string): S
     logo: group.logo?.trim() || null,
     checkedOn: /^\d{4}-\d{2}-\d{2}$/.test(checkedOn) ? checkedOn : null,
     rank: typeof group.rank === "number" ? group.rank : 100,
+    recommended: group.recommended === true,
+    depositBonusNote: group.deposit_bonus_note?.trim() || null,
   };
 }
 
