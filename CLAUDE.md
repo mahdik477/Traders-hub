@@ -116,6 +116,12 @@ in `src/lib/` → a directory page with filters → a detail page per listing.
 - Not set up yet (don't add without asking): Stripe (payments, only for the
   strategies paywall later), analytics, email tool. The per-firm alert opt-in
   only records a preference — nothing sends email.
+- Visitor counting **is** set up ("analytics" above means anything beyond it):
+  Vercel Web Analytics, no cookies (`src/components/SiteAnalytics.tsx`).
+  Clicks on partner links are counted as page views of `/partner-click/<partner>`
+  (works on every Vercel plan), so the page-view total includes them. A provider's
+  sub-courses are counted under their own names. Any new affiliate link needs `data-partner`;
+  `VisitSiteLink` adds it. Keep `/privacy` in step.
 - Mobile: bottom nav (`BottomNav.tsx`: Home, Learn, My Hub, and Explore, which opens every other section), installable PWA (`src/app/manifest.ts`,
   `public/icons`, no-cache `public/sw.js`), per-page `loading.tsx` skeletons.
   Share images for firms/courses/strategies come from `/api/og/...` routes.
