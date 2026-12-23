@@ -219,7 +219,7 @@ export default function CourseDetail({
               )}
             </div>
           </div>
-          {visitHref && <VisitSiteLink href={visitHref} firmName={name} className="shrink-0 sm:self-start" />}
+          {visitHref && <VisitSiteLink href={visitHref} firmName={name} sponsored={ourChoice} className="shrink-0 sm:self-start" />}
         </div>
 
         {/* Quick stats */}
@@ -253,7 +253,7 @@ export default function CourseDetail({
             Pricing
           </SectionHeading>
           <div className="mt-4">
-            <CoursePricing tiers={pricing} courseName={name} visitHref={visitHref} />
+            <CoursePricing tiers={pricing} courseName={name} visitHref={visitHref} sponsored={ourChoice} />
           </div>
           <p className="meta mt-3">
             Prices and terms change often. Always check the provider&apos;s own website before
@@ -371,7 +371,7 @@ export default function CourseDetail({
           <p className="max-w-md text-sm text-muted">
             Visit {name}&apos;s own site for full terms, current pricing and to sign up.
           </p>
-          <VisitSiteLink href={visitHref} firmName={name} className="mt-1" />
+          <VisitSiteLink href={visitHref} firmName={name} sponsored={ourChoice} className="mt-1" />
         </div>
       )}
 
@@ -381,6 +381,7 @@ export default function CourseDetail({
         logoBg={logoBg}
         price={pricing[0]?.price ?? null}
         visitHref={visitHref}
+        visitSponsored={ourChoice}
       />
     </>
   );

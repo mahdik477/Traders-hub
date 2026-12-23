@@ -15,7 +15,9 @@ export const metadata: Metadata = { title: "Privacy Policy" };
 //     on the person's own account rows;
 //   * no marketing or alert emails are sent yet (only account emails, sent through Resend: sign-in code, confirm
 //     address, password reset); the alert tick is a recorded preference only.
-// Update this page the day any of that changes (an email tool, analytics…).
+// Visits and partner-link clicks are counted without cookies by Vercel Web
+// Analytics (src/components/SiteAnalytics.tsx).
+// Update this page the day any of that changes (an email tool, other analytics…).
 export default function PrivacyPage() {
   return (
     <div className="max-w-3xl">
@@ -30,8 +32,8 @@ export default function PrivacyPage() {
         <section>
           <h2 className="section-title text-foreground">The short version</h2>
           <p className="mt-2">
-            You can use everything on {SITE_NAME} without an account and without giving us any personal
-            data. If you choose to create an account, we store the minimum needed to run it: a user id,
+            You can use everything on {SITE_NAME} without an account and without telling us who you are.
+            We count visits and clicks on partner links, without cookies, to see what people find useful. If you choose to create an account, we store the minimum needed to run it: a user id,
             your email address, and the time you confirmed you are 18 or over — plus the things you
             choose to save or tick on the site, and a password if you choose to set one. We don&apos;t ask for or use names, photos, phone numbers or
             payment details (see the note about Google below), we don&apos;t sell your data, and we
@@ -43,12 +45,21 @@ export default function PrivacyPage() {
           <h2 className="section-title text-foreground">What we collect, and when</h2>
           <h3 className="mt-3 font-semibold text-foreground">Without an account</h3>
           <p className="mt-2">
-            Nothing is sent to us. The site remembers a few preferences in your own browser&apos;s local
+            We count page visits and clicks on our partner (affiliate) links, using Vercel Web Analytics.
+            For each one, Vercel may record the time, the page address or the partner whose link was clicked, the site
+            you came from, any campaign label in the link you followed, your approximate location (such as
+            country or city), and your device type, operating system and browser. It sets no cookies.
+            To tell one visitor from another, it creates a code from the request your browser sends. Vercel
+            says this visitor session is discarded after 24 hours and that the figures aren&apos;t tied to you or
+            your IP address. We only see totals, and we don&apos;t connect them to your account or email.
+          </p>
+          <p className="mt-2">
+            The site also remembers a few preferences in your own browser&apos;s local
             storage so they&apos;re there next visit: the country you picked on
             Prop Firms, listings you&apos;ve saved, pages you&apos;ve viewed recently, Learn parts and
             quizzes you&apos;ve marked done, any price-alert boxes you&apos;ve ticked, and the firms, brokers,
-            courses and tools you&apos;ve marked as ones you use (&ldquo;I use this&rdquo;). That data never
-            leaves your device unless you sign in; clearing your browser&apos;s site data removes it.
+            courses and tools you&apos;ve marked as ones you use (&ldquo;I use this&rdquo;). Those preferences never
+            leave your device unless you sign in; clearing your browser&apos;s site data removes them.
           </p>
           <h3 className="mt-4 font-semibold text-foreground">With an account</h3>
           <p className="mt-2">
@@ -124,6 +135,11 @@ export default function PrivacyPage() {
               your consent (Article 6(1)(a)), which you can withdraw by unticking the box or deleting
               your account.
             </li>
+            <li>
+              <strong className="font-semibold text-foreground">Counting visits and partner clicks</strong>{" "}
+              — this shows us which pages and listings people use and whether our advertising works. Legal
+              basis: our legitimate interest in understanding and improving the site (Article 6(1)(f)).
+            </li>
           </ul>
         </section>
 
@@ -156,15 +172,26 @@ export default function PrivacyPage() {
             provider (Vercel) serves the pages and sees ordinary web server logs such as IP addresses,
             as any website host does.
           </p>
+          <p className="mt-2">
+            As well as the providers listed above, Vercel processes data on our behalf when it counts visits and
+            partner clicks. When you
+            open a partner link you leave {SITE_NAME}, and that company&apos;s own privacy policy applies. The
+            link contains our partner code, so the company can tell you came from us.
+          </p>
         </section>
 
         <section>
           <h2 className="section-title text-foreground">How long we keep it</h2>
           <p className="mt-2">
-            For as long as your account exists. Delete your account (see below) and everything about you
+            Account data: for as long as your account exists. Delete your account (see below) and everything about you
             is removed from our database immediately — the deletion cascades through every table. If
             you simply stop using the site, we may delete accounts that have been inactive for a long
             time; we&apos;ll say so here before we start doing that.
+          </p>
+          <p className="mt-2">
+            Visit and partner-click counts: Vercel discards the visitor session after 24 hours. The counts
+            themselves are kept for longer, for as long as our Vercel plan stores them, and aren&apos;t
+            linked to your account.
           </p>
         </section>
 
@@ -231,7 +258,7 @@ export default function PrivacyPage() {
           <h2 className="section-title text-foreground">Changes to this policy</h2>
           <p className="mt-2">
             If what we collect or how we use it changes — for example when we start sending alert
-            emails, or add analytics — we&apos;ll update this page and change the &ldquo;last updated&rdquo;
+            emails, or change how we count visits — we&apos;ll update this page and change the &ldquo;last updated&rdquo;
             date at the top.
           </p>
         </section>

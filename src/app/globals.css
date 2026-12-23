@@ -1180,6 +1180,19 @@ input.signal-filter-search {
   }
 }
 
+/* Page stays still behind the open Explore sheet. In CSS, not on body.style,
+   because the search dialog saves and restores that value. */
+body:has(.explore-sheet[open]) {
+  overflow: hidden;
+}
+
+@keyframes explore-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+
 .bottom-nav {
   padding-bottom: env(safe-area-inset-bottom, 0px);
   border-top: 1px solid var(--color-border);
@@ -1194,6 +1207,10 @@ input.signal-filter-search {
   .bottom-nav a:active .bottom-nav-icon,
   .bottom-nav button:active .bottom-nav-icon {
     transform: scale(0.92);
+  }
+  /* The Explore sheet (BottomNav.tsx) slides up from the bar. */
+  .explore-sheet[open] {
+    animation: explore-sheet-in 200ms ease-out;
   }
 }
 
