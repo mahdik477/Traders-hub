@@ -6,7 +6,7 @@ import { SearchIcon } from "@/components/icons";
 import { OPEN_SEARCH_EVENT } from "@/components/BottomNav";
 
 // Site-wide search: a button in the header plus Ctrl/⌘+K anywhere (and the
-// phone bottom bar's Search tab). The dialog itself lives in
+// Explore menu in the phone bottom bar). The dialog itself lives in
 // SearchDialog.tsx and is loaded on demand, so pages only pay for this
 // small button until someone actually searches. Hovering or focusing the
 // button starts the download early, so the dialog still feels instant.
@@ -36,7 +36,7 @@ export default function SiteSearch() {
         setOpen((o) => !o);
       }
     }
-    // The mobile bottom nav's Search tab opens the same dialog.
+    // The phone Explore menu's Search button opens the same dialog.
     const onOpen = () => setOpen(true);
     window.addEventListener("keydown", onKey);
     window.addEventListener(OPEN_SEARCH_EVENT, onOpen);

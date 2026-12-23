@@ -122,7 +122,7 @@ in `src/lib/` → a directory page with filters → a detail page per listing.
   (works on every Vercel plan), so the page-view total includes them. A provider's
   sub-courses are counted under their own names. Any new affiliate link needs `data-partner`;
   `VisitSiteLink` adds it. Keep `/privacy` in step.
-- Mobile: bottom nav (`BottomNav.tsx`), installable PWA (`src/app/manifest.ts`,
+- Mobile: bottom nav (`BottomNav.tsx`: Home, Learn, My Hub, and Explore, which opens every other section), installable PWA (`src/app/manifest.ts`,
   `public/icons`, no-cache `public/sw.js`), per-page `loading.tsx` skeletons.
   Share images for firms/courses/strategies come from `/api/og/...` routes.
 - Styling: reuse the existing utility classes in `src/app/globals.css`
