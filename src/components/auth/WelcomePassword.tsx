@@ -6,16 +6,14 @@ import { Suspense } from "react";
 import { KeyRound } from "lucide-react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import PasswordForm from "@/components/auth/PasswordForm";
-import { safeNextPath } from "@/lib/supabase/config";
+import { PW_SKIP_COOKIE, safeNextPath } from "@/lib/supabase/config";
 
 // The "choose a password" step. Two ways in:
-//   * first sign-in from an email link → optional, with "Skip for now";
-//   * a "Forgot password?" link (?reset=1) → choosing one is the point, so
+//   * first sign-in with an emailed code → optional, with "Skip for now";
+//   * a "Forgot password?" code (?reset=1) → choosing one is the point, so
 //     no skip.
-// Skipping sets a cookie the sign-in callback reads, so we don't ask again
+// Skipping sets a cookie settleSignIn() is told about, so we don't ask again
 // on every sign-in; My Hub keeps an "Add a password" card for later.
-
-export const PW_SKIP_COOKIE = "tradox_pw_skip";
 
 export default function WelcomePassword() {
   return (
@@ -38,7 +36,7 @@ function Inner() {
   const go = () => router.push(next.startsWith("/welcome/") ? "/my-hub" : next);
 
   function skip() {
-    // One year; read by /auth/callback on the server. Not personal data —
+    // One year. Not personal data —
     // just "don't show the password screen again in this browser".
     document.cookie = `${PW_SKIP_COOKIE}=1; Max-Age=31536000; Path=/; SameSite=Lax`;
     go();
@@ -56,9 +54,9 @@ function Inner() {
     return (
       <Shell>
         <div className="kit-panel p-6 text-center">
-          <p className="section-title">{isReset ? "That reset link has expired" : "You're not signed in"}</p>
+          <p className="section-title">{isReset ? "That reset has expired" : "You're not signed in"}</p>
           <p className="meta mt-2">
-            {isReset ? "Reset links work once and expire after an hour. Ask for a new one from the sign-in page." : "Sign in first, then you can choose a password."}
+            {isReset ? "Reset codes work once and expire after an hour. Ask for a new one from the sign-in page." : "Sign in first, then you can choose a password."}
           </p>
           <Link href={isReset ? "/sign-in" : "/sign-in?next=/my-hub"} className="btn btn-primary mt-5">
             Go to sign in
@@ -86,7 +84,7 @@ function Inner() {
           ) : (
             <>
               You&apos;re signed in as <span className="break-all font-semibold text-foreground">{user.email}</span>. Add a
-              password so you can sign in without waiting for an email next time. It&apos;s optional — email links keep
+              password so you can sign in without waiting for an email next time. It&apos;s optional — emailed codes keep
               working either way.
             </>
           )}

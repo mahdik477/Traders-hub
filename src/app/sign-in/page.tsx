@@ -5,7 +5,7 @@ import PageIntro from "@/components/PageIntro";
 
 export const metadata: Metadata = {
   title: "Sign in",
-  description: `Sign in to ${SITE_NAME} with Google, an email link or a password.`,
+  description: `Sign in to ${SITE_NAME} with Google, an email code or a password.`,
   robots: { index: false },
 };
 

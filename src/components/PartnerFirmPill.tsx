@@ -36,7 +36,7 @@ export default function PartnerFirmPill({
           href={`/funded-accounts/${firm.id}`}
           className="mt-2 inline-block font-semibold underline underline-offset-2"
         >
-          View {firm.name} on Tola
+          View {firm.name} on TolaTrade
         </Link>
       </span>
     </span>

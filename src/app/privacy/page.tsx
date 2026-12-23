@@ -7,13 +7,13 @@ export const metadata: Metadata = { title: "Privacy Policy" };
 
 // Draft wording — have this reviewed by a lawyer before launch, same as
 // /disclaimer. Written to match what the site actually does today:
-//   * optional accounts (Supabase Auth: Google, email link or an optional
+//   * optional accounts (Supabase Auth: Google, emailed code or an optional
 //     password, hashed by Supabase) storing only a
 //     user id, an email address and an 18+ confirmation time;
 //   * saved listings, comparisons, recently viewed, learning progress,
 //     "what I'm using" ticks and per-firm alert preferences, kept in the browser and — when signed in —
 //     on the person's own account rows;
-//   * no marketing or alert emails are sent yet (only account emails: sign-in link, confirm
+//   * no marketing or alert emails are sent yet (only account emails, sent through Resend: sign-in code, confirm
 //     address, password reset); the alert tick is a recorded preference only.
 // Visits and partner-link clicks are counted without cookies by Vercel Web
 // Analytics (src/components/SiteAnalytics.tsx).
@@ -63,7 +63,7 @@ export default function PrivacyPage() {
           </p>
           <h3 className="mt-4 font-semibold text-foreground">With an account</h3>
           <p className="mt-2">
-            If you create an account (with Google, with a link we email you, or with an email address and
+            If you create an account (with Google, with a code we email you, or with an email address and
             a password), our account provider creates a user id for you and we store:
           </p>
           <ul className="mt-2 list-disc space-y-1 pl-5">
@@ -79,15 +79,15 @@ export default function PrivacyPage() {
             <li>
               if you choose to set one, your password. Our account provider stores it in hashed form (it
               can&apos;t be read back, including by us); we never see, store or log it ourselves. Setting a
-              password is optional — you can always sign in with Google or an email link instead.
+              password is optional — you can always sign in with Google or an emailed code instead.
             </li>
           </ul>
           <p className="mt-2">
             An account is only created on the &ldquo;Create your account&rdquo; page, or the first time
-            you continue with Google. Asking for a sign-in link on the &ldquo;Sign in&rdquo; page never
-            creates one. If you sign up with a password, we email you a link to confirm the address is
+            you continue with Google. Asking for a sign-in code on the &ldquo;Sign in&rdquo; page never
+            creates one. If you sign up with a password, we email you a code to confirm the address is
             yours before the account can be used. The address you type (and the password, in hashed
-            form) is stored from the moment you submit the form, even if the link is never opened.
+            form) is stored from the moment you submit the form, even if the code is never entered.
             Unconfirmed accounts can&apos;t be signed in to; if one was created with your address by
             mistake, email us and we&apos;ll delete it. To protect the people who use {SITE_NAME}, both pages
             show the same &ldquo;check your inbox&rdquo; message whether or not an address already has an
@@ -146,14 +146,20 @@ export default function PrivacyPage() {
         <section>
           <h2 className="section-title text-foreground">Who else sees it</h2>
           <p className="mt-2">
-            We don&apos;t sell, rent or trade your data to anyone. Two service providers process it on our
+            We don&apos;t sell, rent or trade your data to anyone. Three service providers process it on our
             behalf, only to the extent needed to do their job:
           </p>
           <ul className="mt-2 list-disc space-y-1 pl-5">
             <li>
               <strong className="font-semibold text-foreground">Supabase</strong> hosts our account
-              database and handles sign-in, including sending the sign-in, sign-up confirmation and password-reset
-              emails, and storing your password in hashed form if you set one.
+              database and handles sign-in, including creating the sign-in, sign-up confirmation and password-reset
+              codes, and storing your password in hashed form if you set one.
+            </li>
+            <li>
+              <strong className="font-semibold text-foreground">Resend</strong> delivers those account
+              emails, so it handles your email address and the content of the email, including the
+              one-time code. We have open and click tracking switched off. Resend keeps its own delivery
+              records for a limited time, which can be after you delete your account.
             </li>
             <li>
               <strong className="font-semibold text-foreground">Google</strong>, if you choose
@@ -162,7 +168,7 @@ export default function PrivacyPage() {
             </li>
           </ul>
           <p className="mt-2">
-            If we add an email-sending tool for alerts, we&apos;ll name it here the day we do. Our hosting
+            If we start sending alert emails, we&apos;ll say here which service sends them. Our hosting
             provider (Vercel) serves the pages and sees ordinary web server logs such as IP addresses,
             as any website host does.
           </p>
@@ -199,7 +205,9 @@ export default function PrivacyPage() {
             while signed in and choose &ldquo;Delete my account&rdquo;. It asks you to confirm, then
             removes your user id, email, confirmation time and every saved item, comparison, progress
             tick and alert preference, the firms, brokers, courses and tools you&apos;ve marked as ones you
-            use, and your password if you set one. There&apos;s no waiting period and nothing is kept in an archive.
+            use, and your password if you set one. There&apos;s no waiting period, and we don&apos;t keep an archive copy. The one
+            exception is Resend&apos;s own delivery records of account emails already sent to you, which it
+            keeps for a limited time.
             Anything stored only in your browser stays until you clear that browser&apos;s site data.
           </p>
         </section>
@@ -242,7 +250,7 @@ export default function PrivacyPage() {
             else&apos;s — including through the public key the website itself uses. Passwords are optional. If
             you set one, our account provider (Supabase) stores it only in hashed form: it can&apos;t be read
             back, including by us, and we never see or log it. You can always sign in with Google or a
-            one-time email link instead.
+            one-time emailed code instead.
           </p>
         </section>
 
@@ -259,8 +267,8 @@ export default function PrivacyPage() {
           <h2 className="section-title text-foreground">Contact us</h2>
           <p className="mt-2">
             For any question about this policy, or to exercise any of the rights above, contact us at{" "}
-            <a href="mailto:privacy@tradox.io" className="text-accent hover:underline">
-              privacy@tradox.io
+            <a href="mailto:privacy@tolatrade.com" className="text-accent hover:underline">
+              privacy@tolatrade.com
             </a>
             . (Placeholder address — replace with the real contact inbox before launch.)
           </p>
