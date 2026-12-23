@@ -4,14 +4,18 @@ import { Suspense, useEffect, useId, useMemo, useRef, useState, type KeyboardEve
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ChevronLeft, ChevronRight, Search, Users, X } from "lucide-react";
 import { QuoteLine, TileChart, useMarketQuotes } from "@/components/MarketPrice";
+import ChoiceBeam from "@/components/ChoiceBeam";
 import EdgeFade from "@/components/EdgeFade";
+import OurChoiceBadge from "@/components/OurChoiceBadge";
 import Picker from "@/components/Picker";
 import FilterPanel from "@/components/FilterPanel";
 import SaveButton from "@/components/SaveButton";
+import SignalGroupBonusNote from "@/components/SignalGroupBonusNote";
 import { signalGroupSummary } from "@/lib/signal-group-summary";
 import { signalFiltersFromSearch, signalGroupMatchesFilters } from "@/lib/signal-group-filters";
 import { savedStore } from "@/lib/local-store";
 import {
+  compareSignalGroupsListed,
   formatSignalDate,
   SIGNAL_EXTRA_LABELS,
   SIGNAL_EXTRA_ORDER,
@@ -207,9 +211,10 @@ function Stage({ groups, lede }: { groups: SignalGroupView[]; lede: string }) {
   const page = Math.min(room.page, pageCount);
   const slice = filtered.slice((page - 1) * PAGE, page * PAGE);
   const spotlight = useMemo(
-    () => [...groups].sort((a, b) => a.rank - b.rank || a.name.localeCompare(b.name)).slice(0, SPOTLIGHT),
+    () => [...groups].sort(compareSignalGroupsListed).slice(0, SPOTLIGHT),
     [groups],
   );
+  const featured = useMemo(() => groups.filter((group) => group.recommended), [groups]);
 
   const landing =
     room.market === "all" &&
@@ -301,6 +306,29 @@ function Stage({ groups, lede }: { groups: SignalGroupView[]; lede: string }) {
 
       {landing ? (
         <>
+          {featured.length > 0 && (
+            <section aria-labelledby="sg-featured-heading" className="mt-10 sm:mt-14">
+              <div className="max-w-xl">
+                <p className="eyebrow">Recommended</p>
+                <h2 id="sg-featured-heading" className="sg-display mt-2 text-[1.75rem] sm:text-4xl">
+                  At the top of the list
+                </h2>
+                <p className="mt-3 text-sm leading-6 text-muted">
+                  Featured listing. This is not a score of trading results.
+                </p>
+              </div>
+              <ul className="listing-grid mt-5">
+                {featured.map((group) => (
+                  <li key={group.slug}>
+                    <ChoiceBeam active>
+                      <MiniCard group={group} onOpen={() => openPanel(group.slug)} />
+                    </ChoiceBeam>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
           <section aria-labelledby="sg-markets-heading" className="mt-14 sm:mt-20">
             <div className="max-w-xl">
               <p className="eyebrow">Markets</p>
@@ -389,7 +417,9 @@ function Stage({ groups, lede }: { groups: SignalGroupView[]; lede: string }) {
             <ul key={`${room.market}-${page}-${room.query}-${room.sort}`} className="sg-page listing-grid mt-5">
               {slice.map((group, index) => (
                 <li key={group.slug} className="sg-in" style={{ animationDelay: `${index * 45}ms` }}>
-                  <MiniCard group={group} market={room.market} onOpen={() => openPanel(group.slug)} />
+                  <ChoiceBeam active={group.recommended}>
+                    <MiniCard group={group} market={room.market} onOpen={() => openPanel(group.slug)} />
+                  </ChoiceBeam>
                 </li>
               ))}
             </ul>
@@ -658,7 +688,9 @@ function Spotlight({
         <ul className="sg-look-row">
           {groups.map((group) => (
             <li key={group.slug} className="w-[min(78vw,18rem)] shrink-0 snap-start">
-              <MiniCard group={group} onOpen={() => onOpen(group.slug)} />
+              <ChoiceBeam active={group.recommended}>
+                <MiniCard group={group} onOpen={() => onOpen(group.slug)} />
+              </ChoiceBeam>
             </li>
           ))}
         </ul>
@@ -703,10 +735,20 @@ function MiniCard({
       <h3 className="mt-4 text-lg font-semibold leading-snug tracking-tight">
         <span className="line-clamp-2">{group.name}</span>
       </h3>
+      {group.recommended && (
+        <div className="relative z-10 mt-3">
+          <OurChoiceBadge />
+        </div>
+      )}
       <p className="sg-card-members mt-3 flex items-center gap-1.5 font-mono text-sm text-muted">
         <Users className="size-3.5" aria-hidden="true" />
         {group.memberCount ?? "Members not listed"}
       </p>
+      {group.depositBonusNote && (
+        <div className="relative z-10 mt-3">
+          <SignalGroupBonusNote note={group.depositBonusNote} />
+        </div>
+      )}
       <div className="relative z-10 mt-auto pt-5">
         <JoinLink group={group} />
       </div>
@@ -840,6 +882,11 @@ function GroupDrawer({
           <h2 id={titleId} className="sg-display mt-5 break-words text-3xl leading-tight sm:text-4xl">
             {group.name}
           </h2>
+          {group.recommended && (
+            <div className="mt-3">
+              <OurChoiceBadge compact />
+            </div>
+          )}
           <p className="mt-2 text-sm text-muted">
             This is the group&apos;s own name. It is not a result we checked. The letters are a placeholder, not the
             group&apos;s logo.
@@ -855,6 +902,11 @@ function GroupDrawer({
             </button>
           </div>
           <p className="mt-8 text-base leading-7 text-muted">{summary.text}</p>
+          {group.depositBonusNote && (
+            <div className="mt-4">
+              <SignalGroupBonusNote note={group.depositBonusNote} />
+            </div>
+          )}
           {summary.generated && (
             <p className="mt-3 text-sm text-subtle">
               No description was recorded. This summary uses only the fields on the listing.
@@ -1080,6 +1132,7 @@ function matchesQuery(group: SignalGroupView, query: string): boolean {
 }
 
 function compareGroups(a: SignalGroupView, b: SignalGroupView, sort: SortKey): number {
+  if (a.recommended !== b.recommended) return a.recommended ? -1 : 1;
   if (sort === "name") return a.name.localeCompare(b.name, undefined, { sensitivity: "base" });
   if (sort === "members") {
     const av = memberValue(a.memberCount);
@@ -1090,7 +1143,7 @@ function compareGroups(a: SignalGroupView, b: SignalGroupView, sort: SortKey): n
     if (bv !== av) return bv - av;
     return a.name.localeCompare(b.name);
   }
-  return a.rank - b.rank || a.name.localeCompare(b.name);
+  return compareSignalGroupsListed(a, b);
 }
 
 function memberValue(raw: string | null): number | null {

@@ -1,0 +1,40 @@
+{
+  "group": {
+    "slug": "m04fx",
+    "name": "m.04fx | Markets",
+    "description": "Telegram channel sharing market perspectives and trading setups.",
+    "markets": [
+      "forex-majors"
+    ],
+    "styles": [],
+    "price": "free",
+    "price_label": "Free",
+    "member_count": "42 members",
+    "member_count_as_of": "2026-12-23",
+    "language": "English",
+    "signals_per_day": null,
+    "extras": [],
+    "telegram_url": "https://t.me/m04fx",
+    "logo": null,
+    "rank": 1,
+    "recommended": true,
+    "deposit_bonus_note": "Message the m.04fx support team \"Tola\" for a deposit bonus."
+  },
+  "_notes": {
+    "last_verified": "2026-12-23",
+    "member_count_exact": 42,
+    "member_count_type": "subscribers",
+    "member_count_source": "https://t.me/m04fx",
+    "price_seen": "Free public channel · paid tiers not stated",
+    "trading_style_seen": null,
+    "signals_per_day_seen": null,
+    "language_seen": "English",
+    "last_public_post_utc": null,
+    "market_evidence": "Listed for forex. The public channel name is m.04fx | Markets; the bio does not name specific pairs.",
+    "telegram_title_seen": "m.04fx | Markets",
+    "source_urls": [
+      "https://t.me/m04fx"
+    ],
+    "research_notes": "Checked 23 Dec 2026. Public Telegram channel with 42 subscribers. Bio: trading through my lens. Description written in our own words. Trading style, posting rate, extras and logo were not stated, so those fields are left empty or null."
+  }
+}

@@ -697,6 +697,10 @@ function checkSignalGroup(file, data) {
   if (!g.telegram_url) err(file, `group.telegram_url is missing - Join needs the group's Telegram link`);
   else checkLink(file, "group.telegram_url", g.telegram_url);
   if (!Number.isInteger(g.rank) || g.rank < 1) err(file, `group.rank must be a whole number from 1 up`);
+  if (g.recommended != null && typeof g.recommended !== "boolean")
+    err(file, `group.recommended must be true, false, or left out`);
+  if (g.deposit_bonus_note != null && typeof g.deposit_bonus_note !== "string")
+    err(file, `group.deposit_bonus_note must be text or left out`);
   if (g.logo) {
     if (typeof g.logo !== "string" || !g.logo.startsWith("/signal-groups/"))
       err(file, `group.logo must be a path under /signal-groups/`);
