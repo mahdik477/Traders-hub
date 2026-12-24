@@ -5,8 +5,7 @@ import PageIntro from "@/components/PageIntro";
 
 export const metadata: Metadata = { title: "Privacy Policy" };
 
-// Draft wording — have this reviewed by a lawyer before launch, same as
-// /disclaimer. Written to match what the site actually does today:
+// Not yet reviewed by a lawyer (same for /disclaimer). Written to match what the site actually does today:
 //   * optional accounts (Supabase Auth: Google, email link or an optional
 //     password, hashed by Supabase) storing only a
 //     user id, an email address and an 18+ confirmation time;
@@ -22,11 +21,7 @@ export default function PrivacyPage() {
   return (
     <div className="max-w-3xl">
       <PageIntro eyebrow="Legal" title={<>Privacy Policy</>} />
-      <p className="meta mt-3">Last updated: 23 December 2026.</p>
-      <p className="mt-3 rounded-lg border border-dashed border-danger/60 px-3 py-2 text-xs text-danger">
-        Team reminder (remove before launch): have a lawyer review this page — GDPR and any other
-        data-protection law that applies — before the site goes fully live, and replace the placeholder contact address at the bottom.
-      </p>
+      <p className="meta mt-3">Last updated: 24 December 2026.</p>
 
       <div className="mt-8 space-y-8 text-muted">
         <section>
@@ -259,10 +254,10 @@ export default function PrivacyPage() {
           <h2 className="section-title text-foreground">Contact us</h2>
           <p className="mt-2">
             For any question about this policy, or to exercise any of the rights above, contact us at{" "}
-            <a href="mailto:privacy@tradox.io" className="text-accent hover:underline">
-              privacy@tradox.io
+            <a href="mailto:privacy@tolatrade.com" className="text-accent hover:underline">
+              privacy@tolatrade.com
             </a>
-            . (Placeholder address — replace with the real contact inbox before launch.)
+            .
           </p>
         </section>
       </div>

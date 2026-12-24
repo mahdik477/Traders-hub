@@ -4,7 +4,7 @@ import PageIntro from "@/components/PageIntro";
 
 export const metadata: Metadata = { title: "Disclaimer" };
 
-// Draft wording — have this reviewed by a lawyer before launch.
+// Not yet reviewed by a lawyer.
 export default function DisclaimerPage() {
   return (
     <div className="max-w-3xl">

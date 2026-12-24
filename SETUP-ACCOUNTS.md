@@ -264,11 +264,11 @@ Test with two addresses, one that has an account (A) and one that doesn't (B):
 - **"That didn't save" on the 18+ box** → the SQL in Part 2 hasn't been run, or
   failed. Run it again and check the six tables exist.
 
-## Before telling the public
+## Still open now that the site is live
 
-- Replace the placeholder privacy contact address on `/privacy`
-  (`privacy@tradox.io`) with a real inbox you check.
-- Have the privacy policy reviewed by a lawyer (it already says so).
+- Make sure `privacy@tolatrade.com`, the contact address on `/privacy`,
+  delivers to a real inbox you check.
+- Have the privacy policy and disclaimer reviewed by a lawyer (not done yet).
 - Decide who on the team can log into Supabase and Google Cloud; use the
   password manager for both.
 - Alert emails are **not** sent by anything yet. When you add an email tool,
