@@ -55,6 +55,7 @@ export default function SignalGroupDetail({ group }: { group: SignalGroupView })
                   <OurChoiceBadge compact />
                 </div>
               )}
+              {group.partnerNote && <p className="mt-2 text-sm leading-6 text-foreground">{group.partnerNote}</p>}
               <p className="mt-1 text-sm text-muted">Telegram signal group</p>
               <p className="mt-1 text-xs leading-5 text-muted">
                 This is the group&apos;s own name. It is not a result we checked.

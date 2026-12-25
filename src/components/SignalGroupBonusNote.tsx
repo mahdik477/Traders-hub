@@ -37,7 +37,7 @@ export default function SignalGroupBonusNote({ note, children }: { note: string 
         className="relative z-10 mt-2 border-l-2 border-accent pl-3 text-sm font-normal leading-6 tracking-normal">
         <p className="text-foreground">{note}</p>
         <p className="mt-1 text-xs leading-5 text-muted">
-          We haven&apos;t checked the bonus terms. Ask for them, and check which broker it is and who licenses it, before you deposit. Trading is risky and you can lose
+          Bonus terms can change. Read them, and check that the broker is licensed where you live, before you deposit. Trading is risky and you can lose
           money.
         </p>
       </div>

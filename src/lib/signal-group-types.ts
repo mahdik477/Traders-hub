@@ -94,6 +94,8 @@ export type SignalGroupView = {
   recommended: boolean;
   /** Optional callout on the card and detail page. Null when the listing has none. */
   depositBonusNote: string | null;
+  /** How we are connected to this group. Always shown, never behind a tap. */
+  partnerNote: string | null;
 };
 
 /** Build-time order only. The page itself uses randomSignalOrder (signal-group-order.ts). */

@@ -314,7 +314,7 @@ function Stage({ groups, lede }: { groups: SignalGroupView[]; lede: string }) {
                   At the top of the list
                 </h2>
                 <p className="mt-3 text-sm leading-6 text-muted">
-                  Featured listing. This is not a score of trading results.
+                  A partner of ours, so we put it first. This is not a score of trading results.
                 </p>
               </div>
               <ul className="listing-grid mt-5">
@@ -744,6 +744,7 @@ function MiniCard({
           <OurChoiceBadge />
         </div>
       )}
+      {group.partnerNote && <p className="mt-2 text-xs leading-5 text-muted">{group.partnerNote}</p>}
       <p className="sg-card-members mt-3 flex items-center gap-1.5 font-mono text-sm text-muted">
         <Users className="size-3.5" aria-hidden="true" />
         {group.memberCount ?? "Members not listed"}
@@ -890,6 +891,7 @@ function GroupDrawer({
               <OurChoiceBadge compact />
             </div>
           )}
+          {group.partnerNote && <p className="mt-2 text-sm text-foreground">{group.partnerNote}</p>}
           <p className="mt-2 text-sm text-muted">
             This is the group&apos;s own name. It is not a result we checked. The letters are a placeholder, not the
             group&apos;s logo.
