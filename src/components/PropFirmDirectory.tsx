@@ -254,7 +254,7 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
             key={key}
             type="button"
             onClick={() => updateFilters({ [key]: "" })}
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-border-strong bg-surface-2 py-1 pl-3 pr-2 text-xs font-medium text-foreground transition-colors hover:border-subtle"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border-strong bg-surface-2 py-1 pl-3 pr-2 text-xs font-medium text-foreground transition-colors hover:border-subtle"
           >
             {label}
             <span aria-hidden="true" className="text-muted">
@@ -274,7 +274,7 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
         )}
       </div>
 
-      {/* Firm cards */}
+      {/* One row per firm, so prices line up and can be read down the page. */}
       {matchingFirms.length === 0 ? (
         <div className="mt-6 rounded-xl border border-dashed border-border-strong p-10 text-center">
           <p className="text-muted">No firms have accounts matching these filters.</p>
@@ -283,7 +283,7 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
           </button>
         </div>
       ) : (
-        <ul className="listing-grid mt-5">
+        <ul className="mt-5 border-t border-border">
           {matchingFirms.map(({ firm, matches, availability }) => {
             // "From" is the lowest full price (the code price sits underneath it).
             const fullOf = (a: (typeof matches)[number]) => a.standardPrice ?? a.lowestPrice!;
@@ -299,64 +299,54 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
             const sizes = matches.map((a) => a.size);
             const minSize = sizes.length ? Math.min(...sizes) : null;
             const maxSize = sizes.length ? Math.max(...sizes) : null;
+            const deal = dealByFirm.get(firm.id);
+            const sizeText =
+              minSize != null && maxSize != null
+                ? minSize === maxSize
+                  ? sizeLabel(minSize)
+                  : `${sizeLabel(minSize)} to ${sizeLabel(maxSize)}`
+                : null;
+            const sizeName =
+              firm.markets.length > 0 && firm.markets.every((m) => m.market === "stocks") ? "Buying power" : "Account sizes";
             return (
               <li
                 key={firm.id}
-                className={`lift-card kit-panel listing-card flex cursor-pointer flex-col p-5 ${inCompare ? "is-selected" : ""}`}
+                className={`firm-row relative cursor-pointer border-b border-border py-4 ${inCompare ? "bg-accent/8" : ""}`}
               >
-                <div className="flex items-start gap-3">
+                <div className="flex min-w-0 items-start gap-3">
                   <FirmBadge name={firm.name} logo={firm.logo} logoBg={firm.logoBg} />
                   <div className="min-w-0 flex-1">
-                    <h2 className="line-clamp-2 break-words text-lg font-semibold leading-tight">
-                      <Link href={`/funded-accounts/${firm.id}${query}`} className="card-stretch rounded-2xl">
+                    <h2 className="flex flex-wrap items-center gap-x-2 gap-y-1 text-base font-semibold leading-tight">
+                      <Link href={`/funded-accounts/${firm.id}${query}`} className="card-stretch break-words">
                         {firm.name}
                       </Link>
+                      {firm.affiliateLink && <OurChoiceBadge />}
                     </h2>
-                    <div className="mt-1.5 flex flex-wrap gap-1.5">
-                      {firm.markets.map((m) => (
-                        <span key={m.market} className="pill">
-                          {MARKET_LABELS[m.market]}
-                        </span>
-                      ))}
-                    </div>
-                    {dealByFirm.get(firm.id) && (
-                      <p className="mt-2">
-                        <span className="badge badge-promo whitespace-normal">
-                          {dealByFirm.get(firm.id)!.maxDiscountPct}% off
-                          {dealByFirm.get(firm.id)!.code ? ` with code ${dealByFirm.get(firm.id)!.code}` : ""}
-                        </span>
+                    <p className="mt-1 text-sm text-muted">{firm.markets.map((m) => MARKET_LABELS[m.market]).join(", ")}</p>
+                    {deal && (
+                      <p className="mt-0.5 text-sm text-promo">
+                        {deal.maxDiscountPct}% off{deal.code ? ` with code ${deal.code}` : ""}
+                      </p>
+                    )}
+                    {availability?.status === "unknown" && (
+                      <p className="mt-0.5 text-sm text-muted" title={availability.reason}>
+                        Country list not published
                       </p>
                     )}
                   </div>
-                  <div className="relative z-10 -mr-1.5 -mt-1.5 shrink-0">
-                    <SaveButton kind="firm" id={firm.id} name={firm.name} />
-                  </div>
                 </div>
-                {firm.affiliateLink && (
-                  <div className="mt-3 flex flex-wrap gap-1.5">
-                    <OurChoiceBadge />
-                  </div>
-                )}
 
-                {availability?.status === "unknown" && (
-                  <div className="mt-3 flex flex-wrap gap-1.5">
-                    <span className="pill whitespace-normal text-xs" title={availability.reason}>
-                      Country list not published
-                    </span>
-                  </div>
-                )}
-
-                <div className="mt-auto pt-5">
+                <div className="firm-row-price">
                   {cheapest && (
                     <>
-                      <div className="eyebrow">From</div>
                       {/* Full price first, discount underneath with its code. */}
-                      <div className="figure-lg mt-1 text-foreground">
+                      <p className="text-lg font-semibold tabular-nums text-foreground">
+                        <span className="text-sm font-normal text-subtle">From </span>
                         {format(cheapest.standardPrice ?? cheapest.lowestPrice!, firm.currency)}
-                        <span className="ml-1 text-sm font-medium text-muted">{cheapest.monthly ? "/month" : "one-time"}</span>
-                      </div>
+                        <span className="text-sm font-normal text-muted">{cheapest.monthly ? "/month" : " one-time"}</span>
+                      </p>
                       {cheapest.promoPrice != null && cheapest.standardPrice != null && (
-                        <p className="mt-0.5 text-sm font-semibold text-accent">
+                        <p className="text-sm tabular-nums text-accent">
                           {format(cheapest.promoPrice, firm.currency)}
                           {cheapest.monthly ? "/month" : ""}{" "}
                           {cheapest.discountLabel?.startsWith("with code") ? cheapest.discountLabel : "with the current promo"}
@@ -364,88 +354,47 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
                       )}
                     </>
                   )}
-                  {(splits.length > 0 || (minSize != null && maxSize != null) || matches.length > 0) && (
-                    <dl
-                      className={`stat-strip mt-3 ${
-                        [splits.length > 0, minSize != null && maxSize != null, matches.length > 0].filter(Boolean)
-                          .length === 1
-                          ? "grid-cols-1"
-                          : [splits.length > 0, minSize != null && maxSize != null, matches.length > 0].filter(Boolean)
-                                .length === 2
-                            ? "grid-cols-2"
-                            : "grid-cols-2 sm:grid-cols-[1fr_1.4fr_1fr]"
-                      }`}
-                    >
-                      {splits.length > 0 && (
-                        <div className="stat-cell">
-                          <dt className="eyebrow">You keep up to</dt>
-                          <dd className="stat-value">{Math.max(...splits)}%</dd>
-                        </div>
-                      )}
-                      {minSize != null && maxSize != null && (
-                        <div className="stat-cell">
-                          <dt className="eyebrow">
-                            {firm.markets.length > 0 && firm.markets.every((m) => m.market === "stocks")
-                              ? "Buying power"
-                              : "Sizes"}
-                          </dt>
-                          <dd className="stat-value">
-                            {minSize === maxSize ? sizeLabel(minSize) : `${sizeLabel(minSize)}–${sizeLabel(maxSize)}`}
-                          </dd>
-                        </div>
-                      )}
-                      {matches.length > 0 && (
-                        <div className="stat-cell max-sm:hidden">
-                          <dt className="eyebrow">Accounts</dt>
-                          <dd className="stat-value">{matches.length}</dd>
-                        </div>
-                      )}
-                    </dl>
-                  )}
+                </div>
 
-                  {/* The whole card is clickable through the name link's overlay. */}
-                  <div className="relative z-10 mt-4 flex gap-2">
-                    <Link href={`/funded-accounts/${firm.id}${query}`} className="btn btn-soft min-w-0 flex-1 whitespace-nowrap px-3 max-sm:hidden">
-                      View challenges
-                      <span className="sr-only"> — {firm.name}</span>
-                      <span aria-hidden="true">→</span>
-                    </Link>
-                    <button
-                      type="button"
-                      aria-pressed={inCompare}
-                      onClick={() => toggleCompare(firm, cheapest ?? matches[0])}
-                      className={`btn shrink-0 px-3 ${
-                        inCompare
-                          ? "border-accent bg-accent/12 text-foreground"
-                          : "border-border-strong text-muted hover:border-subtle hover:text-foreground"
-                      }`}
-                    >
-                      <span aria-hidden="true" className="font-mono">
-                        {inCompare ? "✓" : "+"}
-                      </span>
-                      {inCompare ? "Comparing" : "Compare"}
-                      <span className="sr-only"> — {firm.name}</span>
-                    </button>
-                    {/* Phones: one row of buttons keeps the card short; the card itself opens the firm page. */}
-                    {visit && (
-                      <VisitSiteLink
-                        href={visit.href}
-                        firmName={firm.name}
-                        sponsored={visit.sponsored}
-                        variant="outline"
-                        className="min-w-0 flex-1 sm:hidden"
-                      />
-                    )}
-                  </div>
+                <dl className="firm-row-facts text-sm">
+                  {splits.length > 0 && (
+                    <div>
+                      <dt className="text-subtle">You keep up to</dt>
+                      <dd className="font-medium text-foreground">{Math.max(...splits)}%</dd>
+                    </div>
+                  )}
+                  {sizeText && (
+                    <div>
+                      <dt className="text-subtle">{sizeName}</dt>
+                      <dd className="font-medium text-foreground">{sizeText}</dd>
+                    </div>
+                  )}
+                </dl>
+
+                <div className="firm-row-actions relative z-10 flex items-center gap-2">
+                  <button
+                    type="button"
+                    aria-pressed={inCompare}
+                    onClick={() => toggleCompare(firm, cheapest ?? matches[0])}
+                    className={`btn shrink-0 px-3 ${
+                      inCompare
+                        ? "border-accent text-foreground"
+                        : "border-border-strong text-muted hover:border-subtle hover:text-foreground"
+                    }`}
+                  >
+                    {inCompare ? "Comparing" : "Compare"}
+                    <span className="sr-only"> {firm.name}</span>
+                  </button>
                   {visit && (
                     <VisitSiteLink
                       href={visit.href}
                       firmName={firm.name}
                       sponsored={visit.sponsored}
                       variant="outline"
-                      className="relative z-10 mt-2 w-full max-sm:hidden"
+                      className="shrink-0"
                     />
                   )}
+                  <SaveButton kind="firm" id={firm.id} name={firm.name} />
                 </div>
               </li>
             );
@@ -457,7 +406,7 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
         <details className="group kit-panel mt-8">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-colors hover:bg-surface-2 [&::-webkit-details-marker]:hidden">
             <span>
-              {restrictedFirms.length} firm{restrictedFirms.length === 1 ? "" : "s"} hidden — their published
+              {restrictedFirms.length} firm{restrictedFirms.length === 1 ? "" : "s"} hidden: their published
               country list includes where you live
             </span>
             <span aria-hidden="true" className="text-muted transition-transform group-open:rotate-180">

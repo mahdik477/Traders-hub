@@ -68,18 +68,18 @@ export default function LeverageMarginExplainer() {
             <div className="figure-lg mt-1 text-3xl text-danger">
               {onePercentMoveEffect.toFixed(0)}% of your margin
             </div>
-            <div className="meta mt-1">Same multiplier either direction — gains and losses both scale with leverage.</div>
+            <div className="meta mt-1">Same multiplier either direction: gains and losses both scale with leverage.</div>
           </div>
         </div>
 
         <div className="mt-5 h-3 w-full overflow-hidden rounded-full bg-surface-2">
           <div
-            className="h-full origin-left bg-gradient-to-r from-gold-deep to-gold-bright motion-safe:transition-transform motion-safe:duration-[var(--dur-base)]"
+            className="h-full origin-left bg-gold-fill motion-safe:transition-transform motion-safe:duration-[var(--dur-base)]"
             style={{ transform: `scaleX(${Math.min(100, marginPercent) / 100})` }}
           />
         </div>
         <p className="meta mt-2">
-          The gold bar is how much of the position is actually your money — the rest is the
+          The gold bar is how much of the position is your money; the rest is the
           leverage your broker is extending you.
         </p>
       </div>

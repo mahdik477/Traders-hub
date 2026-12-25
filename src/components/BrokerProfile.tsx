@@ -7,7 +7,6 @@ import BrokerShowMore from "@/components/BrokerShowMore";
 import OurChoiceBadge from "@/components/OurChoiceBadge";
 import SaveButton from "@/components/SaveButton";
 import UsingButton from "@/components/UsingButton";
-import ScrollReveal from "@/components/ScrollReveal";
 import TrackView from "@/components/TrackView";
 import StickyVisitBar from "@/components/StickyVisitBar";
 import VisitSiteLink from "@/components/VisitSiteLink";
@@ -221,7 +220,7 @@ export default function BrokerProfile({ broker }: { broker: BrokerView }) {
 
         <div className="contents lg:col-start-1 lg:row-start-1 lg:flex lg:min-w-0 lg:flex-col lg:gap-14">
           {hasOverview && (
-            <ScrollReveal className="order-2 scroll-mt-28 lg:order-none">
+            <div className="order-2 scroll-mt-28 lg:order-none">
               <section aria-labelledby="overview-heading">
                 <h2 id="overview-heading" className="broker-heading text-xl font-semibold tracking-tight">
                   Overview
@@ -259,11 +258,11 @@ export default function BrokerProfile({ broker }: { broker: BrokerView }) {
                   </div>
                 )}
               </section>
-            </ScrollReveal>
+            </div>
           )}
 
           {hasFees && (
-            <ScrollReveal className="order-6 scroll-mt-28 lg:order-none">
+            <div className="order-6 scroll-mt-28 lg:order-none">
               <section aria-labelledby="fees-heading">
                 <h2 id="fees-heading" className="broker-heading text-xl font-semibold tracking-tight">
                   Fees and leverage
@@ -297,11 +296,11 @@ export default function BrokerProfile({ broker }: { broker: BrokerView }) {
                   )}
                 </div>
               </section>
-            </ScrollReveal>
+            </div>
           )}
 
           {hasWhere && (
-            <ScrollReveal className="order-7 scroll-mt-28 lg:order-none">
+            <div className="order-7 scroll-mt-28 lg:order-none">
               <section aria-labelledby="where-heading">
                 <h2 id="where-heading" className="broker-heading text-xl font-semibold tracking-tight">
                   Where the account is offered
@@ -337,10 +336,10 @@ export default function BrokerProfile({ broker }: { broker: BrokerView }) {
                   </p>
                 )}
               </section>
-            </ScrollReveal>
+            </div>
           )}
 
-          <ScrollReveal className="order-8 lg:order-none">
+          <div className="order-8 lg:order-none">
             <div>
               <p className="text-sm leading-6 text-muted">
                 Fees, leverage and offers change often and can depend on where you live. We last checked these figures
@@ -351,7 +350,7 @@ export default function BrokerProfile({ broker }: { broker: BrokerView }) {
               </p>
               <p className="mt-4 text-sm leading-6 text-muted">This page is not financial advice.</p>
             </div>
-          </ScrollReveal>
+          </div>
         </div>
       </div>
 

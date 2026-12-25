@@ -18,7 +18,7 @@ export async function generateMetadata({
   const community = getMemeCommunity((await params).slug);
   if (!community) return {};
   return {
-    title: `${community.name} — ${getSection("crypto").title}`,
+    title: `${community.name}: ${getSection("crypto").title}`,
     description: community.description,
   };
 }

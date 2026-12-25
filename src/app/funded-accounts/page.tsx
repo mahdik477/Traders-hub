@@ -5,8 +5,6 @@ import PropFirmToolbar from "@/components/PropFirmToolbar";
 import { propFirms } from "@/lib/propfirms";
 import { getSection } from "@/lib/sections";
 import PageIntro from "@/components/PageIntro";
-import DealsStrip from "@/components/DealsStrip";
-import { collectDeals } from "@/lib/deals";
 
 const section = getSection("funded-accounts");
 
@@ -20,20 +18,22 @@ export default function FundedAccountsPage() {
 
   return (
     <>
-      <PageIntro eyebrow="Funded accounts" title={<>{section.title}</>} lede={<>Compare firms that fund traders: what they charge, their rules and how profits are shared.</>} />
+      <PageIntro title={<>{section.title}</>} lede={<>Compare firms that fund traders: what they charge, their rules and how profits are shared.</>} />
 
-      <DealsStrip deals={collectDeals(propFirms)} builtAt={new Date().toISOString()} limit={4} id="firms-deals" className="mt-6" variant="line" />
-
-      <div className="mt-6">
+      <div className="mt-3">
         <PropFirmToolbar />
       </div>
 
-      <div className="mt-6">
-        <PropFirmNotes currencies={currencies} filterNote />
-      </div>
+      <p className="meta mt-3 max-w-2xl">
+        Recommended firms are our partners. They are listed first, and we may earn a commission if you sign up.
+      </p>
 
       <div className="mt-6">
         <PropFirmDirectory firms={propFirms} />
+      </div>
+
+      <div className="mt-8">
+        <PropFirmNotes currencies={currencies} filterNote />
       </div>
     </>
   );

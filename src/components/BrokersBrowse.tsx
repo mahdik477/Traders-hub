@@ -2,7 +2,6 @@ import BrokerAccordion from "@/components/BrokerAccordion";
 import BrokerCategoryEmpty from "@/components/BrokerCategoryEmpty";
 import BrokerCategoryNav from "@/components/BrokerCategoryNav";
 import BrokerDirectory from "@/components/BrokerDirectory";
-import ScrollReveal from "@/components/ScrollReveal";
 import { sortBrokers } from "@/lib/broker-filters";
 import { brokers } from "@/lib/brokers";
 import { BROKER_CATEGORY_DESCRIPTIONS, BROKER_CATEGORY_LABELS, type BrokerCategory } from "@/lib/broker-types";
@@ -34,7 +33,7 @@ export default function BrokersBrowse({ category }: { category: BrokerCategory }
   );
   return (
     <div className="pb-8">
-      <PageIntro eyebrow="Trade your own money" title={section.title} lede={BROKER_CATEGORY_DESCRIPTIONS[category]} />
+      <PageIntro title={section.title} lede={BROKER_CATEGORY_DESCRIPTIONS[category]} />
 
       {category !== "cfd" && (
         <div className="mt-8 rounded-lg bg-surface-2 px-4 py-4 sm:px-5">
@@ -50,7 +49,7 @@ export default function BrokersBrowse({ category }: { category: BrokerCategory }
 
       <BrokerCategoryNav active={category} />
 
-      <section aria-label={BROKER_CATEGORY_LABELS[category]} className="mt-16 sm:mt-20">
+      <section aria-label={BROKER_CATEGORY_LABELS[category]} className="mt-8">
         {listed.length === 0 ? (
           <BrokerCategoryEmpty category={category} />
         ) : (
@@ -58,7 +57,7 @@ export default function BrokersBrowse({ category }: { category: BrokerCategory }
         )}
       </section>
 
-      <ScrollReveal className="mt-24 sm:mt-32 max-w-2xl">
+      <div className="mt-16 max-w-2xl">
         <section aria-labelledby="how-we-pick-heading">
           <h2 id="how-we-pick-heading" className="broker-heading text-xl font-semibold tracking-tight">
             Before you open an account
@@ -73,7 +72,7 @@ export default function BrokersBrowse({ category }: { category: BrokerCategory }
             ))}
           </div>
         </section>
-      </ScrollReveal>
+      </div>
     </div>
   );
 }

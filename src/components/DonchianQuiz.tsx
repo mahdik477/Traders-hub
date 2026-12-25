@@ -53,7 +53,7 @@ export default function DonchianQuiz() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-2 px-4 py-3 sm:px-5">
         <div>
           <p className="text-lg font-bold text-foreground">Spot the breakout</p>
-          <p className="meta mt-0.5">The Donchian channel is marked — click the candle that actually breaks out of it.</p>
+          <p className="meta mt-0.5">The Donchian channel is marked. Click the candle that breaks out of it.</p>
         </div>
         <span className="pill">
           Score: {score.correct}/{score.total}
@@ -89,7 +89,7 @@ export default function DonchianQuiz() {
             <div className="flex-1">
               <p className={`text-lg font-bold ${isCorrect ? "text-success" : "text-danger"}`}>{isCorrect ? "Right on it." : "Not quite."}</p>
               <p className="mt-1 text-base leading-relaxed text-foreground/90">
-                The outlined candle is the first one to actually close {up ? "above" : "below"} the
+                The outlined candle is the first one to close {up ? "above" : "below"} the
                 channel. Your click is outlined in {isCorrect ? "green" : "red"}.
               </p>
               <button type="button" onClick={nextRound} className="btn btn-primary mt-3">

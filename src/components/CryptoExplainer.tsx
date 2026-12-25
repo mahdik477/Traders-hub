@@ -27,7 +27,7 @@ const PIECES: Piece[] = [
   },
   {
     title: "Decentralisation, and why people care",
-    summary: "Many computers keep the same record. No single company can quietly edit it.",
+    summary: "Many computers keep the same record. No single company can change it on its own.",
     body: [
       "Decentralised means copies of the ledger sit with many independent operators. No one of them can change everyone else’s copy on their own.",
       "That matters because a transfer does not need one company to be open, honest, or still in business. The other side of the same fact: there is often nobody who can undo a payment you did not mean to send.",
@@ -44,7 +44,7 @@ const PIECES: Piece[] = [
     ],
   },
   {
-    title: "Wallets, keys, and who actually holds them",
+    title: "Wallets, keys, and who holds them",
     summary: "The keys move the coins. If you do not hold the keys, someone else does.",
     body: [
       "A wallet is an app or a device that stores keys. The address is the public destination, safe to share, a bit like an account number. The private key signs the transfer. A seed phrase is a list of words that can recreate that key.",
@@ -195,9 +195,9 @@ function Number({ n }: { n: number }) {
   return (
     <span
       aria-hidden="true"
-      className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-accent/12 font-mono text-xs text-accent sm:mt-0"
+      className="w-5 shrink-0 font-semibold tabular-nums text-accent"
     >
-      {String(n).padStart(2, "0")}
+      {n}
     </span>
   );
 }

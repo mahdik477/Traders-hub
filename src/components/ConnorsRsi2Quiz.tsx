@@ -91,7 +91,7 @@ export default function ConnorsRsi2Quiz() {
   if (!mode || matching.length === 0) {
     return (
       <div className="rounded-2xl border border-border bg-surface p-5 text-center">
-        <p className="text-muted">That run didn&apos;t produce a clean signal — try another.</p>
+        <p className="text-muted">That run didn&apos;t produce a clean signal. Try another.</p>
         <button type="button" onClick={nextRound} className="btn btn-outline mt-3">
           New chart
         </button>
@@ -105,7 +105,7 @@ export default function ConnorsRsi2Quiz() {
         <div>
           <p className="text-lg font-bold text-foreground">Spot the {mode} signal</p>
           <p className="meta mt-0.5">
-            Click where RSI(2) crosses back {mode === "buy" ? "above 10" : "below 90"} — any crossing counts.
+            Click where RSI(2) crosses back {mode === "buy" ? "above 10" : "below 90"}. Any crossing counts.
           </p>
         </div>
         <span className="pill">
@@ -138,8 +138,8 @@ export default function ConnorsRsi2Quiz() {
             <div className="flex-1">
               <p className={`text-lg font-bold ${isCorrect ? "text-success" : "text-danger"}`}>{isCorrect ? "Right on it." : "Not quite."}</p>
               <p className="mt-1 text-base leading-relaxed text-foreground/90">
-                Every solid dot is a bar where RSI(2) actually crossed back {mode === "buy" ? "above 10" : "below 90"} —
-                any of them counted. Your click is the dashed line.
+                Every solid dot is a bar where RSI(2) crossed back {mode === "buy" ? "above 10" : "below 90"}.
+                Any of them counted. Your click is the dashed line.
               </p>
               <button type="button" onClick={nextRound} className="btn btn-primary mt-3">
                 <PlayIcon className="size-3.5" />

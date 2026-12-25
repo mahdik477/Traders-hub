@@ -40,7 +40,7 @@ export default function RelativeStrengthQuiz() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-2 px-4 py-3 sm:px-5">
         <div>
           <p className="text-lg font-bold text-foreground">Spot the strongest</p>
-          <p className="meta mt-0.5">Click the asset you&apos;d rotate into — the one with the best relative strength.</p>
+          <p className="meta mt-0.5">Click the asset you&apos;d rotate into, the one with the best relative strength.</p>
         </div>
         <span className="pill">
           Score: {score.correct}/{score.total}
@@ -85,7 +85,7 @@ export default function RelativeStrengthQuiz() {
             <div className="flex-1">
               <p className={`text-lg font-bold ${isCorrect ? "text-success" : "text-danger"}`}>{isCorrect ? "Right on it." : "Not quite."}</p>
               <p className="mt-1 text-base leading-relaxed text-foreground/90">
-                {series[winnerIdx].label} actually ended up strongest over the window — that&apos;s
+                {series[winnerIdx].label} ended up strongest over the window. That&apos;s
                 outlined in green. Your pick is outlined in {isCorrect ? "green" : "red"}.
               </p>
               <button type="button" onClick={nextRound} className="btn btn-primary mt-3">

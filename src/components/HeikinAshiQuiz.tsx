@@ -53,7 +53,7 @@ export default function HeikinAshiQuiz() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-2 px-4 py-3 sm:px-5">
         <div>
           <p className="text-lg font-bold text-foreground">Spot the trend flip</p>
-          <p className="meta mt-0.5">Click the candle where the Heikin-Ashi colour actually flips.</p>
+          <p className="meta mt-0.5">Click the candle where the Heikin-Ashi colour flips.</p>
         </div>
         <span className="pill">
           Score: {score.correct}/{score.total}
@@ -88,8 +88,8 @@ export default function HeikinAshiQuiz() {
             <div className="flex-1">
               <p className={`text-lg font-bold ${isCorrect ? "text-success" : "text-danger"}`}>{isCorrect ? "Right on it." : "Not quite."}</p>
               <p className="mt-1 text-base leading-relaxed text-foreground/90">
-                This run was a clean {up ? "uptrend" : "downtrend"} — the outlined candle is the first
-                one to actually flip colour. Your click is outlined in {isCorrect ? "green" : "red"}.
+                This run was a clean {up ? "uptrend" : "downtrend"}. The outlined candle is the first
+                one to flip colour. Your click is outlined in {isCorrect ? "green" : "red"}.
               </p>
               <button type="button" onClick={nextRound} className="btn btn-primary mt-3">
                 <PlayIcon className="size-3.5" />

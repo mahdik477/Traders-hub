@@ -27,17 +27,17 @@ export type PathStage = {
 
 // Three free strategies with simulators and quizzes — the gentlest way in.
 const FIRST_STRATEGIES = [
-  { slug: "support-and-resistance", title: "Support and resistance", detail: "Where price has stopped before — the idea almost every other method builds on." },
+  { slug: "support-and-resistance", title: "Support and resistance", detail: "Where price has stopped before, an idea many other methods use." },
   { slug: "moving-average-crossover", title: "Moving average crossover", detail: "The classic trend-following signal. Simple rules, easy to see on the chart." },
-  { slug: "range-breakout", title: "Range breakout", detail: "What a breakout actually looks like, and why many of them fail." },
+  { slug: "range-breakout", title: "Range breakout", detail: "What a breakout looks like, and why many fail." },
 ];
 
 export const START_HERE_PATH: PathStage[] = [
   {
     id: "learn",
     eyebrow: "Stage 1 · Learn the basics",
-    title: "Nine short reads, no jargon",
-    blurb: "Markets, orders, charts, risk and the costs nobody mentions. Free, no account. Mark each part done as you go.",
+    title: "Nine short lessons",
+    blurb: "Markets, orders, charts, risk and costs. Free, no account needed. Mark each part done as you go.",
     href: "/learn",
     steps: LEARN_TOPICS.map((t) => ({
       title: t.title,
@@ -50,7 +50,7 @@ export const START_HERE_PATH: PathStage[] = [
     id: "practice",
     eyebrow: "Stage 2 · Practise on a chart",
     title: "Three free strategies with live simulators",
-    blurb: "See a setup happen on made-up data, then pass the quiz. Nothing here promises results — it's about recognising what you're looking at.",
+    blurb: "See a setup happen on made-up data, then pass the quiz. It's practice at recognising a setup, not a promise of results.",
     href: "/strategies",
     steps: FIRST_STRATEGIES.map((s) => ({
       title: s.title,
@@ -62,13 +62,13 @@ export const START_HERE_PATH: PathStage[] = [
   {
     id: "funded",
     eyebrow: "Stage 3 · Understand funded accounts",
-    title: "Know the rules before you pay a fee",
-    blurb: "Prop firms sell evaluations. The rules, not the headline price, decide whether that fee is money well spent.",
+    title: "Learn the rules before you pay a fee",
+    blurb: "Prop firms charge a fee for a test. Read the rules first, because they decide how easy it is to fail.",
     href: "/funded-accounts",
     steps: [
       {
         title: "Drawdown, explained on a chart",
-        detail: "Static vs trailing — the rule that catches most beginners out.",
+        detail: "Static vs trailing, the rule that catches most beginners out.",
         href: "/funded-accounts/drawdown-explained",
       },
       {
@@ -78,7 +78,7 @@ export const START_HERE_PATH: PathStage[] = [
       },
       {
         title: "Add up the real cost",
-        detail: "Fee, resets, activation and extras — before any trading happens.",
+        detail: "The fee plus resets, activation and extras.",
         href: "/funded-accounts/cost-calculator",
       },
     ],

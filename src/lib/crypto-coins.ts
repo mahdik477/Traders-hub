@@ -31,7 +31,7 @@ export const MAINSTREAM: CryptoProfile[] = [
     name: "Bitcoin",
     hint: "A digital coin people send without a bank.",
     about: [
-      "Bitcoin is the first cryptocurrency a large number of people actually use. The network is a shared ledger: computers around the world check transfers, and no single bank sits in the middle.",
+      "Bitcoin is the first cryptocurrency a large number of people use. The network is a shared ledger: computers around the world check transfers, and no single bank sits in the middle.",
       "People use it to move value and, often, to hold it. The software caps how many coins can exist. That is a design fact, not a promise about the price.",
     ],
     categories: [],
@@ -286,7 +286,7 @@ export const MEMES: CryptoProfile[] = [
     name: "Brett",
     hint: "A Base token named after a comic character.",
     about: [
-      "Brett is a token on the Base network, named after a character from the Boy’s Club comics — the same cartoon world people associate with Pepe.",
+      "Brett is a token on the Base network, named after a character from the Boy’s Club comics, the same cartoon world people associate with Pepe.",
       "It is a culture meme, not a payments coin. Sharing a cartoon with another meme coin does not link their prices.",
     ],
     categories: ["culture"],

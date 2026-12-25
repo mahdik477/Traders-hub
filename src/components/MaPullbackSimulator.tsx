@@ -42,7 +42,7 @@ export default function MaPullbackSimulator() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-2 px-4 py-3 sm:px-5">
         <div>
           <p className="text-lg font-bold text-foreground">Try it yourself</p>
-          <p className="meta mt-0.5">Drag the slider — the EMA redraws live, and every pullback touch is marked.</p>
+          <p className="meta mt-0.5">Drag the slider and the EMA redraws live, and every pullback touch is marked.</p>
         </div>
         <button type="button" onClick={() => setSeed((n) => n + 1)} className="btn btn-outline">
           Shuffle price data
@@ -84,7 +84,7 @@ export default function MaPullbackSimulator() {
 
         <p className="meta mt-4">
           {touches.length} pullback touch{touches.length === 1 ? "" : "es"} on this run. Synthetic price
-          data, regenerated each shuffle — not a real historical chart.
+          data, regenerated each shuffle, not a real historical chart.
         </p>
       </div>
     </div>

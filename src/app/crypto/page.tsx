@@ -19,7 +19,6 @@ export default function CryptoPage() {
   return (
     <>
       <PageIntro
-        eyebrow="Markets"
         title={section.title}
         size="lg"
         lede="What crypto is, explained simply, plus the main coins. Not a recommendation."

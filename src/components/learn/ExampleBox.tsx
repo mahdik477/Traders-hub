@@ -7,7 +7,7 @@ import { InfoIcon } from "@/components/icons";
 export default function ExampleBox({ title = "Example", children }: { title?: string; children: ReactNode }) {
   return (
     <div className="rounded-xl border border-warning/30 bg-warning/5 p-5">
-      <p className="flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-warning">
+      <p className="flex items-center gap-2 text-sm font-bold text-warning">
         <InfoIcon className="size-4" />
         {title}
       </p>

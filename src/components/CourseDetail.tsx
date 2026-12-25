@@ -295,7 +295,7 @@ export default function CourseDetail({
             Platforms recommended by this course
           </SectionHeading>
           <p className="meta mt-2">
-            Trading software and brokers this course teaches on or sets you up with — not where
+            Trading software and brokers this course teaches on or sets you up with, not where
             you watch the lessons. Hover (or tap) a platform for more about it.
           </p>
           <ul className="mt-4 flex flex-wrap gap-2">

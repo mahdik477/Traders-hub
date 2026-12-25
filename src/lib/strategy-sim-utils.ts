@@ -30,7 +30,7 @@ export function genSeries(
   const noise = opts?.noise ?? 1.6;
   const closes = [100];
   for (let i = 1; i < n; i++) {
-    const drift = Math.sin(i / 14) * driftAmplitude; // gentle wave so signals actually happen
+    const drift = Math.sin(i / 14) * driftAmplitude; // gentle wave so signals happen
     closes.push(closes[i - 1] + drift + (rand() - 0.5) * noise);
   }
   return closes;

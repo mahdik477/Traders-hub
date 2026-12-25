@@ -164,7 +164,7 @@ function Directory({
           type="search"
           value={filters.search}
           onChange={(e) => updateFilters({ search: e.target.value })}
-          placeholder="Search by name — e.g. “ICT” or “price action”"
+          placeholder="Search by name, e.g. “ICT” or “price action”"
           className="min-w-0 flex-1 bg-transparent py-3 text-base text-foreground outline-none placeholder:text-subtle"
         />
       </label>
@@ -340,7 +340,7 @@ function Directory({
                   <div className="relative z-10 mt-4 flex gap-2">
                     <Link href={entry.href} className="btn btn-soft min-w-0 flex-1">
                       {entry.courseCountLabel ? "View courses" : "View course"}
-                      <span className="sr-only"> — {entry.name}</span>
+                      <span className="sr-only">: {entry.name}</span>
                       <span aria-hidden="true">→</span>
                     </Link>
                     <button
@@ -357,7 +357,7 @@ function Directory({
                         {compareIds.includes(entry.id) ? "✓" : "+"}
                       </span>
                       {compareIds.includes(entry.id) ? "Comparing" : "Compare"}
-                      <span className="sr-only"> — {entry.name}</span>
+                      <span className="sr-only">: {entry.name}</span>
                     </button>
                   </div>
                 </div>

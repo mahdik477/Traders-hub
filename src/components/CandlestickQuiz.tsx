@@ -56,7 +56,7 @@ export default function CandlestickQuiz() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-2 px-4 py-3 sm:px-5">
         <div>
           <p className="text-lg font-bold text-foreground">Spot the reversal candle</p>
-          <p className="meta mt-0.5">Click the candle that&apos;s actually a reversal pattern.</p>
+          <p className="meta mt-0.5">Click the candle that&apos;s a reversal pattern.</p>
         </div>
         <span className="pill">
           Score: {score.correct}/{score.total}
@@ -104,7 +104,7 @@ export default function CandlestickQuiz() {
             <div className="flex-1">
               <p className={`text-lg font-bold ${isCorrect ? "text-success" : "text-danger"}`}>{isCorrect ? "Right on it." : "Not quite."}</p>
               <p className="mt-1 text-base leading-relaxed text-foreground/90">
-                The outlined candle is a {patternName} — that&apos;s the real answer. Your click is
+                The outlined candle is a {patternName}; that&apos;s the real answer. Your click is
                 outlined in {isCorrect ? "green" : "red"}.
               </p>
               <button type="button" onClick={nextRound} className="btn btn-primary mt-3">

@@ -23,17 +23,17 @@ export default function TimeframesAndStylesPage() {
   return (
     <LearnPageShell topic={topic} toc={TOC}>
       <section>
-        <SectionHeading id="what-is-a-timeframe">What a timeframe actually is</SectionHeading>
+        <SectionHeading id="what-is-a-timeframe">What a timeframe is</SectionHeading>
         <p className="mt-4 text-lg leading-relaxed text-foreground/90">
           A timeframe is just how much real time each candle on a chart represents. A &quot;1-hour
           chart&quot; has one new candle every hour; a &quot;daily chart&quot; one new candle every
           day. The same price history looks completely different depending which timeframe you
-          view it on — a sharp move on a 1-minute chart can be an unremarkable wiggle on a weekly
+          view it on: a sharp move on a 1-minute chart can be an unremarkable wiggle on a weekly
           one.
         </p>
         <p className="mt-3 text-lg leading-relaxed text-foreground/90">
           Which timeframe someone trades off is really a question of{" "}
-          <strong className="font-semibold text-foreground">trading style</strong> — how long they
+          <strong className="font-semibold text-foreground">trading style</strong>, how long they
           intend to hold a position, and how much time they can realistically spend watching the
           screen.
         </p>
@@ -41,8 +41,8 @@ export default function TimeframesAndStylesPage() {
 
       <KeyTakeaways
         items={[
-          "A timeframe is just how much time each candle covers — the same price history looks different on every timeframe.",
-          "Trading style (scalping, day trading, swing, position) and timeframe go hand in hand — pick a style that fits your actual schedule, then the timeframe follows.",
+          "A timeframe is just how much time each candle covers; the same price history looks different on every timeframe.",
+          "Trading style (scalping, day trading, swing, position) and timeframe go hand in hand: pick a style that fits your actual schedule, then the timeframe follows.",
           "Checking a bigger-picture timeframe before acting on a smaller one is called multi-timeframe analysis, and it's standard practice across almost every strategy style.",
         ]}
       />
@@ -70,7 +70,7 @@ export default function TimeframesAndStylesPage() {
           <ExampleBox>
             <p>
               Someone with a full-time job who can only check charts in the evening is working
-              against the clock trying to scalp — the style needs constant attention during live
+              against the clock trying to scalp; the style needs constant attention during live
               market hours. Swing or position trading, checked once a day, fits that schedule far
               more naturally. This is about logistics, not which style is &quot;better.&quot;
             </p>
@@ -82,7 +82,7 @@ export default function TimeframesAndStylesPage() {
         <SectionHeading id="multi-timeframe">Multi-timeframe analysis</SectionHeading>
         <p className="mt-4 text-lg leading-relaxed text-foreground/90">
           A common habit across almost every style: check a <em>bigger</em> timeframe first for
-          overall direction, then drop to a <em>smaller</em> one to actually time the entry. A
+          overall direction, then drop to a <em>smaller</em> one to time the entry. A
           swing trader might check the daily chart for the broader trend, then use the 1-hour
           chart to pick a specific entry point within that trend, rather than trading the 1-hour
           chart in isolation and missing the bigger picture.
@@ -101,7 +101,7 @@ export default function TimeframesAndStylesPage() {
         question="Which style typically involves holding a position overnight or over a weekend by design?"
         options={["Scalping", "Day trading", "Swing trading", "None of them do"]}
         correctIndex={2}
-        explanation="Swing (and position) trading are built around multi-day moves, so holding through the close and reopening of a session — including weekends — is expected. Scalping and day trading are both closed out same-session."
+        explanation="Swing (and position) trading are built around multi-day moves, so holding through the close and reopening of a session, including weekends, is expected. Scalping and day trading are both closed out same-session."
       />
     </LearnPageShell>
   );

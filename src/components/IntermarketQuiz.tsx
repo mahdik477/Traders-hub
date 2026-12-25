@@ -65,7 +65,7 @@ export default function IntermarketQuiz() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-2 px-4 py-3 sm:px-5">
         <div>
           <p className="text-lg font-bold text-foreground">Spot the disagreement</p>
-          <p className="meta mt-0.5">Both markets are marked — click where market 2 fails to confirm market 1&apos;s move.</p>
+          <p className="meta mt-0.5">Both markets are marked. Click where market 2 fails to confirm market 1&apos;s move.</p>
         </div>
         <span className="pill">
           Score: {score.correct}/{score.total}
@@ -95,7 +95,7 @@ export default function IntermarketQuiz() {
               <p className={`text-lg font-bold ${isCorrect ? "text-success" : "text-danger"}`}>{isCorrect ? "Right on it." : "Not quite."}</p>
               <p className="mt-1 text-base leading-relaxed text-foreground/90">
                 The solid dot is where market 1 pushes to its more extreme move while market 2 doesn&apos;t
-                keep pace — the actual intermarket signal. Your click is the dashed line.
+                keep pace, the actual intermarket signal. Your click is the dashed line.
               </p>
               <button type="button" onClick={nextRound} className="btn btn-primary mt-3">
                 <PlayIcon className="size-3.5" />

@@ -21,7 +21,7 @@ function BrokerSuits({ broker }: { broker: BrokerView }) {
     <ul className="mt-3 flex flex-wrap gap-1.5">
       {suits.map((suit) => (
         <li key={suit.id}>
-          <span className="inline-flex items-center rounded-full border border-border bg-surface-2 px-2 py-0.5 text-[11px] font-medium text-muted">
+          <span className="inline-flex items-center rounded bg-surface-2 px-2 py-0.5 text-[11px] font-medium text-muted">
             {suit.label}
           </span>
         </li>

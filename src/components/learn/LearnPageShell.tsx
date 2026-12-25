@@ -77,7 +77,7 @@ export default function LearnPageShell({
       </div>
 
       <p className="meta mt-12 max-w-3xl border-t border-border pt-6">
-        This page explains general trading concepts for learning purposes only — it is not
+        This page explains general trading concepts for learning purposes only. It is not
         financial advice and not a recommendation to trade any particular market or instrument.
         See the full{" "}
         <Link href="/disclaimer" className="text-accent hover:underline">

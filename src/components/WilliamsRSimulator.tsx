@@ -54,7 +54,7 @@ export default function WilliamsRSimulator() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-2 px-4 py-3 sm:px-5">
         <div>
           <p className="text-lg font-bold text-foreground">Try it yourself</p>
-          <p className="meta mt-0.5">Drag the slider — the %R panel recomputes live underneath the price.</p>
+          <p className="meta mt-0.5">Drag the slider and the %R panel recomputes live underneath the price.</p>
         </div>
         <button type="button" onClick={() => setSeed((n) => n + 1)} className="btn btn-outline">
           Shuffle price data
@@ -98,7 +98,7 @@ export default function WilliamsRSimulator() {
 
         <p className="meta mt-4">
           {buySignals.length + sellSignals.length} signal{buySignals.length + sellSignals.length === 1 ? "" : "s"} on this run. Synthetic
-          price data, regenerated each shuffle — not a real historical chart.
+          price data, regenerated each shuffle, not a real historical chart.
         </p>
       </div>
     </div>

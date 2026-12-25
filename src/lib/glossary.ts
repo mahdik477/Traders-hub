@@ -27,37 +27,37 @@ export const GLOSSARY: GlossaryEntry[] = [
   {
     term: "RSI",
     definition:
-      "A 0–100 momentum gauge. High readings (often above 70) suggest a market has moved up a lot recently; low readings (often below 30) suggest the opposite. On its own it doesn't predict direction — it just measures how far and fast price has moved.",
+      "A 0–100 momentum gauge. High readings (often above 70) suggest a market has moved up a lot recently; low readings (often below 30) suggest the opposite. On its own it doesn't predict direction; it just measures how far and fast price has moved.",
     match: ["RSI", "Relative Strength Index"],
   },
   {
     term: "MACD",
     definition:
-      "Moving Average Convergence/Divergence. Two moving averages of price plotted as a difference, plus a slower \"signal line\" of that difference — traders watch the gap between the two for momentum and timing cues.",
+      "Moving Average Convergence/Divergence. Two moving averages of price plotted as a difference, plus a slower \"signal line\" of that difference; traders watch the gap between the two for momentum and timing cues.",
     match: ["MACD"],
   },
   {
     term: "CCI",
     definition:
-      "Commodity Channel Index — an oscillator that measures how far price has moved from its recent average, scaled so most readings fall between about -100 and +100. Used similarly to RSI, despite the \"commodity\" in the name — it works on any market.",
+      "Commodity Channel Index: an oscillator that measures how far price has moved from its recent average, scaled so most readings fall between about -100 and +100. Used similarly to RSI, despite the \"commodity\" in the name; it works on any market.",
     match: ["CCI", "Commodity Channel Index"],
   },
   {
     term: "ADX",
     definition:
-      "Average Directional Index — a 0–100 reading of how strongly a market is trending, regardless of direction. A rising ADX means the trend (up or down) is getting stronger; it says nothing about which way.",
+      "Average Directional Index: a 0–100 reading of how strongly a market is trending, regardless of direction. A rising ADX means the trend (up or down) is getting stronger; it says nothing about which way.",
     match: ["ADX", "Average Directional Index"],
   },
   {
     term: "DMI",
     definition:
-      "Directional Movement Index — the pair of lines (+DI and -DI) that ADX is built from. They show whether buying or selling pressure currently has the upper hand.",
+      "Directional Movement Index: the pair of lines (+DI and -DI) that ADX is built from. They show whether buying or selling pressure currently has the upper hand.",
     match: ["DMI", "Directional Movement Index"],
   },
   {
     term: "ATR",
     definition:
-      "Average True Range — the average size of a market's price swings over a recent period, in price units. It's a volatility measure, not a direction signal — often used to size stop-losses or position sizes.",
+      "Average True Range: the average size of a market's price swings over a recent period, in price units. It's a volatility measure, not a direction signal, often used to size stop-losses or position sizes.",
     match: ["ATR", "ATRs", "Average True Range"],
   },
   {
@@ -69,7 +69,7 @@ export const GLOSSARY: GlossaryEntry[] = [
   {
     term: "Keltner Channel",
     definition:
-      "Similar to Bollinger Bands, but the bands are set a multiple of ATR away from a moving average instead of standard deviations — a smoother volatility envelope.",
+      "Similar to Bollinger Bands, but the bands are set a multiple of ATR away from a moving average instead of standard deviations, a smoother volatility envelope.",
     match: ["Keltner Channel", "Keltner Channels"],
   },
   {
@@ -80,53 +80,53 @@ export const GLOSSARY: GlossaryEntry[] = [
   },
   {
     term: "SMA",
-    definition: "Simple Moving Average — a moving average that weights every period in its window equally.",
+    definition: "Simple Moving Average: a moving average that weights every period in its window equally.",
     match: ["SMA", "Simple Moving Average"],
   },
   {
     term: "EMA",
     definition:
-      "Exponential Moving Average — a moving average that weights recent periods more heavily than older ones, so it reacts to new price moves faster than a simple moving average.",
+      "Exponential Moving Average: a moving average that weights recent periods more heavily than older ones, so it reacts to new price moves faster than a simple moving average.",
     match: ["EMA", "Exponential Moving Average"],
   },
   {
     term: "VWAP",
     definition:
-      "Volume-Weighted Average Price — the average price a market has traded at, weighted by how much volume traded at each price. It's effectively \"the average price actually paid\", not just the average of the price line.",
+      "Volume-Weighted Average Price: the average price a market has traded at, weighted by how much volume traded at each price. It's effectively \"the average price paid\", not just the average of the price line.",
     match: ["VWAP"],
   },
   {
     term: "OBV",
     definition:
-      "On-Balance Volume — a running total that adds a bar's volume on an up day and subtracts it on a down day, meant to show whether volume is backing the recent price move.",
+      "On-Balance Volume: a running total that adds a bar's volume on an up day and subtracts it on a down day, meant to show whether volume is backing the recent price move.",
     match: ["OBV", "On-Balance Volume"],
   },
   {
     term: "Ichimoku",
     definition:
-      "Ichimoku Kinko Hyo — a Japanese charting system that plots several lines, including a shaded \"cloud\", built from recent highs and lows, meant to show trend, support/resistance and momentum at a glance.",
+      "Ichimoku Kinko Hyo: a Japanese charting system that plots several lines, including a shaded \"cloud\", built from recent highs and lows, meant to show trend, support/resistance and momentum at a glance.",
     match: ["Ichimoku"],
   },
   {
     term: "Tenkan-sen",
-    definition: "Ichimoku's faster line — the midpoint of the highest high and lowest low over a short lookback (9 periods by default).",
+    definition: "Ichimoku's faster line: the midpoint of the highest high and lowest low over a short lookback (9 periods by default).",
     match: ["Tenkan-sen", "Tenkan sen", "Tenkan"],
   },
   {
     term: "Kijun-sen",
-    definition: "Ichimoku's slower line — the midpoint of the highest high and lowest low over a longer lookback (26 periods by default).",
+    definition: "Ichimoku's slower line: the midpoint of the highest high and lowest low over a longer lookback (26 periods by default).",
     match: ["Kijun-sen", "Kijun sen", "Kijun"],
   },
   {
     term: "Senkou Span",
     definition:
-      "Ichimoku's two \"leading span\" lines, which together form the shaded cloud — plotted ahead of price to show where future support/resistance may sit.",
+      "Ichimoku's two \"leading span\" lines, which together form the shaded cloud, plotted ahead of price to show where future support/resistance may sit.",
     match: ["Senkou Span", "Senkou"],
   },
   {
     term: "Parabolic SAR",
     definition:
-      "A dot that trails above or below price, flipping sides when the trend reverses. \"SAR\" stands for stop and reverse — it's designed to mark a trailing exit point.",
+      "A dot that trails above or below price, flipping sides when the trend reverses. \"SAR\" stands for stop and reverse; it's designed to mark a trailing exit point.",
     match: ["Parabolic SAR"],
   },
   {
@@ -138,13 +138,13 @@ export const GLOSSARY: GlossaryEntry[] = [
   {
     term: "Heikin-Ashi",
     definition:
-      "A candlestick style that averages each candle's prices with the previous one, producing smoother-looking candles that make trends easier to read — at the cost of hiding some real price detail.",
+      "A candlestick style that averages each candle's prices with the previous one, producing smoother-looking candles that make trends easier to read, at the cost of hiding some real price detail.",
     match: ["Heikin-Ashi", "Heikin Ashi"],
   },
   {
     term: "Donchian Channel",
     definition:
-      "A channel drawn from the highest high and lowest low over a set number of periods — the basis of \"buy the N-period high, sell the N-period low\" breakout systems like the original Turtle Traders used.",
+      "A channel drawn from the highest high and lowest low over a set number of periods, the basis of \"buy the N-period high, sell the N-period low\" breakout systems like the original Turtle Traders used.",
     match: ["Donchian Channel", "Donchian"],
   },
   {
@@ -162,19 +162,19 @@ export const GLOSSARY: GlossaryEntry[] = [
   {
     term: "Fibonacci extension",
     definition:
-      "Like a Fibonacci retracement, but the percentage levels project beyond the original high/low — used as possible price targets once a move continues past it.",
+      "Like a Fibonacci retracement, but the percentage levels project beyond the original high/low, used as possible price targets once a move continues past it.",
     match: ["Fibonacci extension", "Fibonacci extensions"],
   },
   {
     term: "Golden ratio",
     definition:
-      "The number 0.618 (and its relatives 1.618, 0.382 and so on) that the Fibonacci number sequence converges toward — the basis for the specific percentages used in Fibonacci retracements, extensions and harmonic patterns.",
+      "The number 0.618 (and its relatives 1.618, 0.382 and so on) that the Fibonacci number sequence converges toward, the basis for the specific percentages used in Fibonacci retracements, extensions and harmonic patterns.",
     match: ["golden ratio"],
   },
   {
     term: "Elliott Wave theory",
     definition:
-      "A framework that reads price as five waves in the direction of the trend, followed by three corrective waves, repeated at different scales — a way of labelling market structure, not a mechanical signal.",
+      "A framework that reads price as five waves in the direction of the trend, followed by three corrective waves, repeated at different scales, a way of labelling market structure, not a mechanical signal.",
     match: ["Elliott Wave"],
   },
   {
@@ -186,13 +186,13 @@ export const GLOSSARY: GlossaryEntry[] = [
   {
     term: "Square of Nine",
     definition:
-      "A Gann-method tool that arranges numbers in a spiral grid, used to find price and time levels believed to carry extra significance — one of the more esoteric corners of technical analysis.",
+      "A Gann-method tool that arranges numbers in a spiral grid, used to find price and time levels believed to carry extra significance, one of the more esoteric corners of technical analysis.",
     match: ["Square of Nine"],
   },
   {
     term: "Gartley pattern",
     definition:
-      "A specific five-point price pattern (labelled X-A-B-C-D) where each leg retraces a defined Fibonacci percentage of the one before it — one of the most common harmonic patterns.",
+      "A specific five-point price pattern (labelled X-A-B-C-D) where each leg retraces a defined Fibonacci percentage of the one before it, one of the most common harmonic patterns.",
     match: ["Gartley pattern", "Gartley"],
   },
   {
@@ -209,25 +209,25 @@ export const GLOSSARY: GlossaryEntry[] = [
   {
     term: "Potential Reversal Zone",
     definition:
-      "In harmonic pattern trading, the price zone where a pattern's final point (D) is expected to complete and the market is expected to turn — often shortened to PRZ.",
+      "In harmonic pattern trading, the price zone where a pattern's final point (D) is expected to complete and the market is expected to turn, often shortened to PRZ.",
     match: ["Potential Reversal Zone", "PRZ"],
   },
   {
     term: "Renko chart",
     definition:
-      "A chart made of uniform \"bricks\" that only appear once price moves a fixed amount, ignoring time entirely — designed to filter out small back-and-forth noise.",
+      "A chart made of uniform \"bricks\" that only appear once price moves a fixed amount, ignoring time entirely, designed to filter out small back-and-forth noise.",
     match: ["Renko chart", "Renko charts", "Renko"],
   },
   {
     term: "Kagi chart",
     definition:
-      "A chart made of a single line that only reverses direction once price moves a set amount against it, ignoring time — similar in spirit to Renko and Point-and-Figure.",
+      "A chart made of a single line that only reverses direction once price moves a set amount against it, ignoring time, similar in spirit to Renko and Point-and-Figure.",
     match: ["Kagi chart", "Kagi charts", "Kagi"],
   },
   {
     term: "Point-and-Figure chart",
     definition:
-      "A chart made of columns of X's and O's that only change when price moves a set amount, with no time axis at all — one of the oldest \"noise-filtering\" chart styles.",
+      "A chart made of columns of X's and O's that only change when price moves a set amount, with no time axis at all, one of the oldest \"noise-filtering\" chart styles.",
     match: ["Point-and-Figure", "Point and Figure"],
   },
   {
@@ -239,78 +239,78 @@ export const GLOSSARY: GlossaryEntry[] = [
   {
     term: "Volume Profile",
     definition:
-      "A sideways histogram showing how much trading volume happened at each price level over a chosen period — not over time, over price.",
+      "A sideways histogram showing how much trading volume happened at each price level over a chosen period, not over time, over price.",
     match: ["Volume Profile"],
   },
   {
     term: "Auction market theory",
     definition:
-      "The idea underlying Market Profile — that a market is a continuous two-way auction, constantly searching for the price where buyers and sellers are both willing to trade.",
+      "The idea underlying Market Profile: that a market is a continuous two-way auction, constantly searching for the price where buyers and sellers are both willing to trade.",
     match: ["auction market theory"],
   },
   {
     term: "Point of Control",
-    definition: "The single price level where the most volume traded during the period being measured — the \"busiest\" price on a volume or market profile.",
+    definition: "The single price level where the most volume traded during the period being measured, the \"busiest\" price on a volume or market profile.",
     match: ["Point of Control", "POC"],
   },
   {
     term: "Value Area",
     definition:
-      "The price range (around the Point of Control) where a set percentage of a period's volume — commonly 70% — actually traded.",
+      "The price range (around the Point of Control) where a set percentage of a period's volume, commonly 70%, traded.",
     match: ["Value Area"],
   },
   {
     term: "High Volume Node",
     definition:
-      "A price level on a volume profile where an unusually large amount of trading happened — often acts like a magnet or support/resistance.",
+      "A price level on a volume profile where an unusually large amount of trading happened, often acts like a magnet or support/resistance.",
     match: ["High Volume Node", "HVN"],
   },
   {
     term: "Low Volume Node",
     definition:
-      "A price level on a volume profile where very little trading happened — price tends to move through these quickly rather than stalling there.",
+      "A price level on a volume profile where very little trading happened; price tends to move through these quickly rather than stalling there.",
     match: ["Low Volume Node", "LVN"],
   },
   {
     term: "Order flow",
     definition:
-      "Looking directly at individual buy and sell orders (or aggregated versions of them) rather than just the price chart, to see who's actually in control moment to moment.",
+      "Looking directly at individual buy and sell orders (or aggregated versions of them) rather than just the price chart, to see who's in control moment to moment.",
     match: ["order flow"],
   },
   {
     term: "Footprint chart",
     definition:
-      "A chart that shows the volume traded at each price within every single bar, not just the bar's open/high/low/close — a detailed view of order flow.",
+      "A chart that shows the volume traded at each price within every single bar, not just the bar's open/high/low/close: a detailed view of order flow.",
     match: ["footprint chart", "footprint charts", "footprint"],
   },
   {
     term: "Delta (order flow)",
     definition:
-      "The difference between volume traded on the buy side and volume traded on the sell side, over a bar or as a running total — used as a read on who's more aggressive.",
+      "The difference between volume traded on the buy side and volume traded on the sell side, over a bar or as a running total, used as a read on who's more aggressive.",
     match: ["delta"],
   },
   {
     term: "Cumulative delta",
     definition:
-      "A running total of order-flow delta over many bars, rather than just one — used to see whether buying or selling pressure has been building over a longer stretch.",
+      "A running total of order-flow delta over many bars, rather than just one, used to see whether buying or selling pressure has been building over a longer stretch.",
     match: ["cumulative delta"],
   },
   {
     term: "Absorption",
     definition:
-      "When a large amount of buying or selling hits the market but price barely moves — read as the opposite side quietly \"absorbing\" the pressure without giving ground.",
+      "When a large amount of buying or selling hits the market but price barely moves, read as the opposite side quietly \"absorbing\" the pressure without giving ground.",
     match: ["absorption"],
   },
   {
     term: "Wyckoff Method",
     definition:
-      "A century-old framework for reading accumulation and distribution — the idea that large players quietly build or unload positions in a range before a trend starts, leaving clues in price and volume.",
+      "A century-old framework for reading accumulation and distribution: the idea that large players quietly build or unload positions in a range before a trend starts, leaving clues in price and volume.",
     match: ["Wyckoff Method", "Wyckoff"],
   },
   {
     term: "Spring (Wyckoff)",
     definition:
-      "A brief, sharp break below a trading range that quickly reverses back inside it — read as a shakeout that traps sellers before a move up.",
+      "A brief, sharp break below a trading range that quickly reverses back inside it, read as a shakeout that traps sellers before a move up.",
     match: ["Spring"],
     // Plain "spring" is also used as an ordinary word elsewhere (e.g. a
     // "coiled spring" volatility metaphor) — only the capitalised Wyckoff
@@ -319,7 +319,7 @@ export const GLOSSARY: GlossaryEntry[] = [
   },
   {
     term: "Upthrust",
-    definition: "The bearish mirror of a spring — a brief break above a trading range that quickly reverses back inside it, trapping buyers before a move down.",
+    definition: "The bearish mirror of a spring: a brief break above a trading range that quickly reverses back inside it, trapping buyers before a move down.",
     match: ["upthrust"],
   },
   {
@@ -330,46 +330,46 @@ export const GLOSSARY: GlossaryEntry[] = [
   },
   {
     term: "Distribution",
-    definition: "The mirror of accumulation — a sideways period read as larger players unloading a position before an eventual move down.",
+    definition: "The mirror of accumulation: a sideways period read as larger players unloading a position before an eventual move down.",
     match: ["distribution"],
   },
   {
     term: "Volume Spread Analysis",
     definition:
-      "A method (often shortened to VSA) that reads each candle's spread — its high-to-low range — together with its volume, to judge whether a move is backed by real buying/selling pressure or likely to fail.",
+      "A method (often shortened to VSA) that reads each candle's spread, its high-to-low range, together with its volume, to judge whether a move is backed by real buying/selling pressure or likely to fail.",
     match: ["Volume Spread Analysis", "VSA"],
   },
   {
     term: "Divergence",
     definition:
-      "When price and an indicator disagree — for example price makes a new low but the indicator doesn't — often read as a sign the current move is losing strength.",
+      "When price and an indicator disagree, for example price makes a new low but the indicator doesn't, often read as a sign the current move is losing strength.",
     match: ["divergence", "divergences"],
   },
   {
     term: "Overbought / oversold",
     definition:
-      "Loose terms for \"an indicator reading suggests the market has moved unusually far, recently\" — overbought on the way up, oversold on the way down. It is not the same as \"about to reverse\".",
+      "Loose terms for \"an indicator reading suggests the market has moved unusually far, recently\": overbought on the way up, oversold on the way down. It is not the same as \"about to reverse\".",
     match: ["overbought", "oversold"],
   },
   {
     term: "Crossover",
-    definition: "When one line (often a moving average or oscillator) crosses above or below another — a common, simple trigger for entry or exit signals.",
+    definition: "When one line (often a moving average or oscillator) crosses above or below another, a common, simple trigger for entry or exit signals.",
     match: ["crossover", "crossovers"],
   },
   {
     term: "Breakout",
-    definition: "When price moves decisively outside a prior range, level or pattern — the bet is that the move continues rather than snapping back.",
+    definition: "When price moves decisively outside a prior range, level or pattern; the bet is that the move continues rather than snapping back.",
     match: ["breakout", "breakouts"],
   },
   {
     term: "Whipsaw",
     definition:
-      "A false signal that reverses almost immediately — the market breaks a level or triggers a crossover, then snaps straight back, stopping out anyone who acted on it.",
+      "A false signal that reverses almost immediately: the market breaks a level or triggers a crossover, then snaps straight back, stopping out anyone who acted on it.",
     match: ["whipsaw", "whipsaws"],
   },
   {
     term: "Consolidation",
-    definition: "A period where price moves sideways in a relatively tight range, instead of trending — often seen as the market \"resting\" between bigger moves.",
+    definition: "A period where price moves sideways in a relatively tight range, instead of trending, often seen as the market \"resting\" between bigger moves.",
     match: ["consolidation"],
   },
   {
@@ -380,40 +380,40 @@ export const GLOSSARY: GlossaryEntry[] = [
   {
     term: "Liquidity sweep",
     definition:
-      "A quick move that pushes price just past an obvious high or low (where stop-losses are expected to sit) before reversing — read as a deliberate grab for the orders sitting there.",
+      "A quick move that pushes price just past an obvious high or low (where stop-losses are expected to sit) before reversing, read as a deliberate grab for the orders sitting there.",
     match: ["liquidity sweep", "liquidity sweeps"],
   },
   {
     term: "Slippage",
     definition:
-      "The difference between the price you expected to get on a trade and the price you actually got, usually because the market moved or there wasn't enough volume at your price.",
+      "The difference between the price you expected to get on a trade and the price you got, usually because the market moved or there wasn't enough volume at your price.",
     match: ["slippage"],
   },
   {
     term: "Drawdown",
-    definition: "How far an account (or strategy) has fallen from a previous peak, usually shown as a percentage — a core measure of how painful a losing streak can get.",
+    definition: "How far an account (or strategy) has fallen from a previous peak, usually shown as a percentage, a core measure of how painful a losing streak can get.",
     match: ["drawdown", "drawdowns"],
   },
   {
     term: "Cointegration",
     definition:
-      "A statistical relationship where two price series tend to drift back toward each other over time, even if each one wanders a lot on its own — the basis of many pairs-trading strategies.",
+      "A statistical relationship where two price series tend to drift back toward each other over time, even if each one wanders a lot on its own, the basis of many pairs-trading strategies.",
     match: ["cointegration", "cointegrated"],
   },
   {
     term: "Z-score",
     definition:
-      "A way of expressing how far a value is from its average, in standard deviations — used in mean-reversion strategies to judge how \"stretched\" something currently is.",
+      "A way of expressing how far a value is from its average, in standard deviations, used in mean-reversion strategies to judge how \"stretched\" something currently is.",
     match: ["z-score", "z score"],
   },
   {
     term: "Pip",
-    definition: "The smallest standard price move quoted in most forex pairs — usually the fourth decimal place (or second, for pairs involving the Japanese yen).",
+    definition: "The smallest standard price move quoted in most forex pairs, usually the fourth decimal place (or second, for pairs involving the Japanese yen).",
     match: ["pip", "pips"],
   },
   {
     term: "Leverage",
-    definition: "Trading with borrowed exposure so a given amount of capital controls a larger position — it magnifies both gains and losses.",
+    definition: "Trading with borrowed exposure so a given amount of capital controls a larger position; it magnifies both gains and losses.",
     match: ["leverage", "leveraged"],
   },
   {
@@ -424,19 +424,19 @@ export const GLOSSARY: GlossaryEntry[] = [
   },
   {
     term: "Standard deviation",
-    definition: "A statistical measure of how spread out a set of values is around its average — a common way to quantify volatility.",
+    definition: "A statistical measure of how spread out a set of values is around its average, a common way to quantify volatility.",
     match: ["standard deviation", "standard deviations"],
   },
   {
     term: "Backtest",
     definition:
-      "Running a trading rule against historical data to see how it would have performed — useful as a sanity check, but it can't prove a strategy will work going forward.",
+      "Running a trading rule against historical data to see how it would have performed, useful as a sanity check, but it can't prove a strategy will work going forward.",
     match: ["backtest", "backtests", "backtesting", "backtested"],
   },
   {
     term: "Overfitting",
     definition:
-      "Tuning a strategy's rules so closely to past data that it matches historical noise rather than a real, repeatable edge — it tends to look great in a backtest and fail in live trading.",
+      "Tuning a strategy's rules so closely to past data that it matches historical noise rather than a real, repeatable edge; it tends to look great in a backtest and fail in live trading.",
     match: ["overfitting", "overfit", "curve fitting"],
   },
   {
@@ -447,7 +447,7 @@ export const GLOSSARY: GlossaryEntry[] = [
   {
     term: "Mean reversion",
     definition:
-      "The idea that a price (or the gap between two prices) that has moved unusually far from its average tends to drift back toward it — the opposite assumption to trend-following.",
+      "The idea that a price (or the gap between two prices) that has moved unusually far from its average tends to drift back toward it, the opposite assumption to trend-following.",
     match: ["mean reversion", "mean-reverting", "mean reverting"],
   },
   {
@@ -459,18 +459,18 @@ export const GLOSSARY: GlossaryEntry[] = [
   {
     term: "Fair value gap",
     definition:
-      "A gap left in the price range of three consecutive candles, where the middle candle's range doesn't overlap with the first and third — treated as an imbalance price may later return to fill.",
+      "A gap left in the price range of three consecutive candles, where the middle candle's range doesn't overlap with the first and third, treated as an imbalance price may later return to fill.",
     match: ["fair value gap", "fair value gaps"],
   },
   {
     term: "Imbalance",
     definition:
-      "A stretch of price where buying or selling was so one-sided that normal two-way trading didn't really happen — often shows up as a gap or a fair value gap.",
+      "A stretch of price where buying or selling was so one-sided that normal two-way trading didn't really happen, often shows up as a gap or a fair value gap.",
     match: ["imbalance", "imbalances"],
   },
   {
     term: "Inside bar",
-    definition: "A candle whose entire range (high and low) sits inside the previous candle's range — often read as a pause or a coiling-up before the next move.",
+    definition: "A candle whose entire range (high and low) sits inside the previous candle's range, often read as a pause or a coiling-up before the next move.",
     match: ["inside bar", "inside bars"],
   },
   {
@@ -480,12 +480,12 @@ export const GLOSSARY: GlossaryEntry[] = [
   },
   {
     term: "Doji",
-    definition: "A candle where the open and close are at (or very near) the same price, leaving little or no \"body\" — often read as indecision between buyers and sellers.",
+    definition: "A candle where the open and close are at (or very near) the same price, leaving little or no \"body\", often read as indecision between buyers and sellers.",
     match: ["doji"],
   },
   {
     term: "Engulfing pattern",
-    definition: "A two-candle pattern where the second candle's body completely covers the first candle's body — read as a sudden swing in control from one side to the other.",
+    definition: "A two-candle pattern where the second candle's body completely covers the first candle's body, read as a sudden swing in control from one side to the other.",
     match: ["engulfing"],
   },
   {
@@ -500,12 +500,12 @@ export const GLOSSARY: GlossaryEntry[] = [
   },
   {
     term: "Channel",
-    definition: "Two parallel trendlines — one along the highs, one along the lows — that price has been bouncing between.",
+    definition: "Two parallel trendlines, one along the highs, one along the lows, that price has been bouncing between.",
     match: ["price channel", "trading channel"],
   },
   {
     term: "Momentum",
-    definition: "How fast and strongly price is moving in its current direction — not the same as trend, which is about direction; momentum is about speed.",
+    definition: "How fast and strongly price is moving in its current direction, not the same as trend, which is about direction; momentum is about speed.",
     match: ["momentum"],
   },
   {
@@ -515,18 +515,18 @@ export const GLOSSARY: GlossaryEntry[] = [
   },
   {
     term: "Timeframe",
-    definition: "The period each candle or bar on a chart represents — a \"1-hour chart\" has one candle per hour, a \"daily chart\" one candle per day.",
+    definition: "The period each candle or bar on a chart represents: a \"1-hour chart\" has one candle per hour, a \"daily chart\" one candle per day.",
     match: ["timeframe", "timeframes", "time frame", "time frames"],
   },
   {
     term: "Multi-timeframe analysis",
-    definition: "Checking more than one timeframe before trading — commonly a bigger-picture chart for direction and a smaller one for timing the entry.",
+    definition: "Checking more than one timeframe before trading, commonly a bigger-picture chart for direction and a smaller one for timing the entry.",
     match: ["multi-timeframe", "multi timeframe"],
   },
   {
     term: "Relative strength",
     definition:
-      "Comparing how one asset is performing against another (or against a benchmark), to see which is currently \"stronger\" — rather than looking at either in isolation.",
+      "Comparing how one asset is performing against another (or against a benchmark), to see which is currently \"stronger\", rather than looking at either in isolation.",
     match: ["relative strength"],
   },
   {
@@ -537,18 +537,18 @@ export const GLOSSARY: GlossaryEntry[] = [
   },
   {
     term: "Equity curve",
-    definition: "A line chart of an account's balance over time — the main way traders visualise whether a strategy is actually making or losing money over a stretch of trades.",
+    definition: "A line chart of an account's balance over time, the main way traders visualise whether a strategy is making or losing money over a stretch of trades.",
     match: ["equity curve"],
   },
   {
     term: "Position sizing",
-    definition: "Deciding how much to risk on a single trade — usually a small, fixed percentage of account capital, rather than a fixed number of shares/contracts/lots.",
+    definition: "Deciding how much to risk on a single trade, usually a small, fixed percentage of account capital, rather than a fixed number of shares/contracts/lots.",
     match: ["position sizing", "position size"],
   },
   {
     term: "Risk-reward ratio",
     definition:
-      "How much a trade stands to make if it works out, compared with how much it stands to lose if the stop-loss is hit — e.g. a 1:3 ratio risks $1 to potentially make $3.",
+      "How much a trade stands to make if it works out, compared with how much it stands to lose if the stop-loss is hit, e.g. a 1:3 ratio risks $1 to potentially make $3.",
     match: ["risk-reward", "risk/reward", "risk reward"],
   },
   {
@@ -565,7 +565,7 @@ export const GLOSSARY: GlossaryEntry[] = [
   {
     term: "Pairs trading",
     definition:
-      "Trading the price gap between two historically correlated assets — buying the one that's lagged and shorting the one that's run ahead — betting the gap closes back up. Also called statistical arbitrage.",
+      "Trading the price gap between two historically correlated assets, buying the one that's lagged and shorting the one that's run ahead, betting the gap closes back up. Also called statistical arbitrage.",
     match: ["pairs trading", "statistical arbitrage"],
   },
   {
@@ -581,7 +581,7 @@ export const GLOSSARY: GlossaryEntry[] = [
   },
   {
     term: "Confluence",
-    definition: "When several separate signals or levels line up at roughly the same price or time — treated as a stronger case than any single signal alone.",
+    definition: "When several separate signals or levels line up at roughly the same price or time, treated as a stronger case than any single signal alone.",
     match: ["confluence"],
   },
   {
@@ -616,7 +616,7 @@ export const GLOSSARY: GlossaryEntry[] = [
   {
     term: "Turtle Trading",
     definition:
-      "A famous 1980s trend-following system built around Donchian Channel breakouts and strict, pre-defined position sizing — one of the first systematic approaches made widely public.",
+      "A famous 1980s trend-following system built around Donchian Channel breakouts and strict, pre-defined position sizing, one of the first systematic approaches made widely public.",
     match: ["Turtle Trading", "Turtle Traders"],
   },
   // --- Beginner basics -------------------------------------------------------
@@ -634,13 +634,13 @@ export const GLOSSARY: GlossaryEntry[] = [
   {
     term: "Support and resistance",
     definition:
-      "Support is a price area where falling prices have previously stopped and bounced — a floor. Resistance is the opposite — a ceiling where rising prices have stalled. They matter because many traders remember them and place orders around them. Treat them as zones, not exact lines.",
+      "Support is a price area where falling prices have previously stopped and bounced: a floor. Resistance is the opposite: a ceiling where rising prices have stalled. They matter because many traders remember them and place orders around them. Treat them as zones, not exact lines.",
     match: ["support and resistance", "support or resistance", "support level", "support levels", "resistance level", "resistance levels", "support zone", "resistance zone", "demand zone", "supply zone"],
   },
   {
     term: "Pullback",
     definition:
-      "A temporary move against the main trend — price dipping for a while in an uptrend, or bouncing for a while in a downtrend — before the trend resumes. Many methods look to enter during a pullback rather than chasing the move at its peak.",
+      "A temporary move against the main trend: price dipping for a while in an uptrend, or bouncing for a while in a downtrend, before the trend resumes. Many methods look to enter during a pullback rather than chasing the move at its peak.",
     match: ["pullback", "pullbacks", "retracement", "retracements"],
   },
   {
@@ -652,7 +652,7 @@ export const GLOSSARY: GlossaryEntry[] = [
   {
     term: "Indicator",
     definition:
-      "A line or number calculated from price (and sometimes volume) and drawn on or under the chart to summarise something — how fast price is moving, how far it is from its average, how strong a trend is. Indicators describe what has already happened; none of them see the future.",
+      "A line or number calculated from price (and sometimes volume) and drawn on or under the chart to summarise something: how fast price is moving, how far it is from its average, how strong a trend is. Indicators describe what has already happened; none of them see the future.",
     match: ["indicator", "indicators"],
   },
   {
@@ -664,19 +664,19 @@ export const GLOSSARY: GlossaryEntry[] = [
   {
     term: "Volume",
     definition:
-      "How much was traded in a given period — the number of shares, contracts or coins that changed hands. High volume means lots of participation; low volume means few people were involved. Many methods use it to judge how much conviction is behind a price move.",
+      "How much was traded in a given period: the number of shares, contracts or coins that changed hands. High volume means lots of participation; low volume means few people were involved. Many methods use it to judge how much conviction is behind a price move.",
     match: ["volume"],
   },
   {
     term: "Trading range",
     definition:
-      "A stretch of time where price bounces between a fairly clear high and low without going anywhere — a sideways market. Also called a range or consolidation. Range-based methods trade the bounces; breakout methods wait for price to leave it.",
+      "A stretch of time where price bounces between a fairly clear high and low without going anywhere, a sideways market. Also called a range or consolidation. Range-based methods trade the bounces; breakout methods wait for price to leave it.",
     match: ["trading range", "sideways market", "sideways range"],
   },
   {
     term: "Chart pattern",
     definition:
-      "A recognisable shape that price traces out over time — a double top, a triangle, a head and shoulders. Traders use them as a shorthand for what buyers and sellers have been doing. A pattern is usually only treated as \"confirmed\" once price breaks out of it.",
+      "A recognisable shape that price traces out over time: a double top, a triangle, a head and shoulders. Traders use them as a shorthand for what buyers and sellers have been doing. A pattern is usually only treated as \"confirmed\" once price breaks out of it.",
     match: ["chart pattern", "chart patterns"],
   },
   {
@@ -688,13 +688,13 @@ export const GLOSSARY: GlossaryEntry[] = [
   {
     term: "Breakout (from a pattern)",
     definition:
-      "The moment price pushes clearly outside a range, pattern or level it had been contained by. Traders watch breakouts because the orders that built up around the boundary can fuel a bigger move — or fail and snap back (a \"false breakout\").",
+      "The moment price pushes clearly outside a range, pattern or level it had been contained by. Traders watch breakouts because the orders that built up around the boundary can fuel a bigger move, or fail and snap back (a \"false breakout\").",
     match: ["breaks out", "break out", "broke out", "breaking out"],
   },
   {
     term: "Selling short",
     definition:
-      "Betting that a price will fall. You borrow and sell something you don't own, aiming to buy it back cheaper later. \"Going long\" is the normal direction — buying in the hope price rises. Shorting carries extra costs and risks, and isn't available on every market or account.",
+      "Betting that a price will fall. You borrow and sell something you don't own, aiming to buy it back cheaper later. \"Going long\" is the normal direction: buying in the hope price rises. Shorting carries extra costs and risks, and isn't available on every market or account.",
     match: ["sell short", "sells short", "selling short", "sold short", "go short", "going short", "short-selling", "short selling", "go long", "going long"],
   },
   {
@@ -713,7 +713,7 @@ export const GLOSSARY: GlossaryEntry[] = [
   {
     term: "Swing",
     definition:
-      "One leg of price movement — a run from a low up to a high, or from a high down to a low — before the market turns the other way. Chart tools are often drawn across \"the last swing\". Swing trading means holding trades for days to weeks to capture one of these legs.",
+      "One leg of price movement: a run from a low up to a high, or from a high down to a low, before the market turns the other way. Chart tools are often drawn across \"the last swing\". Swing trading means holding trades for days to weeks to capture one of these legs.",
     match: ["price swing", "price swings", "swing trading", "swing trader", "swing traders", "big swing"],
   },
   {

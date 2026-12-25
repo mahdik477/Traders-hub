@@ -65,7 +65,7 @@ export default function OrderFlowQuiz() {
   if (!divergence) {
     return (
       <div className="rounded-2xl border border-border bg-surface p-5 text-center">
-        <p className="text-muted">That run didn&apos;t confirm cleanly — try another.</p>
+        <p className="text-muted">That run didn&apos;t confirm cleanly. Try another.</p>
         <button type="button" onClick={nextRound} className="btn btn-outline mt-3">
           New chart
         </button>
@@ -79,7 +79,7 @@ export default function OrderFlowQuiz() {
         <div>
           <p className="text-lg font-bold text-foreground">Spot the confirmation</p>
           <p className="meta mt-0.5">
-            The first swing is marked — click the delta line where the second one actually confirms the
+            The first swing is marked. Click the delta line where the second one confirms the
             {divergence.bullish ? " bullish" : " bearish"} divergence.
           </p>
         </div>
@@ -114,7 +114,7 @@ export default function OrderFlowQuiz() {
             <div className="flex-1">
               <p className={`text-lg font-bold ${isCorrect ? "text-success" : "text-danger"}`}>{isCorrect ? "Right on it." : "Not quite."}</p>
               <p className="mt-1 text-base leading-relaxed text-foreground/90">
-                The solid dot is the second swing — delta {divergence.bullish ? "held higher" : "fell lower"} there
+                The solid dot is the second swing. Delta {divergence.bullish ? "held higher" : "fell lower"} there
                 even though price went the other way. Your click is the dashed line.
               </p>
               <button type="button" onClick={nextRound} className="btn btn-primary mt-3">

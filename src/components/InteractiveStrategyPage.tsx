@@ -1,4 +1,4 @@
-import type { JSX, ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import StrategyBackLink from "@/components/StrategyBackLink";
@@ -7,23 +7,12 @@ import GlossaryText from "@/components/GlossaryText";
 import SaveButton from "@/components/SaveButton";
 import TrackView from "@/components/TrackView";
 import MarkDoneButton from "@/components/MarkDoneButton";
-import {
-  ShieldIcon,
-  InfoIcon,
-  BookIcon,
-  LayersIcon,
-  TagIcon,
-  LinkIcon,
-  MonitorIcon,
-  PlayIcon,
-  CheckIcon,
-} from "@/components/icons";
+import { PlayIcon } from "@/components/icons";
 import {
   STRATEGY_CATEGORY_LABELS,
   STRATEGY_DIFFICULTY_LABELS,
   STRATEGY_EXECUTION_LABELS,
   STRATEGY_MARKET_LABELS,
-  STRATEGY_TIER_LABELS,
   STRATEGY_TIMEFRAME_LABELS,
   youtubeThumbnail,
 } from "@/lib/strategy-types";
@@ -47,36 +36,39 @@ import { getStrategy } from "@/lib/strategies";
 // you got it (quiz). You should know what you're about to watch before you
 // watch it, not the other way around.
 
-// Every section heading looks the same: white display type with a gold icon
-// chip (DESIGN.md "Detail pages"). Green, amber and red are never used here
-// — on this site they only ever carry meaning (entry/stop, works/fails).
-function SectionHeading({
-  id,
-  icon: Icon,
-  children,
-}: {
-  id: string;
-  icon: (p: { className?: string }) => JSX.Element;
-  children: ReactNode;
-}) {
+function SectionHeading({ id, children }: { id: string; children: ReactNode }) {
   return (
-    <h2 id={id} className="section-title flex scroll-mt-24 items-center gap-3 text-foreground">
-      <span className="icon-chip">
-        <Icon className="size-4" />
-      </span>
+    <h2 id={id} className="section-title scroll-mt-24 text-foreground">
       {children}
     </h2>
   );
 }
 
+// Label on the left, explanation on the right, a line between each. Used for
+// the rules, the market conditions and the per-market notes.
+function Rows({ rows }: { rows: { label: string; text: string }[] }) {
+  return (
+    <dl className="mt-4 divide-y divide-border border-y border-border">
+      {rows.map((row) => (
+        <div key={row.label} className="py-4 sm:grid sm:grid-cols-[11rem_1fr] sm:gap-6">
+          <dt className="font-semibold text-foreground">{row.label}</dt>
+          <dd className="mt-1 max-w-3xl leading-relaxed text-foreground/90 sm:mt-0">
+            <GlossaryText text={row.text} />
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 function QuickNav({ items }: { items: { href: string; label: string }[] }) {
   return (
-    <nav aria-label="Jump to section" className="mt-6 flex flex-wrap gap-2">
+    <nav aria-label="Jump to section" className="mt-4 flex flex-wrap gap-x-5">
       {items.map((item) => (
         <a
           key={item.href}
           href={item.href}
-          className="inline-flex min-h-11 shrink-0 items-center rounded-full border border-border-strong bg-surface px-4 text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
+          className="inline-flex min-h-11 items-center text-sm text-muted underline decoration-border-strong underline-offset-4 hover:text-accent"
         >
           {item.label}
         </a>
@@ -85,26 +77,18 @@ function QuickNav({ items }: { items: { href: string; label: string }[] }) {
   );
 }
 
-function Stat({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="min-w-0 bg-surface px-4 py-3 sm:px-5">
-      <div className="eyebrow">{label}</div>
-      <div className="mt-1 text-lg font-semibold tracking-tight text-foreground sm:text-xl">{value}</div>
-    </div>
-  );
-}
-
 export default function InteractiveStrategyPage({
   slug,
   simulator,
-  simulatorTitle = "See it happen, live",
+  simulatorTitle = "Try it on a practice chart",
   quiz,
   quizTitle = "Test yourself",
 }: {
   slug: string;
-  simulator: ReactNode;
+  /** Leave out for a strategy that has no practice chart yet. */
+  simulator?: ReactNode;
   simulatorTitle?: string;
-  quiz: ReactNode;
+  quiz?: ReactNode;
   quizTitle?: string;
 }) {
   const s = getStrategy(slug);
@@ -115,35 +99,43 @@ export default function InteractiveStrategyPage({
       <StrategyBackLink />
       <TrackView kind="strategy" id={s.slug} />
 
-      <header className="detail-hero mt-5 overflow-hidden rounded-2xl border border-border bg-surface">
-        <div className="p-5 sm:p-6">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="pill">{STRATEGY_TIER_LABELS[s.tier]}</span>
-            {s.stepByStep.length > 0 && (
-              <span className="pill gap-1">
-                <PlayIcon className="size-3" />
-                In-depth guide
-              </span>
-            )}
-            <span className="pill gap-1">
-              <LinkIcon className="size-3" />
-              Interactive
-            </span>
-          </div>
-          <div className="mt-3 flex flex-wrap items-start justify-between gap-3">
-            <h1 className="page-title min-w-0 [overflow-wrap:anywhere]">{s.name}</h1>
-            <SaveButton kind="strategy" id={s.slug} name={s.name} variant="label" />
-          </div>
-          <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted">
-            <GlossaryText text={s.publicTeaser} />
-          </p>
+      <header className="mt-5">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          {/* A name such as "Accumulation/Distribution" may only break after the slash. */}
+          <h1 className="page-title min-w-0 break-words">
+            {s.name.split("/").map((part, i) => (
+              <Fragment key={i}>
+                {i > 0 && (
+                  <>
+                    /<wbr />
+                  </>
+                )}
+                {part}
+              </Fragment>
+            ))}
+          </h1>
+          <SaveButton kind="strategy" id={s.slug} name={s.name} variant="label" />
         </div>
-
-        <dl className="grid grid-cols-3 gap-px border-t border-border bg-border">
-          <Stat label="Style" value={STRATEGY_CATEGORY_LABELS[s.category]} />
-          <Stat label="Difficulty" value={STRATEGY_DIFFICULTY_LABELS[s.difficulty]} />
-          <Stat label="Execution" value={STRATEGY_EXECUTION_LABELS[s.executionType]} />
+        <p className="mt-3 max-w-2xl text-lg leading-relaxed text-muted">
+          <GlossaryText text={s.publicTeaser} />
+        </p>
+        <dl className="mt-4 flex flex-wrap gap-x-6 gap-y-1 text-sm">
+          {[
+            ["Style", STRATEGY_CATEGORY_LABELS[s.category]],
+            ["Difficulty", STRATEGY_DIFFICULTY_LABELS[s.difficulty]],
+            ["Execution", STRATEGY_EXECUTION_LABELS[s.executionType]],
+          ].map(([label, value]) => (
+            <div key={label} className="flex gap-1.5">
+              <dt className="text-subtle">{label}:</dt>
+              <dd className="font-medium text-foreground">{value}</dd>
+            </div>
+          ))}
         </dl>
+        {s.controversyFlag && (
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-warning">
+            Traders disagree about this method. Read the market conditions and pitfalls below before you try it.
+          </p>
+        )}
       </header>
 
       <QuickNav
@@ -152,8 +144,8 @@ export default function InteractiveStrategyPage({
           { href: "#rules-heading", label: "Rules" },
           ...(s.stepByStep.length > 0 ? [{ href: "#walkthrough-heading", label: "Step by step" }] : []),
           { href: "#conditions-heading", label: "Market conditions" },
-          { href: "#simulator-heading", label: "Try it live" },
-          { href: "#quiz-heading", label: "Test yourself" },
+          ...(simulator ? [{ href: "#simulator-heading", label: "Practice chart" }] : []),
+          ...(quiz ? [{ href: "#quiz-heading", label: "Test yourself" }] : []),
           ...(s.videos.length > 0 ? [{ href: "#videos-heading", label: "Videos" }] : []),
         ]}
       />
@@ -165,10 +157,8 @@ export default function InteractiveStrategyPage({
           know what you're looking at before you read the rules, try the
           simulator, or do anything else on this page. */}
       <section aria-labelledby="concept-heading" className="mt-10 max-w-3xl">
-        <h2 id="concept-heading" className="text-sm font-bold uppercase tracking-wider text-accent scroll-mt-24">
-          What it is
-        </h2>
-        <div className="mt-3 border-l-4 border-accent pl-5 text-base leading-relaxed text-foreground sm:text-lg">
+        <SectionHeading id="concept-heading">What it is</SectionHeading>
+        <div className="mt-3 text-base leading-relaxed text-foreground sm:text-lg">
           <GlossaryText text={s.plainDefinition} />
         </div>
         {s.toolsAndDefaults && (
@@ -184,7 +174,7 @@ export default function InteractiveStrategyPage({
           <Image src={s.image.src} alt={s.image.caption} width={1200} height={675} className="w-full" priority />
           <figcaption className="meta border-t border-border bg-surface-2 px-4 py-3">
             <span className="font-medium text-foreground">{s.image.caption}</span>
-            {s.image.kind === "synthetic" && " — an illustrative chart from synthetic data, not a real trade."}
+            {s.image.kind === "synthetic" && " Drawn with made-up prices, not a real trade."}
           </figcaption>
         </figure>
       )}
@@ -197,45 +187,17 @@ export default function InteractiveStrategyPage({
       {/* ---------------------------------------------------------------- */}
 
       <section aria-labelledby="rules-heading" className="mt-10">
-        <SectionHeading id="rules-heading" icon={BookIcon}>
+        <SectionHeading id="rules-heading">
           Rules as traditionally taught
         </SectionHeading>
         {s.rules.kind === "structured" ? (
-          <dl className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <div className="rounded-xl border border-accent/30 bg-accent/5 p-4">
-              <div className="flex items-center gap-2.5">
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-accent text-base font-bold text-gold-ink">
-                  E
-                </span>
-                <dt className="text-lg font-bold text-foreground">Entry</dt>
-              </div>
-              <dd className="mt-3 text-base leading-relaxed text-foreground/90">
-                <GlossaryText text={s.rules.entry} />
-              </dd>
-            </div>
-            <div className="kit-panel p-4">
-              <div className="flex items-center gap-2.5">
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-surface-2 text-base font-bold text-foreground">
-                  X
-                </span>
-                <dt className="text-lg font-bold text-foreground">Exit</dt>
-              </div>
-              <dd className="mt-3 text-base leading-relaxed text-foreground/90">
-                <GlossaryText text={s.rules.exit} />
-              </dd>
-            </div>
-            <div className="rounded-xl border border-danger/30 bg-danger/5 p-4">
-              <div className="flex items-center gap-2.5">
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-danger text-base font-bold text-white">
-                  S
-                </span>
-                <dt className="text-lg font-bold text-foreground">Stop</dt>
-              </div>
-              <dd className="mt-3 text-base leading-relaxed text-foreground/90">
-                <GlossaryText text={s.rules.stop} />
-              </dd>
-            </div>
-          </dl>
+          <Rows
+            rows={[
+              { label: "Entry", text: s.rules.entry },
+              { label: "Exit", text: s.rules.exit },
+              { label: "Stop", text: s.rules.stop },
+            ]}
+          />
         ) : (
           <p className="mt-3 max-w-3xl leading-relaxed text-muted">
             <GlossaryText text={s.rules.text} />
@@ -246,25 +208,15 @@ export default function InteractiveStrategyPage({
             Typical timeframes: {s.typicalTimeframes.map((t) => STRATEGY_TIMEFRAME_LABELS[t]).join(", ")}
           </p>
         )}
-        {s.stepByStep.length > 0 && (
-          <a
-            href="#walkthrough-heading"
-            className="mt-4 inline-flex items-center gap-1.5 min-h-11 text-sm font-medium text-accent hover:underline"
-          >
-            <PlayIcon className="size-3.5" />
-            That&apos;s the quick version — see the full step-by-step walkthrough below
-          </a>
-        )}
       </section>
 
       {s.stepByStep.length > 0 && (
         <section aria-labelledby="walkthrough-heading" className="mt-10">
-          <SectionHeading id="walkthrough-heading" icon={PlayIcon}>
-            Step by step: how to actually trade this
+          <SectionHeading id="walkthrough-heading">
+            Step by step: how to trade this
           </SectionHeading>
           <p className="meta mt-2 max-w-2xl">
-            The full process, broken into {s.stepByStep.length} steps — click one to open it, and check
-            it off once you&apos;ve got it down.
+            {s.stepByStep.length} steps. Tick each one off once you understand it.
           </p>
           <div className="mt-4">
             <StrategyWalkthrough slug={s.slug} steps={s.stepByStep} />
@@ -274,72 +226,35 @@ export default function InteractiveStrategyPage({
 
       {Object.keys(s.assetClassNotes).length > 0 && (
         <section aria-labelledby="markets-heading" className="mt-10">
-          <SectionHeading id="markets-heading" icon={LayersIcon}>
+          <SectionHeading id="markets-heading">
             How it plays out by market
           </SectionHeading>
-          <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {Object.entries(s.assetClassNotes).map(([market, note]) => (
-              <li
-                key={market}
-                className="kit-panel p-4"
-              >
-                <h3 className="text-lg font-bold text-foreground">
-                  {STRATEGY_MARKET_LABELS[market as keyof typeof STRATEGY_MARKET_LABELS] ?? market}
-                </h3>
-                <p className="mt-1.5 text-base leading-relaxed text-foreground/90">
-                  <GlossaryText text={note} />
-                </p>
-              </li>
-            ))}
-          </ul>
+          <Rows
+            rows={Object.entries(s.assetClassNotes).map(([market, note]) => ({
+              label: STRATEGY_MARKET_LABELS[market as keyof typeof STRATEGY_MARKET_LABELS] ?? market,
+              text: note,
+            }))}
+          />
         </section>
       )}
 
       <section aria-labelledby="conditions-heading" className="mt-10">
-        <SectionHeading id="conditions-heading" icon={InfoIcon}>
+        <SectionHeading id="conditions-heading">
           Market conditions
         </SectionHeading>
-        <dl className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <div className="rounded-xl border border-success/30 bg-success/8 p-4">
-            <dt className="flex items-center gap-2 text-lg font-bold text-success">
-              <CheckIcon className="size-5" />
-              Works best
-            </dt>
-            <dd className="mt-2.5 text-base leading-relaxed text-foreground/90">
-              <GlossaryText text={s.marketConditions.worksBest} />
-            </dd>
-          </div>
-          <div className="rounded-xl border border-warning/30 bg-warning/8 p-4">
-            <dt className="flex items-center gap-2 text-lg font-bold text-warning">
-              <InfoIcon className="size-5" />
-              Struggles
-            </dt>
-            <dd className="mt-2.5 text-base leading-relaxed text-foreground/90">
-              <GlossaryText text={s.marketConditions.struggles} />
-            </dd>
-          </div>
-          <div className="rounded-xl border border-danger/30 bg-danger/8 p-4">
-            <dt className="flex items-center gap-2 text-lg font-bold text-danger">
-              <ShieldIcon className="size-5" />
-              Common failure mode
-            </dt>
-            <dd className="mt-2.5 text-base leading-relaxed text-foreground/90">
-              <GlossaryText text={s.marketConditions.failureModes} />
-            </dd>
-          </div>
-        </dl>
+        <Rows
+          rows={[
+            { label: "Works best", text: s.marketConditions.worksBest },
+            { label: "Struggles", text: s.marketConditions.struggles },
+            { label: "How it often fails", text: s.marketConditions.failureModes },
+          ]}
+        />
         {s.commonPitfalls.length > 0 && (
-          <div className="mt-5 rounded-xl border border-warning/30 bg-warning/5 p-4">
-            <h3 className="flex items-center gap-2 text-lg font-bold text-foreground">
-              <InfoIcon className="size-5 text-warning" />
-              Common pitfalls
-            </h3>
-            <ul className="mt-3 space-y-2 text-base leading-relaxed text-foreground/90">
+          <div className="mt-6 max-w-3xl">
+            <h3 className="text-lg font-semibold text-foreground">Common pitfalls</h3>
+            <ul className="mt-2 list-disc space-y-2 pl-5 leading-relaxed text-foreground/90 marker:text-subtle">
               {s.commonPitfalls.map((p) => (
-                <li key={p} className="flex gap-2.5">
-                  <span aria-hidden="true" className="font-bold text-warning">
-                    —
-                  </span>
+                <li key={p}>
                   <GlossaryText text={p} />
                 </li>
               ))}
@@ -349,55 +264,51 @@ export default function InteractiveStrategyPage({
       </section>
 
       <section aria-labelledby="practical-heading" className="mt-10">
-        <SectionHeading id="practical-heading" icon={MonitorIcon}>
+        <SectionHeading id="practical-heading">
           Testing this yourself
         </SectionHeading>
-        <dl className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div className="kit-panel p-4">
-            <dt className="text-lg font-bold text-foreground">Platform / testability</dt>
-            <dd className="mt-1.5 text-base leading-relaxed text-foreground/90">
-              <GlossaryText text={s.platformTestability} />
-            </dd>
-          </div>
-          <div className="kit-panel p-4">
-            <dt className="text-lg font-bold text-foreground">Data needed</dt>
-            <dd className="mt-1.5 text-base leading-relaxed text-foreground/90">
-              <GlossaryText text={s.dataRequirement} />
-            </dd>
-          </div>
-        </dl>
+        <Rows
+          rows={[
+            { label: "Where to test it", text: s.platformTestability },
+            { label: "Data needed", text: s.dataRequirement },
+          ]}
+        />
       </section>
 
       {/* Now that the whole explanation is behind you — the live demo. */}
-      <section aria-labelledby="simulator-heading" className="mt-10">
-        <SectionHeading id="simulator-heading" icon={PlayIcon}>
-          {simulatorTitle}
-        </SectionHeading>
-        <div className="mt-5">{simulator}</div>
-      </section>
+      {simulator && (
+        <section aria-labelledby="simulator-heading" className="mt-10">
+          <SectionHeading id="simulator-heading">
+            {simulatorTitle}
+          </SectionHeading>
+          <div className="mt-5">{simulator}</div>
+        </section>
+      )}
 
       {/* Right after the live demo — not another slider, a test. Seeing
           the signal on command (the simulator above) is a different skill
           from spotting one on an unlabelled chart, which is the actual
           real-world task. */}
-      <section aria-labelledby="quiz-heading" className="mt-10">
-        <SectionHeading id="quiz-heading" icon={CheckIcon}>
-          {quizTitle}
-        </SectionHeading>
-        <div className="mt-5">{quiz}</div>
-        <div className="mt-4 flex flex-wrap items-center gap-3">
-          <MarkDoneButton kind="quiz" id={s.slug} label="Mark this quiz as done" doneLabel="Quiz done" />
-          <p className="meta">Your call — it&apos;s a learning tick, not a score. Shows on the Strategies page and in My Hub.</p>
-        </div>
-      </section>
+      {quiz && (
+        <section aria-labelledby="quiz-heading" className="mt-10">
+          <SectionHeading id="quiz-heading">
+            {quizTitle}
+          </SectionHeading>
+          <div className="mt-5">{quiz}</div>
+          <div className="mt-4 flex flex-wrap items-center gap-3">
+            <MarkDoneButton kind="quiz" id={s.slug} label="Mark this quiz as done" doneLabel="Quiz done" />
+            <p className="meta">This only marks it as done for you.</p>
+          </div>
+        </section>
+      )}
 
       {s.videos.length > 0 && (
         <section aria-labelledby="videos-heading" className="mt-10 max-w-3xl">
-          <SectionHeading id="videos-heading" icon={PlayIcon}>
+          <SectionHeading id="videos-heading">
             Watch and learn
           </SectionHeading>
           <p className="meta mt-2">
-            From outside creators we don&apos;t control or fact-check — judge the content on its own merits.
+            These are by outside creators. We don&apos;t control or fact-check them.
           </p>
           <ul className="mt-4 space-y-4">
             {s.videos.map((v) => {
@@ -447,18 +358,10 @@ export default function InteractiveStrategyPage({
       )}
 
       {s.markets.length > 0 && (
-        <section aria-labelledby="tags-heading" className="mt-10">
-          <SectionHeading id="tags-heading" icon={TagIcon}>
-            Markets
-          </SectionHeading>
-          <ul className="mt-4 flex flex-wrap gap-2">
-            {s.markets.map((m) => (
-              <li key={m} className="pill">
-                {STRATEGY_MARKET_LABELS[m]}
-              </li>
-            ))}
-          </ul>
-        </section>
+        <p className="mt-10 text-sm text-muted">
+          <span className="font-semibold text-foreground">Markets: </span>
+          {s.markets.map((m) => STRATEGY_MARKET_LABELS[m]).join(", ")}
+        </p>
       )}
 
       <p className="meta mt-10 max-w-3xl">

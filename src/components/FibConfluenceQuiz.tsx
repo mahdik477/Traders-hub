@@ -56,7 +56,7 @@ export default function FibConfluenceQuiz() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-2 px-4 py-3 sm:px-5">
         <div>
           <p className="text-lg font-bold text-foreground">Spot the confluence reaction</p>
-          <p className="meta mt-0.5">Both swings&apos; fib levels are marked — click where price reacts off the one they share.</p>
+          <p className="meta mt-0.5">Both swings&apos; fib levels are marked. Click where price reacts off the one they share.</p>
         </div>
         <span className="pill">
           Score: {score.correct}/{score.total}
@@ -93,8 +93,8 @@ export default function FibConfluenceQuiz() {
             <div className="flex-1">
               <p className={`text-lg font-bold ${isCorrect ? "text-success" : "text-danger"}`}>{isCorrect ? "Right on it." : "Not quite."}</p>
               <p className="mt-1 text-base leading-relaxed text-foreground/90">
-                The solid gold line only shows up once you answer — it&apos;s where a level from both
-                swings lands at nearly the same price, and the dot is where price actually tested it.
+                The solid gold line only shows up once you answer. It&apos;s where a level from both
+                swings lands at nearly the same price, and the dot is where price tested it.
                 Your click is the dashed line.
               </p>
               <button type="button" onClick={nextRound} className="btn btn-primary mt-3">

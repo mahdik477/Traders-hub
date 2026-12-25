@@ -37,7 +37,7 @@ export default function DowTheorySimulator() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-2 px-4 py-3 sm:px-5">
         <div>
           <p className="text-lg font-bold text-foreground">Try it yourself</p>
-          <p className="meta mt-0.5">Toggle each trend on and off to see how it actually nests inside the others.</p>
+          <p className="meta mt-0.5">Toggle each trend on and off to see how it nests inside the others.</p>
         </div>
         <button type="button" onClick={() => setSeed((n) => n + 1)} className="btn btn-outline">
           Shuffle price data
@@ -72,7 +72,7 @@ export default function DowTheorySimulator() {
         <p className="meta mt-4">
           The primary trend is the slow line; the secondary trend is the corrective moves inside it;
           the minor swings are the day-to-day noise inside those. Synthetic price data, regenerated
-          each shuffle — not a real historical chart.
+          each shuffle, not a real historical chart.
         </p>
       </div>
     </div>

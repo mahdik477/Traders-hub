@@ -29,7 +29,7 @@ export default function SignalGroupLogo({
   if (!logo) {
     return (
       <div
-        className={`flex ${s.box} shrink-0 items-center justify-center rounded-lg border border-border bg-surface-2 font-medium tracking-wide text-muted`}
+        className={`flex ${s.box} shrink-0 items-center justify-center rounded-lg border border-border bg-surface-2 font-medium text-muted`}
         aria-hidden="true"
       >
         {initials(name)}

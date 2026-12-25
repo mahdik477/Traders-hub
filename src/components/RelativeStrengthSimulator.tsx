@@ -26,7 +26,7 @@ export default function RelativeStrengthSimulator() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-2 px-4 py-3 sm:px-5">
         <div>
           <p className="text-lg font-bold text-foreground">Try it yourself</p>
-          <p className="meta mt-0.5">Shuffle — the strongest performer over the window is always outlined.</p>
+          <p className="meta mt-0.5">Shuffle and the strongest performer over the window is always outlined.</p>
         </div>
         <button type="button" onClick={() => setSeed((n) => n + 1)} className="btn btn-outline">
           Shuffle returns
@@ -56,13 +56,13 @@ export default function RelativeStrengthSimulator() {
               <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} className="mt-2 w-full" role="img" aria-label={`${s.label} price chart`}>
                 <path d={toPath(s.values, min, max, WIDTH, HEIGHT, PAD)} fill="none" stroke={isWinner ? "var(--color-success)" : "var(--color-gold-bright)"} strokeWidth={2} />
               </svg>
-              {isWinner && <p className="meta mt-1 text-success">Strongest — this is what a rotation strategy would buy</p>}
+              {isWinner && <p className="meta mt-1 text-success">Strongest. This is what a rotation strategy would buy</p>}
             </div>
           );
         })}
       </div>
       <p className="meta border-t border-border px-4 py-3 sm:px-5">
-        Fabricated return series, regenerated each shuffle — not real asset prices.
+        Fabricated return series, regenerated each shuffle, not real asset prices.
       </p>
     </div>
   );

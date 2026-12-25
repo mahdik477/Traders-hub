@@ -34,7 +34,7 @@ export default function DonchianSimulator() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-2 px-4 py-3 sm:px-5">
         <div>
           <p className="text-lg font-bold text-foreground">Try it yourself</p>
-          <p className="meta mt-0.5">Shuffle the chart — the Donchian channel and the breakout candle are always marked.</p>
+          <p className="meta mt-0.5">Shuffle the chart. The Donchian channel and the breakout candle are always marked.</p>
         </div>
         <button type="button" onClick={() => setSeed((n) => n + 1)} className="btn btn-outline">
           Shuffle price data
@@ -73,8 +73,8 @@ export default function DonchianSimulator() {
 
         <p className="meta mt-4">
           This run breaks out of its {rangeEndI}-bar channel {up ? "upward" : "downward"} at bar{" "}
-          {breakoutI + 1} — the Turtle system&apos;s original entry rule. Deliberately-shaped synthetic
-          candles, regenerated each shuffle — not a real historical chart.
+          {breakoutI + 1}, the Turtle system&apos;s original entry rule. Deliberately-shaped synthetic
+          candles, regenerated each shuffle, not a real historical chart.
         </p>
       </div>
     </div>

@@ -43,7 +43,7 @@ export default function MovingAverageSimulator() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-2 px-4 py-3 sm:px-5">
         <div>
           <p className="text-lg font-bold text-foreground">Try it yourself</p>
-          <p className="meta mt-0.5">Drag the sliders — the crossovers recompute live.</p>
+          <p className="meta mt-0.5">Drag the sliders and the crossovers recompute live.</p>
         </div>
         <button
           type="button"
@@ -134,9 +134,9 @@ export default function MovingAverageSimulator() {
         </div>
 
         <p className="meta mt-4">
-          {crossings.length} crossover{crossings.length === 1 ? "" : "s"} on this run — a
+          {crossings.length} crossover{crossings.length === 1 ? "" : "s"} on this run: a
           shorter fast period or a wider gap between the two periods produces more signals, and
-          more false ones with it. Synthetic price data, regenerated each shuffle — not a real
+          more false ones with it. Synthetic price data, regenerated each shuffle, not a real
           historical chart.
         </p>
       </div>

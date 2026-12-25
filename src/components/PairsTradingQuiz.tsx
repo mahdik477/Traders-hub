@@ -79,7 +79,7 @@ export default function PairsTradingQuiz() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-2 px-4 py-3 sm:px-5">
         <div>
           <p className="text-lg font-bold text-foreground">Spot the reversion</p>
-          <p className="meta mt-0.5">The widest gap is marked — click where the spread actually snaps back.</p>
+          <p className="meta mt-0.5">The widest gap is marked. Click where the spread snaps back.</p>
         </div>
         <span className="pill">
           Score: {score.correct}/{score.total}
@@ -112,7 +112,7 @@ export default function PairsTradingQuiz() {
             <div className="flex-1">
               <p className={`text-lg font-bold ${isCorrect ? "text-success" : "text-danger"}`}>{isCorrect ? "Right on it." : "Not quite."}</p>
               <p className="mt-1 text-base leading-relaxed text-foreground/90">
-                The solid dot is where the spread actually closes most of the way back toward zero — the
+                The solid dot is where the spread closes most of the way back toward zero, the
                 reversion the trade was betting on. Your click is the dashed line.
               </p>
               <button type="button" onClick={nextRound} className="btn btn-primary mt-3">

@@ -54,7 +54,7 @@ export default function SupportResistanceSimulator() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-2 px-4 py-3 sm:px-5">
         <div>
           <p className="text-lg font-bold text-foreground">Try it yourself</p>
-          <p className="meta mt-0.5">Drag the slider — the support/resistance lines redraw live.</p>
+          <p className="meta mt-0.5">Drag the slider and the support/resistance lines redraw live.</p>
         </div>
         <button type="button" onClick={() => setSeed((n) => n + 1)} className="btn btn-outline">
           Shuffle price data
@@ -123,8 +123,8 @@ export default function SupportResistanceSimulator() {
         </div>
 
         <p className="meta mt-4">
-          {touches.length} touch{touches.length === 1 ? "" : "es"} on this run — a lower pivot strength
-          finds more (and weaker) levels. Synthetic price data, regenerated each shuffle — not a real
+          {touches.length} touch{touches.length === 1 ? "" : "es"} on this run: a lower pivot strength
+          finds more (and weaker) levels. Synthetic price data, regenerated each shuffle, not a real
           historical chart.
         </p>
       </div>

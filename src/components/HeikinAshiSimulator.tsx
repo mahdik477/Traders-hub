@@ -34,7 +34,7 @@ export default function HeikinAshiSimulator() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-2 px-4 py-3 sm:px-5">
         <div>
           <p className="text-lg font-bold text-foreground">Try it yourself</p>
-          <p className="meta mt-0.5">Shuffle the chart — the trend-flip candle is always outlined in gold.</p>
+          <p className="meta mt-0.5">Shuffle the chart. The trend-flip candle is always outlined in gold.</p>
         </div>
         <button type="button" onClick={() => setSeed((n) => n + 1)} className="btn btn-outline">
           Shuffle price data
@@ -74,9 +74,9 @@ export default function HeikinAshiSimulator() {
         </div>
 
         <p className="meta mt-4">
-          This run is a clean {up ? "uptrend" : "downtrend"} that reverses — notice how the HA candles
+          This run is a clean {up ? "uptrend" : "downtrend"} that reverses. Notice how the HA candles
           run in one colour with barely any opposite wick through the trend, then the colour actually
-          flips at the reversal. Deliberately-shaped synthetic candles, regenerated each shuffle — not
+          flips at the reversal. Deliberately-shaped synthetic candles, regenerated each shuffle, not
           a real historical chart.
         </p>
       </div>

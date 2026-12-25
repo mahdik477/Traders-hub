@@ -117,11 +117,22 @@ function Directory({ tools, initialQuery }: { tools: ToolView[]; initialQuery: s
           No tools match this search. Try another name, or clear the category.
         </p>
       ) : (
-        <ul className="listing-grid mt-6">
-          {matching.map((tool, index) => (
-            <ToolCard key={tool.slug} tool={tool} index={index} listingQuery={listingQuery} />
-          ))}
-        </ul>
+        <div className="mt-6 space-y-10">
+          {TOOL_CATEGORY_ORDER.map((id) => ({ id, items: matching.filter((tool) => tool.category === id) }))
+            .filter((group) => group.items.length > 0)
+            .map(({ id, items }) => (
+              <section key={id} aria-labelledby={`tools-${id}`}>
+                <h2 id={`tools-${id}`} className="text-lg font-semibold text-foreground">
+                  {TOOL_CATEGORY_LABELS[id]}
+                </h2>
+                <ul className="mt-2 divide-y divide-border border-y border-border">
+                  {items.map((tool) => (
+                    <ToolRow key={tool.slug} tool={tool} listingQuery={listingQuery} />
+                  ))}
+                </ul>
+              </section>
+            ))}
+        </div>
       )}
     </div>
   );
@@ -144,7 +155,7 @@ function CategoryChip({
       role="tab"
       aria-selected={pressed}
       onClick={onClick}
-      className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-3.5 text-sm font-medium transition-colors duration-150 ${
+      className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-lg border px-3 text-sm font-medium transition-colors duration-150 ${
         pressed
           ? "border-accent bg-accent/15 text-foreground"
           : "border-border-strong bg-surface text-muted hover:border-subtle hover:text-foreground"
@@ -156,71 +167,31 @@ function CategoryChip({
   );
 }
 
-function ToolCard({
-  tool,
-  index,
-  listingQuery,
-}: {
-  tool: ToolView;
-  index: number;
-  listingQuery: string;
-}) {
+function ToolRow({ tool, listingQuery }: { tool: ToolView; listingQuery: string }) {
   const price = toolPriceLabel(tool);
   const href = listingQuery
     ? `/tools/${tool.slug}?back=${encodeURIComponent(listingQuery)}`
     : `/tools/${tool.slug}`;
 
   return (
-    <li
-      className="tool-card lift-card group relative flex cursor-pointer flex-col rounded-xl border border-border bg-surface p-4 sm:p-5"
-      style={{ animationDelay: `${Math.min(index, 8) * 45}ms` }}
-    >
-      <div className="flex items-start gap-3">
-        <ToolLogo name={tool.name} logo={tool.logo} />
-        <div className="min-w-0 flex-1">
-          <h2 className="text-base font-semibold tracking-tight text-foreground">
-            <Link href={href} className="card-stretch rounded-xl">
+    <li className="group relative flex items-start gap-3 py-4 sm:gap-4">
+      <ToolLogo name={tool.name} logo={tool.logo} />
+      <div className="min-w-0 flex-1 sm:grid sm:grid-cols-[1fr_9rem] sm:gap-6">
+        <div className="min-w-0">
+          <h3 className="font-semibold text-foreground">
+            <Link href={href} className="card-stretch group-hover:text-accent">
               {tool.name}
             </Link>
-          </h2>
-          <p className="mt-1">
-            <span className="pill">{TOOL_CATEGORY_LABELS[tool.category]}</span>
-          </p>
+          </h3>
+          <p className="mt-1 line-clamp-2 max-w-2xl text-sm leading-relaxed text-muted">{tool.description}</p>
+          {tool.platforms.length > 0 && <p className="mt-1 text-sm text-subtle">{tool.platforms.join(", ")}</p>}
         </div>
-        <div className="relative z-10 shrink-0">
-          <SaveButton kind="tool" id={tool.slug} name={tool.name} />
-        </div>
+        <p className="mt-1.5 text-sm font-semibold text-foreground sm:mt-0 sm:text-right">
+          {price ? (/^free/i.test(price) ? price : <>From {price}</>) : <span className="font-normal text-muted">Price not listed</span>}
+        </p>
       </div>
-
-      <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted">{tool.description}</p>
-
-      <dl className="mt-4 grid grid-cols-1 gap-3 border-t border-border pt-3">
-        <div>
-          <dt className="eyebrow">Price from</dt>
-          <dd className="mt-1 text-sm font-semibold text-foreground">{price ?? "Not listed"}</dd>
-        </div>
-        {tool.platforms.length > 0 && (
-          <div>
-            <dt className="eyebrow">Platforms</dt>
-            <dd className="mt-1 line-clamp-2 text-sm text-foreground">{tool.platforms.join(", ")}</dd>
-          </div>
-        )}
-      </dl>
-
-      <div className="mt-auto flex items-center justify-end pt-4">
-        <Link
-          href={href}
-          className="relative z-10 inline-flex min-h-11 items-center text-sm font-semibold text-foreground"
-        >
-          View
-          <span className="sr-only"> {tool.name}</span>
-          <span
-            aria-hidden="true"
-            className="ml-1 transition-transform duration-200 ease-out group-hover:translate-x-0.5 motion-reduce:transform-none"
-          >
-            →
-          </span>
-        </Link>
+      <div className="relative z-10 shrink-0">
+        <SaveButton kind="tool" id={tool.slug} name={tool.name} />
       </div>
     </li>
   );

@@ -35,7 +35,7 @@ export default function HarmonicSimulator() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-2 px-4 py-3 sm:px-5">
         <div>
           <p className="text-lg font-bold text-foreground">Try it yourself</p>
-          <p className="meta mt-0.5">Shuffle the chart — X, A, B and C are always marked.</p>
+          <p className="meta mt-0.5">Shuffle the chart. X, A, B and C are always marked.</p>
         </div>
         <button type="button" onClick={() => setSeed((n) => n + 1)} className="btn btn-outline">
           Shuffle price data
@@ -66,14 +66,14 @@ export default function HarmonicSimulator() {
             <span className="inline-block size-2.5 rounded-full bg-muted" /> X, A, B, C
           </span>
           <span className="flex items-center gap-1.5">
-            <span className={`inline-block size-2.5 rounded-full ${bullish ? "bg-success" : "bg-danger"}`} /> D — the completion (the signal)
+            <span className={`inline-block size-2.5 rounded-full ${bullish ? "bg-success" : "bg-danger"}`} /> D, the completion (the signal)
           </span>
         </div>
 
         <p className="meta mt-4">
-          This run is a {bullish ? "bullish" : "bearish"} Gartley — B retraces roughly 61.8% of X-A, and D
+          This run is a {bullish ? "bullish" : "bearish"} Gartley: B retraces roughly 61.8% of X-A, and D
           completes near a 78.6% retracement of the same leg. Deliberately-shaped synthetic data,
-          regenerated each shuffle — not a real historical chart.
+          regenerated each shuffle, not a real historical chart.
         </p>
       </div>
     </div>

@@ -28,7 +28,7 @@ export default function ElliottWaveSimulator() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-2 px-4 py-3 sm:px-5">
         <div>
           <p className="text-lg font-bold text-foreground">Try it yourself</p>
-          <p className="meta mt-0.5">Shuffle the chart — all five waves and the end of the impulse are always marked.</p>
+          <p className="meta mt-0.5">Shuffle the chart. All five waves and the end of the impulse are always marked.</p>
         </div>
         <button type="button" onClick={() => setSeed((n) => n + 1)} className="btn btn-outline">
           Shuffle price data
@@ -56,9 +56,9 @@ export default function ElliottWaveSimulator() {
         </div>
 
         <p className="meta mt-4">
-          This run is a {up ? "bullish" : "bearish"} five-wave impulse, with wave 3 the longest leg —
-          the correction only starts once wave 5 is actually done. Deliberately-shaped synthetic data,
-          regenerated each shuffle — not a real historical chart.
+          This run is a {up ? "bullish" : "bearish"} five-wave impulse, with wave 3 the longest leg;
+          the correction only starts once wave 5 is done. Deliberately-shaped synthetic data,
+          regenerated each shuffle, not a real historical chart.
         </p>
       </div>
     </div>

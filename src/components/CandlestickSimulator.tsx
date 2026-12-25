@@ -36,7 +36,7 @@ export default function CandlestickSimulator() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-2 px-4 py-3 sm:px-5">
         <div>
           <p className="text-lg font-bold text-foreground">Try it yourself</p>
-          <p className="meta mt-0.5">Shuffle the chart — the reversal candle is always outlined in gold.</p>
+          <p className="meta mt-0.5">Shuffle the chart. The reversal candle is always outlined in gold.</p>
         </div>
         <button type="button" onClick={() => setSeed((n) => n + 1)} className="btn btn-outline">
           Shuffle price data
@@ -87,7 +87,7 @@ export default function CandlestickSimulator() {
 
         <p className="meta mt-4">
           This run&apos;s pattern is a {patternName} at bar {patternI + 1}. Deliberately-shaped
-          synthetic candles, regenerated each shuffle — not a real historical chart.
+          synthetic candles, regenerated each shuffle, not a real historical chart.
         </p>
       </div>
     </div>

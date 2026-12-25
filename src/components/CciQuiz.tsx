@@ -91,7 +91,7 @@ export default function CciQuiz() {
   if (!target) {
     return (
       <div className="rounded-2xl border border-border bg-surface p-5 text-center">
-        <p className="text-muted">That run didn&apos;t produce a clean signal — try another.</p>
+        <p className="text-muted">That run didn&apos;t produce a clean signal. Try another.</p>
         <button type="button" onClick={nextRound} className="btn btn-outline mt-3">
           New chart
         </button>

@@ -91,22 +91,19 @@ export default function StrategyWalkthrough({ slug, steps }: { slug: string; ste
       {hydrated && done.size > 0 && (
         <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-surface-2">
           <div
-            className="h-full origin-left bg-gradient-to-r from-gold-deep to-gold-bright motion-safe:transition-transform motion-safe:duration-[var(--dur-base)]"
+            className="h-full origin-left bg-gold-fill motion-safe:transition-transform motion-safe:duration-[var(--dur-base)]"
             style={{ transform: `scaleX(${done.size / steps.length})` }}
           />
         </div>
       )}
 
-      <ol className="mt-3 space-y-3">
+      <ol className="mt-3 divide-y divide-border border-y border-border">
         {steps.map((step, i) => {
           const isOpen = open.has(i);
           const isDone = done.has(i);
           return (
             <li
               key={step.title}
-              className={`rounded-2xl border bg-surface transition-colors ${
-                isDone ? "border-success/40" : "border-border"
-              }`}
             >
               <div className="flex items-center gap-1 px-1">
                 <button
@@ -133,9 +130,7 @@ export default function StrategyWalkthrough({ slug, steps }: { slug: string; ste
                   className="flex flex-1 cursor-pointer items-center justify-between gap-3 rounded-xl py-4 pl-1 pr-3 text-left transition-colors hover:bg-surface-2"
                 >
                   <span className="flex items-center gap-3">
-                    <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-gold-fill text-xs font-bold text-gold-ink">
-                      {i + 1}
-                    </span>
+                    <span className="w-5 shrink-0 tabular-nums text-subtle">{i + 1}.</span>
                     <span className={`font-semibold ${isDone ? "text-muted line-through decoration-success/60" : "text-foreground"}`}>
                       {step.title}
                     </span>
@@ -151,7 +146,7 @@ export default function StrategyWalkthrough({ slug, steps }: { slug: string; ste
                 }`}
               >
                 <div className="overflow-hidden">
-                  <p className="border-t border-border px-5 py-4 pl-[3.5rem] text-sm leading-relaxed text-muted">
+                  <p className="px-5 pb-5 pl-[4.75rem] pr-4 text-base leading-relaxed text-muted">
                     <GlossaryText text={step.detail} />
                   </p>
                 </div>

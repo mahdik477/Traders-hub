@@ -82,7 +82,7 @@ export const DRAWDOWN_RULE_LABELS: Record<DrawdownRule, string> = {
 
 export const DRAWDOWN_RULE_EXPLAINERS: Record<DrawdownRule, string> = {
   static:
-    "The floor is fixed at the starting balance minus the max loss. Profits don't move it. The simplest to track — you always know the number.",
+    "The floor is fixed at the starting balance minus the max loss. Profits don't move it. The simplest to track. You always know the number.",
   eod:
     "The floor follows your balance up, but only once a day, at the close. A good day lifts it; a wild swing during the day doesn't. It never comes back down.",
   intraday:

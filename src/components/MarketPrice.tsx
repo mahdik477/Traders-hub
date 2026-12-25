@@ -1,11 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import PriceChart from "@/components/PriceChart";
 import type { SignalMarket } from "@/lib/signal-group-types";
 import type { MarketQuote, PricePayload } from "@/lib/market-quote-types";
-
-const PLACEHOLDER = [42, 44, 43, 46, 45, 47, 46, 49, 48, 50, 49, 51, 50, 52];
 
 const TICKER: Record<SignalMarket, string> = {
   gold: "XAU/USD",
@@ -17,8 +15,10 @@ const TICKER: Record<SignalMarket, string> = {
   "stocks-options": "SPX500",
 };
 
-export function useMarketQuotes(enabled: boolean): PricePayload | null {
+/** `failed` is true once a request has gone wrong and there is no price to show. */
+export function useMarketQuotes(enabled: boolean): { payload: PricePayload | null; failed: boolean } {
   const [payload, setPayload] = useState<PricePayload | null>(null);
+  const [failed, setFailed] = useState(false);
   useEffect(() => {
     if (!enabled) return;
     let ignore = false;
@@ -26,11 +26,14 @@ export function useMarketQuotes(enabled: boolean): PricePayload | null {
       if (document.hidden) return;
       try {
         const response = await fetch("/api/prices", { cache: "no-store" });
-        if (!response.ok) return;
+        if (!response.ok) throw new Error(`prices ${response.status}`);
         const next = (await response.json()) as PricePayload;
-        if (!ignore) setPayload(next);
+        if (ignore) return;
+        setPayload(next);
+        setFailed(false);
       } catch {
-        /* Keep the last payload. The card never drops its chart. */
+        /* Keep the last real prices if there are any. */
+        if (!ignore) setFailed(true);
       }
     }
     pull();
@@ -45,10 +48,18 @@ export function useMarketQuotes(enabled: boolean): PricePayload | null {
       document.removeEventListener("visibilitychange", onShow);
     };
   }, [enabled]);
-  return payload;
+  return { payload, failed: failed && payload === null };
 }
 
-export function QuoteLine({ id, quote, variant }: { id: SignalMarket; quote: MarketQuote | undefined; variant: "hero" | "small" }) {
+export function QuoteLine({
+  id,
+  quote,
+  loading,
+}: {
+  id: SignalMarket;
+  quote: MarketQuote | undefined;
+  loading: boolean;
+}) {
   const [flash, setFlash] = useState<"up" | "down" | null>(null);
   const previous = useRef<number | null>(null);
   useEffect(() => {
@@ -67,7 +78,7 @@ export function QuoteLine({ id, quote, variant }: { id: SignalMarket; quote: Mar
 
   const closed = Boolean(quote?.closed);
   return (
-    <span className={`sg-quote${variant === "hero" ? " is-hero" : ""}`}>
+    <span className="sg-quote">
       {quote ? (
         <>
           <span className="sg-quote-main">
@@ -86,7 +97,7 @@ export function QuoteLine({ id, quote, variant }: { id: SignalMarket; quote: Mar
           </span>
         </>
       ) : (
-        <span className="sg-quote-hold">Price loading</span>
+        <span className="sg-quote-hold">{loading ? "Loading price" : "Price unavailable"}</span>
       )}
       {quote?.delayed && <span className="sg-quote-note">Delayed</span>}
       {closed && (
@@ -96,22 +107,12 @@ export function QuoteLine({ id, quote, variant }: { id: SignalMarket; quote: Mar
   );
 }
 
-export function TileChart({
-  quote,
-  color,
-  variant,
-  children,
-}: {
-  quote: MarketQuote | undefined;
-  color: string;
-  variant: "hero" | "small";
-  children: ReactNode;
-}) {
-  const live = Boolean(quote) && !quote?.closed && !quote?.delayed;
+/** The market's real recent prices, or nothing at all. */
+export function QuoteChart({ quote }: { quote: MarketQuote | undefined }) {
+  if (!quote || quote.points.length < 2) return null;
   return (
-    <span className={`sg-tile-chart${variant === "hero" ? " is-hero" : ""}`}>
-      <PriceChart data={quote?.points ?? PLACEHOLDER} color={color} variant={variant} live={live} placeholder={!quote} />
-      {children}
+    <span className="sg-row-chart">
+      <PriceChart data={quote.points} color="var(--color-gold)" variant="small" live={!quote.closed && !quote.delayed} />
     </span>
   );
 }

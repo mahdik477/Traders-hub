@@ -88,7 +88,7 @@ export default function SupportResistanceQuiz() {
   if (!target) {
     return (
       <div className="rounded-2xl border border-border bg-surface p-5 text-center">
-        <p className="text-muted">That run didn&apos;t produce a clean level — try another.</p>
+        <p className="text-muted">That run didn&apos;t produce a clean level. Try another.</p>
         <button type="button" onClick={nextRound} className="btn btn-outline mt-3">
           New chart
         </button>
@@ -181,8 +181,8 @@ export default function SupportResistanceQuiz() {
                 {isCorrect ? "Right on it." : "Not quite."}
               </p>
               <p className="mt-1 text-base leading-relaxed text-foreground/90">
-                The real touch is marked with the solid dot, on the dashed level line — that&apos;s
-                the bar where price actually reached the level. Your click is the dashed vertical
+                The real touch is marked with the solid dot, on the dashed level line. That&apos;s
+                the bar where price reached the level. Your click is the dashed vertical
                 line.
               </p>
               <button type="button" onClick={nextRound} className="btn btn-primary mt-3">

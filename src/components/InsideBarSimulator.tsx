@@ -33,7 +33,7 @@ export default function InsideBarSimulator() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-2 px-4 py-3 sm:px-5">
         <div>
           <p className="text-lg font-bold text-foreground">Try it yourself</p>
-          <p className="meta mt-0.5">Shuffle the chart — the mother bar and the inside bar are always outlined.</p>
+          <p className="meta mt-0.5">Shuffle the chart. The mother bar and the inside bar are always outlined.</p>
         </div>
         <button type="button" onClick={() => setSeed((n) => n + 1)} className="btn btn-outline">
           Shuffle price data
@@ -71,8 +71,8 @@ export default function InsideBarSimulator() {
         </div>
 
         <p className="meta mt-4">
-          The inside bar&apos;s entire high/low range sits within the mother bar&apos;s — that
-          contraction is the setup. Deliberately-shaped synthetic candles, regenerated each shuffle —
+          The inside bar&apos;s entire high/low range sits within the mother bar&apos;s; that
+          contraction is the setup. Deliberately-shaped synthetic candles, regenerated each shuffle,
           not a real historical chart.
         </p>
       </div>

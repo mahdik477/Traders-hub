@@ -73,7 +73,7 @@ export default function ElderScreenQuiz() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-2 px-4 py-3 sm:px-5">
         <div>
           <p className="text-lg font-bold text-foreground">Spot the entry trigger</p>
-          <p className="meta mt-0.5">The trend and the pullback low are marked — click where the entry trigger actually fires.</p>
+          <p className="meta mt-0.5">The trend and the pullback low are marked. Click where the entry trigger fires.</p>
         </div>
         <span className="pill">
           Score: {score.correct}/{score.total}
@@ -84,12 +84,12 @@ export default function ElderScreenQuiz() {
         <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} className={`w-full rounded-lg ${answered ? "" : "cursor-crosshair"}`} role="img" aria-label="Click where you think the signal happens" onClick={handleClick}>
           <rect x={0} y={0} width={WIDTH} height={HEIGHT} fill="var(--color-background)" opacity={0.3} />
           <text x={PAD} y={HTF_TOP - 1} fontSize={11} fill="var(--color-muted)">
-            Screen 1 — higher timeframe trend
+            Screen 1: higher timeframe trend
           </text>
           <path d={pathFor(htfTrend, yForHtf, xStep)} fill="none" stroke="var(--color-gold)" strokeWidth={2} />
 
           <text x={PAD} y={LTF_TOP - 1} fontSize={11} fill="var(--color-muted)">
-            Screen 2 — lower timeframe pullback
+            Screen 2: lower timeframe pullback
           </text>
           <path d={pathFor(ltf, yForLtf, xStep)} fill="none" stroke="var(--color-gold-bright)" strokeWidth={2.5} />
           <circle cx={PAD + dipI * xStep} cy={yForLtf(ltf[dipI])} r={5} fill="var(--color-muted)" stroke="var(--color-background)" strokeWidth={2} />
@@ -111,7 +111,7 @@ export default function ElderScreenQuiz() {
               <p className={`text-lg font-bold ${isCorrect ? "text-success" : "text-danger"}`}>{isCorrect ? "Right on it." : "Not quite."}</p>
               <p className="mt-1 text-base leading-relaxed text-foreground/90">
                 The solid dot is where price breaks back out of its short-term range in the trend&apos;s
-                direction — screen 3&apos;s confirmation. Your click is the dashed line.
+                direction, screen 3&apos;s confirmation. Your click is the dashed line.
               </p>
               <button type="button" onClick={nextRound} className="btn btn-primary mt-3">
                 <PlayIcon className="size-3.5" />

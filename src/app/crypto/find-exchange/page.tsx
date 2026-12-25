@@ -12,7 +12,6 @@ export default function FindExchangePage() {
   return (
     <>
       <PageIntro
-        eyebrow="Crypto"
         title="Find an exchange"
         lede="Questions use only the crypto exchanges already in the broker directory. A blank answer is not treated as a yes."
         back={{ href: "/crypto", label: "Crypto" }}

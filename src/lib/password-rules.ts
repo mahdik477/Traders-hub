@@ -10,8 +10,8 @@ export function passwordStrength(pw: string): { score: 0 | 1 | 2 | 3; label: str
   if (pw.length < MIN_PASSWORD) return { score: 0, label: `At least ${MIN_PASSWORD} characters` };
   const kinds = [/[a-z]/, /[A-Z]/, /\d/, /[^A-Za-z0-9]/].filter((r) => r.test(pw)).length;
   if (pw.length >= 16 || (pw.length >= 12 && kinds >= 3)) return { score: 3, label: "Strong" };
-  if (kinds >= 2) return { score: 2, label: "Good — longer is even better" };
-  return { score: 1, label: "OK — mix in numbers or symbols, or make it longer" };
+  if (kinds >= 2) return { score: 2, label: "Good, longer is even better" };
+  return { score: 1, label: "OK, mix in numbers or symbols, or make it longer" };
 }
 
 /** The reason a password can't be used, in plain words, or null when it's fine. */

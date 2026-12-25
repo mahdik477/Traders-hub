@@ -72,7 +72,7 @@ export default function RiskRewardCalculator() {
       </div>
       <p className="meta border-t border-border px-5 py-3.5 sm:px-6">
         Position size here means &ldquo;entry minus stop, multiplied by this many units, equals
-        your dollar risk&rdquo; — it ignores pip value, lot size and contract specs, which differ
+        your dollar risk&rdquo;; it ignores pip value, lot size and contract specs, which differ
         by market.
         It&apos;s the maths, not a recommendation.
       </p>

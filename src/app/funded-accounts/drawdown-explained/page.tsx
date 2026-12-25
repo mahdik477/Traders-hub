@@ -20,7 +20,6 @@ export default function DrawdownExplainedPage() {
   return (
     <>
       <PageIntro
-        eyebrow="Prop firm tools"
         back={{ href: "/funded-accounts", label: "All firms" }}
         title={<>Drawdown, explained on a chart</>}
         lede={<>&ldquo;Max loss&rdquo; isn&apos;t one number. See how the three drawdown rules change it, using the same example account.</>}
@@ -42,7 +41,7 @@ export default function DrawdownExplainedPage() {
           </li>
           <li>
             <strong className="font-semibold">End-of-day trailing</strong> ratchets up once a day. Profits raise
-            the floor, so the more you make early, the less room you have later — until the floor reaches the
+            the floor, so the more you make early, the less room you have later, until the floor reaches the
             starting balance, where most firms stop it.
           </li>
           <li>

@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 import {
-  STRATEGY_CATEGORY_ICONS,
   STRATEGY_CATEGORY_LABELS,
   STRATEGY_DIFFICULTY_LABELS,
   STRATEGY_MARKET_LABELS,
@@ -20,7 +19,7 @@ import {
   matchesFilters,
   type Filters,
 } from "@/lib/strategy-filters";
-import { SearchIcon, ShieldIcon } from "@/components/icons";
+import { SearchIcon } from "@/components/icons";
 import SaveButton from "@/components/SaveButton";
 import Picker from "@/components/Picker";
 import { DoneTick } from "@/components/ProgressBits";
@@ -85,11 +84,9 @@ function Directory({
 
   return (
     <div>
-      {/* One-click browse by style, leading with the icons from the cards
-          below so the same visual language carries through. */}
-      <ul className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+      {/* One-click browse by style. */}
+      <ul className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 sm:flex-wrap">
         {CATEGORY_ORDER.filter((c) => categoriesPresent.has(c)).map((c) => {
-          const Icon = STRATEGY_CATEGORY_ICONS[c];
           const active = filters.category === c;
           return (
             <li key={c} className="shrink-0">
@@ -97,13 +94,12 @@ function Directory({
                 type="button"
                 onClick={() => updateFilters({ category: active ? "" : c })}
                 aria-pressed={active}
-                className={`flex min-h-11 items-center gap-2 rounded-full border px-3.5 text-sm font-medium whitespace-nowrap transition-colors ${
+                className={`flex min-h-11 items-center gap-2 rounded-lg border px-3 text-sm font-medium whitespace-nowrap transition-colors ${
                   active
                     ? "border-accent bg-accent/12 text-foreground"
                     : "border-border-strong bg-surface text-muted hover:border-subtle hover:text-foreground"
                 }`}
               >
-                <Icon className="size-4" />
                 {STRATEGY_CATEGORY_LABELS[c]}
               </button>
             </li>
@@ -118,7 +114,7 @@ function Directory({
           type="search"
           value={filters.search}
           onChange={(e) => updateFilters({ search: e.target.value })}
-          placeholder="Search by name — e.g. “RSI” or “breakout”"
+          placeholder="Search strategies by name"
           className="min-w-0 flex-1 bg-transparent py-3 text-base text-foreground outline-none placeholder:text-subtle"
         />
       </label>
@@ -161,7 +157,7 @@ function Directory({
             key={key}
             type="button"
             onClick={() => updateFilters({ [key]: "" })}
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-border-strong bg-surface-2 py-1 pl-3 pr-2 text-xs font-medium text-foreground transition-colors hover:border-subtle"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border-strong bg-surface-2 py-1 pl-3 pr-2 text-xs font-medium text-foreground transition-colors hover:border-subtle"
           >
             {label}
             <span aria-hidden="true" className="text-muted">
@@ -189,91 +185,51 @@ function Directory({
           </button>
         </div>
       ) : (
-        <ul className="listing-grid mt-6">
-          {matching.map((s) => (
-            <StrategyCard key={s.slug} strategy={s} listingQuery={filtersToQuery(filters)} />
-          ))}
-        </ul>
+        <div className="mt-8 space-y-10">
+          {CATEGORY_ORDER.map((c) => ({ c, items: matching.filter((s) => s.category === c) }))
+            .filter((group) => group.items.length > 0)
+            .map(({ c, items }) => (
+              <section key={c} aria-labelledby={`cat-${c}`} className="lg:grid lg:grid-cols-[14rem_1fr] lg:gap-8">
+                <h2 id={`cat-${c}`} className="text-lg font-semibold text-foreground lg:pt-3.5">
+                  {STRATEGY_CATEGORY_LABELS[c]}
+                  <span className="ml-2 text-sm font-normal tabular-nums text-subtle">{items.length}</span>
+                </h2>
+                <ul className="mt-2 divide-y divide-border border-y border-border lg:mt-0">
+                  {items.map((s) => (
+                    <StrategyRow key={s.slug} strategy={s} listingQuery={filtersToQuery(filters)} />
+                  ))}
+                </ul>
+              </section>
+            ))}
+        </div>
       )}
     </div>
   );
 }
 
-// Same card as CourseDirectory/PropFirmDirectory (kit-panel + listing-card,
-// logo/name/badge row, market pills, blurb, a divider with one headline
-// stat, then a soft primary button and a quiet secondary) so the three
-// listing pages read as one design. The tier is not shown while everything is free —
-// strategies have no price, and a rating would read as a performance
-// score, which this site never shows.
-function StrategyCard({ strategy: s, listingQuery }: { strategy: StrategyView; listingQuery: string }) {
+// One line per strategy, like an index page: name, what it is, difficulty. A
+// rating would read as a performance score, which this site never shows.
+function StrategyRow({ strategy: s, listingQuery }: { strategy: StrategyView; listingQuery: string }) {
   const href = listingQuery ? `/strategies/${s.slug}${listingQuery}` : `/strategies/${s.slug}`;
-  const CategoryIcon = STRATEGY_CATEGORY_ICONS[s.category];
-
   return (
-    <li className="lift-card kit-panel listing-card group flex cursor-pointer flex-col">
-      <div className="flex flex-1 flex-col p-5">
-        <div className="flex items-start gap-3">
-          <div className="flex size-14 shrink-0 items-center justify-center rounded-lg bg-surface-2 text-accent">
-            <CategoryIcon className="size-6" />
-          </div>
-          <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-              <h2 className="text-lg font-semibold leading-tight">
-                <Link href={href} className="card-stretch rounded-2xl">
-                  {s.name}
-                </Link>
-              </h2>
-              <DoneTick kind="quiz" id={s.slug} />
-            </div>
-            <p className="mt-1 text-xs font-medium text-subtle">{STRATEGY_CATEGORY_LABELS[s.category]}</p>
-          </div>
-          <div className="relative z-10 -mr-1.5 -mt-1.5 shrink-0">
-            <SaveButton kind="strategy" id={s.slug} name={s.name} />
-          </div>
-        </div>
-
-        {s.markets.length > 0 && (
-          <div className="mt-3 flex flex-wrap gap-1.5">
-            {s.markets.slice(0, 3).map((m) => (
-              <span key={m} className="pill">
-                {STRATEGY_MARKET_LABELS[m]}
-              </span>
-            ))}
-            {s.markets.length > 3 && <span className="pill">+{s.markets.length - 3} more</span>}
-          </div>
-        )}
-
-        <p className="mt-4 line-clamp-2 text-sm leading-relaxed text-muted">{s.publicTeaser}</p>
-
-        <div className="mt-auto pt-5">
-          {/* The pricing tier isn't shown while every strategy is open to everyone. */}
-          <div className="flex flex-wrap items-end justify-between gap-3 border-t border-border pt-4">
-            <div className="flex flex-wrap gap-1.5">
-              <span className="pill">{STRATEGY_DIFFICULTY_LABELS[s.difficulty]}</span>
-              {s.controversyFlag && (
-                <span className="badge badge-warning inline-flex items-center gap-1">
-                  <ShieldIcon className="size-3" />
-                  Debated
-                </span>
-              )}
-            </div>
-          </div>
-
-          <div className="relative z-10 mt-4 flex gap-2">
-            <Link href={href} className="btn btn-soft min-w-0 flex-1">
-              View strategy
-              <span className="sr-only"> — {s.name}</span>
-              <span aria-hidden="true">→</span>
+    <li className="group relative flex items-start gap-3 py-3">
+      <div className="min-w-0 flex-1 sm:grid sm:grid-cols-[1fr_7rem] sm:gap-4">
+        <div className="min-w-0">
+          <h3 className="flex flex-wrap items-center gap-x-2 font-semibold leading-snug">
+            <Link href={href} className="card-stretch group-hover:text-accent">
+              {s.name}
             </Link>
-            <Link
-              href={`${href}#simulator-heading`}
-              className="btn shrink-0 border-border-strong px-3 text-muted hover:border-subtle hover:text-foreground"
-            >
-              Try it live
-              <span className="sr-only"> — {s.name} simulator</span>
-            </Link>
-          </div>
+            <DoneTick kind="quiz" id={s.slug} />
+          </h3>
+          <p className="mt-0.5 text-sm leading-relaxed text-muted">{s.publicTeaser}</p>
         </div>
+        <p className="mt-1 text-sm text-subtle sm:mt-0.5">
+          {STRATEGY_DIFFICULTY_LABELS[s.difficulty]}
+          {s.controversyFlag && <span className="text-warning sm:block">{" "}Debated</span>}
+        </p>
+      </div>
+      <div className="relative z-10 -mt-1 shrink-0">
+        <SaveButton kind="strategy" id={s.slug} name={s.name} />
       </div>
     </li>
   );

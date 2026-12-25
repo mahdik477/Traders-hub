@@ -14,24 +14,16 @@ export const metadata: Metadata = {
 
 const faqs = [
   {
-    q: "Do you rank signal groups by results?",
-    a: "No. This is a directory. We do not score accuracy, returns or how often a group's calls make money. Listed order is a manual rank, then the name. Inside a market you can sort by name or member count. A member count is not a ranking.",
+    q: "How is the list ordered?",
+    a: "The group we recommend comes first, then an order we set by hand, then by name. You can also sort by name or member count. None of it is based on trading results, because we don't check them.",
   },
   {
     q: "What does Join open?",
-    a: "The group's Telegram chat. That address is the only outbound link on the listing.",
+    a: "The group's own chat on Telegram.",
   },
   {
     q: "Why might a group be missing?",
-    a: "It has not been added yet, or it did not meet the listing rules: no guaranteed-return language, no pressure to deposit more, and a free option or a trial.",
-  },
-  {
-    q: "Are member counts a ranking?",
-    a: "No. The number is the approximate count we saw on Telegram on the date printed with it. Counts change, and a larger group is not a better one.",
-  },
-  {
-    q: "What do I see if I open a group?",
-    a: "That group's page: its description, market, price, language, member count and a Join button for its Telegram chat. If no description was recorded, the page uses a short summary built only from those listing fields. We still do not score results.",
+    a: "We haven't added it yet, or it didn't meet our listing rules: no guaranteed-return language, no pressure to deposit more, and a free option or a trial.",
   },
 ];
 
@@ -43,11 +35,8 @@ export default function SignalGroupsPage() {
       <section aria-labelledby="signal-faq-heading" className="mt-16 grid grid-cols-1 gap-6 border-t border-border pt-10 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-4">
           <h2 id="signal-faq-heading" className="text-base font-semibold tracking-tight text-foreground">
-            How to read this page
+            Questions
           </h2>
-          <p className="mt-2 max-w-sm text-sm leading-6 text-muted">
-            A directory of Telegram groups. Not a ranking, and not a check of trading results.
-          </p>
         </div>
         <div className="divide-y divide-border lg:col-span-8">
           {faqs.map((item) => (

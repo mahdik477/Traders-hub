@@ -23,7 +23,6 @@ export default function CryptoFeePage() {
   return (
     <>
       <PageIntro
-        eyebrow="Crypto"
         title="What a $500 buy costs"
         lede="The trading fee only, and only when the exchange published a taker percent. Deposit fees and spreads are not added unless they were published. They were not, on these listings."
         back={{ href: "/crypto", label: "Crypto" }}

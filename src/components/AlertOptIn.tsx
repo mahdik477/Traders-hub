@@ -43,11 +43,11 @@ export default function AlertOptIn({ firmId, firmName }: { firmId: string; firmN
           </label>
           <p id={descId} className="meta mt-2">
             {optedIn ? "Preference saved. " : ""}
-            No emails are sent yet — we&apos;re only recording your choice so there&apos;s a consented list when
+            No emails are sent yet; we&apos;re only recording your choice so there&apos;s a consented list when
             alerts launch. Untick any time.{" "}
             {status === "signed-out" && (
               <>
-                To actually reach you we&apos;ll need your email, so{" "}
+                To reach you we&apos;ll need your email, so{" "}
                 <Link href={`/sign-up?next=/funded-accounts/${firmId}`} className="text-accent underline">
                   create a free account
                 </Link>{" "}

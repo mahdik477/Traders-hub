@@ -35,7 +35,7 @@ export default function StartHerePath() {
           <p className="eyebrow">Your progress</p>
           <p className="mt-1 text-lg font-semibold text-foreground" aria-live="polite">
             {completed === 0
-              ? "Nothing ticked yet — start with part 1 below."
+              ? "Nothing ticked yet. Start with part 1 below."
               : completed === total
                 ? "Every tracked step is done. Nice."
                 : `${completed} of ${total} tracked steps done`}

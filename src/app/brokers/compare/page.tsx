@@ -26,7 +26,6 @@ export default async function CompareBrokersPage({
   return (
     <>
       <PageIntro
-        eyebrow="Brokers"
         title="Compare brokers"
         lede="Compare up to three brokers side by side."
         back={{ href: "/brokers", label: "All brokers" }}

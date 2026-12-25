@@ -62,7 +62,7 @@ export default function DoublePatternQuiz() {
   if (!pattern || confirmI == null) {
     return (
       <div className="rounded-2xl border border-border bg-surface p-5 text-center">
-        <p className="text-muted">That run didn&apos;t confirm cleanly — try another.</p>
+        <p className="text-muted">That run didn&apos;t confirm cleanly. Try another.</p>
         <button type="button" onClick={nextRound} className="btn btn-outline mt-3">
           New chart
         </button>
@@ -76,7 +76,7 @@ export default function DoublePatternQuiz() {
         <div>
           <p className="text-lg font-bold text-foreground">Spot the confirmation</p>
           <p className="meta mt-0.5">
-            The two {top ? "tops" : "bottoms"} are marked — click where price actually breaks the
+            The two {top ? "tops" : "bottoms"} are marked. Click where price breaks the
             neckline afterwards.
           </p>
         </div>
@@ -111,8 +111,8 @@ export default function DoublePatternQuiz() {
             <div className="flex-1">
               <p className={`text-lg font-bold ${isCorrect ? "text-success" : "text-danger"}`}>{isCorrect ? "Right on it." : "Not quite."}</p>
               <p className="mt-1 text-base leading-relaxed text-foreground/90">
-                The neckline and the solid dot only show up once you answer — that&apos;s the bar
-                where price actually broke it. Your click is the dashed line.
+                The neckline and the solid dot only show up once you answer. That&apos;s the bar
+                where price broke it. Your click is the dashed line.
               </p>
               <button type="button" onClick={nextRound} className="btn btn-primary mt-3">
                 <PlayIcon className="size-3.5" />

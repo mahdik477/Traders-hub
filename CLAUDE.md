@@ -45,6 +45,7 @@ Pages built around that data (not sections, so they are not in `sections.ts`):
 | Deals | `/deals` | Every active promo code/discount computed from the data, with the firm's `last_verified` date |
 | Cost calculator | `/funded-accounts/cost-calculator` | Adds up fees only; activation/reset fees are typed in (they are only free text in `_notes`) |
 | Drawdown explained | `/funded-accounts/drawdown-explained` | Static vs EOD vs intraday trailing on one synthetic chart, labelled an illustration |
+| About | `/about` | Who we are, what we do and don't do, how we make money, contact email |
 | Start here | `/start-here` | Guided path Learn → free strategies → funded accounts, with progress ticks |
 | My Hub | `/my-hub` | Profile dashboard: account card, 9-part Learn tracker, strategies being learned, "What I'm using" (self-ticked firms/brokers/courses/tools), saved listings and comparisons, alerts, recently viewed, password + account controls |
 | Sign in | `/sign-in` | For returning people: Google, email link or password via Supabase Auth. Never creates an account from a typed email. Hidden when the env variables are missing |

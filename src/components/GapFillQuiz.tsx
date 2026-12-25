@@ -54,7 +54,7 @@ export default function GapFillQuiz() {
   if (fillI == null) {
     return (
       <div className="rounded-2xl border border-border bg-surface p-5 text-center">
-        <p className="text-muted">That run didn&apos;t fill cleanly — try another.</p>
+        <p className="text-muted">That run didn&apos;t fill cleanly. Try another.</p>
         <button type="button" onClick={nextRound} className="btn btn-outline mt-3">
           New chart
         </button>
@@ -67,7 +67,7 @@ export default function GapFillQuiz() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-2 px-4 py-3 sm:px-5">
         <div>
           <p className="text-lg font-bold text-foreground">Spot the fill</p>
-          <p className="meta mt-0.5">The gap is marked — click the candle that actually pulls back and fills it.</p>
+          <p className="meta mt-0.5">The gap is marked. Click the candle that pulls back and fills it.</p>
         </div>
         <span className="pill">
           Score: {score.correct}/{score.total}
@@ -122,7 +122,7 @@ export default function GapFillQuiz() {
             <div className="flex-1">
               <p className={`text-lg font-bold ${isCorrect ? "text-success" : "text-danger"}`}>{isCorrect ? "Right on it." : "Not quite."}</p>
               <p className="mt-1 text-base leading-relaxed text-foreground/90">
-                The green-outlined candle is the one that actually closes back at the pre-gap level
+                The green-outlined candle is the one that closes back at the pre-gap level
                 (the dashed line) after gapping {up ? "up" : "down"}. Your click is outlined in{" "}
                 {isCorrect ? "green" : "red"}.
               </p>

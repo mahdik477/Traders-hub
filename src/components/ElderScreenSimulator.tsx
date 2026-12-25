@@ -55,7 +55,7 @@ export default function ElderScreenSimulator() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-2 px-4 py-3 sm:px-5">
         <div>
           <p className="text-lg font-bold text-foreground">Try it yourself</p>
-          <p className="meta mt-0.5">Shuffle — the pullback and the entry trigger are always marked across all three screens.</p>
+          <p className="meta mt-0.5">Shuffle and the pullback and the entry trigger are always marked across all three screens.</p>
         </div>
         <button type="button" onClick={() => setSeed((n) => n + 1)} className="btn btn-outline">
           Shuffle price data
@@ -65,18 +65,18 @@ export default function ElderScreenSimulator() {
       <div className="p-4 sm:p-5">
         <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} className="w-full" role="img" aria-label="Interactive Elder Triple Screen chart">
           <text x={PAD} y={HTF_TOP - 1} fontSize={11} fill="var(--color-muted)">
-            Screen 1 — higher timeframe trend
+            Screen 1: higher timeframe trend
           </text>
           <path d={pathFor(htfTrend, yForHtf, xStep)} fill="none" stroke="var(--color-gold)" strokeWidth={2} />
 
           <text x={PAD} y={LTF_TOP - 1} fontSize={11} fill="var(--color-muted)">
-            Screen 2 — lower timeframe pullback
+            Screen 2: lower timeframe pullback
           </text>
           <path d={pathFor(ltf, yForLtf, xStep)} fill="none" stroke="var(--color-gold-bright)" strokeWidth={2.5} />
           <circle cx={PAD + dipI * xStep} cy={yForLtf(ltf[dipI])} r={5} fill="var(--color-muted)" stroke="var(--color-background)" strokeWidth={2} />
 
           <text x={PAD} y={OSC_TOP - 1} fontSize={11} fill="var(--color-muted)">
-            Screen 3 — entry trigger
+            Screen 3: entry trigger
           </text>
           <line x1={PAD} x2={WIDTH - PAD} y1={yForOsc(50)} y2={yForOsc(50)} stroke="var(--color-border)" strokeWidth={1} />
           <path d={pathFor(oscillator, yForOsc, xStep)} fill="none" stroke="var(--color-accent)" strokeWidth={2} />
@@ -93,8 +93,8 @@ export default function ElderScreenSimulator() {
 
         <p className="meta mt-4">
           The bigger trend is {up ? "up" : "down"}; the pullback gives a better entry price, and the
-          trigger confirms the pullback is actually over. Deliberately-shaped synthetic data,
-          regenerated each shuffle — not a real historical chart.
+          trigger confirms the pullback is over. Deliberately-shaped synthetic data,
+          regenerated each shuffle, not a real historical chart.
         </p>
       </div>
     </div>

@@ -15,7 +15,6 @@ import {
 } from "@/lib/crypto-coins";
 import type { CryptoPricePayload, CryptoQuote } from "@/lib/crypto-quote-types";
 
-const PLACEHOLDER = [42, 44, 43, 46, 45, 47, 46, 49, 48, 50, 49, 51, 50, 52];
 
 /** Brand colours, lifted enough to read on the black page. */
 const BRAND: Record<string, string> = {
@@ -222,25 +221,23 @@ function CoinTile({
       <span className="sg-tile-copy">
         <span className="flex items-baseline justify-between gap-3">
           <span className="sg-display block text-2xl">{coin.name}</span>
-          <span className="font-mono text-xs tracking-[0.14em]" style={{ color: ink }}>
+          <span className="font-mono text-xs" style={{ color: ink }}>
             {coin.symbol}
           </span>
         </span>
         <span className="sg-tile-hint">{coin.hint}</span>
         <QuoteLine symbol={coin.symbol} quote={quote} status={status} />
-        <span className="meta mt-1 block">
-          Mcap {compactUsd(quote?.marketCap ?? null)} · Vol {compactUsd(quote?.volume ?? null)}
+        {quote && (
+          <span className="meta mt-1 block">
+            Market cap {compactUsd(quote.marketCap)}, volume {compactUsd(quote.volume)}
+          </span>
+        )}
+      </span>
+      {quote && (
+        <span className="sg-tile-chart">
+          <PriceChart data={quote.points} color={ink} variant="small" live={!quote.delayed} />
         </span>
-      </span>
-      <span className="sg-tile-chart">
-        <PriceChart
-          data={quote?.points ?? PLACEHOLDER}
-          color={ink}
-          variant="small"
-          live={Boolean(quote) && !quote?.delayed}
-          placeholder={!quote}
-        />
-      </span>
+      )}
     </button>
   );
 }
@@ -311,7 +308,7 @@ function CategoryBar({ filter, onChange }: { filter: Filter; onChange: (next: Fi
             type="button"
             aria-pressed={selected}
             onClick={() => onChange(option.id)}
-            className={`inline-flex min-h-11 shrink-0 items-center rounded-full border px-3 text-sm font-medium ${
+            className={`inline-flex min-h-11 shrink-0 items-center rounded-lg border px-3 text-sm font-medium ${
               selected
                 ? "border-accent bg-accent/15 text-foreground"
                 : "border-border-strong bg-surface text-muted hover:text-foreground"
@@ -384,16 +381,10 @@ function Movers({
             <li key={quote.id}>
               <button
                 type="button"
-                className="relative flex w-full items-center gap-3 overflow-hidden rounded-xl border bg-surface py-2.5 pr-3 pl-4 text-left"
-                style={{
-                  ["--sg-ink-raw" as string]: ink,
-                  borderColor: `color-mix(in srgb, ${ink} 42%, var(--color-border))`,
-                  background: `radial-gradient(90% 120% at 0% 0%, color-mix(in srgb, ${ink} 16%, transparent), transparent 58%), var(--color-surface)`,
-                }}
+                className="flex w-full items-center gap-3 rounded-lg border border-border bg-surface px-3 py-2.5 text-left hover:border-border-strong"
                 onClick={(event) => onOpen(quote.id, event.currentTarget)}
               >
-                <span aria-hidden="true" className="absolute inset-y-2 left-0 w-0.5 rounded-full" style={{ background: ink }} />
-                <span className="w-14 shrink-0 font-mono text-xs tracking-[0.12em]" style={{ color: ink }}>
+                <span className="w-14 shrink-0 font-mono text-xs" style={{ color: ink }}>
                   {quote.symbol}
                 </span>
                 <span className="min-w-0 flex-1">
@@ -542,7 +533,7 @@ function CoinPanel({
       >
         <span aria-hidden="true" className="absolute inset-x-0 top-0 z-10 h-1" style={{ background: ink }} />
         <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-4 sm:px-8">
-          <p className="text-[11px] font-medium tracking-[0.16em] text-subtle uppercase">
+          <p className="text-[11px] font-medium text-subtle">
             {profile ? "Coin details" : "Market data only"}
           </p>
           <button
@@ -555,7 +546,7 @@ function CoinPanel({
           </button>
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto px-5 py-6 pb-28 sm:px-8 sm:pb-10">
-          <p className="font-mono text-xs tracking-[0.16em]" style={{ color: ink }}>
+          <p className="font-mono text-xs" style={{ color: ink }}>
             {symbol}
           </p>
           <h2 id={titleId} className="sg-display mt-2 text-3xl leading-tight sm:text-4xl">
@@ -573,21 +564,11 @@ function CoinPanel({
           <div className="mt-4">
             <QuoteLine symbol={symbol} quote={quote ?? undefined} status={quote ? "live" : "unavailable"} />
           </div>
-          <div
-            className="relative mt-4 h-36 overflow-hidden rounded-xl border bg-surface"
-            style={{
-              borderColor: `color-mix(in srgb, ${ink} 40%, var(--color-border))`,
-              background: `radial-gradient(80% 90% at 100% 100%, color-mix(in srgb, ${ink} 18%, transparent), transparent 60%), var(--color-surface)`,
-            }}
-          >
-            <PriceChart
-              data={quote?.points ?? PLACEHOLDER}
-              color={ink}
-              variant="hero"
-              live={Boolean(quote) && !quote?.delayed}
-              placeholder={!quote}
-            />
-          </div>
+          {quote && quote.points.length > 1 && (
+            <div className="relative mt-4 h-36 overflow-hidden rounded-xl border border-border bg-surface">
+              <PriceChart data={quote.points} color={ink} variant="hero" live={!quote.delayed} />
+            </div>
+          )}
           <dl className="mt-4 grid grid-cols-2 gap-2">
             <Stat label="Market cap" value={compactUsd(quote?.marketCap ?? null)} />
             <Stat label="24h volume" value={compactUsd(quote?.volume ?? null)} />
@@ -618,7 +599,7 @@ function CoinPanel({
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-xl border border-border bg-surface px-3 py-3">
-      <dt className="text-[11px] font-medium tracking-[0.12em] text-subtle uppercase">{label}</dt>
+      <dt className="text-[11px] font-medium text-subtle">{label}</dt>
       <dd className="mt-1 text-sm font-medium leading-5 text-foreground">{value}</dd>
     </div>
   );
@@ -630,7 +611,7 @@ function quoteFor(payload: CryptoPricePayload | null, id: string): CryptoQuote |
 }
 
 function formatPrice(price: number): string {
-  if (!Number.isFinite(price)) return "—";
+  if (!Number.isFinite(price)) return "not listed";
   if (price >= 1000) {
     return price.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
   }
@@ -644,7 +625,7 @@ function formatPrice(price: number): string {
 }
 
 function compactUsd(value: number | null): string {
-  if (value == null || !Number.isFinite(value)) return "—";
+  if (value == null || !Number.isFinite(value)) return "not listed";
   return new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD",

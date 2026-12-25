@@ -59,7 +59,7 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description:
-    "Discover and compare prop firms, brokers, courses, tools and signal groups. For information only — we do not verify trading performance.",
+    "Discover and compare prop firms, brokers, courses, tools and signal groups. For information only. We do not verify trading performance.",
 };
 
 // Dark only. Runs before paint so a saved "light" choice cannot flash a

@@ -28,7 +28,7 @@ export default function CycleSimulator() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-2 px-4 py-3 sm:px-5">
         <div>
           <p className="text-lg font-bold text-foreground">Try it yourself</p>
-          <p className="meta mt-0.5">Shuffle — the established rhythm and the next expected low are always marked.</p>
+          <p className="meta mt-0.5">Shuffle and the established rhythm and the next expected low are always marked.</p>
         </div>
         <button type="button" onClick={() => setSeed((n) => n + 1)} className="btn btn-outline">
           Shuffle price data
@@ -56,8 +56,8 @@ export default function CycleSimulator() {
         </div>
 
         <p className="meta mt-4">
-          This run has a roughly {period}-bar rhythm — each low lands about {period} bars after the
-          last one. Deliberately-shaped synthetic data, regenerated each shuffle — not a real
+          This run has a roughly {period}-bar rhythm: each low lands about {period} bars after the
+          last one. Deliberately-shaped synthetic data, regenerated each shuffle, not a real
           historical chart.
         </p>
       </div>

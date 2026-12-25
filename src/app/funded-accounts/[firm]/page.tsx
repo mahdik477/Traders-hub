@@ -11,7 +11,6 @@ import TrackView from "@/components/TrackView";
 import AlertOptIn from "@/components/AlertOptIn";
 import OurChoiceBadge from "@/components/OurChoiceBadge";
 import Link from "next/link";
-import { CalculatorIcon, GridIcon, TagIcon } from "@/components/icons";
 import { MARKET_LABELS } from "@/lib/propfirm-types";
 import VisitSiteLink from "@/components/VisitSiteLink";
 import CheckedDate from "@/components/CheckedDate";
@@ -34,7 +33,7 @@ export async function generateMetadata({
 }: PageProps<"/funded-accounts/[firm]">): Promise<Metadata> {
   const firm = getPropFirm((await params).firm);
   if (!firm) return {};
-  const title = `${firm.name} — ${getSection("funded-accounts").title}`;
+  const title = `${firm.name}: ${getSection("funded-accounts").title}`;
   const description = firm.about ?? `${firm.name} prop firm pricing and rules, from its own pricing page.`;
   const image = { url: `/api/og/firm/${firm.id}`, width: 1200, height: 630, alt: `${firm.name} on Tola` };
   return {
@@ -137,11 +136,8 @@ export default async function FirmPage({ params }: PageProps<"/funded-accounts/[
 
         <aside aria-label={`Tools for ${firm.name}`} className="min-w-0 lg:sticky lg:top-24 [&>section]:mt-4 [&>section]:max-w-none">
           <nav aria-label="Next steps" className="kit-panel p-2">
-            <p className="readout px-3 pb-1 pt-3">Next steps</p>
+            <p className="px-3 pb-1 pt-3 text-sm text-subtle">Next steps</p>
             <a href="#pricing-heading" className="firm-step">
-              <span className="icon-chip">
-                <TagIcon className="size-4" />
-              </span>
               <span className="min-w-0">
                 <span className="block font-semibold text-foreground">Pricing and rules</span>
                 <span className="block text-xs text-muted">Every plan and account size</span>
@@ -149,9 +145,6 @@ export default async function FirmPage({ params }: PageProps<"/funded-accounts/[
             </a>
             {comparePlan && (
               <Link href={`/funded-accounts/compare${plansToQuery([comparePlan])}`} className="firm-step">
-                <span className="icon-chip">
-                  <GridIcon className="size-4" />
-                </span>
                 <span className="min-w-0">
                   <span className="block font-semibold text-foreground">Compare with another firm</span>
                   <span className="block text-xs text-muted">Up to 3 plans side by side</span>
@@ -159,9 +152,6 @@ export default async function FirmPage({ params }: PageProps<"/funded-accounts/[
               </Link>
             )}
             <Link href="/funded-accounts/cost-calculator" className="firm-step">
-              <span className="icon-chip">
-                <CalculatorIcon className="size-4" />
-              </span>
               <span className="min-w-0">
                 <span className="block font-semibold text-foreground">Cost calculator</span>
                 <span className="block text-xs text-muted">Add up resets and other fees</span>
