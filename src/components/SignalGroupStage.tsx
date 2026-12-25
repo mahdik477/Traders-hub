@@ -7,7 +7,6 @@ import { ChevronLeft, ChevronRight, Search, Users, X } from "lucide-react";
 import { QuoteLine, TileChart, useMarketQuotes } from "@/components/MarketPrice";
 import ChoiceBeam from "@/components/ChoiceBeam";
 import EdgeFade from "@/components/EdgeFade";
-import OurChoiceBadge from "@/components/OurChoiceBadge";
 import Picker from "@/components/Picker";
 import FilterPanel from "@/components/FilterPanel";
 import SaveButton from "@/components/SaveButton";
@@ -309,12 +308,12 @@ function Stage({ groups, lede }: { groups: SignalGroupView[]; lede: string }) {
           {featured.length > 0 && (
             <section aria-labelledby="sg-featured-heading" className="mt-10 sm:mt-14">
               <div className="max-w-xl">
-                <p className="eyebrow">Recommended</p>
+                <p className="eyebrow">Partner</p>
                 <h2 id="sg-featured-heading" className="sg-display mt-2 text-[1.75rem] sm:text-4xl">
                   At the top of the list
                 </h2>
                 <p className="mt-3 text-sm leading-6 text-muted">
-                  A partner of ours, so we put it first. This is not a score of trading results.
+                  We put our partner first. That is not a score of trading results.
                 </p>
               </div>
               <ul className="listing-grid mt-5">
@@ -656,7 +655,7 @@ function Spotlight({
             Six from the list
           </h2>
           <p className="mt-3 text-sm leading-6 text-muted">
-            Our recommended group, then five picked at random. Reload for another random five. The member number on each
+            Our partner group, then five picked at random. Reload for another random five. The member number on each
             card is a snapshot, not a ranking.
           </p>
         </div>
@@ -739,11 +738,6 @@ function MiniCard({
           </h3>
         </SignalGroupBonusNote>
       </div>
-      {group.recommended && (
-        <div className="relative z-10 mt-3">
-          <OurChoiceBadge />
-        </div>
-      )}
       {group.partnerNote && <p className="mt-2 text-xs leading-5 text-muted">{group.partnerNote}</p>}
       <p className="sg-card-members mt-3 flex items-center gap-1.5 font-mono text-sm text-muted">
         <Users className="size-3.5" aria-hidden="true" />
@@ -886,11 +880,6 @@ function GroupDrawer({
               </h2>
             </SignalGroupBonusNote>
           </div>
-          {group.recommended && (
-            <div className="mt-3">
-              <OurChoiceBadge compact />
-            </div>
-          )}
           {group.partnerNote && <p className="mt-2 text-sm text-foreground">{group.partnerNote}</p>}
           <p className="mt-2 text-sm text-muted">
             This is the group&apos;s own name. It is not a result we checked. The letters are a placeholder, not the
@@ -1131,7 +1120,7 @@ function matchesQuery(group: SignalGroupView, query: string): boolean {
   return haystack.includes(needle);
 }
 
-// Name and member count are plain sorts: the recommended group gets no special
+// Name and member count are plain sorts: the partner group gets no special
 // place in them. Only the random order puts it first (randomSignalOrder).
 function compareGroups(a: SignalGroupView, b: SignalGroupView, sort: SortKey): number {
   if (sort === "members") {

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: "Do you rank signal groups by results?",
-    a: "No. This is a directory. We do not score accuracy, returns or how often a group's calls make money. The group we recommend comes first where it matches your filters, and the rest are in a random order that changes when you reload. Inside a market you can sort by name or member count instead, and then no group is moved to the top. A member count is not a ranking.",
+    a: "No. This is a directory. We do not score accuracy, returns or how often a group's calls make money. Our partner group comes first where it matches your filters, and the rest are in a random order that changes when you reload. Inside a market you can sort by name or member count instead, and then no group is moved to the top. A member count is not a ranking.",
   },
   {
     q: "What does Join open?",

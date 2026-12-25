@@ -20,11 +20,11 @@
     "logo": null,
     "rank": 1,
     "recommended": true,
-    "partner_note": "We know the owner, and we earn commission from VT Markets if you deposit through this group.",
-    "deposit_bonus_note": "Message the owner of m.04fx the word \"Tola\" and you may get a deposit bonus with VT Markets, the broker this group is affiliated with."
+    "partner_note": "We earn commission if you deposit with VT Markets.",
+    "deposit_bonus_note": "Deposit with VT Markets and you can get free access to this group and a deposit bonus. To claim it, message the group's owner the word \"Tola\"."
   },
   "_notes": {
-    "commercial_tie": "Mahdi, 25 Dec 2026: the team knows the owner and has been in the group. One founder is an introducing broker for VT Markets, the same broker the group is affiliated with, so the team earns commission on deposits. Must be disclosed wherever the group is recommended.",
+    "commercial_tie": "Mahdi, 25 Dec 2026: the team knows the owner and has been in the group. One founder is an introducing broker for VT Markets, the same broker the group is affiliated with, so the team earns commission on deposits. The commission must be disclosed wherever the group is promoted. Mahdi asked on 25 Dec 2026 for the 'we know the owner' line to be left off the page.",
     "last_verified": "2026-12-23",
     "member_count_exact": 42,
     "member_count_type": "subscribers",
@@ -39,7 +39,7 @@
     "source_urls": [
       "https://t.me/m04fx"
     ],
-    "deposit_bonus_source": "Told to us by Mahdi (Tola team), 25 Dec 2026. Broker: VT Markets. The team says it has used the bonus. Terms not stated.",
+    "deposit_bonus_source": "Told to us by Mahdi (Tola team), 25 Dec 2026. Broker: VT Markets. The team says it has used the bonus. Terms not stated. Same day: depositing with VT Markets gives free access to the group and a deposit bonus.",
     "research_notes": "Checked 23 Dec 2026. Public Telegram channel with 42 subscribers. Bio: trading through my lens. Description written in our own words. Style and market updated from the later listing note: swing trading, XAUUSD/gold only. Posting rate, extras and logo were not stated, so those fields are left empty or null."
   }
 }

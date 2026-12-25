@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { ExternalLink } from "lucide-react";
-import OurChoiceBadge from "@/components/OurChoiceBadge";
 import SignalGroupBackLink from "@/components/SignalGroupBackLink";
 import SignalGroupBonusNote from "@/components/SignalGroupBonusNote";
 import SignalGroupLogo from "@/components/SignalGroupLogo";
@@ -50,11 +49,6 @@ export default function SignalGroupDetail({ group }: { group: SignalGroupView })
                   {group.name}
                 </h1>
               </SignalGroupBonusNote>
-              {group.recommended && (
-                <div className="mt-2">
-                  <OurChoiceBadge compact />
-                </div>
-              )}
               {group.partnerNote && <p className="mt-2 text-sm leading-6 text-foreground">{group.partnerNote}</p>}
               <p className="mt-1 text-sm text-muted">Telegram signal group</p>
               <p className="mt-1 text-xs leading-5 text-muted">
