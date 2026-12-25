@@ -27,7 +27,7 @@ export default function CandlesticksAndChartsPage() {
         <SectionHeading id="why-candles">Why candlesticks exist</SectionHeading>
         <p className="mt-4 text-lg leading-relaxed text-foreground/90">
           Every chart is really just a record of price over time. A candlestick chart packs four
-          numbers (the open, high, low and close of a period) into one shape, so a trader can
+          numbers — the open, high, low and close of a period — into one shape, so a trader can
           scan hundreds of periods at a glance instead of reading a table of numbers. Each
           &quot;candle&quot; represents one fixed slice of time: one minute, one hour, one day,
           whatever timeframe the chart is set to (more on choosing a timeframe in part 4).
@@ -38,18 +38,18 @@ export default function CandlesticksAndChartsPage() {
         items={[
           "A candle shows four numbers at once: the open, high, low and close of one time period.",
           "The body is open-to-close; the thin wicks above and below show the full high-to-low range.",
-          "No single candle or pattern predicts the future. They describe what already happened, which is still useful context.",
+          "No single candle or pattern predicts the future — they describe what already happened, which is still useful context.",
         ]}
       />
 
       <section>
         <SectionHeading id="anatomy">Anatomy of a candle</SectionHeading>
         <p className="mt-4 text-lg leading-relaxed text-foreground/90">
-          Four prices, two parts. The thick rectangle, the{" "}
-          <strong className="font-semibold text-foreground">body</strong>, spans from the open
-          to the close. The thin lines above and below it, the{" "}
-          <strong className="font-semibold text-foreground">wicks</strong> (or shadows), mark
-          the highest and lowest price traded during that period, even if price didn&apos;t
+          Four prices, two parts. The thick rectangle — the{" "}
+          <strong className="font-semibold text-foreground">body</strong> — spans from the open
+          to the close. The thin lines above and below it — the{" "}
+          <strong className="font-semibold text-foreground">wicks</strong> (or shadows) — mark
+          the highest and lowest price actually traded during that period, even if price didn&apos;t
           close there.
         </p>
         <div className="mt-6">
@@ -57,8 +57,8 @@ export default function CandlesticksAndChartsPage() {
         </div>
         <p className="mt-6 text-lg leading-relaxed text-foreground/90">
           If the close is above the open, the candle is usually shown as one colour (often green,
-          sometimes white or blue): price rose over that period. If the close is below the open,
-          it&apos;s shown as another colour (often red, sometimes black): price fell. The exact
+          sometimes white or blue) — price rose over that period. If the close is below the open,
+          it&apos;s shown as another colour (often red, sometimes black) — price fell. The exact
           colours are just a platform setting; always check the legend on a chart you don&apos;t
           recognise.
         </p>
@@ -82,7 +82,7 @@ export default function CandlesticksAndChartsPage() {
               },
               {
                 term: "Candlestick chart",
-                definition: "The default on most platforms, covered above. Easiest to scan for shape and pattern at speed.",
+                definition: "The default on most platforms — covered above. Easiest to scan for shape and pattern at speed.",
               },
               {
                 term: "Heikin-Ashi",
@@ -97,7 +97,7 @@ export default function CandlesticksAndChartsPage() {
         <SectionHeading id="patterns">A handful of common patterns</SectionHeading>
         <p className="mt-4 text-lg leading-relaxed text-foreground/90">
           Traders have named hundreds of candle shapes and combinations over the decades. You
-          don&apos;t need to memorise all of them. These six come up constantly and are a solid
+          don&apos;t need to memorise all of them — these six come up constantly and are a solid
           starting vocabulary. Each describes a specific relationship between open, high, low and
           close; none of them guarantee what happens next.
         </p>
@@ -108,7 +108,8 @@ export default function CandlesticksAndChartsPage() {
           Several of these have dedicated, interactive pages in the{" "}
           <Link href="/strategies" className="text-accent hover:underline">
             Strategies section
-          </Link>, with a live chart you can click on to test whether you&apos;d spot them. Good
+          </Link>{" "}
+          — with a live chart you can click on to test whether you&apos;d actually spot them. Good
           next step once this part is done.
         </p>
       </section>
@@ -123,7 +124,7 @@ export default function CandlesticksAndChartsPage() {
           "Tomorrow's expected price"
         ]}
         correctIndex={1}
-        explanation="The wicks mark the full high-low range traded: the upper wick's tip is the period's high, even if price closed well below it."
+        explanation="The wicks mark the full high-low range actually traded — the upper wick's tip is the period's high, even if price closed well below it."
       />
     </LearnPageShell>
   );

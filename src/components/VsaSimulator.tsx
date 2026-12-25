@@ -40,7 +40,7 @@ export default function VsaSimulator() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-2 px-4 py-3 sm:px-5">
         <div>
           <p className="text-lg font-bold text-foreground">Try it yourself</p>
-          <p className="meta mt-0.5">Shuffle the chart. The stopping-volume bar is always outlined in gold.</p>
+          <p className="meta mt-0.5">Shuffle the chart — the stopping-volume bar is always outlined in gold.</p>
         </div>
         <button type="button" onClick={() => setSeed((n) => n + 1)} className="btn btn-outline">
           Shuffle price data
@@ -72,9 +72,9 @@ export default function VsaSimulator() {
         </div>
 
         <p className="meta mt-4">
-          This bar has a much narrower price spread than the bars around it, on much heavier volume,
+          This bar has a much narrower price spread than the bars around it, on much heavier volume —
           read as the move running out of willing {bullish ? "sellers" : "buyers"}, not confirmation of
-          it. Fabricated price and volume, regenerated each shuffle, not real market data.
+          it. Fabricated price and volume, regenerated each shuffle — not real market data.
         </p>
       </div>
     </div>

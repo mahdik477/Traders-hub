@@ -60,7 +60,7 @@ export default function TimeSeriesMomentumSimulator() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-2 px-4 py-3 sm:px-5">
         <div>
           <p className="text-lg font-bold text-foreground">Try it yourself</p>
-          <p className="meta mt-0.5">Shuffle the chart. Every zero-line flip is always marked.</p>
+          <p className="meta mt-0.5">Shuffle the chart — every zero-line flip is always marked.</p>
         </div>
         <button type="button" onClick={() => setSeed((n) => n + 1)} className="btn btn-outline">
           Shuffle price data
@@ -94,7 +94,7 @@ export default function TimeSeriesMomentumSimulator() {
 
         <p className="meta mt-4">
           {crossings.length} zero-line flip{crossings.length === 1 ? "" : "s"} on this run. Synthetic
-          price data, regenerated each shuffle, not a real historical chart.
+          price data, regenerated each shuffle — not a real historical chart.
         </p>
       </div>
     </div>

@@ -37,7 +37,7 @@ export default function ParabolicSarSimulator() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-2 px-4 py-3 sm:px-5">
         <div>
           <p className="text-lg font-bold text-foreground">Try it yourself</p>
-          <p className="meta mt-0.5">Drag the slider and the dots redraw live, and flip sides when price reverses through them.</p>
+          <p className="meta mt-0.5">Drag the slider — the dots redraw live, and flip sides when price reverses through them.</p>
         </div>
         <button type="button" onClick={() => setSeed((n) => n + 1)} className="btn btn-outline">
           Shuffle price data
@@ -80,8 +80,8 @@ export default function ParabolicSarSimulator() {
         </div>
 
         <p className="meta mt-4">
-          {flips.length} flip{flips.length === 1 ? "" : "s"} on this run: a bigger step makes SAR hug
-          price more closely and flip more often. Synthetic price data, regenerated each shuffle, not
+          {flips.length} flip{flips.length === 1 ? "" : "s"} on this run — a bigger step makes SAR hug
+          price more closely and flip more often. Synthetic price data, regenerated each shuffle — not
           a real historical chart.
         </p>
       </div>

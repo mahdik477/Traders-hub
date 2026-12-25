@@ -27,7 +27,7 @@ const PIECES: Piece[] = [
   },
   {
     title: "Decentralisation, and why people care",
-    summary: "Many computers keep the same record. No single company can change it on its own.",
+    summary: "Many computers keep the same record. No single company can quietly edit it.",
     body: [
       "Decentralised means copies of the ledger sit with many independent operators. No one of them can change everyone else’s copy on their own.",
       "That matters because a transfer does not need one company to be open, honest, or still in business. The other side of the same fact: there is often nobody who can undo a payment you did not mean to send.",
@@ -44,7 +44,7 @@ const PIECES: Piece[] = [
     ],
   },
   {
-    title: "Wallets, keys, and who holds them",
+    title: "Wallets, keys, and who actually holds them",
     summary: "The keys move the coins. If you do not hold the keys, someone else does.",
     body: [
       "A wallet is an app or a device that stores keys. The address is the public destination, safe to share, a bit like an account number. The private key signs the transfer. A seed phrase is a list of words that can recreate that key.",
@@ -132,11 +132,11 @@ export default function CryptoExplainer() {
       </p>
       <ol className="mt-5 grid grid-cols-1 gap-3">
         {PIECES.map((piece, index) => (
-          <li key={piece.title}>
+          <li key={piece.title} className="sg-in" style={{ animationDelay: `${index * 40}ms` }}>
             <PieceRow index={index + 1} piece={piece} />
           </li>
         ))}
-        <li>
+        <li className="sg-in" style={{ animationDelay: `${PIECES.length * 40}ms` }}>
           <details className="group rounded-2xl border border-border bg-surface open:border-accent/40">
             <summary className="flex min-h-11 cursor-pointer list-none items-start gap-3 px-4 py-4 sm:items-center sm:px-5 [&::-webkit-details-marker]:hidden">
               <Number n={PIECES.length + 1} />
@@ -195,9 +195,9 @@ function Number({ n }: { n: number }) {
   return (
     <span
       aria-hidden="true"
-      className="w-5 shrink-0 font-semibold tabular-nums text-accent"
+      className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-accent/12 font-mono text-xs text-accent sm:mt-0"
     >
-      {n}
+      {String(n).padStart(2, "0")}
     </span>
   );
 }

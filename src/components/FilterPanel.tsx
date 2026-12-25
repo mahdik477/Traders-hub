@@ -15,7 +15,7 @@ export default function FilterPanel({
   const label = open ? "Hide filters" : "Show filters";
 
   return (
-    <div className="mt-3">
+    <div>
       <button
         type="button"
         aria-expanded={open}

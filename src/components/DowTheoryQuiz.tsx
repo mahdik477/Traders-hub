@@ -17,10 +17,10 @@ const QUESTIONS: WrittenQuestion[] = [
     ],
     correctIndex: 0,
     explanation:
-      "The rule on this page is specific: an uptrend means higher highs AND higher lows together, not just one new high, and not volume on its own.",
+      "The rule on this page is specific: an uptrend means higher highs AND higher lows together — not just one new high, and not volume on its own.",
   },
   {
-    prompt: "When is a Dow Theory reversal confirmed?",
+    prompt: "When is a Dow Theory reversal actually confirmed?",
     options: [
       "The moment price dips below yesterday's close",
       "A lower high followed by a break of the prior low",
@@ -28,7 +28,7 @@ const QUESTIONS: WrittenQuestion[] = [
       "A single volume spike on a down day",
     ],
     correctIndex: 1,
-    explanation: "The exit rule here is a lower high followed by a break of the prior low: both parts, not either alone.",
+    explanation: "The exit rule here is a lower high followed by a break of the prior low — both parts, not either alone.",
   },
   {
     prompt: "Dow Theory says the averages (e.g. different market indexes) must do what to confirm a trend?",
@@ -39,7 +39,7 @@ const QUESTIONS: WrittenQuestion[] = [
       "Hit new highs on the same day every time",
     ],
     correctIndex: 1,
-    explanation: "One of the core tenets is that the averages must confirm each other; if they disagree, the trend isn't considered confirmed.",
+    explanation: "One of the core tenets is that the averages must confirm each other — if they disagree, the trend isn't considered confirmed.",
   },
   {
     prompt: "What's the most commonly cited drawback of Dow Theory signals, per this page?",
@@ -50,7 +50,7 @@ const QUESTIONS: WrittenQuestion[] = [
       "They only work on daily charts",
     ],
     correctIndex: 1,
-    explanation: "The failure mode listed is signals arriving late relative to the actual turn; confirmation takes time, and that costs you the early part of the move.",
+    explanation: "The failure mode listed is signals arriving late relative to the actual turn — confirmation takes time, and that costs you the early part of the move.",
   },
   {
     prompt: "Where does the stop go, by the rule stated on this page?",
@@ -61,7 +61,7 @@ const QUESTIONS: WrittenQuestion[] = [
       "No stop is used",
     ],
     correctIndex: 1,
-    explanation: "The stated stop rule is below the most recent confirmed higher low, not a fixed percentage or an arbitrary prior low.",
+    explanation: "The stated stop rule is below the most recent confirmed higher low — not a fixed percentage or an arbitrary prior low.",
   },
 ];
 

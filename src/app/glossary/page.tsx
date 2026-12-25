@@ -21,7 +21,7 @@ export default function GlossaryPage() {
 
   return (
     <div className="max-w-3xl">
-      <PageIntro title={<>Glossary</>} lede={<>What the trading words on this site mean.</>} />
+      <PageIntro eyebrow="Plain English" title={<>Glossary</>} lede={<>Trading terms explained in plain English.</>} />
 
       <nav aria-label="Jump to letter" className="mt-6 flex flex-wrap gap-1.5">
         {letters.map((l) => (

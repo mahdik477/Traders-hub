@@ -78,7 +78,7 @@ export function firmAvailability(
 ): Availability {
   const name = countryName(code);
   if (!countries || (countries.restricted == null && countries.allowedOnly == null)) {
-    return { status: "unknown", reason: "This firm hasn't published a country list we could find, check with the firm." };
+    return { status: "unknown", reason: "This firm hasn't published a country list we could find — check with the firm." };
   }
   if (countries.allowedOnly && !countries.allowedOnly.includes(code)) {
     return { status: "restricted", reason: `${name} isn't on the list of countries this firm says it serves.` };

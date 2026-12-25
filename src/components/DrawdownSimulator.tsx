@@ -66,7 +66,7 @@ export default function DrawdownSimulator() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-2 px-4 py-3 sm:px-5">
         <div>
           <p className="text-lg font-bold text-foreground">Three rules, one account</p>
-          <p className="meta mt-0.5">Same made-up equity path. Watch where each rule&apos;s floor ends up.</p>
+          <p className="meta mt-0.5">Same made-up equity path — watch where each rule&apos;s floor ends up.</p>
         </div>
         <button type="button" onClick={() => setSeed((s) => s + 1)} className="btn btn-outline">
           Shuffle the path
@@ -164,7 +164,7 @@ export default function DrawdownSimulator() {
                   Floor ends at <span className="font-mono text-foreground">{moneyRound(finalFloor)}</span>
                   {breach != null ? (
                     <span className="block" style={{ color: COLOR[r] }}>
-                      Breached on day {Math.floor(breach / TICKS) + 1}, account would be closed
+                      Breached on day {Math.floor(breach / TICKS) + 1} — account would be closed
                     </span>
                   ) : (
                     <span className="block">Never breached on this path</span>
@@ -178,7 +178,7 @@ export default function DrawdownSimulator() {
         <p className="meta mt-4">
           Illustration only: a synthetic {moneyRound(size)} account with a {lossPct}% ({moneyRound(allowance)}) max loss
           over {DAYS} made-up trading days, regenerated each shuffle. Real firms add daily loss limits, consistency
-          rules and their own definitions. Read the firm&apos;s rules, not this chart, before buying.
+          rules and their own definitions — read the firm&apos;s rules, not this chart, before buying.
         </p>
       </div>
 

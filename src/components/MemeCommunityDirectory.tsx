@@ -394,7 +394,7 @@ function Initials({ name }: { name: string }) {
   return (
     <div
       aria-hidden="true"
-      className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-border bg-surface-2 text-xs font-medium text-muted"
+      className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-border bg-surface-2 text-xs font-medium tracking-wide text-muted"
     >
       {letters.toUpperCase()}
     </div>

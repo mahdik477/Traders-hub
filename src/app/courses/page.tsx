@@ -18,6 +18,7 @@ export default function CoursesPage() {
     <>
       <PageIntro
         size="lg"
+        eyebrow="Trading education"
         title={<>{section.title}</>}
         lede={<>Compare trading courses by price, topic and what&apos;s included.</>}
       >

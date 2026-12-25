@@ -228,7 +228,7 @@ function CompareFromAddress({ firms }: { firms: FirmView[] }) {
             <SaveComparisonButton kind="firms" title={plans.map((p) => `${p.firm.name} ${p.challenge.label}`).join(" vs ")} />
             <p className="meta hidden lg:block lg:max-w-2xl">
               Forex rules are a percentage of the account; the amounts shown are that percentage of the size you picked.
-              Futures rules are the firm&apos;s fixed amounts. A side-by-side of published terms, not a ranking.
+              Futures rules are the firm&apos;s fixed amounts. A side-by-side of published terms — not a ranking.
             </p>
           </div>
         </div>
@@ -695,7 +695,7 @@ function EmptyState({ firms, onAdd }: { firms: FirmView[]; onAdd: (firmId: strin
       {examples.length > 0 && (
         <div>
           <h2 className="section-title">Or start from an example</h2>
-          <p className="meta mt-1">Three plans that share a program, picked alphabetically, examples, not recommendations.</p>
+          <p className="meta mt-1">Three plans that share a program, picked alphabetically — examples, not recommendations.</p>
           <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
             {examples.map((ex) => (
               <li key={ex.title}>

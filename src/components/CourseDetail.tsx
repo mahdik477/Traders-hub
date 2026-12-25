@@ -146,7 +146,7 @@ export default function CourseDetail({
       </Link>
 
       {/* Hero */}
-      <div className="relative mt-5 overflow-hidden rounded-2xl border border-border bg-surface p-6 sm:p-8">
+      <div className="detail-hero relative mt-5 overflow-hidden rounded-2xl border border-border bg-surface p-6 sm:p-8">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-24 -top-24 size-64 rounded-full bg-accent/20 blur-3xl"
@@ -295,7 +295,7 @@ export default function CourseDetail({
             Platforms recommended by this course
           </SectionHeading>
           <p className="meta mt-2">
-            Trading software and brokers this course teaches on or sets you up with, not where
+            Trading software and brokers this course teaches on or sets you up with — not where
             you watch the lessons. Hover (or tap) a platform for more about it.
           </p>
           <ul className="mt-4 flex flex-wrap gap-2">

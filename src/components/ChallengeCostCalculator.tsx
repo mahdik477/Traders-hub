@@ -160,7 +160,7 @@ function Calculator({ firms, initialFirm }: { firms: FirmView[]; initialFirm: st
               </p>
               <p className="meta">
                 {plan.account.lowestPrice == null
-                  ? "Price not confirmed from the firm's page. Type it below."
+                  ? "Price not confirmed from the firm's page — type it below."
                   : `${format(plan.account.lowestPrice, cur)}${monthly ? "/month" : ""} on the firm's page${
                       plan.account.promoPrice != null ? ` (discounted from ${format(plan.account.standardPrice!, cur)})` : ""
                     }${plan.firm.lastVerified ? `, checked ${plan.firm.lastVerified}` : ""}.`}
@@ -219,7 +219,7 @@ function Calculator({ firms, initialFirm }: { firms: FirmView[]; initialFirm: st
 
       {/* Right: the total */}
       <aside className="lg:sticky lg:top-28 lg:self-start">
-        <div className="rounded-2xl border border-border-strong bg-surface p-5 sm:p-6" aria-live="polite">
+        <div className="terminal-panel rounded-2xl border border-border-strong bg-surface p-5 shadow-glow sm:p-6" aria-live="polite">
           <p className="eyebrow">Total cost before any trading</p>
           <p className="figure-lg cost-total mt-2 font-mono text-4xl text-accent sm:text-5xl">{format(total, cur)}</p>
           <p className="meta mt-1">
@@ -259,7 +259,7 @@ function Calculator({ firms, initialFirm }: { firms: FirmView[]; initialFirm: st
 
           <div className="mt-5 border-t border-border pt-4 text-xs leading-relaxed text-subtle">
             <p>
-              This adds up fees only. It says nothing about whether you&apos;d pass, get funded or be paid. We
+              This adds up fees only. It says nothing about whether you&apos;d pass, get funded or be paid — we
               don&apos;t estimate any of that. Fees change; confirm every number on the firm&apos;s own site.
             </p>
             <p className="mt-2">

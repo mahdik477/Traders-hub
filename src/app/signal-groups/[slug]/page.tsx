@@ -17,7 +17,7 @@ export async function generateMetadata({
   const group = getSignalGroup((await params).slug);
   if (!group) return {};
   return {
-    title: `${group.name}: ${getSection("signal-groups").title}`,
+    title: `${group.name} — ${getSection("signal-groups").title}`,
     description: signalGroupSummary(group).text,
   };
 }

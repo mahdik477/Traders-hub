@@ -15,6 +15,7 @@ export default function ComparePropFirmsPage() {
   return (
     <>
       <PageIntro
+        eyebrow="Prop firm tools"
         back={{ href: "/funded-accounts", label: "All firms" }}
         title={<>Compare prop firms</>}
         lede={<>Compare up to three plans side by side: price, targets, loss limits and rules.</>}

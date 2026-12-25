@@ -88,7 +88,7 @@ export default function SupplyDemandQuiz() {
   if (!activeZone || matchingTouches.length === 0) {
     return (
       <div className="rounded-2xl border border-border bg-surface p-5 text-center">
-        <p className="text-muted">That run didn&apos;t produce a clean touch. Try another.</p>
+        <p className="text-muted">That run didn&apos;t produce a clean touch — try another.</p>
         <button type="button" onClick={nextRound} className="btn btn-outline mt-3">
           New chart
         </button>
@@ -103,7 +103,7 @@ export default function SupplyDemandQuiz() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-2 px-4 py-3 sm:px-5">
         <div>
           <p className="text-lg font-bold text-foreground">Spot the {activeZone} zone touch</p>
-          <p className="meta mt-0.5">Click the chart where price trades back into the {activeZone} zone. Any touch counts.</p>
+          <p className="meta mt-0.5">Click the chart where price trades back into the {activeZone} zone — any touch counts.</p>
         </div>
         <span className="pill">
           Score: {score.correct}/{score.total}
@@ -133,8 +133,8 @@ export default function SupplyDemandQuiz() {
             <div className="flex-1">
               <p className={`text-lg font-bold ${isCorrect ? "text-success" : "text-danger"}`}>{isCorrect ? "Right on it." : "Not quite."}</p>
               <p className="mt-1 text-base leading-relaxed text-foreground/90">
-                The zone box and every solid dot only show up once you answer: each one is a bar
-                where price traded back into the zone. Your click is the dashed line.
+                The zone box and every solid dot only show up once you answer — each one is a bar
+                where price actually traded back into the zone. Your click is the dashed line.
               </p>
               <button type="button" onClick={nextRound} className="btn btn-primary mt-3">
                 <PlayIcon className="size-3.5" />

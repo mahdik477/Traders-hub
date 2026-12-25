@@ -13,7 +13,7 @@ const QUESTIONS: WrittenQuestion[] = [
     explanation: "Scalping is the seconds-to-minutes end of the spectrum, where costs dominate and execution quality matters most.",
   },
   {
-    prompt: "What do the Brazilian day-trading statistics quoted on this page say?",
+    prompt: "What do the Brazilian day-trading statistics quoted on this page actually say?",
     options: [
       "Most day traders profit within a year",
       "97% of those who persisted for 300+ days lost money",
@@ -21,13 +21,13 @@ const QUESTIONS: WrittenQuestion[] = [
       "Base rates improve significantly with more screen time",
     ],
     correctIndex: 1,
-    explanation: "97% of persistent Brazilian day traders, people who kept at it for 300+ days, lost money, with no evidence of learning over time.",
+    explanation: "97% of persistent Brazilian day traders — people who kept at it for 300+ days — lost money, with no evidence of learning over time.",
   },
   {
     prompt: "Which style is closest to the documented trend-following evidence, per this page?",
     options: ["Scalping", "Day trading", "Swing trading", "Position trading"],
     correctIndex: 3,
-    explanation: "Position trading: fewer trades, larger drawdowns: is named as the closest of the four to the actual trend-following evidence.",
+    explanation: "Position trading — fewer trades, larger drawdowns — is named as the closest of the four to the actual trend-following evidence.",
   },
   {
     prompt: "What risk does swing trading carry that day trading specifically avoids?",
@@ -36,7 +36,7 @@ const QUESTIONS: WrittenQuestion[] = [
     explanation: "Day trading closes positions before the close, so it avoids the overnight and weekend gap risk that swing trading takes on.",
   },
   {
-    prompt: "What does this page say should drive picking a trading style?",
+    prompt: "What does this page say should actually drive picking a trading style?",
     options: [
       "Excitement and bragging rights",
       "Matching the style to time, costs and temperament",

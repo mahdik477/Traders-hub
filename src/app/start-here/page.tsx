@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function StartHerePage() {
   return (
     <>
-      <PageIntro title={<>New to trading? Start here.</>} lede={<>A simple order to learn things in: the basics first, then practice, then funded accounts.</>} />
+      <PageIntro eyebrow="Guided path" title={<>New to trading? Start here.</>} lede={<>A simple order to learn things in: the basics first, then practice, then funded accounts.</>} />
       <StartHerePath />
       <p className="meta mt-10 max-w-2xl">
         Finished? Browse the full{" "}

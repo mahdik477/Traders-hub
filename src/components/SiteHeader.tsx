@@ -24,7 +24,7 @@ export default function SiteHeader() {
             priority
             className="size-10 rounded-xl sm:size-11"
           />
-          <span className="site-wordmark text-sm font-semibold sm:max-xl:sr-only">{SITE_NAME}</span>
+          <span className="site-wordmark text-sm font-semibold tracking-[0.16em] uppercase sm:max-xl:sr-only">{SITE_NAME}</span>
         </Link>
         <div className="flex items-center gap-2 sm:order-3">
           <SiteSearch />

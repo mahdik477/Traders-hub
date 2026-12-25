@@ -1,28 +1,4 @@
-# Tola design system
-
-## Plain look (December 2026, this section wins)
-
-The site was redesigned to look less template-made. Where anything further down
-disagrees with this section, follow this section.
-
-- **No decoration for its own sake.** No aurora or mesh gradients, glows, grids,
-  gold hairlines, icon chips beside headings, spinning borders, count-up numbers
-  or scroll reveals. Gold is for links, the main button and the Recommended edge.
-- **Corners are small** (0.375 to 0.5rem). No pill-shaped buttons for filters.
-- **No small label above a heading** unless it says something the title doesn't.
-- **Layout follows the content.** Prop firms: one row per firm, so prices line up.
-  Strategies and Tools: rows under category headings. Learn: a numbered list.
-  Signal groups: one row per market, then cards. Courses and Brokers: cards.
-- **Rules and explanations** are label-left, text-right rows with a line between
-  them, not a grid of tinted boxes.
-- **Charts only show real prices.** With no data, say "Price unavailable" and draw
-  nothing. Lesson charts use made-up prices and must say so.
-- **Say a disclaimer once per page**, next to the thing it is about. The footer
-  one stays on every page.
-- **Writing:** short, plain sentences. No em-dashes in visible text, and none of
-  "actually", "genuinely", "honestly" or "quietly".
-
-## Older reference: "Aurora Terminal"
+# Tola design system — "Aurora Terminal"
 
 This is the reference for the UI overhaul. The **homepage** (`src/app/page.tsx`)
 is built in this direction; every other page still wears the previous styling

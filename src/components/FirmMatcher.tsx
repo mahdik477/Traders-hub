@@ -162,7 +162,7 @@ function Matcher({ firms, initial }: { firms: FirmView[]; initial: MatcherAnswer
 
           {current === "size" && (
             <>
-              <p className="meta mt-2">Only sizes that at least one listed firm offers are shown.</p>
+              <p className="meta mt-2">Only sizes that at least one listed firm actually offers are shown.</p>
               <div className="mt-4 flex flex-wrap gap-2">
                 <Chip selected={answers.size === ""} onClick={() => update({ size: "" })}>
                   Any size
@@ -220,7 +220,7 @@ function Matcher({ firms, initial }: { firms: FirmView[]; initial: MatcherAnswer
                 value={answers.drawdown}
                 onChange={(v) => update({ drawdown: v as MatcherAnswers["drawdown"] })}
                 options={[
-                  ["static", DRAWDOWN_LABELS.static, "The loss limit never moves up, the simplest to track"],
+                  ["static", DRAWDOWN_LABELS.static, "The loss limit never moves up — the simplest to track"],
                   ["eod-trailing", DRAWDOWN_LABELS["eod-trailing"], "The limit follows your balance up once a day, at the close"],
                   ["intraday-trailing", DRAWDOWN_LABELS["intraday-trailing"], "The limit follows your highest balance during the day"],
                   ["", "No preference", "Show every type"],
@@ -233,7 +233,7 @@ function Matcher({ firms, initial }: { firms: FirmView[]; initial: MatcherAnswer
             <>
               <p className="meta mt-2">
                 We check your country against the restricted-country list each firm publishes. Firms that haven&apos;t
-                published one are still shown, with a note. Lists change; always confirm with the firm.
+                published one are still shown, with a note. Lists change — always confirm with the firm.
               </p>
               <Picker
                 className="mt-4 max-w-sm"
@@ -300,7 +300,7 @@ function Matcher({ firms, initial }: { firms: FirmView[]; initial: MatcherAnswer
 
           {totalResults === 0 ? (
             <div className="mt-6 rounded-xl border border-dashed border-border-strong p-10 text-center">
-              <p className="text-muted">Try loosening one answer. Budget and account size are usually the tight ones.</p>
+              <p className="text-muted">Try loosening one answer — budget and account size are usually the tight ones.</p>
               <button type="button" onClick={() => go(0)} className="btn btn-primary mt-4">
                 Change answers
               </button>

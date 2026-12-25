@@ -32,7 +32,7 @@ export default function LearnPageShell({
         Back to Learn
       </Link>
 
-      <header className="mt-5 overflow-hidden rounded-2xl border border-border bg-surface">
+      <header className="detail-hero mt-5 overflow-hidden rounded-2xl border border-border bg-surface">
         <div className="p-5 sm:p-7">
           <div className="flex flex-wrap items-center gap-2">
             <span className="pill">
@@ -77,7 +77,7 @@ export default function LearnPageShell({
       </div>
 
       <p className="meta mt-12 max-w-3xl border-t border-border pt-6">
-        This page explains general trading concepts for learning purposes only. It is not
+        This page explains general trading concepts for learning purposes only — it is not
         financial advice and not a recommendation to trade any particular market or instrument.
         See the full{" "}
         <Link href="/disclaimer" className="text-accent hover:underline">

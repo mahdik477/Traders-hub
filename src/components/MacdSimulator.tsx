@@ -64,7 +64,7 @@ export default function MacdSimulator() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-2 px-4 py-3 sm:px-5">
         <div>
           <p className="text-lg font-bold text-foreground">Try it yourself</p>
-          <p className="meta mt-0.5">Drag the sliders and the MACD panel recomputes live underneath the price.</p>
+          <p className="meta mt-0.5">Drag the sliders — the MACD panel recomputes live underneath the price.</p>
         </div>
         <button type="button" onClick={() => setSeed((n) => n + 1)} className="btn btn-outline">
           Shuffle price data
@@ -122,9 +122,9 @@ export default function MacdSimulator() {
         </div>
 
         <p className="meta mt-4">
-          {crossings.length} crossover{crossings.length === 1 ? "" : "s"} on this run: a tighter gap
+          {crossings.length} crossover{crossings.length === 1 ? "" : "s"} on this run — a tighter gap
           between the fast and slow EMA produces more signals, and more false ones with it. Synthetic
-          price data, regenerated each shuffle, not a real historical chart.
+          price data, regenerated each shuffle — not a real historical chart.
         </p>
       </div>
     </div>

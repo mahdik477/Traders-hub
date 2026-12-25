@@ -20,7 +20,7 @@ export const metadata: Metadata = { title: "Privacy Policy" };
 export default function PrivacyPage() {
   return (
     <div className="max-w-3xl">
-      <PageIntro title={<>Privacy Policy</>} />
+      <PageIntro eyebrow="Legal" title={<>Privacy Policy</>} />
       <p className="meta mt-3">Last updated: 24 December 2026.</p>
 
       <div className="mt-8 space-y-8 text-muted">

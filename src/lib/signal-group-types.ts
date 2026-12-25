@@ -96,7 +96,7 @@ export type SignalGroupView = {
   depositBonusNote: string | null;
 };
 
-/** Recommended listings stay first. Everyone else keeps rank, then name. */
+/** Build-time order only. The page itself uses randomSignalOrder (signal-group-order.ts). */
 export function compareSignalGroupsListed(a: SignalGroupView, b: SignalGroupView): number {
   if (a.recommended !== b.recommended) return a.recommended ? -1 : 1;
   return a.rank - b.rank || a.name.localeCompare(b.name);

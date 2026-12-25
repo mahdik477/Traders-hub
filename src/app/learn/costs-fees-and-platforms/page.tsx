@@ -23,11 +23,11 @@ export default function CostsFeesAndPlatformsPage() {
   return (
     <LearnPageShell topic={topic} toc={TOC}>
       <section>
-        <SectionHeading id="the-costs">The costs that add up</SectionHeading>
+        <SectionHeading id="the-costs">The costs that quietly add up</SectionHeading>
         <p className="mt-4 text-lg leading-relaxed text-foreground/90">
           Every trade has a cost built in somewhere, even when a platform advertises &quot;zero
-          commission.&quot; None of these are hidden exactly; they&apos;re published, usually in
-          the small print, but they&apos;re easy to overlook until they&apos;ve taken a
+          commission.&quot; None of these are hidden exactly — they&apos;re published, usually in
+          the small print — but they&apos;re easy to overlook until they&apos;ve quietly taken a
           real bite out of returns.
         </p>
         <div className="mt-6">
@@ -35,27 +35,27 @@ export default function CostsFeesAndPlatformsPage() {
             items={[
               {
                 term: "Spread",
-                definition: "The gap between the buy price and the sell price at any moment. You're effectively down the spread the instant a trade opens, before price moves at all.",
+                definition: "The gap between the buy price and the sell price at any moment — you're effectively down the spread the instant a trade opens, before price moves at all.",
               },
               {
                 term: "Commission",
-                definition: "A fee charged per trade, separate from the spread. Common on stock and futures platforms, less common (but not unheard of) in forex.",
+                definition: "A fee charged per trade, separate from the spread — common on stock and futures platforms, less common (but not unheard of) in forex.",
               },
               {
                 term: "Swap / overnight fee",
-                definition: "A financing charge (or, sometimes, credit) applied when a leveraged position is held open overnight: the cost of that borrowed exposure over time.",
+                definition: "A financing charge (or, sometimes, credit) applied when a leveraged position is held open overnight — the cost of that borrowed exposure over time.",
               },
               {
                 term: "Slippage",
-                definition: "The difference between the price you expected and the price you got, usually during fast moves or low liquidity, not something any platform directly charges.",
+                definition: "The difference between the price you expected and the price you actually got — usually during fast moves or low liquidity, not something any platform directly charges.",
               },
               {
                 term: "Platform / data fees",
-                definition: "A monthly charge for the charting platform itself, real-time data, or add-on tools, separate from anything charged per trade.",
+                definition: "A monthly charge for the charting platform itself, real-time data, or add-on tools — separate from anything charged per trade.",
               },
               {
                 term: "Inactivity fee",
-                definition: "Some brokers charge a fee if an account goes unused for a set period. Worth checking before leaving an account dormant.",
+                definition: "Some brokers charge a fee if an account goes unused for a set period — worth checking before leaving an account dormant.",
               },
             ]}
           />
@@ -64,8 +64,8 @@ export default function CostsFeesAndPlatformsPage() {
 
       <KeyTakeaways
         items={[
-          "“Zero commission” doesn't mean free. The cost usually shows up in the spread instead.",
-          "Swap/overnight fees only apply to positions held past a session close. A pure day-trading or scalping approach can largely avoid them.",
+          "“Zero commission” doesn't mean free — the cost usually shows up in the spread instead.",
+          "Swap/overnight fees only apply to positions held past a session close — a pure day-trading or scalping approach can largely avoid them.",
           "Small costs compound: a cost that looks tiny on one trade adds up fast across hundreds of trades.",
         ]}
       />
@@ -76,7 +76,7 @@ export default function CostsFeesAndPlatformsPage() {
           <p>
             A trader takes 20 trades in a month on a pair with a 1.5-pip spread, each on a
             standard lot where a pip is worth about $10. The spread alone costs roughly $15 per
-            trade in round-turn cost, about $300 across the month, before a single trade&apos;s
+            trade in round-turn cost — about $300 across the month, before a single trade&apos;s
             actual profit or loss is counted. None of that is unusual or hidden; it&apos;s simply
             the arithmetic of trading frequently on a given spread.
           </p>
@@ -84,10 +84,10 @@ export default function CostsFeesAndPlatformsPage() {
       </section>
 
       <section>
-        <SectionHeading id="platforms">Platforms, and where to check these numbers</SectionHeading>
+        <SectionHeading id="platforms">Platforms, and where to actually check these numbers</SectionHeading>
         <p className="mt-4 text-lg leading-relaxed text-foreground/90">
-          Every broker and prop firm publishes this information somewhere, typically a pricing
-          or contract-specifications page, but the exact numbers vary a lot between providers,
+          Every broker and prop firm publishes this information somewhere — typically a pricing
+          or contract-specifications page — but the exact numbers vary a lot between providers,
           and change over time. Rather than repeat specific figures here that would go stale, this
           is exactly what the comparison sections elsewhere on this site are for:
         </p>
@@ -97,7 +97,8 @@ export default function CostsFeesAndPlatformsPage() {
             <span>
               <Link href="/brokers" className="text-accent hover:underline">
                 Brokers
-              </Link>: compare minimum deposits, regulation and supported platforms side by side.
+              </Link>{" "}
+              — compare minimum deposits, regulation and supported platforms side by side.
             </span>
           </li>
           <li className="flex items-start gap-2.5">
@@ -105,7 +106,8 @@ export default function CostsFeesAndPlatformsPage() {
             <span>
               <Link href="/funded-accounts" className="text-accent hover:underline">
                 Funded accounts
-              </Link>: compare prop firm evaluation fees, drawdown rules and profit splits.
+              </Link>{" "}
+              — compare prop firm evaluation fees, drawdown rules and profit splits.
             </span>
           </li>
           <li className="flex items-start gap-2.5">
@@ -113,7 +115,8 @@ export default function CostsFeesAndPlatformsPage() {
             <span>
               <Link href="/tools" className="text-accent hover:underline">
                 Tools
-              </Link>: charting platforms, data feeds and VPS hosting, with pricing where we could
+              </Link>{" "}
+              — charting platforms, data feeds and VPS hosting, with pricing where we could
               confirm it.
             </span>
           </li>
@@ -124,13 +127,13 @@ export default function CostsFeesAndPlatformsPage() {
         id="quiz"
         question="A platform advertises “zero commission” trading. What's the most accurate read of that?"
         options={[
-          "Trading there is free",
+          "Trading there is genuinely free",
           "The cost has likely just moved into the spread instead",
           "It only applies to the first trade",
           "It means no fees exist on that platform at all",
         ]}
         correctIndex={1}
-        explanation="A broker still has to earn money somewhere; “zero commission” almost always means the cost is built into a wider spread instead of a separate line-item fee, not that trading is free."
+        explanation="A broker still has to earn money somewhere — “zero commission” almost always means the cost is built into a wider spread instead of a separate line-item fee, not that trading is free."
       />
     </LearnPageShell>
   );

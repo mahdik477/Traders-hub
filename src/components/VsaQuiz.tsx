@@ -95,7 +95,8 @@ export default function VsaQuiz() {
             <div className="flex-1">
               <p className={`text-lg font-bold ${isCorrect ? "text-success" : "text-danger"}`}>{isCorrect ? "Right on it." : "Not quite."}</p>
               <p className="mt-1 text-base leading-relaxed text-foreground/90">
-                The outlined bar has the narrowest spread paired with the heaviest volume on the chart; that combination is the actual signal. Your click is outlined in{" "}
+                The outlined bar has the narrowest spread paired with the heaviest volume on the chart
+                — that combination is the actual signal. Your click is outlined in{" "}
                 {isCorrect ? "green" : "red"}.
               </p>
               <button type="button" onClick={nextRound} className="btn btn-primary mt-3">

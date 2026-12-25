@@ -22,14 +22,11 @@ export default function SiteFooter() {
           links, which means we may earn a commission if you sign up.
         </p>
         <p className="meta flex flex-wrap gap-x-4 gap-y-1">
-          <Link href="/about" className="underline hover:text-foreground">
-            About and contact
-          </Link>
           <Link href="/disclaimer" className="underline hover:text-foreground">
-            Full disclaimer
+            Read the full disclaimer
           </Link>
           <Link href="/privacy" className="underline hover:text-foreground">
-            Privacy policy
+            View our privacy policy
           </Link>
           <TourLink />
         </p>

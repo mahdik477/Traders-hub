@@ -54,7 +54,7 @@ export default function WyckoffQuiz() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-2 px-4 py-3 sm:px-5">
         <div>
           <p className="text-lg font-bold text-foreground">Spot the reclaim</p>
-          <p className="meta mt-0.5">The false break is marked. Click the candle that reclaims back inside the range.</p>
+          <p className="meta mt-0.5">The false break is marked — click the candle that actually reclaims back inside the range.</p>
         </div>
         <span className="pill">
           Score: {score.correct}/{score.total}
@@ -101,8 +101,8 @@ export default function WyckoffQuiz() {
             <div className="flex-1">
               <p className={`text-lg font-bold ${isCorrect ? "text-success" : "text-danger"}`}>{isCorrect ? "Right on it." : "Not quite."}</p>
               <p className="mt-1 text-base leading-relaxed text-foreground/90">
-                The outlined candle is the one that closes back inside the range after the
-                false break; that reclaim is the real signal. Your click is outlined in{" "}
+                The outlined candle is the one that actually closes back inside the range after the
+                false break — that reclaim is the real signal. Your click is outlined in{" "}
                 {isCorrect ? "green" : "red"}.
               </p>
               <button type="button" onClick={nextRound} className="btn btn-primary mt-3">

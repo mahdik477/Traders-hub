@@ -57,7 +57,7 @@ export default function VolumeProfileQuiz() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-2 px-4 py-3 sm:px-5">
         <div>
           <p className="text-lg font-bold text-foreground">Spot the LVN breakout</p>
-          <p className="meta mt-0.5">Click the candle that trades through the low-volume node (red line).</p>
+          <p className="meta mt-0.5">Click the candle that actually trades through the low-volume node (red line).</p>
         </div>
         <span className="pill">
           Score: {score.correct}/{score.total}
@@ -103,7 +103,7 @@ export default function VolumeProfileQuiz() {
             <div className="flex-1">
               <p className={`text-lg font-bold ${isCorrect ? "text-success" : "text-danger"}`}>{isCorrect ? "Right on it." : "Not quite."}</p>
               <p className="mt-1 text-base leading-relaxed text-foreground/90">
-                The outlined candle&apos;s range covers the low-volume node. That&apos;s the
+                The outlined candle&apos;s range actually covers the low-volume node — that&apos;s the
                 real crossing. Your click is outlined in {isCorrect ? "green" : "red"}.
               </p>
               <button type="button" onClick={nextRound} className="btn btn-primary mt-3">

@@ -116,7 +116,7 @@ export default function MarketProfileQuiz() {
               <p className={`text-lg font-bold ${isCorrect ? "text-success" : "text-danger"}`}>{isCorrect ? "Right on it." : "Not quite."}</p>
               <p className="mt-1 text-base leading-relaxed text-foreground/90">
                 The green bar is the level with the most time (volume) built up at it over the whole
-                window. That&apos;s the point of control. Your click is outlined in{" "}
+                window — that&apos;s the point of control. Your click is outlined in{" "}
                 {isCorrect ? "green" : "red"}.
               </p>
               <button type="button" onClick={nextRound} className="btn btn-primary mt-3">

@@ -21,7 +21,7 @@ export async function generateMetadata({
   const found = getProviderCourse(id, subcourse);
   if (!found) return {};
   return {
-    title: `${found.course.name}: ${found.provider.name} | ${getSection("courses").title}`,
+    title: `${found.course.name} — ${found.provider.name} | ${getSection("courses").title}`,
     description: found.course.tagline ?? undefined,
   };
 }
@@ -39,7 +39,7 @@ export default async function ProviderCoursePage({
     notes.push(
       <p key="bundle" className="flex items-start gap-2 rounded-lg border border-border bg-surface-2 px-3 py-2.5 text-xs leading-relaxed text-muted">
         <InfoIcon className="mt-0.5 size-3.5 shrink-0 text-accent" />
-        This is a bundle of {provider.name}&apos;s other courses: {course.bundleOf.join(", ")},
+        This is a bundle of {provider.name}&apos;s other courses: {course.bundleOf.join(", ")} —
         each is also sold on its own.
       </p>,
     );
@@ -48,7 +48,7 @@ export default async function ProviderCoursePage({
     notes.push(
       <p key="perf" className="badge-warning mt-2 flex items-start gap-2 rounded-lg px-3 py-2.5 text-xs leading-relaxed">
         <InfoIcon className="mt-0.5 size-3.5 shrink-0" />
-        {course.performanceClaim} This is {provider.name}&apos;s own claim, we haven&apos;t
+        {course.performanceClaim} This is {provider.name}&apos;s own claim — we haven&apos;t
         independently verified it, and past performance never guarantees future results.
       </p>,
     );

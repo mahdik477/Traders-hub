@@ -74,7 +74,7 @@ export default function FibonacciQuiz() {
   if (!targetTouch || !swing) {
     return (
       <div className="rounded-2xl border border-border bg-surface p-5 text-center">
-        <p className="text-muted">That run didn&apos;t produce a clean retracement. Try another.</p>
+        <p className="text-muted">That run didn&apos;t produce a clean retracement — try another.</p>
         <button type="button" onClick={nextRound} className="btn btn-outline mt-3">
           New chart
         </button>
@@ -123,7 +123,7 @@ export default function FibonacciQuiz() {
             <div className="flex-1">
               <p className={`text-lg font-bold ${isCorrect ? "text-success" : "text-danger"}`}>{isCorrect ? "Right on it." : "Not quite."}</p>
               <p className="mt-1 text-base leading-relaxed text-foreground/90">
-                The solid dot is the bar where price reacted off the{" "}
+                The solid dot is the bar where price actually reacted off the{" "}
                 {(targetTouch.level * 100).toFixed(1)}% level. Your click is the dashed line.
               </p>
               <button type="button" onClick={nextRound} className="btn btn-primary mt-3">

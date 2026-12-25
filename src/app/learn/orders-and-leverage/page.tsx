@@ -31,7 +31,7 @@ export default function OrdersAndLeveragePage() {
         </p>
         <p className="mt-3 text-lg leading-relaxed text-foreground/90">
           <strong className="font-semibold text-foreground">Going short</strong> is the reverse:
-          you sell first, effectively borrowing the asset and selling it at today&apos;s price,
+          you sell first — effectively borrowing the asset and selling it at today&apos;s price —
           with the plan of buying it back later at a lower price and pocketing the difference. It
           feels backwards at first, but it&apos;s just as normal a trade as going long. Most
           brokers and prop firm evaluations let you do either on most instruments.
@@ -42,7 +42,7 @@ export default function OrdersAndLeveragePage() {
         items={[
           "Long = buy low, sell high later. Short = sell high first, buy back lower later. Both are normal, ordinary trades.",
           "A market order trades right now at whatever the price is; a limit order waits for your price; a stop order triggers once price reaches a level.",
-          "Leverage lets you control a bigger position with less of your own money; it scales losses exactly as much as it scales gains.",
+          "Leverage lets you control a bigger position with less of your own money — it scales losses exactly as much as it scales gains.",
         ]}
       />
 
@@ -62,7 +62,7 @@ export default function OrdersAndLeveragePage() {
               },
               {
                 term: "Limit order",
-                definition: "Only fill at your chosen price or better. Sits and waits, might never fill if price never reaches it.",
+                definition: "Only fill at your chosen price or better. Sits and waits — might never fill if price never reaches it.",
               },
               {
                 term: "Stop order",
@@ -70,7 +70,7 @@ export default function OrdersAndLeveragePage() {
               },
               {
                 term: "Stop-limit order",
-                definition: "Like a stop order, but once triggered it becomes a limit order instead of a market order: more price control, more risk of not filling at all.",
+                definition: "Like a stop order, but once triggered it becomes a limit order instead of a market order — more price control, more risk of not filling at all.",
               },
               {
                 term: "Trailing stop",
@@ -78,7 +78,7 @@ export default function OrdersAndLeveragePage() {
               },
               {
                 term: "Take-profit",
-                definition: "A pre-set order to close a winning trade automatically once it reaches a target price, the mirror of a stop-loss.",
+                definition: "A pre-set order to close a winning trade automatically once it reaches a target price — the mirror of a stop-loss.",
               },
             ]}
           />
@@ -89,7 +89,7 @@ export default function OrdersAndLeveragePage() {
             <p>
               Price is at $100 and you think it&apos;ll dip to $98 before continuing up. Instead
               of buying now, you place a limit order to buy at $98. If price gets there, you&apos;re
-              filled automatically. If it never dips that low, you simply never enter.
+              filled automatically — if it never dips that low, you simply never enter.
             </p>
           </ExampleBox>
         </div>
@@ -99,15 +99,15 @@ export default function OrdersAndLeveragePage() {
         <SectionHeading id="leverage">Leverage and margin</SectionHeading>
         <p className="mt-4 text-lg leading-relaxed text-foreground/90">
           <strong className="font-semibold text-foreground">Leverage</strong> means trading a
-          position bigger than the cash you put up, using borrowed exposure from your
+          position bigger than the cash you actually put up, using borrowed exposure from your
           broker. &quot;50:1 leverage&quot; means a $1,000 deposit can control a $50,000
           position. The cash you put up is called your{" "}
           <strong className="font-semibold text-foreground">margin</strong>.
         </p>
         <p className="mt-3 text-lg leading-relaxed text-foreground/90">
-          Leverage doesn&apos;t change how much the underlying price moves; it changes how much
+          Leverage doesn&apos;t change how much the underlying price moves — it changes how much
           that move is worth to <em>you</em>. A 1% move on a leveraged position is a 1% move on
-          the full position size, not on your margin, so against 50:1 leverage, a 1% adverse move
+          the full position size, not on your margin — so against 50:1 leverage, a 1% adverse move
           is roughly a 50% hit to your margin. That cuts exactly the same way on the upside.
         </p>
 
@@ -116,9 +116,9 @@ export default function OrdersAndLeveragePage() {
         </div>
 
         <p className="mt-6 text-lg leading-relaxed text-foreground/90">
-          This is the single most common way new traders lose more than they expected to, not
+          This is the single most common way new traders lose more than they expected to — not
           because leverage is a trick, but because it&apos;s easy to size a position by how much
-          margin it uses rather than by how much you&apos;d lose if it goes wrong. Part 7
+          margin it uses rather than by how much you&apos;d actually lose if it goes wrong. Part 7
           is entirely about fixing that habit before it costs anything.
         </p>
       </section>
@@ -133,7 +133,7 @@ export default function OrdersAndLeveragePage() {
           "It fills at the average of $45 and $50",
         ]}
         correctIndex={1}
-        explanation="A limit order only fills at your price or better. It sits unfilled until the market reaches $45 (or lower), if it ever does."
+        explanation="A limit order only fills at your price or better — it sits unfilled until the market actually reaches $45 (or lower), if it ever does."
       />
     </LearnPageShell>
   );

@@ -91,7 +91,7 @@ export default function RulesInMoney({ firm, selection }: { firm: FirmView; sele
           </h3>
           <p className="meta mt-1">
             {firm.name} · {plan.challenge.label}
-            {plan.challenge.tiers.length > 1 && ` · ${plan.tier.name}`}. Pick a size and the percentages become amounts.
+            {plan.challenge.tiers.length > 1 && ` · ${plan.tier.name}`} — pick a size and the percentages become amounts.
           </p>
         </div>
         <div role="group" aria-label="Account size" className="flex flex-wrap gap-2">
@@ -117,7 +117,7 @@ export default function RulesInMoney({ firm, selection }: { firm: FirmView; sele
       <dl key={`${plan.tier.name}-${plan.account.size}`} className="rules-money mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {facts.map((f, i) => (
           <div key={f.label} className={`rules-money-card rounded-xl border p-4 ${TONE[f.tone]}`} style={{ animationDelay: `${i * 50}ms` }}>
-            <dt className="text-xs font-semibold opacity-90">{f.label}</dt>
+            <dt className="text-xs font-semibold uppercase tracking-wide opacity-90">{f.label}</dt>
             <dd className="figure-lg mt-2 text-foreground">{f.value}</dd>
             {f.sub && <dd className="mt-1 text-xs text-muted">{f.sub}</dd>}
           </div>
@@ -128,7 +128,7 @@ export default function RulesInMoney({ firm, selection }: { firm: FirmView; sele
         Worked out from the firm&apos;s published rules for a {sizeLabel(plan.account.size, cur)} account
         {r.unit === "percent" ? " (percentages of the starting balance)" : " (the firm's fixed amounts for this size)"}.
         A dash means the firm&apos;s page doesn&apos;t state it. Trailing drawdown rules move the total-loss line as
-        your balance grows, {" "}
+        your balance grows —{" "}
         <Link href="/funded-accounts/drawdown-explained" className="text-accent underline">
           see how
         </Link>

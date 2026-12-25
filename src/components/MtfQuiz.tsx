@@ -42,7 +42,7 @@ export default function MtfQuiz() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-2 px-4 py-3 sm:px-5">
         <div>
           <p className="text-lg font-bold text-foreground">Spot the aligned entry</p>
-          <p className="meta mt-0.5">Click the lower-timeframe candidate that agrees with the higher-timeframe trend.</p>
+          <p className="meta mt-0.5">Click the lower-timeframe candidate that actually agrees with the higher-timeframe trend.</p>
         </div>
         <span className="pill">
           Score: {score.correct}/{score.total}
@@ -55,7 +55,7 @@ export default function MtfQuiz() {
           <path d={toPath(htfTrend, htfMin, htfMax, HTF_WIDTH, HTF_HEIGHT, PAD)} fill="none" stroke="var(--color-gold-bright)" strokeWidth={2.5} />
         </svg>
 
-        <p className="eyebrow mt-5">Lower timeframe: which one agrees?</p>
+        <p className="eyebrow mt-5">Lower timeframe — which one agrees?</p>
         <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-3">
           {candidates.map((c, i) => {
             const min = Math.min(...c.values) - 1;
@@ -89,8 +89,8 @@ export default function MtfQuiz() {
               <div className="flex-1">
                 <p className={`text-lg font-bold ${isCorrect ? "text-success" : "text-danger"}`}>{isCorrect ? "Right on it." : "Not quite."}</p>
                 <p className="mt-1 text-base leading-relaxed text-foreground/90">
-                  The outlined candidate pulls back and then resumes in the higher-timeframe&apos;s
-                  direction; the other two are a reversal and sideways chop that just don&apos;t agree
+                  The outlined candidate pulls back and then actually resumes in the higher-timeframe&apos;s
+                  direction — the other two are a reversal and sideways chop that just don&apos;t agree
                   with the bigger trend. Your pick is outlined in {isCorrect ? "green" : "red"}.
                 </p>
                 <button type="button" onClick={nextRound} className="btn btn-primary mt-3">

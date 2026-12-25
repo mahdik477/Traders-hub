@@ -38,7 +38,7 @@ export default function BreakoutSimulator() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-2 px-4 py-3 sm:px-5">
         <div>
           <p className="text-lg font-bold text-foreground">Try it yourself</p>
-          <p className="meta mt-0.5">Shuffle the chart. The range and the breakout candle are always marked.</p>
+          <p className="meta mt-0.5">Shuffle the chart — the range and the breakout candle are always marked.</p>
         </div>
         <button type="button" onClick={() => setSeed((n) => n + 1)} className="btn btn-outline">
           Shuffle price data
@@ -97,7 +97,7 @@ export default function BreakoutSimulator() {
 
         <p className="meta mt-4">
           This run breaks out {up ? "upward" : "downward"} at bar {breakoutI + 1}, right after a flat
-          range. Deliberately-shaped synthetic candles, regenerated each shuffle, not a real
+          range. Deliberately-shaped synthetic candles, regenerated each shuffle — not a real
           historical chart.
         </p>
       </div>

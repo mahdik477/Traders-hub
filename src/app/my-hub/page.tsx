@@ -23,6 +23,7 @@ export default function MyHubPage() {
   return (
     <>
       <PageIntro
+        eyebrow="Your account"
         title={<>My Hub</>}
         lede={<>Your progress, what you use and what you&apos;ve saved, all in one place. Free account optional.</>}
       />

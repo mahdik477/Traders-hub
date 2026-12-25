@@ -45,9 +45,11 @@ export default function SignalGroupDetail({ group }: { group: SignalGroupView })
           <div className="flex min-w-0 items-start gap-3">
             <SignalGroupLogo name={group.name} logo={group.logo} size="lg" />
             <div className="min-w-0">
-              <h1 className="break-words text-[1.75rem] font-semibold leading-tight tracking-tight text-foreground sm:text-[2rem] sm:leading-10">
-                {group.name}
-              </h1>
+              <SignalGroupBonusNote note={group.depositBonusNote}>
+                <h1 className="break-words text-[1.75rem] font-semibold leading-tight tracking-tight text-foreground sm:text-[2rem] sm:leading-10">
+                  {group.name}
+                </h1>
+              </SignalGroupBonusNote>
               {group.recommended && (
                 <div className="mt-2">
                   <OurChoiceBadge compact />
@@ -86,11 +88,6 @@ export default function SignalGroupDetail({ group }: { group: SignalGroupView })
           About
         </h2>
         <p className="mt-2 break-words text-sm leading-6 text-muted sm:text-[0.9375rem]">{summary.text}</p>
-        {group.depositBonusNote && (
-          <div className="mt-4">
-            <SignalGroupBonusNote note={group.depositBonusNote} />
-          </div>
-        )}
         {summary.generated && (
           <p className="meta mt-3">
             No description was recorded for this group. This summary uses only the fields on the listing. It is

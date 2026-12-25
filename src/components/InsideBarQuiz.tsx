@@ -99,7 +99,7 @@ export default function InsideBarQuiz() {
             <div className="flex-1">
               <p className={`text-lg font-bold ${isCorrect ? "text-success" : "text-danger"}`}>{isCorrect ? "Right on it." : "Not quite."}</p>
               <p className="mt-1 text-base leading-relaxed text-foreground/90">
-                The green-outlined candle is the inside bar: its whole range sits inside the
+                The green-outlined candle is the inside bar — its whole range sits inside the
                 gold-outlined mother bar right before it. Your click is outlined in{" "}
                 {isCorrect ? "green" : "red"}.
               </p>

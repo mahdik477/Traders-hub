@@ -85,7 +85,7 @@ export default function WilliamsRQuiz() {
   if (!mode || matching.length === 0) {
     return (
       <div className="rounded-2xl border border-border bg-surface p-5 text-center">
-        <p className="text-muted">That run didn&apos;t produce a clean signal. Try another.</p>
+        <p className="text-muted">That run didn&apos;t produce a clean signal — try another.</p>
         <button type="button" onClick={nextRound} className="btn btn-outline mt-3">
           New chart
         </button>
@@ -99,7 +99,7 @@ export default function WilliamsRQuiz() {
         <div>
           <p className="text-lg font-bold text-foreground">Spot the {mode} signal</p>
           <p className="meta mt-0.5">
-            Click the %R line where it crosses back {mode === "buy" ? "above −80" : "below −20"}. Any crossing counts.
+            Click the %R line where it crosses back {mode === "buy" ? "above −80" : "below −20"} — any crossing counts.
           </p>
         </div>
         <span className="pill">
@@ -131,8 +131,8 @@ export default function WilliamsRQuiz() {
             <div className="flex-1">
               <p className={`text-lg font-bold ${isCorrect ? "text-success" : "text-danger"}`}>{isCorrect ? "Right on it." : "Not quite."}</p>
               <p className="mt-1 text-base leading-relaxed text-foreground/90">
-                Every solid dot is a bar where %R actually {mode === "buy" ? "closed back above −80" : "closed back below −20"}.
-                Any of them counted. Your click is the dashed line.
+                Every solid dot is a bar where %R actually {mode === "buy" ? "closed back above −80" : "closed back below −20"} —
+                any of them counted. Your click is the dashed line.
               </p>
               <button type="button" onClick={nextRound} className="btn btn-primary mt-3">
                 <PlayIcon className="size-3.5" />

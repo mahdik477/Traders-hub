@@ -10,7 +10,7 @@ import { getSection } from "@/lib/sections";
 const section = getSection("crypto");
 
 export const metadata: Metadata = {
-  title: `${section.title}: communities`,
+  title: `${section.title} — communities`,
   description:
     "A directory of public Telegram channels and Reddit communities about meme coins and a few chains. Not a recommendation, and not a check of what they post.",
 };
@@ -38,6 +38,7 @@ export default function MemeCommunitiesPage() {
   return (
     <>
       <PageIntro
+        eyebrow="Markets"
         title={section.title}
         size="lg"
         lede="Public Telegram channels and Reddit communities about meme coins, and a few chain communities. A directory only. We list them. We do not check what they post."

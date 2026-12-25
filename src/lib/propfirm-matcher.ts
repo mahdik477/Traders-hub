@@ -246,7 +246,7 @@ function explain(
 
   reasons.push(
     `${p.market.market === "forex" ? "Forex" : p.market.market === "stocks" ? "Stocks" : "Futures"} ${planName}, ${sizeLabel(p.account.size, cur)} account${
-      price != null ? `: ${ctx.format(price, cur)}${period}` : ""
+      price != null ? ` — ${ctx.format(price, cur)}${period}` : ""
     }${p.account.promoPrice != null ? ` with the current promo (full price ${ctx.format(p.account.standardPrice!, cur)})` : ""}.`,
   );
   if (a.budget && price != null && !missed.has("budget")) {

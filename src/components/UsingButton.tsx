@@ -34,8 +34,8 @@ export default function UsingButton({
     <button
       type="button"
       aria-pressed={on}
-      aria-label={`${LABELS[kind].off}: ${name}${on ? " (in My Hub; press to remove)" : " (adds it to My Hub)"}`}
-      title={on ? "In your My Hub. Press to remove. Only you see this." : "Adds it to My Hub. Only you see this; we don't check it."}
+      aria-label={`${LABELS[kind].off} — ${name}${on ? " (in My Hub; press to remove)" : " (adds it to My Hub)"}`}
+      title={on ? "In your My Hub — press to remove. Only you see this." : "Adds it to My Hub. Only you see this; we don't check it."}
       onClick={(e) => {
         e.preventDefault();
         e.stopPropagation();

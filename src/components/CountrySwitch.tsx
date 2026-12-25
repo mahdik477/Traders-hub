@@ -101,7 +101,7 @@ export default function CountrySwitch({
         onChange={onChange}
         searchPlaceholder="Search countries"
         options={[
-          { value: "", label: "Any country, show every firm", icon: MapPin },
+          { value: "", label: "Any country — show every firm", icon: MapPin },
           ...options.map((o) => ({ value: o.code, label: o.name, emoji: flagEmoji(o.code), keywords: o.code })),
         ]}
       />
@@ -112,7 +112,7 @@ export default function CountrySwitch({
               Showing firms whose published country rules don&apos;t exclude{" "}
               <span className="font-semibold text-foreground">{countryName(country)}</span>.{" "}
               {hiddenCount > 0 && `${hiddenCount} set aside below. `}
-              {unknownCount > 0 && `${unknownCount} haven't published a list, check with the firm. `}
+              {unknownCount > 0 && `${unknownCount} haven't published a list — check with the firm. `}
               Lists change; always confirm before buying.
             </>
           ) : (

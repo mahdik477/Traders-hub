@@ -14,6 +14,7 @@ export default function FindMyBrokerPage() {
   return (
     <>
       <PageIntro
+        eyebrow="Brokers"
         title="Find my broker"
         lede="Five questions. A missing fact is shown as not enough data rather than a yes or a no."
         back={{ href: "/brokers", label: "All brokers" }}

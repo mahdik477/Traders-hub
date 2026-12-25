@@ -18,7 +18,7 @@ export default function DealsPage() {
 
   return (
     <>
-      <PageIntro title={<>Deals &amp; promo codes</>} lede={<>Current discounts and promo codes from prop firms, with the date we last saw each one. Codes can expire without notice.</>} />
+      <PageIntro eyebrow="Prop firm deals" title={<>Deals &amp; promo codes</>} lede={<>Current discounts and promo codes from prop firms, with the date we last saw each one. Codes can expire without notice.</>} />
       <div className="mt-6">
         <PropFirmToolbar current="/deals" />
       </div>
@@ -29,7 +29,7 @@ export default function DealsPage() {
         <h2 className="section-title">How this page works</h2>
         <ul className="meta mt-3 list-disc space-y-1.5 pl-5 marker:text-subtle">
           <li>
-            The percentage is worked out from the firm&apos;s own full price and discounted price. We don&apos;t
+            The percentage is worked out from the firm&apos;s own full price and discounted price — we don&apos;t
             quote a firm&apos;s marketing claim.
           </li>
           <li>Deals are listed with codes first and then alphabetically, never by how big the discount is.</li>

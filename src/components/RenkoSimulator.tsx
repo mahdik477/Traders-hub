@@ -39,7 +39,7 @@ export default function RenkoSimulator() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-2 px-4 py-3 sm:px-5">
         <div>
           <p className="text-lg font-bold text-foreground">Try it yourself</p>
-          <p className="meta mt-0.5">Drag the slider and the bricks redraw live, and every reversal brick is marked.</p>
+          <p className="meta mt-0.5">Drag the slider — the bricks redraw live, and every reversal brick is marked.</p>
         </div>
         <button type="button" onClick={() => setSeed((n) => n + 1)} className="btn btn-outline">
           Shuffle price data
@@ -91,9 +91,9 @@ export default function RenkoSimulator() {
         </div>
 
         <p className="meta mt-4">
-          {bricks.length} bricks, {reversals.length} reversal{reversals.length === 1 ? "" : "s"}:
+          {bricks.length} bricks, {reversals.length} reversal{reversals.length === 1 ? "" : "s"} —
           a smaller brick size shows more detail (and more reversals). Synthetic price data, regenerated
-          each shuffle, not a real historical chart.
+          each shuffle — not a real historical chart.
         </p>
       </div>
     </div>

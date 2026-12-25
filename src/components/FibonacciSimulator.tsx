@@ -53,7 +53,7 @@ export default function FibonacciSimulator() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-2 px-4 py-3 sm:px-5">
         <div>
           <p className="text-lg font-bold text-foreground">Try it yourself</p>
-          <p className="meta mt-0.5">Drag the slider and the fib levels redraw live from the biggest swing.</p>
+          <p className="meta mt-0.5">Drag the slider — the fib levels redraw live from the biggest swing.</p>
         </div>
         <button type="button" onClick={() => setSeed((n) => n + 1)} className="btn btn-outline">
           Shuffle price data
@@ -104,9 +104,9 @@ export default function FibonacciSimulator() {
         </div>
 
         <p className="meta mt-4">
-          {touches.length} retracement touch{touches.length === 1 ? "" : "es"} found after the swing:
+          {touches.length} retracement touch{touches.length === 1 ? "" : "es"} found after the swing —
           a lower pivot strength finds smaller, more frequent swings to measure from. Synthetic price
-          data, regenerated each shuffle, not a real historical chart.
+          data, regenerated each shuffle — not a real historical chart.
         </p>
       </div>
     </div>

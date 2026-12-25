@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import PriceChart from "@/components/PriceChart";
 import type { SignalMarket } from "@/lib/signal-group-types";
 import type { MarketQuote, PricePayload } from "@/lib/market-quote-types";
+
+const PLACEHOLDER = [42, 44, 43, 46, 45, 47, 46, 49, 48, 50, 49, 51, 50, 52];
 
 const TICKER: Record<SignalMarket, string> = {
   gold: "XAU/USD",
@@ -15,10 +17,8 @@ const TICKER: Record<SignalMarket, string> = {
   "stocks-options": "SPX500",
 };
 
-/** `failed` is true once a request has gone wrong and there is no price to show. */
-export function useMarketQuotes(enabled: boolean): { payload: PricePayload | null; failed: boolean } {
+export function useMarketQuotes(enabled: boolean): PricePayload | null {
   const [payload, setPayload] = useState<PricePayload | null>(null);
-  const [failed, setFailed] = useState(false);
   useEffect(() => {
     if (!enabled) return;
     let ignore = false;
@@ -26,14 +26,11 @@ export function useMarketQuotes(enabled: boolean): { payload: PricePayload | nul
       if (document.hidden) return;
       try {
         const response = await fetch("/api/prices", { cache: "no-store" });
-        if (!response.ok) throw new Error(`prices ${response.status}`);
+        if (!response.ok) return;
         const next = (await response.json()) as PricePayload;
-        if (ignore) return;
-        setPayload(next);
-        setFailed(false);
+        if (!ignore) setPayload(next);
       } catch {
-        /* Keep the last real prices if there are any. */
-        if (!ignore) setFailed(true);
+        /* Keep the last payload. The card never drops its chart. */
       }
     }
     pull();
@@ -48,18 +45,10 @@ export function useMarketQuotes(enabled: boolean): { payload: PricePayload | nul
       document.removeEventListener("visibilitychange", onShow);
     };
   }, [enabled]);
-  return { payload, failed: failed && payload === null };
+  return payload;
 }
 
-export function QuoteLine({
-  id,
-  quote,
-  loading,
-}: {
-  id: SignalMarket;
-  quote: MarketQuote | undefined;
-  loading: boolean;
-}) {
+export function QuoteLine({ id, quote, variant }: { id: SignalMarket; quote: MarketQuote | undefined; variant: "hero" | "small" }) {
   const [flash, setFlash] = useState<"up" | "down" | null>(null);
   const previous = useRef<number | null>(null);
   useEffect(() => {
@@ -78,7 +67,7 @@ export function QuoteLine({
 
   const closed = Boolean(quote?.closed);
   return (
-    <span className="sg-quote">
+    <span className={`sg-quote${variant === "hero" ? " is-hero" : ""}`}>
       {quote ? (
         <>
           <span className="sg-quote-main">
@@ -97,7 +86,7 @@ export function QuoteLine({
           </span>
         </>
       ) : (
-        <span className="sg-quote-hold">{loading ? "Loading price" : "Price unavailable"}</span>
+        <span className="sg-quote-hold">Price loading</span>
       )}
       {quote?.delayed && <span className="sg-quote-note">Delayed</span>}
       {closed && (
@@ -107,12 +96,22 @@ export function QuoteLine({
   );
 }
 
-/** The market's real recent prices, or nothing at all. */
-export function QuoteChart({ quote }: { quote: MarketQuote | undefined }) {
-  if (!quote || quote.points.length < 2) return null;
+export function TileChart({
+  quote,
+  color,
+  variant,
+  children,
+}: {
+  quote: MarketQuote | undefined;
+  color: string;
+  variant: "hero" | "small";
+  children: ReactNode;
+}) {
+  const live = Boolean(quote) && !quote?.closed && !quote?.delayed;
   return (
-    <span className="sg-row-chart">
-      <PriceChart data={quote.points} color="var(--color-gold)" variant="small" live={!quote.closed && !quote.delayed} />
+    <span className={`sg-tile-chart${variant === "hero" ? " is-hero" : ""}`}>
+      <PriceChart data={quote?.points ?? PLACEHOLDER} color={color} variant={variant} live={live} placeholder={!quote} />
+      {children}
     </span>
   );
 }

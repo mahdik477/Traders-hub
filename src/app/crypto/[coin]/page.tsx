@@ -25,7 +25,7 @@ export default async function CoinPage({ params }: { params: Promise<{ coin: str
 
   return (
     <>
-      <PageIntro title={coin.name} lede={coin.hint} back={{ href: coin.categories.length ? "/crypto/memes" : "/crypto", label: "Crypto" }} />
+      <PageIntro eyebrow="Crypto" title={coin.name} lede={coin.hint} back={{ href: coin.categories.length ? "/crypto/memes" : "/crypto", label: "Crypto" }} />
       <CryptoCoinLive id={coin.id} name={coin.name} symbol={coin.symbol} />
       <div className="mt-8 max-w-2xl space-y-4 text-sm leading-6 text-muted">
         {coin.about.map((paragraph) => (

@@ -20,7 +20,7 @@
     "logo": null,
     "rank": 1,
     "recommended": true,
-    "deposit_bonus_note": "Message the m.04fx support team \"Tola\" for a deposit bonus."
+    "deposit_bonus_note": "Message the owners of m.04fx the word \"Tola\" and you may get a deposit bonus with a broker."
   },
   "_notes": {
     "last_verified": "2026-12-23",
@@ -37,6 +37,7 @@
     "source_urls": [
       "https://t.me/m04fx"
     ],
+    "deposit_bonus_source": "Told to us by Mahdi (Tola team), 25 Dec 2026. Broker and terms not stated.",
     "research_notes": "Checked 23 Dec 2026. Public Telegram channel with 42 subscribers. Bio: trading through my lens. Description written in our own words. Style and market updated from the later listing note: swing trading, XAUUSD/gold only. Posting rate, extras and logo were not stated, so those fields are left empty or null."
   }
 }

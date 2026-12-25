@@ -90,7 +90,7 @@ export default function FvgQuiz() {
             <div className="flex-1">
               <p className={`text-lg font-bold ${isCorrect ? "text-success" : "text-danger"}`}>{isCorrect ? "Right on it." : "Not quite."}</p>
               <p className="mt-1 text-base leading-relaxed text-foreground/90">
-                The boxed zone is the fair value gap. This {up ? "bullish" : "bearish"} run&apos;s
+                The boxed zone is the fair value gap — this {up ? "bullish" : "bearish"} run&apos;s
                 outlined candle is the middle one that leaves it. Your click is outlined in{" "}
                 {isCorrect ? "green" : "red"}.
               </p>

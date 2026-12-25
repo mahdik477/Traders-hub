@@ -55,7 +55,7 @@ export default function AdxSimulator() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-2 px-4 py-3 sm:px-5">
         <div>
           <p className="text-lg font-bold text-foreground">Try it yourself</p>
-          <p className="meta mt-0.5">Drag the slider and the +DI/−DI/ADX panel recomputes live underneath the price.</p>
+          <p className="meta mt-0.5">Drag the slider — the +DI/−DI/ADX panel recomputes live underneath the price.</p>
         </div>
         <button type="button" onClick={() => setSeed((n) => n + 1)} className="btn btn-outline">
           Shuffle price data
@@ -99,9 +99,9 @@ export default function AdxSimulator() {
         </div>
 
         <p className="meta mt-4">
-          {crossings.length} DI crossover{crossings.length === 1 ? "" : "s"} on this run: ADX above 25 (the
+          {crossings.length} DI crossover{crossings.length === 1 ? "" : "s"} on this run — ADX above 25 (the
           dashed line) is traditionally read as confirming a real trend either way. Synthetic price data,
-          regenerated each shuffle, not a real historical chart.
+          regenerated each shuffle — not a real historical chart.
         </p>
       </div>
     </div>

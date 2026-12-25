@@ -26,7 +26,7 @@ export default function MiniQuiz({
 
   return (
     <div id={id} className="kit-panel scroll-mt-24 p-5 sm:p-6">
-      <p className="flex items-center gap-2 text-sm font-bold text-accent">
+      <p className="flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-accent">
         <CheckIcon className="size-4" />
         Quick check
       </p>

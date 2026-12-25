@@ -51,7 +51,7 @@ export default function CycleQuiz() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-2 px-4 py-3 sm:px-5">
         <div>
           <p className="text-lg font-bold text-foreground">Spot the next cycle low</p>
-          <p className="meta mt-0.5">The prior lows are marked. Click where the next one should land, given the rhythm.</p>
+          <p className="meta mt-0.5">The prior lows are marked — click where the next one should land, given the rhythm.</p>
         </div>
         <span className="pill">
           Score: {score.correct}/{score.total}
@@ -82,7 +82,7 @@ export default function CycleQuiz() {
             <div className="flex-1">
               <p className={`text-lg font-bold ${isCorrect ? "text-success" : "text-danger"}`}>{isCorrect ? "Right on it." : "Not quite."}</p>
               <p className="mt-1 text-base leading-relaxed text-foreground/90">
-                The solid dot is right where the established rhythm says the next low should fall, and
+                The solid dot is right where the established rhythm says the next low should fall — and
                 it does. Your click is the dashed line.
               </p>
               <button type="button" onClick={nextRound} className="btn btn-primary mt-3">

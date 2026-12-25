@@ -192,7 +192,7 @@ export default function MyHub({
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="min-w-0 space-y-8">
           {/* ---- Learn: the 9 parts ------------------------------------- */}
-          <Section icon={GraduationCap} title="Learn to trade: the 9 parts" count={`${learnDone}/${LEARN_TOPICS.length}`}>
+          <Section icon={GraduationCap} title="Learn to trade — the 9 parts" count={`${learnDone}/${LEARN_TOPICS.length}`}>
             <ol className="grid grid-cols-1 gap-2 sm:grid-cols-3">
               {LEARN_TOPICS.map((t, i) => {
                 const done = learnDoneSet.has(t.slug);
@@ -231,7 +231,7 @@ export default function MyHub({
           {/* ---- Strategies ---------------------------------------------- */}
           <Section icon={LineChart} title="Strategies you're learning" count={strategyIds.length || undefined}>
             {strategyIds.length === 0 ? (
-              <Empty text="Open any strategy to start. Each has a live chart and a short quiz." href="/strategies" action="Browse strategies" />
+              <Empty text="Open any strategy to start — each has a live chart and a short quiz." href="/strategies" action="Browse strategies" />
             ) : (
               <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border">
                 {strategyIds.slice(0, 10).map((id) => (
@@ -259,7 +259,7 @@ export default function MyHub({
           {/* ---- What I'm using ------------------------------------------ */}
           <Section icon={Briefcase} title="What I'm using" count={stack.length || undefined}>
             <p className="meta mb-3">
-              Firms, brokers, courses and tools you&apos;ve ticked on their pages. Only you see this. We don&apos;t check it
+              Firms, brokers, courses and tools you&apos;ve ticked on their pages. Only you see this — we don&apos;t check it
               or share it.
             </p>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -310,7 +310,7 @@ export default function MyHub({
               <Empty text="Tap the bookmark on any firm, course, broker, tool, signal group or strategy to save it here." href="/funded-accounts" action="Browse prop firms" />
             ) : (
               <>
-                {catalogFailed && <p className="meta mb-2">Couldn&apos;t load listing names. Links still work.</p>}
+                {catalogFailed && <p className="meta mb-2">Couldn&apos;t load listing names — links still work.</p>}
                 <div className="space-y-5">
                   {savedByKind.map((g) => (
                     <div key={g.kind}>
@@ -369,7 +369,7 @@ export default function MyHub({
           {optedIn.length > 0 && (
             <Section icon={Bell} title="Price & promo alerts" count={optedIn.length}>
               <p className="meta mb-3">
-                Firms you&apos;ve asked to hear about. No emails go out yet. This is the consented list for when alerts
+                Firms you&apos;ve asked to hear about. No emails go out yet — this is the consented list for when alerts
                 launch.
               </p>
               <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border">
@@ -461,7 +461,7 @@ export default function MyHub({
               <>
                 <p className="meta mt-2">
                   We hold your user id, email, the time you confirmed you&apos;re 18+, and what&apos;s on this page. If you set
-                  a password, our account provider stores it hashed; we never see it. Deleting your account removes all of
+                  a password, our account provider stores it hashed — we never see it. Deleting your account removes all of
                   it, permanently.
                 </p>
                 {!confirmDelete ? (

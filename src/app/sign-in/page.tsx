@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function SignInPage() {
   return (
     <div className="mx-auto max-w-md">
-      <PageIntro title={<>Sign in to {SITE_NAME}</>} />
+      <PageIntro eyebrow="Account" title={<>Sign in to {SITE_NAME}</>} />
       <AuthPanel intent="sign-in" />
     </div>
   );

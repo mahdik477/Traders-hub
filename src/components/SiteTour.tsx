@@ -10,10 +10,6 @@ import { X } from "lucide-react";
 // Built by hand (no library): it is one small file, it only runs in the
 // browser, and there is nothing extra to download or keep updated.
 //
-// The automatic welcome is a small card in the corner: it doesn't dim the page,
-// take the keyboard or block anything. The page is only dimmed once someone
-// chooses to take the tour.
-//
 //   • To reword or reorder the tour, edit STEPS below. Nothing else needs to change.
 //   • A step with no `targets` is a centred card. Otherwise the first selector
 //     that matches something on the page is highlighted; if none match, the
@@ -31,8 +27,8 @@ type Step = {
 
 const STEPS: Step[] = [
   {
-    title: "Quick tour?",
-    text: "First time here? A one-minute tour shows you where everything is.",
+    title: "Welcome!",
+    text: "A one-minute tour will show you around. We compare prop firms, courses, signal groups, brokers and tools in one place. We're not a broker and don't give financial advice.",
   },
   {
     title: "Main navigation",
@@ -46,7 +42,7 @@ const STEPS: Step[] = [
   },
   {
     title: "That's the tour",
-    text: "You can run it again any time from the bottom of the page.",
+    text: "Everything here is for information only and we don't verify trading performance. You can restart this tour any time from the footer.",
   },
 ];
 
@@ -107,7 +103,6 @@ export default function SiteTour() {
   const [steps, setSteps] = useState<Step[]>([]);
   const [index, setIndex] = useState(0);
   const [open, setOpen] = useState(false);
-  const [auto, setAuto] = useState(false);
   const [layout, setLayout] = useState<Layout>({ spot: null, card: null });
   const cardRef = useRef<HTMLDivElement>(null);
   const returnFocus = useRef<HTMLElement | null>(null);
@@ -115,7 +110,6 @@ export default function SiteTour() {
 
   const step = open ? steps[index] : undefined;
   const last = index === steps.length - 1;
-  const quiet = auto && index === 0;
 
   const start = useCallback(() => {
     const list = availableSteps();
@@ -123,7 +117,6 @@ export default function SiteTour() {
     returnFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     setSteps(list);
     setIndex(0);
-    setAuto(false);
     setLayout({ spot: null, card: null });
     setOpen(true);
   }, []);
@@ -136,7 +129,6 @@ export default function SiteTour() {
   }, []);
 
   const next = useCallback(() => {
-    setAuto(false);
     if (index >= steps.length - 1) finish();
     else setIndex(index + 1);
   }, [index, steps.length, finish]);
@@ -158,10 +150,8 @@ export default function SiteTour() {
     if (!forced.current && hasSeenTour()) return;
     const timer = window.setTimeout(
       () => {
-        const asked = forced.current;
         forced.current = false;
         start();
-        setAuto(!asked);
       },
       forced.current ? 400 : AUTO_START_DELAY,
     );
@@ -177,10 +167,7 @@ export default function SiteTour() {
   // The tour belongs to the homepage; close quietly if the person leaves it.
   useEffect(() => {
     if (!open || pathname === "/") return;
-    const timer = window.setTimeout(() => {
-      markTourSeen();
-      setOpen(false);
-    }, 0);
+    const timer = window.setTimeout(() => setOpen(false), 0);
     return () => window.clearTimeout(timer);
   }, [open, pathname]);
 
@@ -254,12 +241,12 @@ export default function SiteTour() {
 
   // Move focus into the card whenever the step changes.
   useEffect(() => {
-    if (step && !quiet) cardRef.current?.focus({ preventScroll: true });
-  }, [step, quiet]);
+    if (step) cardRef.current?.focus({ preventScroll: true });
+  }, [step]);
 
   // Keyboard: arrows move, Enter advances, Escape skips, Tab stays inside the card.
   useEffect(() => {
-    if (!open || quiet) return;
+    if (!open) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
@@ -298,7 +285,7 @@ export default function SiteTour() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open, quiet, next, back, finish]);
+  }, [open, next, back, finish]);
 
   if (!open || !step) return null;
 
@@ -306,24 +293,6 @@ export default function SiteTour() {
   const targeted = step.targets !== undefined && spot !== null;
   const first = index === 0;
   const welcome = first && !step.targets;
-
-  if (quiet) {
-    return (
-      <div
-        role="region"
-        aria-label="Site tour"
-        className="tour-quiet flex items-center gap-2 rounded-lg border border-border-strong bg-surface p-2 pl-4 text-foreground"
-      >
-        <p className="mr-auto text-sm font-medium">{step.title}</p>
-        <button type="button" onClick={finish} className="btn whitespace-nowrap px-3 text-muted hover:text-foreground">
-          No thanks
-        </button>
-        <button type="button" onClick={next} className="btn btn-primary whitespace-nowrap px-3">
-          Start tour
-        </button>
-      </div>
-    );
-  }
 
   return (
     <div className="tour-root" data-tour-open="">
@@ -370,6 +339,17 @@ export default function SiteTour() {
           <p id="tour-text" className="mt-2 text-sm text-muted">
             {step.text}
           </p>
+
+          <div className="mt-4 flex items-center gap-1.5" aria-hidden="true">
+            {steps.map((_, i) => (
+              <span
+                key={i}
+                className={`h-1.5 rounded-full transition-all ${
+                  i === index ? "w-5 bg-gold-fill" : "w-1.5 bg-border-strong"
+                }`}
+              />
+            ))}
+          </div>
 
           <div className="mt-4 flex flex-wrap items-center gap-2">
             {welcome ? (

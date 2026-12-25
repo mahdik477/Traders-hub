@@ -12,6 +12,7 @@ export default function UaeGuidePage() {
   return (
     <>
       <PageIntro
+        eyebrow="Crypto"
         title="Buy your first crypto in the UAE"
         lede="Seven steps about licences, identity checks, and wallets. Tick a step when you have read it. Nothing here says which coin to buy."
         back={{ href: "/crypto", label: "Crypto" }}

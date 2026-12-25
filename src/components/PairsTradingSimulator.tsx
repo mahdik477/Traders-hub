@@ -58,7 +58,7 @@ export default function PairsTradingSimulator() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-2 px-4 py-3 sm:px-5">
         <div>
           <p className="text-lg font-bold text-foreground">Try it yourself</p>
-          <p className="meta mt-0.5">Shuffle and the widest gap and the actual reversion are always marked on the spread.</p>
+          <p className="meta mt-0.5">Shuffle — the widest gap and the actual reversion are always marked on the spread.</p>
         </div>
         <button type="button" onClick={() => setSeed((n) => n + 1)} className="btn btn-outline">
           Shuffle price data
@@ -92,8 +92,8 @@ export default function PairsTradingSimulator() {
 
         <p className="meta mt-4">
           The two assets normally move together; when the gap between them stretches this wide, pairs
-          trading bets on it closing back up, which it does here. Deliberately-shaped synthetic data,
-          regenerated each shuffle, not real market data.
+          trading bets on it closing back up — which it does here. Deliberately-shaped synthetic data,
+          regenerated each shuffle — not real market data.
         </p>
       </div>
     </div>

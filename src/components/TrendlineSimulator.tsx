@@ -63,7 +63,7 @@ export default function TrendlineSimulator() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-2 px-4 py-3 sm:px-5">
         <div>
           <p className="text-lg font-bold text-foreground">Try it yourself</p>
-          <p className="meta mt-0.5">Drag the slider and the trendline redraws live from the swing points.</p>
+          <p className="meta mt-0.5">Drag the slider — the trendline redraws live from the swing points.</p>
         </div>
         <button type="button" onClick={() => setSeed((n) => n + 1)} className="btn btn-outline">
           Shuffle price data
@@ -104,9 +104,9 @@ export default function TrendlineSimulator() {
         </div>
 
         <p className="meta mt-4">
-          {touches.length} touch{touches.length === 1 ? "" : "es"} of the line on this run: a lower
+          {touches.length} touch{touches.length === 1 ? "" : "es"} of the line on this run — a lower
           pivot strength finds more swing points to draw from. Synthetic price data, regenerated each
-          shuffle, not a real historical chart.
+          shuffle — not a real historical chart.
         </p>
       </div>
     </div>

@@ -15,6 +15,7 @@ export default function SignUpPage() {
   return (
     <div className="mx-auto max-w-5xl">
       <PageIntro
+        eyebrow="Account"
         title={<>Create your {SITE_NAME} account</>}
         lede={<>Free. Your saved listings, your learning progress and what you&apos;re using — in one place, on any device.</>}
       />

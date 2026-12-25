@@ -43,7 +43,7 @@ export default function DoublePatternSimulator() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-2 px-4 py-3 sm:px-5">
         <div>
           <p className="text-lg font-bold text-foreground">Try it yourself</p>
-          <p className="meta mt-0.5">Shuffle: alternates between a double top and a double bottom.</p>
+          <p className="meta mt-0.5">Shuffle — alternates between a double top and a double bottom.</p>
         </div>
         <button type="button" onClick={() => setSeed((n) => n + 1)} className="btn btn-outline">
           Shuffle price data
@@ -85,9 +85,9 @@ export default function DoublePatternSimulator() {
         </div>
 
         <p className="meta mt-4">
-          This run is a {top ? "double top" : "double bottom"}: two {top ? "peaks" : "troughs"} at a
-          similar level, with the move only confirmed once price breaks the neckline.
-          Deliberately-shaped synthetic data, not a real historical chart.
+          This run is a {top ? "double top" : "double bottom"} — two {top ? "peaks" : "troughs"} at a
+          similar level, with the move only confirmed once price actually breaks the neckline.
+          Deliberately-shaped synthetic data — not a real historical chart.
         </p>
       </div>
     </div>

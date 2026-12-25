@@ -68,7 +68,7 @@ export function CandleAnatomyDiagram() {
         </text>
       </svg>
       <p className="meta mt-3 text-center">
-        This one&apos;s bullish (close above open); green/body-up here, but the colours a platform
+        This one&apos;s bullish (close above open) — green/body-up here, but the colours a platform
         uses are just a convention, always check the legend.
       </p>
     </div>
@@ -86,25 +86,25 @@ export const COMMON_PATTERNS: CandlePattern[] = [
   {
     name: "Doji",
     type: "Neutral",
-    description: "Open and close land almost on top of each other. Neither side won. Often read as hesitation after a move.",
+    description: "Open and close land almost on top of each other — neither side won. Often read as hesitation after a move.",
     candles: [{ x: 60, open: 48, close: 51, high: 15, low: 85 }],
   },
   {
     name: "Hammer",
     type: "Bullish",
-    description: "A small body near the top with a long lower wick. Sellers pushed it down, buyers dragged it back. Usually read after a decline.",
+    description: "A small body near the top with a long lower wick — sellers pushed it down, buyers dragged it back. Usually read after a decline.",
     candles: [{ x: 60, open: 35, close: 25, high: 20, low: 85 }],
   },
   {
     name: "Shooting Star",
     type: "Bearish",
-    description: "The mirror of a hammer: a small body near the bottom with a long upper wick, usually read after a rally.",
+    description: "The mirror of a hammer — a small body near the bottom with a long upper wick, usually read after a rally.",
     candles: [{ x: 60, open: 65, close: 75, high: 15, low: 80 }],
   },
   {
     name: "Bullish Engulfing",
     type: "Bullish",
-    description: "A down candle followed by an up candle whose body fully covers the first one, a sudden swing from sellers to buyers.",
+    description: "A down candle followed by an up candle whose body fully covers the first one — a sudden swing from sellers to buyers.",
     candles: [
       { x: 42, open: 40, close: 60, high: 30, low: 70, width: 14 },
       { x: 78, open: 68, close: 32, high: 22, low: 78, width: 14 },
@@ -113,7 +113,7 @@ export const COMMON_PATTERNS: CandlePattern[] = [
   {
     name: "Bearish Engulfing",
     type: "Bearish",
-    description: "The mirror case: an up candle followed by a down candle that fully covers it, a swing from buyers to sellers.",
+    description: "The mirror case — an up candle followed by a down candle that fully covers it, a swing from buyers to sellers.",
     candles: [
       { x: 42, open: 60, close: 40, high: 30, low: 70, width: 14 },
       { x: 78, open: 32, close: 68, high: 22, low: 78, width: 14 },
@@ -122,7 +122,7 @@ export const COMMON_PATTERNS: CandlePattern[] = [
   {
     name: "Inside Bar",
     type: "Neutral",
-    description: "A candle whose entire range sits inside the one before it: a pause, often read as the market deciding its next move.",
+    description: "A candle whose entire range sits inside the one before it — a pause, often read as the market deciding its next move.",
     candles: [
       { x: 42, open: 25, close: 70, high: 15, low: 80, width: 14 },
       { x: 78, open: 40, close: 55, high: 32, low: 65, width: 14 },

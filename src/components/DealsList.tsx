@@ -43,7 +43,7 @@ export default function DealsList({ deals }: { deals: Deal[] }) {
             type="button"
             aria-pressed={market === v}
             onClick={() => setMarket(v)}
-            className={`inline-flex min-h-11 items-center rounded-lg border px-4 text-sm font-medium transition-colors ${
+            className={`inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-medium transition-colors ${
               market === v
                 ? "border-accent bg-accent/12 text-foreground"
                 : "border-border-strong bg-surface text-muted hover:border-subtle hover:text-foreground"
@@ -65,7 +65,7 @@ export default function DealsList({ deals }: { deals: Deal[] }) {
 
       <p aria-live="polite" className="meta mt-3">
         <span className="font-semibold text-foreground">{shown.length}</span> of {deals.length} active deals.
-        Listed with codes first, then A to Z, not by size of discount.
+        Listed with codes first, then A to Z — not by size of discount.
       </p>
 
       {shown.length === 0 ? (
@@ -121,7 +121,7 @@ function DealCard({ deal: d, index }: { deal: Deal; index: number }) {
           <>
             <div className="min-w-0 flex-1">
               <p className="eyebrow">Promo code</p>
-              <p className="deal-code mt-0.5 font-mono text-xl font-bold text-accent">{d.code}</p>
+              <p className="deal-code mt-0.5 font-mono text-xl font-bold tracking-wider text-accent">{d.code}</p>
             </div>
             <CopyButton value={d.code} label={`Copy code ${d.code}`} variant="primary">
               Copy code
@@ -138,7 +138,7 @@ function DealCard({ deal: d, index }: { deal: Deal; index: number }) {
       {d.example && (
         <p className="mt-4 text-sm text-foreground/90">
           <span className="font-semibold">Example: </span>
-          {d.example.plan}, {sizeLabel(d.example.size, d.currency)}: {format(d.example.standard, d.currency)}
+          {d.example.plan}, {sizeLabel(d.example.size, d.currency)} — {format(d.example.standard, d.currency)}
           {period}, <span className="font-semibold text-accent">{format(d.example.promo, d.currency)}{period} with the code</span>
           {d.discountedAccounts > 1 && (
             <span className="text-muted">
@@ -154,7 +154,7 @@ function DealCard({ deal: d, index }: { deal: Deal; index: number }) {
           <>
             Seen on the firm&apos;s pricing page {formatDate(d.lastVerified)}
             {age != null && ` (${age === 0 ? "today" : `${age} day${age === 1 ? "" : "s"} ago`})`}.
-            {stale && " Over a month old. The code may have ended, so check before you rely on it."}
+            {stale && " Over a month old — the code may have ended, so check before you rely on it."}
           </>
         ) : (
           "Date last seen not recorded for this firm."

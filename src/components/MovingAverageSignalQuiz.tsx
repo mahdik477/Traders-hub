@@ -83,7 +83,7 @@ export default function MovingAverageSignalQuiz() {
     // broken quiz.
     return (
       <div className="rounded-2xl border border-border bg-surface p-5 text-center">
-        <p className="text-muted">That run didn&apos;t produce a clean signal. Try another.</p>
+        <p className="text-muted">That run didn&apos;t produce a clean signal — try another.</p>
         <button type="button" onClick={nextRound} className="btn btn-outline mt-3">
           New chart
         </button>
@@ -174,7 +174,7 @@ export default function MovingAverageSignalQuiz() {
               </p>
               <p className="mt-1 text-base leading-relaxed text-foreground/90">
                 The real {target.mode === "buy" ? "golden cross" : "death cross"} is marked with the
-                solid gold dot. That&apos;s the bar where the fast line actually{" "}
+                solid gold dot — that&apos;s the bar where the fast line actually{" "}
                 {target.mode === "buy" ? "closed above" : "closed below"} the slow one. Your click is
                 the dashed line.
               </p>

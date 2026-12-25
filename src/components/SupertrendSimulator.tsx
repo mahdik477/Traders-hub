@@ -40,7 +40,7 @@ export default function SupertrendSimulator() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-2 px-4 py-3 sm:px-5">
         <div>
           <p className="text-lg font-bold text-foreground">Try it yourself</p>
-          <p className="meta mt-0.5">Drag the sliders and the Supertrend line redraws live, and flips colour when it flips sides.</p>
+          <p className="meta mt-0.5">Drag the sliders — the Supertrend line redraws live, and flips colour when it flips sides.</p>
         </div>
         <button type="button" onClick={() => setSeed((n) => n + 1)} className="btn btn-outline">
           Shuffle price data
@@ -102,8 +102,8 @@ export default function SupertrendSimulator() {
         </div>
 
         <p className="meta mt-4">
-          {flips.length} flip{flips.length === 1 ? "" : "s"} on this run: a smaller multiplier flips
-          more often. Synthetic price data, regenerated each shuffle, not a real historical chart.
+          {flips.length} flip{flips.length === 1 ? "" : "s"} on this run — a smaller multiplier flips
+          more often. Synthetic price data, regenerated each shuffle — not a real historical chart.
         </p>
       </div>
     </div>

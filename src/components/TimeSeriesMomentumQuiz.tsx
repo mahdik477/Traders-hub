@@ -94,7 +94,7 @@ export default function TimeSeriesMomentumQuiz() {
   if (!mode || matching.length === 0) {
     return (
       <div className="rounded-2xl border border-border bg-surface p-5 text-center">
-        <p className="text-muted">That run didn&apos;t produce a clean flip. Try another.</p>
+        <p className="text-muted">That run didn&apos;t produce a clean flip — try another.</p>
         <button type="button" onClick={nextRound} className="btn btn-outline mt-3">
           New chart
         </button>
@@ -107,7 +107,7 @@ export default function TimeSeriesMomentumQuiz() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-2 px-4 py-3 sm:px-5">
         <div>
           <p className="text-lg font-bold text-foreground">Spot the flip to {mode}</p>
-          <p className="meta mt-0.5">Click the chart where momentum crosses {mode === "long" ? "above" : "below"} zero. Any flip counts.</p>
+          <p className="meta mt-0.5">Click the chart where momentum crosses {mode === "long" ? "above" : "below"} zero — any flip counts.</p>
         </div>
         <span className="pill">
           Score: {score.correct}/{score.total}
@@ -138,8 +138,8 @@ export default function TimeSeriesMomentumQuiz() {
             <div className="flex-1">
               <p className={`text-lg font-bold ${isCorrect ? "text-success" : "text-danger"}`}>{isCorrect ? "Right on it." : "Not quite."}</p>
               <p className="mt-1 text-base leading-relaxed text-foreground/90">
-                Every solid dot is a bar where momentum flipped {mode === "long" ? "positive" : "negative"}.
-                Any of them counted. Your click is the dashed line.
+                Every solid dot is a bar where momentum actually flipped {mode === "long" ? "positive" : "negative"} —
+                any of them counted. Your click is the dashed line.
               </p>
               <button type="button" onClick={nextRound} className="btn btn-primary mt-3">
                 <PlayIcon className="size-3.5" />

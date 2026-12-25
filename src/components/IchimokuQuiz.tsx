@@ -69,7 +69,7 @@ export default function IchimokuQuiz() {
   if (!mode || matching.length === 0) {
     return (
       <div className="rounded-2xl border border-border bg-surface p-5 text-center">
-        <p className="text-muted">That run didn&apos;t produce a clean crossover. Try another.</p>
+        <p className="text-muted">That run didn&apos;t produce a clean crossover — try another.</p>
         <button type="button" onClick={nextRound} className="btn btn-outline mt-3">
           New chart
         </button>
@@ -83,7 +83,7 @@ export default function IchimokuQuiz() {
         <div>
           <p className="text-lg font-bold text-foreground">Spot the {mode === "buy" ? "bullish" : "bearish"} TK cross</p>
           <p className="meta mt-0.5">
-            Click the chart where Tenkan crosses {mode === "buy" ? "above" : "below"} Kijun. Any crossing counts.
+            Click the chart where Tenkan crosses {mode === "buy" ? "above" : "below"} Kijun — any crossing counts.
           </p>
         </div>
         <span className="pill">
@@ -122,8 +122,8 @@ export default function IchimokuQuiz() {
             <div className="flex-1">
               <p className={`text-lg font-bold ${isCorrect ? "text-success" : "text-danger"}`}>{isCorrect ? "Right on it." : "Not quite."}</p>
               <p className="mt-1 text-base leading-relaxed text-foreground/90">
-                Every solid dot is a bar where Tenkan crossed {mode === "buy" ? "above" : "below"} Kijun.
-                Any of them counted. Your click is the dashed line.
+                Every solid dot is a bar where Tenkan actually crossed {mode === "buy" ? "above" : "below"} Kijun —
+                any of them counted. Your click is the dashed line.
               </p>
               <button type="button" onClick={nextRound} className="btn btn-primary mt-3">
                 <PlayIcon className="size-3.5" />

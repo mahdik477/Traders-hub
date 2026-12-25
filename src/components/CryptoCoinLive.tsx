@@ -48,11 +48,9 @@ export default function CryptoCoinLive({ id, name, symbol }: { id: string; name:
         </p>
         <SaveButton kind="coin" id={id} name={name} variant="label" />
       </div>
-      {quote && quote.points.length > 1 && (
-        <div className="relative mt-3 h-24">
-          <PriceChart data={quote.points} color="#e0b44a" variant="small" live={!quote.delayed} />
-        </div>
-      )}
+      <div className="mt-3 h-24">
+        <PriceChart data={quote?.points ?? [0, 0]} color="#e0b44a" variant="small" live={Boolean(quote) && !quote?.delayed} placeholder={!quote} />
+      </div>
     </div>
   );
 }

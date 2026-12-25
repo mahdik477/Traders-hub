@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import ToolDirectory from "@/components/ToolDirectory";
 import { getSection } from "@/lib/sections";
+import { TOOL_CATEGORY_ORDER } from "@/lib/tool-types";
 import { tools } from "@/lib/tools";
 import PageIntro from "@/components/PageIntro";
 
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: "Do you rank tools by results?",
-    a: "No. This is a directory. We do not score accuracy, returns or how often a tool's users make money. Tools are grouped by type. Inside a type we set some positions by hand, then sort by name.",
+    a: "No. This is a directory. We do not score accuracy, returns or how often a tool's users make money. The order puts forex and gold tools first, then the rest by name.",
   },
   {
     q: "Why is a price missing?",
@@ -27,13 +28,21 @@ const faqs = [
 ];
 
 export default function ToolsPage() {
+  const categoryCount = TOOL_CATEGORY_ORDER.filter((id) => tools.some((tool) => tool.category === id)).length;
+
   return (
     <>
-      <PageIntro title={<>{section.title}</>} lede={<>Compare the tools traders use, like charts, journals, backtesting and hosting.</>} />
+      <PageIntro eyebrow="Trading tools" title={<>{section.title}</>} lede={<>Compare the tools traders use, like charts, journals, backtesting and hosting.</>} />
 
-      <p className="meta mt-3 max-w-2xl">
-        Every tool here uses an affiliate link, so we may earn a commission. Prices come from each tool&apos;s own site
-        on the date shown in its listing, so they may have changed. Taxes may be added at checkout.
+      <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border">
+        <Fact value={String(tools.length)} label="Tools listed" />
+        <Fact value={String(categoryCount)} label="Categories" />
+      </dl>
+
+      <p className="meta mt-4 max-w-2xl">
+        Descriptions are in our own words. Prices are copied from each provider&apos;s site on the date
+        in that listing, and a blank price means we could not confirm one. Fees change, and taxes may
+        be added at checkout.
       </p>
 
       <div className="mt-8">
@@ -61,5 +70,14 @@ export default function ToolsPage() {
         </div>
       </section>
     </>
+  );
+}
+
+function Fact({ value, label }: { value: string; label: string }) {
+  return (
+    <div className="bg-surface px-4 py-3">
+      <dt className="eyebrow">{label}</dt>
+      <dd className="mt-1 text-lg font-semibold tracking-tight text-foreground">{value}</dd>
+    </div>
   );
 }

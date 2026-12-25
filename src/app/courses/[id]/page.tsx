@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: PageProps<"/courses/[id]">): 
   const provider = course ? null : getProvider(id);
   const entry = course ?? provider;
   if (!entry) return {};
-  const title = `${entry.name}: ${getSection("courses").title}`;
+  const title = `${entry.name} — ${getSection("courses").title}`;
   const description = entry.tagline ?? `${entry.name} trading course: what it covers, formats and pricing.`;
   const image = { url: `/api/og/course/${entry.id}`, width: 1200, height: 630, alt: `${entry.name} on Tola` };
   return {
@@ -89,7 +89,7 @@ export default async function CourseOrProviderPage({ params }: PageProps<"/cours
       </Link>
 
       {/* Hero */}
-      <div className="relative mt-5 overflow-hidden rounded-2xl border border-border bg-surface p-6 sm:p-8">
+      <div className="detail-hero relative mt-5 overflow-hidden rounded-2xl border border-border bg-surface p-6 sm:p-8">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-24 -top-24 size-64 rounded-full bg-accent/20 blur-3xl"
@@ -172,7 +172,7 @@ export default async function CourseOrProviderPage({ params }: PageProps<"/cours
           {provider.name}&apos;s courses
         </h2>
         <p className="meta mt-2">
-          {provider.name} sells these separately rather than as one course. Pick whichever fits
+          {provider.name} sells these separately rather than as one course — pick whichever fits
           what you&apos;re after.
         </p>
         <ul className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -203,7 +203,7 @@ export default async function CourseOrProviderPage({ params }: PageProps<"/cours
                   className="btn btn-primary relative z-10 mt-5 w-full"
                 >
                   View course
-                  <span className="sr-only">: {course.name}</span>
+                  <span className="sr-only"> — {course.name}</span>
                 </Link>
               </li>
             );

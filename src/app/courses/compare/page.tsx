@@ -13,6 +13,7 @@ export default function CompareCoursesPage() {
   return (
     <>
       <PageIntro
+        eyebrow="Courses"
         back={{ href: "/courses", label: "All courses" }}
         title={<>Compare courses</>}
         lede={<>Compare courses side by side on price, platforms and what&apos;s included.</>}
