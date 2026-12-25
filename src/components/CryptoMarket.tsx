@@ -184,8 +184,8 @@ function CoinGrid({
 }) {
   return (
     <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-      {coins.map((coin, index) => (
-        <li key={coin.id} className="sg-in" style={{ animationDelay: `${index * 55}ms` }}>
+      {coins.map((coin) => (
+        <li key={coin.id}>
           <CoinTile
             coin={coin}
             quote={payload?.quotes[coin.id]}
@@ -332,11 +332,10 @@ function Lessons() {
         Six short points. Meme coins are a different thing from Bitcoin, and most of the difference is risk.
       </p>
       <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {MEME_LESSONS.map((lesson, index) => (
+        {MEME_LESSONS.map((lesson) => (
           <li
             key={lesson.title}
-            className="sg-in rounded-2xl border border-border bg-surface p-4"
-            style={{ animationDelay: `${index * 45}ms` }}
+            className="rounded-2xl border border-border bg-surface p-4"
           >
             <h3 className="text-sm font-semibold text-foreground">{lesson.title}</h3>
             <p className="mt-2 text-sm leading-6 text-muted">{lesson.body}</p>

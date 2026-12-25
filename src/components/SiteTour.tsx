@@ -31,7 +31,7 @@ type Step = {
 
 const STEPS: Step[] = [
   {
-    title: "Want a quick tour?",
+    title: "Quick tour?",
     text: "First time here? A one-minute tour shows you where everything is.",
   },
   {
@@ -136,6 +136,7 @@ export default function SiteTour() {
   }, []);
 
   const next = useCallback(() => {
+    setAuto(false);
     if (index >= steps.length - 1) finish();
     else setIndex(index + 1);
   }, [index, steps.length, finish]);
@@ -176,7 +177,10 @@ export default function SiteTour() {
   // The tour belongs to the homepage; close quietly if the person leaves it.
   useEffect(() => {
     if (!open || pathname === "/") return;
-    const timer = window.setTimeout(() => setOpen(false), 0);
+    const timer = window.setTimeout(() => {
+      markTourSeen();
+      setOpen(false);
+    }, 0);
     return () => window.clearTimeout(timer);
   }, [open, pathname]);
 
@@ -303,11 +307,29 @@ export default function SiteTour() {
   const first = index === 0;
   const welcome = first && !step.targets;
 
+  if (quiet) {
+    return (
+      <div
+        role="region"
+        aria-label="Site tour"
+        className="tour-quiet flex items-center gap-2 rounded-lg border border-border-strong bg-surface p-2 pl-4 text-foreground"
+      >
+        <p className="mr-auto text-sm font-medium">{step.title}</p>
+        <button type="button" onClick={finish} className="btn whitespace-nowrap px-3 text-muted hover:text-foreground">
+          No thanks
+        </button>
+        <button type="button" onClick={next} className="btn btn-primary whitespace-nowrap px-3">
+          Start tour
+        </button>
+      </div>
+    );
+  }
+
   return (
-    <div className={quiet ? "tour-quiet" : "tour-root"} data-tour-open={quiet ? undefined : ""}>
+    <div className="tour-root" data-tour-open="">
       {/* Swallows clicks so tapping the dimmed page does nothing. */}
-      {!quiet && <div className="tour-blocker" aria-hidden="true" />}
-      {quiet ? null : targeted ? (
+      <div className="tour-blocker" aria-hidden="true" />
+      {targeted ? (
         <div
           className="tour-spot"
           aria-hidden="true"
@@ -317,26 +339,22 @@ export default function SiteTour() {
         <div className="tour-dim" aria-hidden="true" />
       )}
       <div
-        className={quiet ? undefined : targeted ? "tour-place" : "tour-centre"}
+        className={targeted ? "tour-place" : "tour-centre"}
         style={targeted ? { top: card?.top ?? 0, left: card?.left ?? 0, visibility: card ? "visible" : "hidden" } : undefined}
       >
         <div
           ref={cardRef}
           role="dialog"
-          aria-modal={quiet ? undefined : true}
+          aria-modal="true"
           aria-labelledby="tour-title"
           aria-describedby="tour-text"
           tabIndex={-1}
           className="tour-card rounded-2xl border border-border-strong bg-surface p-5 text-foreground shadow-2xl outline-none"
         >
           <div className="flex items-start justify-between gap-3">
-            {quiet ? (
-              <span />
-            ) : (
-              <p className="eyebrow">
-                Step {index + 1} of {steps.length}
-              </p>
-            )}
+            <p className="eyebrow">
+              Step {index + 1} of {steps.length}
+            </p>
             <button
               type="button"
               onClick={finish}

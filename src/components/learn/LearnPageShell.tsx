@@ -32,7 +32,7 @@ export default function LearnPageShell({
         Back to Learn
       </Link>
 
-      <header className="detail-hero mt-5 overflow-hidden rounded-2xl border border-border bg-surface">
+      <header className="mt-5 overflow-hidden rounded-2xl border border-border bg-surface">
         <div className="p-5 sm:p-7">
           <div className="flex flex-wrap items-center gap-2">
             <span className="pill">

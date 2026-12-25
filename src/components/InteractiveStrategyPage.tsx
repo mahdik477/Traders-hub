@@ -367,7 +367,7 @@ export default function InteractiveStrategyPage({
       <p className="meta mt-10 max-w-3xl">
         This page describes how {s.name} is traditionally defined and taught. It is not a
         recommendation to use it, not financial advice, and not a claim that it will make you money.
-        Markets involve real risk of loss. See the full{" "}
+        Past performance does not indicate future results, and you can lose money. See the full{" "}
         <a href="/disclaimer" className="text-accent hover:underline">
           disclaimer
         </a>

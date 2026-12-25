@@ -77,7 +77,14 @@ export default function SignalGroupStage({
   lede: string;
 }) {
   return (
-    <Suspense fallback={<p className="text-sm text-muted">Loading groups…</p>}>
+    <Suspense
+      fallback={
+        <>
+          <LandingCopy lede={lede} />
+          <p className="mt-8 text-sm text-muted">Loading groups…</p>
+        </>
+      }
+    >
       <Stage groups={groups} lede={lede} />
     </Suspense>
   );
@@ -338,9 +345,9 @@ function Stage({ groups, lede }: { groups: SignalGroupView[]; lede: string }) {
         <section ref={resultsRef} aria-labelledby="sg-results-heading" className="mt-8">
           {/* The count sits right after the heading, not pushed to the far edge. */}
           <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-            <h2 id="sg-results-heading" className="sg-display text-3xl sm:text-4xl">
+            <h1 id="sg-results-heading" className="sg-display text-3xl sm:text-4xl">
               {room.savedOnly ? "Saved groups" : room.market === "all" ? "Search" : SHORT[room.market]}
-            </h2>
+            </h1>
             <p className="readout">
               {filtered.length === 0
                 ? "0 groups"

@@ -55,7 +55,7 @@ export default async function FirmPage({ params }: PageProps<"/funded-accounts/[
       <BackToFirmsLink />
 
       <TrackView kind="firm" id={firm.id} />
-      <header className="detail-hero mt-5 overflow-hidden rounded-2xl border border-border bg-surface p-5 sm:p-7">
+      <header className="mt-5 overflow-hidden rounded-2xl border border-border bg-surface p-5 sm:p-7">
         <div className="flex flex-wrap items-center gap-4">
           <FirmBadge name={firm.name} logo={firm.logo} logoBg={firm.logoBg} size="lg" />
           <div className="min-w-0 flex-1">

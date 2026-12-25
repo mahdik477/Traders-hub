@@ -60,8 +60,8 @@ export default function AboutPage() {
           </h2>
           <p className="mt-3">
             Some links are affiliate links. If you sign up through one, that company may pay us a commission, at no extra
-            cost to you. Partners are marked &ldquo;Recommended&rdquo; and listed first. The label means we work with
-            them. It does not mean their results are better.
+            cost to you. In most sections, partners are marked &ldquo;Recommended&rdquo; and listed first. That does
+            not mean their results are better. Every tool on the Tools page uses an affiliate link.
           </p>
         </section>
 

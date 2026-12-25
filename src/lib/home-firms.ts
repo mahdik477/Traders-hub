@@ -1,5 +1,5 @@
-// Rows for the homepage price table: the lowest full-price challenge at each
-// partner firm. Full price first; a code price is only ever shown under it.
+// Rows for the homepage price table: the lowest-priced account at every
+// partner firm, A to Z, so no partner is picked over another. Full price first; a code price is only ever shown under it.
 
 import type { FirmView } from "./propfirm-types";
 import type { Account } from "./propfirm-filters";
@@ -19,8 +19,6 @@ export type HomeFirmRow = {
   monthly: boolean;
 };
 
-const ROWS = 8;
-
 export function homeFirmRows(
   firms: FirmView[],
   partnerIds: readonly string[],
@@ -28,7 +26,6 @@ export function homeFirmRows(
 ): HomeFirmRow[] {
   const rows: HomeFirmRow[] = [];
   for (const id of partnerIds) {
-    if (rows.length === ROWS) break;
     const firm = firms.find((f) => f.id === id);
     if (!firm) continue;
     const priced = accountsOf(firm).flatMap((a) => {

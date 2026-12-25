@@ -456,17 +456,7 @@ body {
   pointer-events: none;
 }
 
-.broker-panel {
-  transition:
-    transform 180ms ease,
-    border-color 180ms ease,
-    box-shadow 180ms ease;
-}
-
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .broker-panel:hover {
-    border-color: var(--color-border-strong);
-  }
   .broker-tab-indicator {
     transition:
       left 280ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -475,7 +465,6 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .broker-panel,
   .broker-tab-indicator {
     transition: none;
     animation: none;
@@ -483,8 +472,7 @@ body {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .broker-card,
-  .tool-card {
+  .broker-card {
     animation: broker-rise 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
   .broker-wait {
@@ -500,7 +488,6 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .broker-card,
-  .tool-card,
   .broker-in,
   .broker-wait {
     animation: none;
@@ -682,19 +669,7 @@ input.signal-filter-search {
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .hero-intro {
-    animation: hero-in 680ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-  /* The top of the homepage shows straight away: fading it in left the first
-     second of a visit looking like an empty dark screen. */
-  .hero-copy .hero-intro {
-    animation: none;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .hero-intro,
   .lift-card {
     animation: none;
   }
@@ -1060,31 +1035,6 @@ body:has(.explore-sheet[open]) {
   }
 }
 
-/* Hero search box: the cycling example text cross-fades (opacity only);
-   the box itself lifts 1px on hover. */
-.hero-search-example {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  opacity: 0;
-  transition: opacity 220ms ease;
-}
-
-/* The incoming line waits for the outgoing one to finish fading, so the
-   two never overlap. */
-.hero-search-example.is-on {
-  position: relative;
-  opacity: 1;
-  transition-delay: 240ms;
-}
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .hero-search:hover {
-    transform: translateY(-1px);
-  }
-}
-
 /* ---- Page cross-fade (React <ViewTransition default="page"> in layout.tsx)
    Old page fades out, new one fades in and rises 6px. The sticky header is
    named so it stays put instead of fading with the page. Reduced motion:
@@ -1130,10 +1080,6 @@ body:has(.explore-sheet[open]) {
 
 /* Below-the-fold sections skip style, layout and paint until they're near
    the viewport. The intrinsic size keeps the scrollbar honest (CLS 0). */
-.cv-auto {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 560px;
-}
 
 /* ---- Compare page (PropFirmCompare.tsx) -------------------------------------- */
 .compare-scroll {
@@ -2437,7 +2383,8 @@ body:has(.explore-sheet[open]) {
 .tour-quiet {
   position: fixed;
   right: 0.75rem;
-  bottom: calc(5rem + env(safe-area-inset-bottom));
+  bottom: calc(4.5rem + env(safe-area-inset-bottom));
+  left: 0.75rem;
   z-index: 40;
 }
 
@@ -2445,6 +2392,7 @@ body:has(.explore-sheet[open]) {
   .tour-quiet {
     right: 1.5rem;
     bottom: 1.5rem;
+    left: auto;
   }
 }
 

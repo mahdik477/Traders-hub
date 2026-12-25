@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: "Do you rank tools by results?",
-    a: "No. This is a directory. We do not score accuracy, returns or how often a tool's users make money. The order puts forex and gold tools first, then the rest by name.",
+    a: "No. This is a directory. We do not score accuracy, returns or how often a tool's users make money. Tools are grouped by type. Inside a type we set some positions by hand, then sort by name.",
   },
   {
     q: "Why is a price missing?",
@@ -32,8 +32,8 @@ export default function ToolsPage() {
       <PageIntro title={<>{section.title}</>} lede={<>Compare the tools traders use, like charts, journals, backtesting and hosting.</>} />
 
       <p className="meta mt-3 max-w-2xl">
-        Every tool here uses an affiliate link, so we may earn a commission. Prices come from each tool&apos;s own site,
-        and taxes may be added at checkout.
+        Every tool here uses an affiliate link, so we may earn a commission. Prices come from each tool&apos;s own site
+        on the date shown in its listing, so they may have changed. Taxes may be added at checkout.
       </p>
 
       <div className="mt-8">

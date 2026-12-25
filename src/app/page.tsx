@@ -100,11 +100,11 @@ export default function Home(): JSX.Element {
         <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
           <div>
             <h2 id="prices-heading" className="section-title">
-              What a prop firm challenge costs
+              What a prop firm account costs
             </h2>
             <p className="meta mt-1 max-w-2xl">
-              The lowest-priced challenge at {rows.length} firms we partner with, in A to Z order. We may earn a
-              commission if you sign up.
+              The lowest-priced account at the {rows.length} firms we partner with, in A to Z order. We may earn a
+              commission if you sign up. Some firms charge another fee after you pass, so check the firm&apos;s page.
             </p>
           </div>
           <Link href="/funded-accounts" className="inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4">

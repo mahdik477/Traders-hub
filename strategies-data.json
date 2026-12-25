@@ -1669,7 +1669,7 @@
         },
         {
           "title": "Watch for absorption as a reversal signal",
-          "detail": "Absorption is aggressive buying or selling that fails to move price through a level, positive delta isn't automatically bullish if price can't make new highs on it. This is one of the highest-value, hardest-to-fake signals in order flow reading."
+          "detail": "Absorption is aggressive buying or selling that fails to move price through a level. Positive delta isn't automatically bullish if price can't make new highs on it. This is one of the highest-value, hardest-to-fake signals in order flow reading."
         },
         {
           "title": "Use a breakout with rising cumulative delta as confirmation",
@@ -2343,7 +2343,7 @@
         },
         {
           "title": "Go multi-timeframe if you trade one",
-          "detail": "On the daily chart, mark retracement levels from the highest/lowest prices over the last 5–20 days; on the 4-hour or 1-hour chart, do the same over a shorter 2–7 day window. Each timeframe's add another independent set of levels to check for overlap."
+          "detail": "On the daily chart, mark retracement levels from the highest/lowest prices over the last 5–20 days; on the 4-hour or 1-hour chart, do the same over a shorter 2–7 day window. Each timeframe adds another independent set of levels to check for overlap."
         },
         {
           "title": "Identify where levels cluster",

@@ -68,7 +68,7 @@ export default async function ToolPage({ params }: PageProps<"/tools/[slug]">) {
       <ToolBackLink />
       <TrackView kind="tool" id={tool.slug} />
 
-      <header className="detail-hero mt-5 overflow-hidden rounded-2xl border border-border bg-surface">
+      <header className="mt-5 overflow-hidden rounded-2xl border border-border bg-surface">
         <div className="flex flex-col gap-5 p-5 sm:flex-row sm:items-start sm:p-6">
           <ToolLogo name={tool.name} logo={tool.logo} size="lg" priority />
           <div className="min-w-0 flex-1">

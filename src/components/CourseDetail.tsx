@@ -146,7 +146,7 @@ export default function CourseDetail({
       </Link>
 
       {/* Hero */}
-      <div className="detail-hero relative mt-5 overflow-hidden rounded-2xl border border-border bg-surface p-6 sm:p-8">
+      <div className="relative mt-5 overflow-hidden rounded-2xl border border-border bg-surface p-6 sm:p-8">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-24 -top-24 size-64 rounded-full bg-accent/20 blur-3xl"

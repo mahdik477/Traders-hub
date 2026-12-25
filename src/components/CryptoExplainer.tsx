@@ -132,11 +132,11 @@ export default function CryptoExplainer() {
       </p>
       <ol className="mt-5 grid grid-cols-1 gap-3">
         {PIECES.map((piece, index) => (
-          <li key={piece.title} className="sg-in" style={{ animationDelay: `${index * 40}ms` }}>
+          <li key={piece.title}>
             <PieceRow index={index + 1} piece={piece} />
           </li>
         ))}
-        <li className="sg-in" style={{ animationDelay: `${PIECES.length * 40}ms` }}>
+        <li>
           <details className="group rounded-2xl border border-border bg-surface open:border-accent/40">
             <summary className="flex min-h-11 cursor-pointer list-none items-start gap-3 px-4 py-4 sm:items-center sm:px-5 [&::-webkit-details-marker]:hidden">
               <Number n={PIECES.length + 1} />

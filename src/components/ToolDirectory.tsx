@@ -89,7 +89,7 @@ function Directory({ tools, initialQuery }: { tools: ToolView[]; initialQuery: s
         />
       </label>
 
-      <div className="mt-4 -mx-1 flex gap-2 overflow-x-auto px-1 pb-1 sm:flex-wrap sm:overflow-visible" role="tablist" aria-label="Tool categories">
+      <div className="mt-4 -mx-1 flex gap-2 overflow-x-auto px-1 pb-1 sm:flex-wrap sm:overflow-visible" role="group" aria-label="Tool categories">
         <CategoryChip
           label="All"
           count={tools.length}
@@ -152,8 +152,7 @@ function CategoryChip({
   return (
     <button
       type="button"
-      role="tab"
-      aria-selected={pressed}
+      aria-pressed={pressed}
       onClick={onClick}
       className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-lg border px-3 text-sm font-medium transition-colors duration-150 ${
         pressed
@@ -187,7 +186,7 @@ function ToolRow({ tool, listingQuery }: { tool: ToolView; listingQuery: string 
           {tool.platforms.length > 0 && <p className="mt-1 text-sm text-subtle">{tool.platforms.join(", ")}</p>}
         </div>
         <p className="mt-1.5 text-sm font-semibold text-foreground sm:mt-0 sm:text-right">
-          {price ? (/^free/i.test(price) ? price : <>From {price}</>) : <span className="font-normal text-muted">Price not listed</span>}
+          {price ? (/^(free|from)\b/i.test(price) ? price : <>From {price}</>) : <span className="font-normal text-muted">Price not listed</span>}
         </p>
       </div>
       <div className="relative z-10 shrink-0">
