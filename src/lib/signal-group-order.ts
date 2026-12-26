@@ -1,0 +1,24 @@
+import type { SignalGroupView } from "@/lib/signal-group-types";
+
+// One number per page load. Every group keeps its place while someone moves
+// between pages, markets and filters, and a reload gives a new order.
+const SEED = Math.floor(Math.random() * 2 ** 32);
+
+/** Mixes the seed with a group's slug into a repeatable random-looking number. */
+function shuffleKey(slug: string): number {
+  let hash = SEED;
+  for (let i = 0; i < slug.length; i += 1) {
+    hash = Math.imul(hash ^ slug.charCodeAt(i), 0x5bd1e995);
+    hash ^= hash >>> 15;
+  }
+  hash = Math.imul(hash ^ (hash >>> 13), 0xc2b2ae35);
+  return (hash ^ (hash >>> 16)) >>> 0;
+}
+
+/** Recommended groups first, everyone else in random order. */
+export function randomSignalOrder(groups: SignalGroupView[]): SignalGroupView[] {
+  return groups
+    .map((group) => ({ group, key: shuffleKey(group.slug) }))
+    .sort((a, b) => Number(b.group.recommended) - Number(a.group.recommended) || a.key - b.key)
+    .map(({ group }) => group);
+}

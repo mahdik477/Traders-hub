@@ -94,9 +94,11 @@ export type SignalGroupView = {
   recommended: boolean;
   /** Optional callout on the card and detail page. Null when the listing has none. */
   depositBonusNote: string | null;
+  /** How we are connected to this group. Always shown, never behind a tap. */
+  partnerNote: string | null;
 };
 
-/** Recommended listings stay first. Everyone else keeps rank, then name. */
+/** Build-time order only. The page itself uses randomSignalOrder (signal-group-order.ts). */
 export function compareSignalGroupsListed(a: SignalGroupView, b: SignalGroupView): number {
   if (a.recommended !== b.recommended) return a.recommended ? -1 : 1;
   return a.rank - b.rank || a.name.localeCompare(b.name);

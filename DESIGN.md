@@ -12,6 +12,16 @@ listing data files are never touched by design work.
 
 ---
 
+
+## Homepage (Dec 2026)
+
+The homepage (`src/app/page.tsx`, `src/components/home/`) is a huge barred
+"Tola", one search line and eight equal panels, one open at a time. Square
+corners, flat colour, huge numbers. **No slogans or intro sentences:** only
+names, numbers, facts and required notes. No section is given more room than
+another. Older notes below about the homepage (aurora, search box) describe
+the previous version.
+
 ## 1. The three directions we considered
 
 **A. Trading Floor Noir** — black and champagne gold, graph-paper textures,
