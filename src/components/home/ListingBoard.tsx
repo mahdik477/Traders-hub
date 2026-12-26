@@ -15,12 +15,12 @@ export type BoardItem = {
 };
 
 const ROWS = 5;
-const EVERY_MS = 2200;
+const EVERY_MS = 3000;
 
 /**
- * Real listings from every section, one row changing at a time like a
- * departures board. Stops while the pointer or keyboard focus is on it, when
- * paused, and under reduced motion. The order is fixed and mixes the sections
+ * Real listings from every section. The whole board flips to the next five
+ * every three seconds, like a departures board. Stops only when paused, while
+ * keyboard focus is on a row, and under reduced motion. The order is fixed and mixes the sections
  * evenly: it is not a ranking.
  */
 export default function ListingBoard({ items }: { items: BoardItem[] }) {
@@ -40,19 +40,15 @@ export default function ListingBoard({ items }: { items: BoardItem[] }) {
   return (
     <div
       className={styles.board}
-      onPointerEnter={(event) => event.pointerType === "mouse" && setHeld(true)}
-      onPointerLeave={() => setHeld(false)}
-      onFocus={(event) => setHeld(event.target.matches(":focus-visible"))}
+      onFocus={(event) => setHeld(event.target.matches("a:focus-visible"))}
       onBlur={() => setHeld(false)}
     >
       <ul>
         {Array.from({ length: Math.min(ROWS, items.length) }, (_, row) => {
-          // Turn n replaces row n (going round), with the next unseen listing.
-          const changes = Math.floor((turn + ROWS - 1 - row) / ROWS);
-          const item = items[(row + changes * ROWS) % items.length];
+          const item = items[(turn * ROWS + row) % items.length];
           return (
             <li key={row} data-tone={item.tone}>
-              <Link key={item.href} href={item.href} className={changes > 0 ? styles.flip : undefined}>
+              <Link key={item.href} href={item.href} className={turn > 0 ? styles.flip : undefined} style={{ animationDelay: `${row * 70}ms` }}>
                 <i aria-hidden="true" />
                 <span>
                   <b>{item.name}</b>

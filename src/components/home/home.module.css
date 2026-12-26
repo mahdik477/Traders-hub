@@ -83,7 +83,7 @@
 }
 .flip {
   transform-origin: top;
-  animation: flip 0.5s var(--ease);
+  animation: flip 0.5s var(--ease) backwards;
 }
 .pause {
   position: absolute;
