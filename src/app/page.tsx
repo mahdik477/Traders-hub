@@ -13,12 +13,14 @@ import { sortBrokers } from "@/lib/broker-filters";
 import { memeCommunities } from "@/lib/memecoin-communities";
 import { formatCommunityDate } from "@/lib/memecoin-community-types";
 import { tools } from "@/lib/tools";
-import { TOOL_CATEGORY_LABELS } from "@/lib/tool-types";
-import { strategies } from "@/lib/strategies";
+import { TOOL_CATEGORY_LABELS, toolPriceLabel } from "@/lib/tool-types";
+import { strategiesInDisplayOrder, strategies } from "@/lib/strategies";
+import { STRATEGY_CATEGORY_LABELS } from "@/lib/strategy-types";
 import { LEARN_TOPICS } from "@/lib/learn-topics";
 import Wordmark from "@/components/home/Wordmark";
 import HomeSearch from "@/components/home/HomeSearch";
 import HomePanels, { type HomePanel } from "@/components/home/HomePanels";
+import ListingBoard, { type BoardItem } from "@/components/home/ListingBoard";
 import FeeSlider, { type FeeFirm } from "@/components/home/FeeSlider";
 import HomeLogo from "@/components/home/HomeLogo";
 import { CandleDiagram, CrossoverDrawing } from "@/components/home/visuals";
@@ -90,6 +92,69 @@ const redditName = (url: string | null, name: string) => url?.match(/reddit\.com
 const onePerCategory = tools.filter((tool, i) => tool.logo && tools.findIndex((t) => t.logo && t.category === tool.category) === i).slice(0, 8);
 
 const brokerCount = (category: string) => brokers.filter((broker) => broker.category === category).length;
+
+const money = (amount: number, currency: string) =>
+  new Intl.NumberFormat("en-US", { style: "currency", currency, maximumFractionDigits: Number.isInteger(amount) ? 0 : 2 }).format(amount);
+
+/** Spread `count` picks evenly through a list, so no end of it is favoured. */
+function spread<T>(list: T[], count: number): T[] {
+  if (list.length <= count) return list;
+  return Array.from({ length: count }, (_, i) => list[Math.floor((i * list.length) / count)]);
+}
+
+/** Listings for the board next to the name: the same number from each section,
+ *  mixed together. Only facts we already show on the listing itself. */
+function boardItems(): BoardItem[] {
+  const each = 8;
+  // Group names are the owners' own words, so names that read as a promise
+  // stay off the homepage. So does the partner group, whose page explains the tie.
+  const plainName = (name: string) =>
+    name.length <= 24 && /^[\w .&'-]+$/.test(name) && !/profit|accura|win|guarant|sure|free|vip|pip|million|king|best|rich|money|master|\bpro\b|\bfat\b|100/i.test(name);
+  const groups: BoardItem[][] = [
+    spread(LEARN_TOPICS, each).map((topic) => ({ href: `/learn/${topic.slug}`, name: topic.shortTitle, fact: "Free", section: "Learn", tone: "ivory" })),
+    spread(memeGroups, each).map((group) => ({
+      href: `/crypto/communities/${group.slug}`,
+      name: redditName(group.url, group.name),
+      fact: group.memberCount?.replace(/ subscribers$/, " members") ?? "",
+      section: "Crypto",
+      tone: "ink",
+    })),
+    spread(brokers.filter((b) => b.minDeposit != null && b.minDeposit > 0), each).map((b) => ({
+      href: `/brokers/${b.id}`,
+      name: b.name,
+      fact: `${money(b.minDeposit!, b.currency)} min deposit`,
+      section: "Brokers",
+      tone: "ochre",
+    })),
+    spread(strategiesInDisplayOrder.filter((s) => s.name.length <= 28), each).map((s) => ({
+      href: `/strategies/${s.slug}`,
+      name: s.name,
+      fact: STRATEGY_CATEGORY_LABELS[s.category].split(" / ")[0],
+      section: "Strategies",
+      tone: "bronze",
+    })),
+    spread(courses.filter((c) => c.pricing[0]?.price), each).map((c) => ({ href: `/courses/${c.id}`, name: c.name, fact: c.pricing[0].price ?? "", section: "Courses", tone: "umber" })),
+    spread(signalGroups.filter((g) => g.memberCount && !g.recommended && plainName(g.name)), each).map((g) => ({
+      href: `/signal-groups/${g.slug}`,
+      name: g.name,
+      fact: g.memberCount ?? "",
+      section: "Signal Groups",
+      tone: "sand",
+    })),
+    spread(propFirms, each).map((firm) => {
+      const sizes = allAccounts(firm).map((a) => a.size);
+      return {
+        href: `/funded-accounts/${firm.id}`,
+        name: firm.name,
+        fact: sizes.length ? `${money(Math.max(...sizes), "USD").replace(/,000$/, "K").replace(/,000K$/, "M")} max account` : "",
+        section: "Prop Firms",
+        tone: "gold",
+      };
+    }),
+    spread(tools.filter((t) => toolPriceLabel(t)), each).map((t) => ({ href: `/tools/${t.slug}`, name: t.name, fact: toolPriceLabel(t) ?? "", section: "Tools", tone: "stone" })),
+  ];
+  return Array.from({ length: each }, (_, i) => groups.map((group) => group[i])).flat().filter((item) => item?.fact);
+}
 
 function Panel({ count, fact, href, also, note, children }: {
   count: number;
@@ -322,7 +387,10 @@ export default function Home() {
   return (
     <div className={styles.home}>
       <h1 className="sr-only">{SITE_NAME}</h1>
-      <Wordmark text={SITE_NAME} />
+      <div className={styles.top}>
+        <Wordmark text={SITE_NAME} />
+        <ListingBoard items={boardItems()} />
+      </div>
       <HomeSearch />
       <HomePanels panels={panels} />
     </div>

@@ -10,15 +10,104 @@
   /* The panels size themselves from this, not from the window. */
   container-type: inline-size;
 }
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(32px, 4vw, 72px);
+  /* The same gold line as the one under the name, with clear space around it,
+     so the name doesn't start straight under the menu bar. */
+  padding-top: 26px;
+  border-top: 3px solid #e9b949;
+}
 .mark {
   display: block;
   width: 100%;
-  /* The same gold line as the one under the name, with clear space around it,
-     so the name doesn't start straight under the menu bar. */
-  box-sizing: content-box;
-  padding-top: 26px;
-  border-top: 3px solid #e9b949;
-  height: min(35vw, 56svh);
+  height: min(22vw, 46svh);
+}
+
+.board {
+  position: relative;
+  min-width: 0;
+}
+.board ul {
+  height: 100%;
+  display: grid;
+  grid-auto-rows: minmax(0, 1fr);
+}
+.board li {
+  overflow: hidden;
+  perspective: 600px;
+}
+.board li + li {
+  border-top: 1px solid #3a3222;
+}
+.board a {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+}
+.board i {
+  width: 10px;
+  height: 62%;
+  background: var(--tone);
+  box-shadow: inset 0 0 0 1px rgb(233 185 73 / 0.35);
+}
+.board b,
+.board small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.board b {
+  font: 600 clamp(17px, 1.5vw, 24px) / 1.25 var(--font-heading);
+  letter-spacing: -0.02em;
+  color: #f8f3e6;
+}
+.board small {
+  font-size: 13px;
+  line-height: 1.35;
+  color: #b9ae98;
+}
+.board em {
+  font: 600 clamp(15px, 1.25vw, 20px) var(--font-heading);
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  color: #e9b949;
+}
+.board a:hover b {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.flip {
+  transform-origin: top;
+  animation: flip 0.5s var(--ease);
+}
+.pause {
+  position: absolute;
+  right: -12px;
+  bottom: -66px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: #b9ae98;
+  cursor: pointer;
+}
+.pause:hover {
+  color: #f8f3e6;
+}
+.pause svg {
+  width: 18px;
+  height: 18px;
+}
+@keyframes flip {
+  from {
+    opacity: 0;
+    transform: rotateX(-88deg);
+  }
 }
 .search {
   display: block;
@@ -60,14 +149,14 @@
 .panel:not([data-open]):hover {
   filter: brightness(1.09);
 }
-.panel[data-tone="ivory"] { --tone: #f6efdd; }
-.panel[data-tone="gold"] { --tone: #e9b949; --sub: #46370f; }
-.panel[data-tone="umber"] { --tone: #3d2b0b; }
-.panel[data-tone="sand"] { --tone: #f0d79a; }
-.panel[data-tone="ochre"] { --tone: #c98d2b; --sub: #2f220a; }
-.panel[data-tone="ink"] { --tone: #1d180d; }
-.panel[data-tone="stone"] { --tone: #e4d8ba; }
-.panel[data-tone="bronze"] { --tone: #6b460c; }
+.home [data-tone="ivory"] { --tone: #f6efdd; }
+.home [data-tone="gold"] { --tone: #e9b949; --sub: #46370f; }
+.home [data-tone="umber"] { --tone: #3d2b0b; }
+.home [data-tone="sand"] { --tone: #f0d79a; }
+.home [data-tone="ochre"] { --tone: #c98d2b; --sub: #2f220a; }
+.home [data-tone="ink"] { --tone: #1d180d; }
+.home [data-tone="stone"] { --tone: #e4d8ba; }
+.home [data-tone="bronze"] { --tone: #6b460c; }
 .panel:is([data-tone="umber"], [data-tone="ink"], [data-tone="bronze"]) {
   --fg: #f8f3e6;
   --sub: #dccda6;
@@ -498,8 +587,20 @@
     margin-top: -0.75rem;
   }
   .mark {
+    width: 84%;
+    height: 32vw;
+  }
+  .top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
     padding-top: 20px;
-    height: 38vw;
+  }
+  .board ul {
+    grid-auto-rows: 54px;
+  }
+  /* Three rows on a phone, so the sections stay close to the top. */
+  .board li:nth-child(n + 4) {
+    display: none;
   }
   .row {
     flex-direction: column;
