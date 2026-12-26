@@ -6,20 +6,23 @@
 .home {
   --ease: cubic-bezier(0.25, 0.8, 0.25, 1);
   --tab: 76px;
-  margin-top: -1.5rem;
+  /* Cancels the page padding, so the lines start at the menu bar. */
+  margin-top: -3.5rem;
   /* The panels size themselves from this, not from the window. */
   container-type: inline-size;
 }
 .mark {
   display: block;
   width: 100%;
-  height: min(35vw, 58svh);
+  /* Letters plus the lines above them. Read by Wordmark.tsx, so keep it in px. */
+  --drop: 76px;
+  height: calc(min(35vw, 58svh) + var(--drop));
 }
 .search {
   display: block;
   width: 100%;
-  height: 68px;
-  margin-top: 22px;
+  height: 62px;
+  margin-top: 16px;
   border-top: 3px solid #e9b949;
   text-align: left;
   font: 600 26px var(--font-heading);
@@ -35,7 +38,7 @@
 .row {
   display: flex;
   height: 620px;
-  margin-top: 14px;
+  margin-top: 8px;
   overflow: hidden;
 }
 .panel {
@@ -490,10 +493,11 @@
 
 @media (max-width: 1180px) {
   .home {
-    margin-top: -1.75rem;
+    margin-top: -3.5rem;
   }
   .mark {
-    height: 38vw;
+    --drop: 52px;
+    height: calc(38vw + var(--drop));
   }
   .row {
     flex-direction: column;
@@ -603,5 +607,11 @@
   .home * {
     animation: none !important;
     transition: none !important;
+  }
+}
+/* The page padding is smaller below 640px. */
+@media (max-width: 639px) {
+  .home {
+    margin-top: -2.5rem;
   }
 }
