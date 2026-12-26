@@ -16,8 +16,6 @@ const mix = (a: Rgb, b: Rgb, k: number): Rgb => [
 
 /**
  * The site name, drawn as gold vertical bars with a light moving across them.
- * Thin lines run down from the menu bar and turn into the bars, so the name
- * hangs from the top of the page instead of starting abruptly.
  * The canvas is decoration: the page's real <h1> sits next to it. Bars rise
  * once, then only the light moves. It stops when off screen, in a hidden tab
  * or under reduced motion.
@@ -29,7 +27,7 @@ export default function Wordmark({ text }: { text: string }) {
     const canvas = ref.current;
     const ctx = canvas?.getContext("2d");
     const mask = document.createElement("canvas");
-    const maskCtx = mask.getContext("2d", { willReadFrequently: true });
+    const maskCtx = mask.getContext("2d");
     if (!canvas || !ctx || !maskCtx) return;
 
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -37,9 +35,6 @@ export default function Wordmark({ text }: { text: string }) {
     let width = 0;
     let height = 0;
     let textWidth = 0;
-    let count = 0;
-    /** Where the letters start under each bar, in px. */
-    let tops: number[] = [];
     let started = performance.now();
     let pointer: number | null = null;
     let light = 0.2;
@@ -50,6 +45,7 @@ export default function Wordmark({ text }: { text: string }) {
     const draw = (now: number) => {
       if (!width || !height || !mask.width) return;
       const ratio = canvas.width / width;
+      const count = Math.round(Math.max(46, Math.min(120, textWidth / 11)));
       const step = textWidth / count;
       const seconds = (now - started) / 1000;
       const goal = pointer ?? 0.5 + 0.42 * Math.sin(seconds * 0.45 - 1);
@@ -72,19 +68,6 @@ export default function Wordmark({ text }: { text: string }) {
       ctx.globalCompositeOperation = "destination-in";
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.drawImage(mask, 0, 0);
-
-      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      ctx.globalCompositeOperation = "source-over";
-      tops.forEach((top, i) => {
-        const at = (i + 0.5) / count;
-        const drop = still ? 1 : 1 - (1 - Math.max(0, Math.min(1, (seconds - at * 0.7) / 0.9))) ** 4;
-        const glow = Math.exp(-((at - light) ** 2) / 0.028);
-        const fade = ctx.createLinearGradient(0, 0, 0, top);
-        fade.addColorStop(0, "rgba(233,185,73,0.04)");
-        fade.addColorStop(1, `rgba(${mix(GOLD, LIGHT, glow).join(",")},${0.4 + glow * 0.5})`);
-        ctx.fillStyle = fade;
-        ctx.fillRect(i * step + step * 0.4 - 0.5, 0, 1, top * drop);
-      });
     };
 
     const loop = (now: number) => {
@@ -99,7 +82,8 @@ export default function Wordmark({ text }: { text: string }) {
     const resize = () => {
       const ratio = Math.min(window.devicePixelRatio || 1, 2);
       width = canvas.clientWidth;
-      height = canvas.clientHeight;
+      // The drawing area only: clientHeight also counts the padding above it.
+      height = canvas.clientHeight - parseFloat(getComputedStyle(canvas).paddingTop);
       if (!width || !height) return;
       for (const target of [canvas, mask]) {
         target.width = Math.round(width * ratio);
@@ -110,21 +94,10 @@ export default function Wordmark({ text }: { text: string }) {
       const box = maskCtx.measureText(text);
       const w = box.actualBoundingBoxLeft + box.actualBoundingBoxRight;
       const h = box.actualBoundingBoxAscent + box.actualBoundingBoxDescent;
-      // The space above the letters is where the lines hang (--drop in the CSS).
-      const room = height - (parseFloat(getComputedStyle(canvas).getPropertyValue("--drop")) || 0);
-      const scale = Math.min(width / w, room / h);
+      const scale = Math.min(width / w, height / h);
       maskCtx.font = `700 ${200 * scale}px ${family}`;
       maskCtx.fillText(text, box.actualBoundingBoxLeft * scale, box.actualBoundingBoxAscent * scale + (height - h * scale));
       textWidth = w * scale;
-      count = Math.round(Math.max(46, Math.min(120, textWidth / 11)));
-      const { data } = maskCtx.getImageData(0, 0, mask.width, mask.height);
-      tops = Array.from({ length: count }, (_, i) => {
-        const x = Math.min(mask.width - 1, Math.round((i + 0.4) * (textWidth / count) * ratio));
-        let y = 0;
-        while (y < mask.height && data[(y * mask.width + x) * 4 + 3] < 128) y++;
-        // No letter under this bar (the gap between two letters): no line.
-        return y === mask.height ? 0 : y / ratio;
-      });
       draw(performance.now());
     };
 
