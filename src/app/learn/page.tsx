@@ -2,9 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getSection } from "@/lib/sections";
 import { LEARN_TOPICS } from "@/lib/learn-topics";
-import { BookIcon, ChevronRightIcon } from "@/components/icons";
 import { DoneTick, ProgressSummary } from "@/components/ProgressBits";
-import PageIntro from "@/components/PageIntro";
 
 const section = getSection("learn");
 
@@ -13,67 +11,40 @@ export const metadata: Metadata = {
   description: section.summary,
 };
 
+// Plain type on a flat block, like Learn on the homepage. No icons, and no
+// lesson numbers: the list is already in order.
 export default function LearnPage() {
   return (
     <div>
-      <PageIntro
-        size="lg"
-        eyebrow="Beginner guides"
-        title={<>{section.title}</>}
-        lede={<>Free lessons on how trading works, for complete beginners. Go in order or jump to what you need.</>}
-      >
-        <div className="flex flex-wrap items-center gap-3">
-            <Link href={`/learn/${LEARN_TOPICS[0].slug}`} className="btn btn-primary">
-              <BookIcon className="size-4" />
-              Start with part 1
-            </Link>
-            <Link href="/strategies" className="btn btn-outline">
-              Already know the basics? Try a strategy
-            </Link>
-          </div>
-      </PageIntro>
+      <header className="border-t-[3px] border-[var(--color-gold)] pt-6">
+        <h1 className="lesson-title">{section.title}</h1>
+        <p className="mt-3 text-lg text-muted">{LEARN_TOPICS.length} free lessons, in order</p>
+        <ProgressSummary kind="learn" ids={LEARN_TOPICS.map((t) => t.slug)} noun="lessons" className="mt-6 max-w-xl" hideWhenEmpty />
+      </header>
 
-      <div className="mt-6 border-t border-border pt-10">
-        <h2 className="section-title">The 9 parts</h2>
-        <ProgressSummary kind="learn" ids={LEARN_TOPICS.map((t) => t.slug)} noun="parts" className="mt-4 max-w-xl" hideWhenEmpty />
-        <p className="mt-2 max-w-xl text-muted">Built to go in order, but every part stands on its own if you already know the earlier ones.</p>
+      <ol className="lesson-slab mt-8 px-5 py-2 sm:px-8 sm:py-4">
+        {LEARN_TOPICS.map((topic) => (
+          <li key={topic.slug} className="border-t border-black/20 first:border-t-0">
+            <Link
+              href={`/learn/${topic.slug}`}
+              className="group grid gap-x-10 gap-y-2 py-5 sm:py-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_4.5rem] lg:items-baseline"
+            >
+              <h2 className="lesson-row-title decoration-2 underline-offset-[6px] group-hover:underline">{topic.title}</h2>
+              <p className="text-base leading-relaxed text-[#5c4d2c]">{topic.summary}</p>
+              <p className="flex items-center gap-3 text-sm font-semibold lg:flex-col lg:items-end lg:gap-1.5">
+                {topic.readMinutes} min
+                <DoneTick kind="learn" id={topic.slug} />
+              </p>
+            </Link>
+          </li>
+        ))}
+      </ol>
 
-        <ol className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {LEARN_TOPICS.map((topic, i) => {
-            const Icon = topic.icon;
-            return (
-              <li key={topic.slug}>
-                <Link
-                  href={`/learn/${topic.slug}`}
-                  className="lift-card kit-panel listing-card group flex h-full gap-4 p-5"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="shrink-0 text-3xl font-bold text-border-strong sm:text-4xl"
-                    style={{ fontFamily: "var(--font-heading)" }}
-                  >
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <span className="flex size-9 items-center justify-center rounded-lg bg-accent/12 text-accent">
-                      <Icon className="size-4.5" />
-                    </span>
-                    <h3 className="mt-2.5 flex flex-wrap items-center gap-2 text-lg font-bold text-foreground group-hover:text-accent">
-                      {topic.title}
-                      <DoneTick kind="learn" id={topic.slug} />
-                    </h3>
-                    <p className="mt-1 text-sm leading-relaxed text-muted">{topic.summary}</p>
-                    <span className="meta mt-3 flex items-center gap-1 text-accent">
-                      {topic.readMinutes} min
-                      <ChevronRightIcon className="size-3.5 transition-transform group-hover:translate-x-0.5" />
-                    </span>
-                  </div>
-                </Link>
-              </li>
-            );
-          })}
-        </ol>
-      </div>
+      <p className="mt-8">
+        <Link href="/strategies" className="btn btn-outline">
+          See strategies
+        </Link>
+      </p>
     </div>
   );
 }

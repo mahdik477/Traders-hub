@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ScaleIcon } from "@/components/icons";
 
 // Drag the leverage slider and watch how little of a position's actual
 // value you'd need to put up as margin — and how that same multiplier
@@ -19,8 +18,7 @@ export default function LeverageMarginExplainer() {
 
   return (
     <div className="kit-panel overflow-hidden">
-      <div className="flex items-center gap-2.5 border-b border-border bg-surface-2 px-5 py-3.5">
-        <ScaleIcon className="size-5 text-accent" />
+      <div className="border-b border-border bg-surface-2 px-5 py-3.5">
         <p className="text-lg font-bold text-foreground">Leverage &amp; margin, visualised</p>
       </div>
 

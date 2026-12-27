@@ -25,6 +25,15 @@ and required notes. On the map no section is given more room than
 another. Older notes below about the homepage (aurora, search box) describe
 the previous version.
 
+## Numbers and icons (Dec 2026)
+
+No decorative numbering (01, 02, 03 or numbered circles) and no generic icons
+beside headings, cards or list items: both read as template design. Keep
+numbers that say something (prices, counts, minutes, progress) and icons that
+do a job (close, search, back, open/shut, save, the phone menu). Use plain
+bold type, a firm's own logo, or real data instead. Learn is the first
+section done this way (`lesson-title`, `lesson-slab` in `globals.css`).
+
 ## 1. The three directions we considered
 
 **A. Trading Floor Noir** — black and champagne gold, graph-paper textures,

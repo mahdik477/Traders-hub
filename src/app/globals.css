@@ -694,6 +694,35 @@ input.signal-filter-search {
   color: var(--color-foreground);
 }
 
+/* Learn: big plain type and one flat ivory block, the colours Learn has on
+   the homepage. */
+.lesson-title {
+  font: 700 clamp(2.5rem, 6vw, 4.5rem) / 1 var(--font-heading);
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.lesson-row-title {
+  font: 600 clamp(1.5rem, 2.4vw, 2rem) / 1.12 var(--font-heading);
+  letter-spacing: -0.03em;
+}
+
+.lesson-slab {
+  background: #f6efdd;
+  color: #1a1408;
+}
+
+.lesson-slab a:focus-visible {
+  outline: 3px solid #1a1408;
+  outline-offset: 2px;
+}
+
+.lesson-slab .badge-success {
+  border-color: transparent;
+  background: #1f5c36;
+  color: #f6efdd;
+}
+
 .title-rule::after {
   content: "";
   display: block;

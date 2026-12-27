@@ -66,7 +66,7 @@ export default function OrdersAndLeveragePage() {
               },
               {
                 term: "Stop order",
-                definition: "Becomes a market order once price reaches your trigger level. Commonly used for stop-losses (see part 7).",
+                definition: "Becomes a market order once price reaches your trigger level. Commonly used for stop-losses (see Risk Management).",
               },
               {
                 term: "Stop-limit order",
