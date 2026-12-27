@@ -11,7 +11,7 @@ import Picker from "@/components/Picker";
 import FilterPanel from "@/components/FilterPanel";
 import SaveButton from "@/components/SaveButton";
 import SignalGroupBonusNote from "@/components/SignalGroupBonusNote";
-import { randomSignalOrder } from "@/lib/signal-group-order";
+import { randomSignalOrder, useSignalOrderSeed } from "@/lib/signal-group-order";
 import { signalGroupSummary } from "@/lib/signal-group-summary";
 import { signalFiltersFromSearch, signalGroupMatchesFilters } from "@/lib/signal-group-filters";
 import { savedStore } from "@/lib/local-store";
@@ -197,21 +197,22 @@ function Stage({ groups, lede }: { groups: SignalGroupView[]; lede: string }) {
     return [...set].sort((a, b) => a.localeCompare(b));
   }, [groups]);
 
+  const seed = useSignalOrderSeed();
   const filtered = useMemo(() => {
     const list = groups.filter((group) => {
       if (room.savedOnly && !savedIds.has(group.slug)) return false;
       if (!signalGroupMatchesFilters(group, room)) return false;
       return matchesQuery(group, room.query);
     });
-    return room.sort === "random" ? randomSignalOrder(list) : list.sort((a, b) => compareGroups(a, b, room.sort));
-  }, [groups, room, savedIds]);
+    return room.sort === "random" ? randomSignalOrder(list, seed) : list.sort((a, b) => compareGroups(a, b, room.sort));
+  }, [groups, room, savedIds, seed]);
 
   const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE));
   const page = Math.min(room.page, pageCount);
   const slice = filtered.slice((page - 1) * PAGE, page * PAGE);
   const spotlight = useMemo(
-    () => randomSignalOrder(groups).slice(0, SPOTLIGHT),
-    [groups],
+    () => randomSignalOrder(groups, seed).slice(0, SPOTLIGHT),
+    [groups, seed],
   );
   const featured = useMemo(() => groups.filter((group) => group.recommended), [groups]);
 
@@ -240,7 +241,7 @@ function Stage({ groups, lede }: { groups: SignalGroupView[]; lede: string }) {
       <section
         className={
           landing
-            ? "aurora-hero relative -mx-4 overflow-hidden px-4 pb-16 pt-10 sm:-mx-6 sm:px-6 sm:pb-20 sm:pt-16 lg:-mx-8 lg:px-8"
+            ? "aurora-hero relative -mx-4 overflow-hidden px-4 pb-8 pt-8 sm:-mx-6 sm:px-6 sm:pb-10 sm:pt-10 lg:-mx-8 lg:px-8"
             : ""
         }
       >
@@ -306,7 +307,7 @@ function Stage({ groups, lede }: { groups: SignalGroupView[]; lede: string }) {
       {landing ? (
         <>
           {featured.length > 0 && (
-            <section aria-labelledby="sg-featured-heading" className="mt-10 sm:mt-14">
+            <section aria-labelledby="sg-featured-heading" className="mt-4 sm:mt-6">
               <div className="max-w-xl">
                 <p className="eyebrow">Partner</p>
                 <h2 id="sg-featured-heading" className="sg-display mt-2 text-[1.75rem] sm:text-4xl">
@@ -738,7 +739,7 @@ function MiniCard({
           </h3>
         </SignalGroupBonusNote>
       </div>
-      {group.partnerNote && <p className="mt-2 text-xs leading-5 text-muted">{group.partnerNote}</p>}
+      {group.partnerNote && <p className="mt-2 text-sm font-medium leading-5 text-accent">{group.partnerNote}</p>}
       <p className="sg-card-members mt-3 flex items-center gap-1.5 font-mono text-sm text-muted">
         <Users className="size-3.5" aria-hidden="true" />
         {group.memberCount ?? "Members not listed"}
@@ -880,7 +881,7 @@ function GroupDrawer({
               </h2>
             </SignalGroupBonusNote>
           </div>
-          {group.partnerNote && <p className="mt-2 text-sm text-foreground">{group.partnerNote}</p>}
+          {group.partnerNote && <p className="mt-2 text-sm font-medium text-accent">{group.partnerNote}</p>}
           <p className="mt-2 text-sm text-muted">
             This is the group&apos;s own name. It is not a result we checked. The letters are a placeholder, not the
             group&apos;s logo.
