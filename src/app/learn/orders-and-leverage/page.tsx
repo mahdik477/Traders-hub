@@ -118,7 +118,7 @@ export default function OrdersAndLeveragePage() {
         <p className="mt-6 text-lg leading-relaxed text-foreground/90">
           This is the single most common way new traders lose more than they expected to — not
           because leverage is a trick, but because it&apos;s easy to size a position by how much
-          margin it uses rather than by how much you&apos;d actually lose if it goes wrong. Part 7
+          margin it uses rather than by how much you&apos;d actually lose if it goes wrong. The Risk Management lesson
           is entirely about fixing that habit before it costs anything.
         </p>
       </section>
