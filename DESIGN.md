@@ -15,10 +15,13 @@ listing data files are never touched by design work.
 
 ## Homepage (Dec 2026)
 
-The homepage (`src/app/page.tsx`, `src/components/home/`) is a huge barred
-"Tola", one search line and eight equal panels, one open at a time. Square
-corners, flat colour, huge numbers. **No slogans or intro sentences:** only
-names, numbers, facts and required notes. No section is given more room than
+The homepage (`src/app/page.tsx`, `src/components/home/`) is a big barred
+"Tola" on its own, one search line, a map of all eight sections (each tile is
+one big link) and four blocks with something from a section already open.
+Nothing is hidden behind a click and nothing changes by itself: an accordion
+and a flipping board were both tried and dropped. Square corners, flat colour,
+huge numbers. **No slogans or intro sentences:** only names, numbers, facts
+and required notes. On the map no section is given more room than
 another. Older notes below about the homepage (aurora, search box) describe
 the previous version.
 

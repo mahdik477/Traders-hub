@@ -55,7 +55,7 @@ export default function FeeSlider({ firms, sizes }: { firms: FeeFirm[]; sizes: n
           <span key={n}>{short(n)}</span>
         ))}
       </div>
-      <ul className={styles.fees} style={{ "--rows": Math.min(SHOWN, ranked.length) } as React.CSSProperties}>
+      <ul className={styles.fees}>
         {firms.map((firm) => {
           const place = ranked.findIndex((row) => row.firm.id === firm.id);
           const shown = place >= 0 && place < SHOWN;
