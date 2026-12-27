@@ -24,10 +24,10 @@ function shuffleKey(slug: string, seed: number): number {
   return (hash ^ (hash >>> 16)) >>> 0;
 }
 
-/** Recommended groups first, everyone else in random order. */
-export function randomSignalOrder(groups: SignalGroupView[], seed: number): SignalGroupView[] {
+/** Random order. With `partnerFirst`, the partner group leads it. */
+export function randomSignalOrder(groups: SignalGroupView[], seed: number, partnerFirst = false): SignalGroupView[] {
   return groups
     .map((group) => ({ group, key: shuffleKey(group.slug, seed) }))
-    .sort((a, b) => Number(b.group.recommended) - Number(a.group.recommended) || a.key - b.key)
+    .sort((a, b) => (partnerFirst ? Number(b.group.recommended) - Number(a.group.recommended) : 0) || a.key - b.key)
     .map(({ group }) => group);
 }

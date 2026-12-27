@@ -204,17 +204,17 @@ function Stage({ groups, lede }: { groups: SignalGroupView[]; lede: string }) {
       if (!signalGroupMatchesFilters(group, room)) return false;
       return matchesQuery(group, room.query);
     });
-    return room.sort === "random" ? randomSignalOrder(list, seed) : list.sort((a, b) => compareGroups(a, b, room.sort));
+    return room.sort === "random" ? randomSignalOrder(list, seed, room.market === "gold") : list.sort((a, b) => compareGroups(a, b, room.sort));
   }, [groups, room, savedIds, seed]);
 
   const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE));
   const page = Math.min(room.page, pageCount);
   const slice = filtered.slice((page - 1) * PAGE, page * PAGE);
   const spotlight = useMemo(
-    () => randomSignalOrder(groups, seed).slice(0, SPOTLIGHT),
+    // The partner group stays off the main page. It leads the gold market only.
+    () => randomSignalOrder(groups.filter((group) => !group.recommended), seed).slice(0, SPOTLIGHT),
     [groups, seed],
   );
-  const featured = useMemo(() => groups.filter((group) => group.recommended), [groups]);
 
   const landing =
     room.market === "all" &&
@@ -241,7 +241,7 @@ function Stage({ groups, lede }: { groups: SignalGroupView[]; lede: string }) {
       <section
         className={
           landing
-            ? "aurora-hero relative -mx-4 overflow-hidden px-4 pb-8 pt-8 sm:-mx-6 sm:px-6 sm:pb-10 sm:pt-10 lg:-mx-8 lg:px-8"
+            ? "aurora-hero relative -mx-4 overflow-hidden px-4 pb-16 pt-10 sm:-mx-6 sm:px-6 sm:pb-20 sm:pt-16 lg:-mx-8 lg:px-8"
             : ""
         }
       >
@@ -306,29 +306,6 @@ function Stage({ groups, lede }: { groups: SignalGroupView[]; lede: string }) {
 
       {landing ? (
         <>
-          {featured.length > 0 && (
-            <section aria-labelledby="sg-featured-heading" className="mt-4 sm:mt-6">
-              <div className="max-w-xl">
-                <p className="eyebrow">Partner</p>
-                <h2 id="sg-featured-heading" className="sg-display mt-2 text-[1.75rem] sm:text-4xl">
-                  At the top of the list
-                </h2>
-                <p className="mt-3 text-sm leading-6 text-muted">
-                  We put our partner first. That is not a score of trading results.
-                </p>
-              </div>
-              <ul className="listing-grid mt-5">
-                {featured.map((group) => (
-                  <li key={group.slug}>
-                    <ChoiceBeam active>
-                      <MiniCard group={group} onOpen={() => openPanel(group.slug)} />
-                    </ChoiceBeam>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-
           <section aria-labelledby="sg-markets-heading" className="mt-14 sm:mt-20">
             <div className="max-w-xl">
               <p className="eyebrow">Markets</p>
@@ -417,7 +394,7 @@ function Stage({ groups, lede }: { groups: SignalGroupView[]; lede: string }) {
             <ul key={`${room.market}-${page}-${room.query}-${room.sort}`} className="sg-page listing-grid mt-5">
               {slice.map((group, index) => (
                 <li key={group.slug} className="sg-in" style={{ animationDelay: `${index * 45}ms` }}>
-                  <ChoiceBeam active={group.recommended}>
+                  <ChoiceBeam active={group.recommended && room.market === "gold"}>
                     <MiniCard group={group} market={room.market} onOpen={() => openPanel(group.slug)} />
                   </ChoiceBeam>
                 </li>
@@ -435,6 +412,9 @@ function Stage({ groups, lede }: { groups: SignalGroupView[]; lede: string }) {
           <p className="mt-6 max-w-xl text-[13px] leading-5 text-subtle">
             Member counts are snapshots. A larger number is not a better group, and the order is not a score of
             results.
+            {room.market === "gold" &&
+              room.sort === "random" &&
+              " Our partner m.04fx comes first in gold. We earn commission if you deposit with VT Markets."}
           </p>
         </section>
       )}
@@ -656,8 +636,8 @@ function Spotlight({
             Six from the list
           </h2>
           <p className="mt-3 text-sm leading-6 text-muted">
-            Our partner group, then five picked at random. Reload for another random five. The member number on each
-            card is a snapshot, not a ranking.
+            Six picked at random. Reload for another six. The member number on each card is a snapshot, not a
+            ranking.
           </p>
         </div>
         <div className="hidden gap-2 sm:flex">
@@ -688,9 +668,7 @@ function Spotlight({
         <ul className="sg-look-row">
           {groups.map((group) => (
             <li key={group.slug} className="w-[min(78vw,18rem)] shrink-0 snap-start">
-              <ChoiceBeam active={group.recommended}>
-                <MiniCard group={group} onOpen={() => onOpen(group.slug)} />
-              </ChoiceBeam>
+              <MiniCard group={group} onOpen={() => onOpen(group.slug)} />
             </li>
           ))}
         </ul>
@@ -739,7 +717,7 @@ function MiniCard({
           </h3>
         </SignalGroupBonusNote>
       </div>
-      {group.partnerNote && <p className="mt-2 text-sm font-medium leading-5 text-accent">{group.partnerNote}</p>}
+      {group.partnerNote && <p className="mt-2 text-sm leading-5 text-muted">{group.partnerNote}</p>}
       <p className="sg-card-members mt-3 flex items-center gap-1.5 font-mono text-sm text-muted">
         <Users className="size-3.5" aria-hidden="true" />
         {group.memberCount ?? "Members not listed"}
@@ -881,7 +859,7 @@ function GroupDrawer({
               </h2>
             </SignalGroupBonusNote>
           </div>
-          {group.partnerNote && <p className="mt-2 text-sm font-medium text-accent">{group.partnerNote}</p>}
+          {group.partnerNote && <p className="mt-2 text-sm text-muted">{group.partnerNote}</p>}
           <p className="mt-2 text-sm text-muted">
             This is the group&apos;s own name. It is not a result we checked. The letters are a placeholder, not the
             group&apos;s logo.
@@ -1122,7 +1100,7 @@ function matchesQuery(group: SignalGroupView, query: string): boolean {
 }
 
 // Name and member count are plain sorts: the partner group gets no special
-// place in them. Only the random order puts it first (randomSignalOrder).
+// place in them. Only the random order in gold puts it first.
 function compareGroups(a: SignalGroupView, b: SignalGroupView, sort: SortKey): number {
   if (sort === "members") {
     const av = memberValue(a.memberCount);

@@ -49,7 +49,7 @@ export default function SignalGroupDetail({ group }: { group: SignalGroupView })
                   {group.name}
                 </h1>
               </SignalGroupBonusNote>
-              {group.partnerNote && <p className="mt-2 text-sm font-medium leading-6 text-accent">{group.partnerNote}</p>}
+              {group.partnerNote && <p className="mt-2 text-sm leading-6 text-muted">{group.partnerNote}</p>}
               <p className="mt-1 text-sm text-muted">Telegram signal group</p>
               <p className="mt-1 text-xs leading-5 text-muted">
                 This is the group&apos;s own name. It is not a result we checked.
