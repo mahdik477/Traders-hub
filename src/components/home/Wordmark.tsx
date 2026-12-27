@@ -15,12 +15,12 @@ const mix = (a: Rgb, b: Rgb, k: number): Rgb => [
 ];
 
 /**
- * The site name, drawn as gold vertical bars with a light moving across them.
+ * A word (the site name, or a section), drawn as gold vertical bars with a light moving across them.
  * The canvas is decoration: the page's real <h1> sits next to it. Bars rise
  * once, then only the light moves. It stops when off screen, in a hidden tab
  * or under reduced motion.
  */
-export default function Wordmark({ text }: { text: string }) {
+export default function Wordmark({ text, className = styles.mark }: { text: string; className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -141,5 +141,5 @@ export default function Wordmark({ text }: { text: string }) {
     };
   }, [text]);
 
-  return <canvas ref={ref} aria-hidden="true" className={styles.mark} />;
+  return <canvas ref={ref} aria-hidden="true" className={className} />;
 }

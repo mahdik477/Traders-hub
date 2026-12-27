@@ -1,7 +1,6 @@
 "use client";
 
 import { useId, useMemo, useState } from "react";
-import { CalculatorIcon } from "@/components/icons";
 
 // A real, live risk:reward + position-size calculator — type in three
 // prices and an account size, see the ratio and the suggested position
@@ -34,9 +33,8 @@ export default function RiskRewardCalculator() {
   }, [entry, stop, target, accountSize, riskPercent]);
 
   return (
-    <div className="kit-panel overflow-hidden">
-      <div className="flex items-center gap-2.5 border-b border-border bg-surface-2 px-5 py-3.5">
-        <CalculatorIcon className="size-5 text-accent" />
+    <div className="border-t-[3px] border-[var(--color-gold)] bg-surface">
+      <div className="border-b border-border bg-surface-2 px-5 py-3.5">
         <p className="text-lg font-bold text-foreground">Risk : reward calculator</p>
       </div>
 
@@ -51,7 +49,7 @@ export default function RiskRewardCalculator() {
           </div>
         </div>
 
-        <div className="flex flex-col justify-center rounded-xl border border-border bg-background p-5">
+        <div className="flex flex-col justify-center border border-border bg-background p-5">
           {result ? (
             <>
               <div className="eyebrow">Risk : reward ratio</div>

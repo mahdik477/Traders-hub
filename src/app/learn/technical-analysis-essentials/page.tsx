@@ -31,7 +31,7 @@ export default function TechnicalAnalysisEssentialsPage() {
           itself — its history, shape and patterns — rather than from a company&apos;s financial
           results or an economy&apos;s data releases (that side is called{" "}
           <strong className="font-semibold text-foreground">fundamental analysis</strong>, covered
-          next in part 6). The idea underneath it: price already reflects everything the market
+          next). The idea underneath it: price already reflects everything the market
           currently knows, and the way price has moved in the past tends to rhyme, even if it
           never repeats exactly.
         </p>

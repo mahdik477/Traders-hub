@@ -30,7 +30,7 @@ export default function CandlesticksAndChartsPage() {
           numbers — the open, high, low and close of a period — into one shape, so a trader can
           scan hundreds of periods at a glance instead of reading a table of numbers. Each
           &quot;candle&quot; represents one fixed slice of time: one minute, one hour, one day,
-          whatever timeframe the chart is set to (more on choosing a timeframe in part 4).
+          whatever timeframe the chart is set to (more on choosing one in Timeframes &amp; Trading Styles).
         </p>
       </section>
 
@@ -110,7 +110,7 @@ export default function CandlesticksAndChartsPage() {
             Strategies section
           </Link>{" "}
           — with a live chart you can click on to test whether you&apos;d actually spot them. Good
-          next step once this part is done.
+          next step once this lesson is done.
         </p>
       </section>
 

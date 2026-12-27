@@ -33,7 +33,7 @@ export default function MarketsAndInstrumentsPage() {
         </p>
         <p className="mt-3 text-lg leading-relaxed text-foreground/90">
           Trading means buying something with the plan of selling it later for more (or selling
-          first and buying it back cheaper — more on that in the next part), rather than holding
+          first and buying it back cheaper — more on that in the next lesson), rather than holding
           it for its own sake. What you can actually trade falls into a handful of broad{" "}
           <strong className="font-semibold text-foreground">asset classes</strong>, each with its
           own rhythm, vocabulary and typical trading hours.
@@ -128,7 +128,7 @@ export default function MarketsAndInstrumentsPage() {
               },
               {
                 term: "Spread",
-                definition: "The gap between the price you can buy at (ask) and sell at (bid) — the most common built-in cost of a trade. More in part 9.",
+                definition: "The gap between the price you can buy at (ask) and sell at (bid) — the most common built-in cost of a trade. More in Costs, Fees & Platforms.",
               },
             ]}
           />
@@ -155,7 +155,7 @@ export default function MarketsAndInstrumentsPage() {
           , because that&apos;s what turns a price move into real money. We cover that properly
           in{" "}
           <Link href="/learn/risk-management" className="text-accent hover:underline">
-            part 7, Risk Management
+            the Risk Management lesson
           </Link>
           .
         </p>

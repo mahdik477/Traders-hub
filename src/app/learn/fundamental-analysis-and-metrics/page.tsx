@@ -28,7 +28,7 @@ export default function FundamentalAnalysisPage() {
           Fundamental analysis (FA) means judging whether something is worth more or less than
           its current price by looking at the real-world thing behind it — a company&apos;s
           actual financial health for a stock, an economy&apos;s actual condition for a currency.
-          It&apos;s the counterpart to the technical analysis covered in part 5: TA reads the
+          It&apos;s the counterpart to the technical analysis covered in the lesson before this: TA reads the
           chart, FA reads the business or the economy behind the chart.
         </p>
         <p className="mt-3 text-lg leading-relaxed text-foreground/90">

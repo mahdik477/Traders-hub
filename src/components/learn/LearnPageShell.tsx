@@ -1,13 +1,15 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { ChevronLeftIcon, ChevronRightIcon } from "@/components/icons";
+import { ChevronLeftIcon } from "@/components/icons";
 import TrackView from "@/components/TrackView";
 import MarkDoneButton from "@/components/MarkDoneButton";
 import { DoneTick } from "@/components/ProgressBits";
+import LessonDrawing from "@/components/learn/LessonDrawing";
+import styles from "@/components/learn/learn.module.css";
 import { LEARN_TOPICS, learnTopicIndex, type LearnTopic } from "@/lib/learn-topics";
 
 // The shared shell every /learn/<slug> page wraps its content in — hero,
-// an in-page jump nav, and a prev/next footer through the 9-part course.
+// an in-page jump nav, and a prev/next footer through the nine lessons.
 // Mirrors InteractiveStrategyPage.tsx's job for the strategies section:
 // one shell, not nine near-identical headers.
 export default function LearnPageShell({
@@ -22,7 +24,6 @@ export default function LearnPageShell({
   const index = learnTopicIndex(topic.slug);
   const prev = index > 0 ? LEARN_TOPICS[index - 1] : null;
   const next = index < LEARN_TOPICS.length - 1 ? LEARN_TOPICS[index + 1] : null;
-  const Icon = topic.icon;
 
   return (
     <div>
@@ -32,47 +33,42 @@ export default function LearnPageShell({
         Back to Learn
       </Link>
 
-      <header className="detail-hero mt-5 overflow-hidden rounded-2xl border border-border bg-surface">
-        <div className="p-5 sm:p-7">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="pill">
-              Part {index + 1} of {LEARN_TOPICS.length}
-            </span>
-            <span className="pill">{topic.readMinutes} min read</span>
+      <header className={`${styles.tone} ${styles.hero}`} data-tone={topic.tone}>
+        <div>
+          <h1 className={styles.title}>{topic.title}</h1>
+          <p className="mt-5 flex flex-wrap items-center gap-3 font-semibold">
+            {topic.readMinutes} min read
             <DoneTick kind="learn" id={topic.slug} />
-          </div>
-          <div className="mt-4 flex flex-col items-start gap-3 sm:flex-row sm:gap-4">
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-accent/12 text-accent sm:size-14 sm:rounded-2xl">
-              <Icon className="size-7" />
-            </span>
-            <div className="min-w-0">
-              <h1 className="page-title">{topic.title}</h1>
-              <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted">{topic.summary}</p>
-            </div>
-          </div>
+          </p>
         </div>
+        <LessonDrawing slug={topic.slug} />
       </header>
+      <p className="meta mt-2">Example drawing. Any prices or amounts are made up.</p>
 
-      {toc.length > 0 && (
-        <nav aria-label="Jump to section" className="mt-6 flex flex-wrap gap-2">
-          {toc.map((item) => (
-            <a
-              key={item.id}
-              href={`#${item.id}`}
-              className="inline-flex min-h-11 shrink-0 items-center rounded-full border border-border-strong bg-surface px-4 text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
-      )}
+      <div className="lg:grid lg:grid-cols-[minmax(0,48rem)_minmax(0,1fr)] lg:gap-14">
+        {toc.length > 0 && (
+          <nav aria-label="Jump to section" className="mt-6 lg:order-2 lg:mt-10">
+            <ul className="flex flex-wrap gap-x-6 lg:sticky lg:top-24 lg:block">
+              {toc.map((item) => (
+                <li key={item.id} className="lg:border-t lg:border-border">
+                  <a
+                    href={`#${item.id}`}
+                    className="inline-flex min-h-11 items-center font-medium text-foreground underline decoration-border-strong underline-offset-4 hover:decoration-accent lg:flex lg:no-underline lg:hover:underline"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+        <div className="mt-8 min-w-0 space-y-12 lg:mt-10">{children}</div>
+      </div>
 
-      <div className="mt-10 max-w-3xl space-y-12">{children}</div>
-
-      <div className="mt-10 kit-panel flex max-w-3xl flex-wrap items-center gap-3 p-4">
-        <MarkDoneButton kind="learn" id={topic.slug} label="Mark this part as done" doneLabel="Part done" />
+      <div className="mt-10 flex max-w-3xl flex-wrap items-center gap-3 border-t border-border pt-6">
+        <MarkDoneButton kind="learn" id={topic.slug} label="Mark this lesson as done" doneLabel="Lesson done" />
         <p className="meta">
-          Part {index + 1} of {LEARN_TOPICS.length}. Ticks show on the Learn page, the Start here path and My Hub.
+          Lesson {index + 1} of {LEARN_TOPICS.length}. Ticks show on the Learn page, the Start here path and My Hub.
         </p>
       </div>
 
@@ -86,45 +82,20 @@ export default function LearnPageShell({
         .
       </p>
 
-      <div className="mt-8 grid grid-cols-1 gap-3 border-t border-border pt-8 sm:grid-cols-2">
-        {prev ? (
-          <Link
-            href={`/learn/${prev.slug}`}
-            className="lift-card kit-panel flex min-h-11 items-center gap-3 p-4"
-          >
-            <ChevronLeftIcon className="size-5 shrink-0 text-muted" />
-            <span className="min-w-0">
-              <span className="meta block">Previous</span>
-              <span className="block truncate font-semibold text-foreground">{prev.title}</span>
-            </span>
-          </Link>
-        ) : (
-          <span />
-        )}
-        {next ? (
-          <Link
-            href={`/learn/${next.slug}`}
-            className="lift-card kit-panel flex min-h-11 items-center justify-end gap-3 p-4 text-right"
-          >
-            <span className="min-w-0">
-              <span className="meta block">Next</span>
-              <span className="block truncate font-semibold text-foreground">{next.title}</span>
-            </span>
-            <ChevronRightIcon className="size-5 shrink-0 text-muted" />
-          </Link>
-        ) : (
-          <Link
-            href="/learn"
-            className="lift-card flex items-center justify-end gap-3 rounded-xl border border-accent/30 bg-accent/5 p-4 text-right transition-colors hover:border-accent/50"
-          >
-            <span className="min-w-0">
-              <span className="meta block">That&apos;s the whole course</span>
-              <span className="block truncate font-semibold text-foreground">Back to Learn overview</span>
-            </span>
-            <ChevronRightIcon className="size-5 shrink-0 text-accent" />
-          </Link>
-        )}
-      </div>
+      <nav aria-label="Other lessons" className={styles.near}>
+        {prev ? <NearLesson label="Previous" topic={prev} /> : <NearLesson label="All lessons" />}
+        {next ? <NearLesson label="Next" topic={next} /> : <NearLesson label="All lessons" />}
+      </nav>
     </div>
+  );
+}
+
+/** A block to the lesson before or after, in that lesson's colour. */
+function NearLesson({ label, topic }: { label: string; topic?: LearnTopic }) {
+  return (
+    <Link href={topic ? `/learn/${topic.slug}` : "/learn"} className={styles.tone} data-tone={topic?.tone ?? "ink"}>
+      <small>{label}</small>
+      <b>{topic?.title ?? "Learn"}</b>
+    </Link>
   );
 }
