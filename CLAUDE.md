@@ -47,6 +47,8 @@ Pages built around that data (not sections, so they are not in `sections.ts`):
 | Drawdown explained | `/funded-accounts/drawdown-explained` | Static vs EOD vs intraday trailing on one synthetic chart, labelled an illustration |
 | Start here | `/start-here` | Guided path Learn → free strategies → funded accounts, with progress ticks |
 | My Hub | `/my-hub` | Profile dashboard: account card, 9-part Learn tracker, strategies being learned, "What I'm using" (self-ticked firms/brokers/courses/tools), saved listings and comparisons, alerts, recently viewed, password + account controls |
+| Pro | `/pro` | The paid plan: price (read from Stripe), what it includes, Get Pro button. Words live in `src/lib/pro/plan.ts`. Not on sale until the steps in `SETUP-PAYMENTS.md` are done |
+| Terms, Refunds and cancelling, Contact | `/terms`, `/refunds`, `/contact` | Linked in the footer; Stripe requires them. Business details come from `src/lib/business.ts` |
 | Sign in | `/sign-in` | For returning people: Google, emailed code or password via Supabase Auth. Never creates an account from a typed email. Hidden when the env variables are missing |
 | Create account | `/sign-up` | For new people: same three methods plus the benefits block. Both pages share `src/components/auth/AuthPanel.tsx` and must never reveal whether an email has an account (see the note at the top of that file) |
 | Choose a password | `/welcome/password` | Shown straight after the first emailed-code sign-in (optional, "Skip for now" sets the `tradox_pw_skip` cookie) and after a reset code |
@@ -116,8 +118,15 @@ in `src/lib/` → a directory page with filters → a detail page per listing.
   `supabase/migrations/` as files a founder runs — never applied by Claude.
   Branded auth emails: `supabase/templates/` (pasted into the Supabase
   dashboard by a founder).
-- Not set up yet (don't add without asking): Stripe (payments, only for the
-  strategies paywall later), analytics, marketing email. The per-firm alert opt-in
+- **Stripe (Pro subscriptions) is built, off until its keys are set.** People pay
+  on Stripe's hosted page; card details never touch this site. Set-up and testing:
+  `SETUP-PAYMENTS.md`. Stripe is the source of truth: `src/lib/pro/subscription.ts`
+  copies it into the `subscriptions` table, which people can read but only the
+  server can write (`SUPABASE_SECRET_KEY`, used in `src/lib/supabase/admin.ts` and
+  nowhere else). `usePro()` is for icons and labels only: anything ever locked
+  behind Pro must be checked on the server. Real payments refuse to open until
+  the business name, address and final benefits are filled in.
+- Not set up yet (don't add without asking): analytics, marketing email. The per-firm alert opt-in
   only records a preference — nothing sends email.
 - Visitor counting **is** set up ("analytics" above means anything beyond it):
   Vercel Web Analytics, no cookies (`src/components/SiteAnalytics.tsx`).

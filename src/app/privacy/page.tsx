@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE_NAME } from "@/lib/sections";
+import { PRO_NAME } from "@/lib/pro/plan";
 import PageIntro from "@/components/PageIntro";
 
 export const metadata: Metadata = { title: "Privacy Policy" };
@@ -12,6 +13,8 @@ export const metadata: Metadata = { title: "Privacy Policy" };
 //   * saved listings, comparisons, recently viewed, learning progress,
 //     "what I'm using" ticks and per-firm alert preferences, kept in the browser and — when signed in —
 //     on the person's own account rows;
+//   * Pro (Stripe): payments happen on Stripe's site. We keep only the Stripe
+//     customer number, plan status and dates (table `subscriptions`);
 //   * no marketing or alert emails are sent yet (only account emails, sent through Resend: sign-in code, confirm
 //     address, password reset); the alert tick is a recorded preference only.
 // Visits and partner-link clicks are counted without cookies by Vercel Web
@@ -30,8 +33,9 @@ export default function PrivacyPage() {
             You can use everything on {SITE_NAME} without an account and without telling us who you are.
             We count visits and clicks on partner links, without cookies, to see what people find useful. If you choose to create an account, we store the minimum needed to run it: a user id,
             your email address, and the time you confirmed you are 18 or over — plus the things you
-            choose to save or tick on the site, and a password if you choose to set one. We don&apos;t ask for or use names, photos, phone numbers or
-            payment details (see the note about Google below), we don&apos;t sell your data, and we
+            choose to save or tick on the site, and a password if you choose to set one. We don&apos;t ask for or use names, photos or phone
+            numbers (see the note about Google below). If you buy Pro, you pay on Stripe&apos;s site and we never see your
+            card number. We don&apos;t sell your data, and we
             don&apos;t send marketing email.
           </p>
         </section>
@@ -78,6 +82,13 @@ export default function PrivacyPage() {
             </li>
           </ul>
           <p className="mt-2">
+            <strong className="font-semibold text-foreground">If you buy {PRO_NAME}</strong>, you type your payment
+            details on Stripe&apos;s own page, not on ours. We send Stripe your email address and your user id, and we
+            store the customer number Stripe gives you, whether your plan is active, and the dates it renews or ends. In
+            our Stripe account we can also see your payments, the name and country you gave Stripe, and the type, last
+            four digits and expiry date of your card. We never see the full card number.
+          </p>
+          <p className="mt-2">
             An account is only created on the &ldquo;Create your account&rdquo; page, or the first time
             you continue with Google. Asking for a sign-in code on the &ldquo;Sign in&rdquo; page never
             creates one. If you sign up with a password, we email you a code to confirm the address is
@@ -117,6 +128,12 @@ export default function PrivacyPage() {
               performance of a contract with you (GDPR Article 6(1)(b)).
             </li>
             <li>
+              <strong className="font-semibold text-foreground">Payments for {PRO_NAME}</strong> — we use the details
+              above to take your payment, switch Pro on and off, and handle refunds and disputes. Legal basis:
+              performance of a contract with you (Article 6(1)(b)), and our legal duty to keep records of sales
+              (Article 6(1)(c)).
+            </li>
+            <li>
               <strong className="font-semibold text-foreground">The 18+ confirmation</strong> — the site
               is for adults and we keep a record that you told us so. Legal basis: our legitimate
               interest in not offering accounts to children (Article 6(1)(f)).
@@ -141,7 +158,7 @@ export default function PrivacyPage() {
         <section>
           <h2 className="section-title text-foreground">Who else sees it</h2>
           <p className="mt-2">
-            We don&apos;t sell, rent or trade your data to anyone. Three service providers process it on our
+            We don&apos;t sell, rent or trade your data to anyone. These service providers process it on our
             behalf, only to the extent needed to do their job:
           </p>
           <ul className="mt-2 list-disc space-y-1 pl-5">
@@ -161,6 +178,15 @@ export default function PrivacyPage() {
               &ldquo;Continue with Google&rdquo;, tells us your email address and that you signed in.
               Google&apos;s own privacy policy covers what Google itself records.
             </li>
+            <li>
+              <strong className="font-semibold text-foreground">Stripe</strong>, only if you buy {PRO_NAME}, takes the
+              payment, runs the billing page and sends receipts. It checks payments for fraud and sets its own cookies on
+              its own pages. It also uses some of this data for its own legal duties, as its{" "}
+              <a href="https://stripe.com/privacy" className="text-accent underline" rel="noreferrer">
+                privacy policy
+              </a>{" "}
+              explains.
+            </li>
           </ul>
           <p className="mt-2">
             If we start sending alert emails, we&apos;ll say here which service sends them. Our hosting
@@ -179,7 +205,8 @@ export default function PrivacyPage() {
           <h2 className="section-title text-foreground">How long we keep it</h2>
           <p className="mt-2">
             Account data: for as long as your account exists. Delete your account (see below) and everything about you
-            is removed from our database immediately — the deletion cascades through every table. If
+            is removed from our database immediately — the deletion cascades through every table. Stripe keeps records of payments
+            you made for as long as the law requires, and we can still see those in our Stripe account. If
             you simply stop using the site, we may delete accounts that have been inactive for a long
             time; we&apos;ll say so here before we start doing that.
           </p>
@@ -200,9 +227,10 @@ export default function PrivacyPage() {
             while signed in and choose &ldquo;Delete my account&rdquo;. It asks you to confirm, then
             removes your user id, email, confirmation time and every saved item, comparison, progress
             tick and alert preference, the firms, brokers, courses and tools you&apos;ve marked as ones you
-            use, and your password if you set one. There&apos;s no waiting period, and we don&apos;t keep an archive copy. The one
-            exception is Resend&apos;s own delivery records of account emails already sent to you, which it
-            keeps for a limited time.
+            use, and your password if you set one. If you&apos;re on {PRO_NAME}, it is cancelled straight away and you
+            aren&apos;t charged again. There&apos;s no waiting period, and we don&apos;t keep an archive copy. The
+            exceptions are Resend&apos;s own delivery records of account emails already sent to you, which it
+            keeps for a limited time, and Stripe&apos;s records of any payments you made.
             Anything stored only in your browser stays until you clear that browser&apos;s site data.
           </p>
         </section>

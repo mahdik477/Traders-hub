@@ -60,8 +60,9 @@ No coding.
    - **Project URL** — looks like `https://abcdefghijklmnop.supabase.co`
    - **Publishable key** — starts with `sb_publishable_…`. (If your dashboard
      only shows an **anon public** key, that works too.)
-3. **Never copy the `service_role` / secret key anywhere.** The site does not
-   need it. If it ever ends up in a file or chat, go to the same page and
+3. **Never copy the `service_role` / secret key into a file or a chat.** Sign-in
+   does not need it. Payments do: `SETUP-PAYMENTS.md` says where it goes (Vercel
+   only). If it ever ends up in a file or chat, go to the same page and
    click **Rotate**.
 
 ## Part 4 — Turn on the email code sign-in (3 min)

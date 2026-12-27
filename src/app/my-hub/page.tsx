@@ -4,6 +4,7 @@ import { hiddenFirms, propFirms } from "@/lib/propfirms";
 import { strategies } from "@/lib/strategies";
 import { SITE_NAME } from "@/lib/sections";
 import PageIntro from "@/components/PageIntro";
+import { ProTitleTag } from "@/components/pro/ProTag";
 
 export const metadata: Metadata = {
   title: "My Hub",
@@ -24,7 +25,7 @@ export default function MyHubPage() {
     <>
       <PageIntro
         eyebrow="Your account"
-        title={<>My Hub</>}
+        title={<>My Hub <ProTitleTag /></>}
         lede={<>Your progress, what you use and what you&apos;ve saved, all in one place. Free account optional.</>}
       />
       <MyHub quizCount={strategies.length} firmNames={firmNames} unlistedFirms={unlistedFirms} />

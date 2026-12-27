@@ -8,7 +8,8 @@
 --     never in these tables.
 --   * Every table has row-level security switched on, with one policy:
 --     a signed-in person can read and write ONLY rows where user_id is
---     their own id. Nobody can read anyone else's rows, including through
+--     their own id (subscriptions is read-only: only the server writes it).
+--     Nobody can read anyone else's rows, including through
 --     the public (publishable/anon) key shipped to the browser.
 --   * A person can delete everything about themselves with one call
 --     (delete_my_account), which satisfies "right to be forgotten"
@@ -158,6 +159,37 @@ drop policy if exists "own rows" on public.my_stack;
 create policy "own rows" on public.my_stack
   for all to authenticated
   using (auth.uid() = user_id) with check (auth.uid() = user_id);
+
+-- ---------------------------------------------------------------------------
+-- subscriptions: whether someone is on Pro, copied from Stripe. No card
+--   details, ever. People can READ their own row and nothing else: only the
+--   site's server (secret key) can write, otherwise anyone could make
+--   themselves Pro. One row per person for test mode and one for real
+--   payments. (Added 2026-12-27; supabase/migrations/2026-12-27-subscriptions.sql.)
+-- ---------------------------------------------------------------------------
+create table if not exists public.subscriptions (
+  user_id            uuid not null references auth.users (id) on delete cascade,
+  livemode           boolean not null,
+  stripe_customer_id text not null unique,
+  status             text not null,
+  current_period_end timestamptz,
+  cancel_at          timestamptz,
+  updated_at         timestamptz not null default now(),
+  primary key (user_id, livemode)
+);
+
+alter table public.subscriptions enable row level security;
+
+revoke all on public.subscriptions from anon, authenticated;
+grant select on public.subscriptions to authenticated;
+grant select, insert, update, delete on public.subscriptions to service_role;
+-- The payment page checks the 18+ confirmation before selling anything.
+grant select on public.profiles to service_role;
+
+drop policy if exists "read own row" on public.subscriptions;
+create policy "read own row" on public.subscriptions
+  for select to authenticated
+  using (auth.uid() = user_id);
 
 -- Nothing for anonymous visitors: the anon role gets no policies, so every
 -- query without a signed-in session returns zero rows.
