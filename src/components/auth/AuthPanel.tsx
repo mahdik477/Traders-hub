@@ -175,9 +175,8 @@ function Panel({ intent, next, errorKey }: { intent: AuthIntent; next: string; e
 function AuthCard({ intent, next, errorKey, loading }: { intent: AuthIntent; next: string; errorKey: string | null; loading: boolean }) {
   const router = useRouter();
   const isSignUp = intent === "sign-up";
-  // Returning people most likely know their password, so /sign-in starts
-  // there; new people on /sign-up don't have one yet, so it starts on the code.
-  const [mode, setMode] = useState<"code" | "password">(isSignUp ? "code" : "password");
+  // Both pages start on the password; the emailed code is one tap away.
+  const [mode, setMode] = useState<"code" | "password">("password");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -448,6 +447,21 @@ function AuthCard({ intent, next, errorKey, loading }: { intent: AuthIntent; nex
 
   const disabled = busy != null || loading;
 
+  // The header button brings everyone to /sign-up, so people who already have
+  // an account need the way to /sign-in before they start on the form.
+  const switchOnTop = isSignUp && !sent;
+  const switchPage = (
+    <>
+      {isSignUp ? "Already have an account?" : `New to ${SITE_NAME}?`}{" "}
+      <Link
+        href={authHref(isSignUp ? "/sign-in" : "/sign-up", next)}
+        className="inline-flex min-h-11 items-center font-semibold text-accent underline"
+      >
+        {isSignUp ? "Sign in" : "Create an account"}
+      </Link>
+    </>
+  );
+
   return (
     <div className="min-w-0">
       {error && (
@@ -514,12 +528,13 @@ function AuthCard({ intent, next, errorKey, loading }: { intent: AuthIntent; nex
           </div>
         ) : (
           <>
+            {switchOnTop && <p className="-mt-2 mb-2 text-center text-sm text-muted">{switchPage}</p>}
             <button
               type="button"
               onClick={google}
               disabled={disabled}
               style={{ minHeight: "3.25rem" }}
-              className="btn btn-outline w-full text-base disabled:opacity-60"
+              className="btn btn-outline btn-google w-full text-base disabled:opacity-60"
             >
               <GoogleMark />
               {busy === "google" ? "Opening Google…" : isSignUp ? "Sign up with Google" : "Continue with Google"}
@@ -532,7 +547,7 @@ function AuthCard({ intent, next, errorKey, loading }: { intent: AuthIntent; nex
             </div>
 
             <div className="seg mb-4 w-full" role="group" aria-label={isSignUp ? "How to sign up with email" : "How to sign in with email"}>
-              {(isSignUp ? (["code", "password"] as const) : (["password", "code"] as const)).map((m) => (
+              {(["password", "code"] as const).map((m) => (
                 <button
                   key={m}
                   type="button"
@@ -640,18 +655,19 @@ function AuthCard({ intent, next, errorKey, loading }: { intent: AuthIntent; nex
                 </p>
               )}
             </form>
+            {isSignUp && (
+              <p className="mt-3 text-center text-xs text-subtle">
+                We use your email only to sign you in and send account emails. See the{" "}
+                <Link href="/privacy" className="text-accent underline">
+                  privacy policy
+                </Link>
+                .
+              </p>
+            )}
           </>
         )}
 
-        <p className="mt-4 border-t border-border pt-2 text-center text-sm text-muted">
-          {isSignUp ? "Already have an account?" : `New to ${SITE_NAME}?`}{" "}
-          <Link
-            href={authHref(isSignUp ? "/sign-in" : "/sign-up", next)}
-            className="inline-flex min-h-11 items-center font-semibold text-accent underline"
-          >
-            {isSignUp ? "Sign in" : "Create an account"}
-          </Link>
-        </p>
+        {!switchOnTop && <p className="mt-4 border-t border-border pt-2 text-center text-sm text-muted">{switchPage}</p>}
       </div>
     </div>
   );

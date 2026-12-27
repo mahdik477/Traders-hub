@@ -15,9 +15,10 @@
 }
 .mark {
   display: block;
-  /* The shape of the four letters, so the drawing sits in the middle. */
-  aspect-ratio: 2.57;
-  width: min(100%, 112svh);
+  /* The shape of the word "TolaTrade". If the name changes, change this too, or
+     a gap opens above the letters. */
+  aspect-ratio: 6.4;
+  width: min(100%, 165svh);
   min-width: min(100%, 300px);
   margin: 0 auto;
 }

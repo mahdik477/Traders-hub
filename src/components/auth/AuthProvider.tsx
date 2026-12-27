@@ -61,7 +61,7 @@ function toAuthUser(u: User | null | undefined): AuthUser | null {
 
 export default function AuthProvider({ children }: { children: ReactNode }) {
   const [supabase, setSupabase] = useState<SupabaseClient | null>(null);
-  const [status, setStatus] = useState<AuthStatus>("disabled");
+  const [status, setStatus] = useState<AuthStatus>(isSupabaseConfigured() ? "loading" : "disabled");
   const [user, setUser] = useState<AuthUser | null>(null);
   // null = not checked yet, false = profile says confirmed, true = ask.
   const [needsAge, setNeedsAge] = useState<boolean | null>(null);
@@ -70,8 +70,6 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
     // Nothing configured → stay "disabled" and never download the Supabase
     // library. Otherwise load it after the page is interactive.
     if (!isSupabaseConfigured()) return;
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setStatus("loading");
 
     let cancelled = false;
     let subscription: { unsubscribe(): void } | null = null;
