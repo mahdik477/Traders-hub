@@ -655,6 +655,15 @@ function AuthCard({ intent, next, errorKey, loading }: { intent: AuthIntent; nex
                 </p>
               )}
             </form>
+            {isSignUp && (
+              <p className="mt-3 text-center text-xs text-subtle">
+                We use your email only to sign you in and send account emails. See the{" "}
+                <Link href="/privacy" className="text-accent underline">
+                  privacy policy
+                </Link>
+                .
+              </p>
+            )}
           </>
         )}
 

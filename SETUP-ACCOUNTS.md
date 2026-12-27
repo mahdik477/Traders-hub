@@ -239,7 +239,7 @@ Test with two addresses, one that has an account (A) and one that doesn't (B):
 
 ## If something doesn't work
 
-- **Sign in button never appears** → the two `NEXT_PUBLIC_…` variables are
+- **Sign up button never appears** → the two `NEXT_PUBLIC_…` variables are
   missing or misspelt in Vercel/`.env.local`, or you didn't redeploy / restart.
 - **Sign-in page says "Check your inbox" but nothing arrives** → either the
   address has no account (the page hides that on purpose — use **Create an
