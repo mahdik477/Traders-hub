@@ -29,6 +29,9 @@ Supabase → **SQL Editor** → **New query** → paste all of
    methods** and **see invoices**, then **Save**. "Manage or cancel" fails until
    this is saved once.
 
+6. **Settings → Billing → Subscriptions and emails → failed payments**: after all
+   retries fail, choose **cancel the subscription**. Our terms promise this.
+
 ## Part 3. Put the values in Vercel (5 min)
 
 Vercel → the project → **Settings → Environment Variables**. Tick **Preview**
@@ -58,13 +61,15 @@ anyone could "buy" it with Stripe's published test card.)
 
 ## Part 5. Before real payments
 
+- [ ] Ask the lawyer whether you also need the media licence and Advertiser Permit.
+- [ ] Check whether VAT applies, and say on `/pro` whether the price includes it.
 - [ ] A UAE trade licence or freelancer permit. Stripe asks for it, and the owner
       on the licence has to be the owner on the Stripe account.
 - [ ] Ask Stripe support, in writing, whether they accept the site. Their
       [banned list](https://stripe.com/legal/restricted-businesses) includes
       "funded prop trading". We only list those firms and don't sell accounts, but
       a reviewer could see it differently.
-- [ ] Fill in the business name, licence, address and a support email or phone in
+- [ ] Fill in the business name, licence, address a support email and a phone number in
       `src/lib/business.ts`, exactly as on the licence.
 - [ ] Agree what Pro includes in `src/lib/pro/plan.ts` and set
       `PRO_BENEFITS_FINAL` to `true`.
@@ -74,12 +79,12 @@ anyone could "buy" it with Stripe's published test card.)
       (`TOLATRADE`, the name on people's bank statements), and turn on emails for
       successful payments and refunds.
 
-The site won't take real payments while the business name, address, final
+The site won't take real payments while the business name, licence, address, final
 benefits or the webhook secret is missing.
 
 ## Part 6. Switch on real payments
 
-1. In Stripe's live mode, repeat Part 2 (product, price, key, customer portal).
+1. In Stripe's live mode, repeat Part 2 (product, price, key, customer portal, failed payments).
 2. **Developers → Webhooks → Add endpoint**:
    - Address: `https://www.tolatrade.com/api/stripe/webhook` (use the site's real
      address, the one that doesn't redirect).
@@ -94,6 +99,12 @@ benefits or the webhook secret is missing.
 
 - **Refund someone:** Stripe → the payment → **Refund**, then cancel their
   subscription **immediately**. Refunding alone doesn't end Pro.
+- **Raising the price or removing a benefit:** email everyone on Pro before their
+  next payment. The terms promise it, and nothing sends it automatically.
+- **Someone was charged twice:** the site ends the second subscription by itself,
+  but you have to refund that payment in Stripe.
+- **Someone asks for their data to be erased:** after they delete their account,
+  also delete the customer in Stripe.
 - **Someone paid but isn't Pro:** Stripe → Developers → Webhooks → look for
   failed messages and choose **Resend**.
 - **A key leaked:** replace it straight away in Stripe or Supabase, then update

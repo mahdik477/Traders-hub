@@ -258,6 +258,16 @@ body {
   }
 }
 
+/* The Google button on /sign-up and /sign-in: lighter, so it stands out from the dark card. */
+.btn-outline.btn-google {
+  background: rgb(255 255 255 / 0.12);
+  border-color: rgb(255 255 255 / 0.4);
+}
+.btn-outline.btn-google:hover {
+  background: rgb(255 255 255 / 0.18);
+  border-color: var(--color-accent);
+}
+
 /* ---- Pills and badges ---------------------------------------------------- */
 
 /* Neutral tag, e.g. "Forex" */

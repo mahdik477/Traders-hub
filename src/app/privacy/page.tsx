@@ -30,7 +30,7 @@ export default function PrivacyPage() {
         <section>
           <h2 className="section-title text-foreground">The short version</h2>
           <p className="mt-2">
-            You can use everything on {SITE_NAME} without an account and without telling us who you are.
+            You can use everything on {SITE_NAME} except {PRO_NAME} without an account and without telling us who you are.
             We count visits and clicks on partner links, without cookies, to see what people find useful. If you choose to create an account, we store the minimum needed to run it: a user id,
             your email address, and the time you confirmed you are 18 or over — plus the things you
             choose to save or tick on the site, and a password if you choose to set one. We don&apos;t ask for or use names, photos or phone
@@ -82,9 +82,9 @@ export default function PrivacyPage() {
             </li>
           </ul>
           <p className="mt-2">
-            <strong className="font-semibold text-foreground">If you buy {PRO_NAME}</strong>, you type your payment
-            details on Stripe&apos;s own page, not on ours. We send Stripe your email address and your user id, and we
-            store the customer number Stripe gives you, whether your plan is active, and the dates it renews or ends. In
+            <strong className="font-semibold text-foreground">If you press &ldquo;Get {PRO_NAME}&rdquo;</strong>, we send Stripe
+            your email address and user id, even if you don&apos;t finish paying. You type your payment details on
+            Stripe&apos;s own page, not on ours. We store the customer number Stripe gives you, whether your plan is active, and the dates it renews or ends. In
             our Stripe account we can also see your payments, the name and country you gave Stripe, and the type, last
             four digits and expiry date of your card. We never see the full card number.
           </p>
@@ -179,7 +179,7 @@ export default function PrivacyPage() {
               Google&apos;s own privacy policy covers what Google itself records.
             </li>
             <li>
-              <strong className="font-semibold text-foreground">Stripe</strong>, only if you buy {PRO_NAME}, takes the
+              <strong className="font-semibold text-foreground">Stripe</strong>, only if you press &ldquo;Get {PRO_NAME}&rdquo;, takes the
               payment, runs the billing page and sends receipts. It checks payments for fraud and sets its own cookies on
               its own pages. It also uses some of this data for its own legal duties, as its{" "}
               <a href="https://stripe.com/privacy" className="text-accent underline" rel="noreferrer">
@@ -205,8 +205,10 @@ export default function PrivacyPage() {
           <h2 className="section-title text-foreground">How long we keep it</h2>
           <p className="mt-2">
             Account data: for as long as your account exists. Delete your account (see below) and everything about you
-            is removed from our database immediately — the deletion cascades through every table. Stripe keeps records of payments
-            you made for as long as the law requires, and we can still see those in our Stripe account. If
+            is removed from our database immediately — the deletion cascades through every table. If you ever pressed
+            &ldquo;Get {PRO_NAME}&rdquo;, Stripe keeps its own record of your email address, user id and any payments, and we
+            can still see it in our Stripe account. Email us to ask for it to be erased, apart from anything the law
+            requires to be kept. If
             you simply stop using the site, we may delete accounts that have been inactive for a long
             time; we&apos;ll say so here before we start doing that.
           </p>
@@ -230,7 +232,7 @@ export default function PrivacyPage() {
             use, and your password if you set one. If you&apos;re on {PRO_NAME}, it is cancelled straight away and you
             aren&apos;t charged again. There&apos;s no waiting period, and we don&apos;t keep an archive copy. The
             exceptions are Resend&apos;s own delivery records of account emails already sent to you, which it
-            keeps for a limited time, and Stripe&apos;s records of any payments you made.
+            keeps for a limited time, and Stripe&apos;s record of your email address, user id and any payments.
             Anything stored only in your browser stays until you clear that browser&apos;s site data.
           </p>
         </section>

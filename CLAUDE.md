@@ -125,7 +125,7 @@ in `src/lib/` → a directory page with filters → a detail page per listing.
   server can write (`SUPABASE_SECRET_KEY`, used in `src/lib/supabase/admin.ts` and
   nowhere else). `usePro()` is for icons and labels only: anything ever locked
   behind Pro must be checked on the server. Real payments refuse to open until
-  the business name, address and final benefits are filled in.
+  the business name, licence, address and final benefits are filled in.
 - Not set up yet (don't add without asking): analytics, marketing email. The per-firm alert opt-in
   only records a preference — nothing sends email.
 - Visitor counting **is** set up ("analytics" above means anything beyond it):

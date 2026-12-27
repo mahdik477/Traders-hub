@@ -8,7 +8,7 @@ import ProTag from "@/components/pro/ProTag";
 import { usePro } from "@/components/pro/ProProvider";
 
 // Header account control. Renders nothing when accounts are switched off,
-// a "Sign in" link when signed out, and a small initial-letter button with
+// a "Sign up" link when signed out (that page links on to /sign-in), and a small initial-letter button with
 // a menu when signed in (solid gold with a Pro tag on a Pro plan). The initial comes from the email — we never show a
 // Google name or photo.
 export default function ProfileMenu() {
@@ -56,7 +56,7 @@ export default function ProfileMenu() {
     const next = pathname && !onAuthPage ? `?next=${encodeURIComponent(pathname)}` : "";
     return (
       <Link
-        href={`/sign-in${next}`}
+        href={`/sign-up${next}`}
         onClick={
           onAuthPage
             ? (e) => {
@@ -65,13 +65,13 @@ export default function ProfileMenu() {
                 const wanted = new URLSearchParams(window.location.search).get("next");
                 if (!wanted) return;
                 e.preventDefault();
-                router.push(`/sign-in?next=${encodeURIComponent(wanted)}`);
+                router.push(`/sign-up?next=${encodeURIComponent(wanted)}`);
               }
             : undefined
         }
         className="btn btn-outline h-11 min-h-0 px-3.5 text-sm"
       >
-        Sign in
+        Sign up
       </Link>
     );
   }

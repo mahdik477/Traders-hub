@@ -191,6 +191,33 @@ create policy "read own row" on public.subscriptions
   for select to authenticated
   using (auth.uid() = user_id);
 
+-- Saves what Stripe said. p_read_at is when Stripe was ASKED: if two updates
+-- overlap, the answer to the later question wins, so an old "active" can never
+-- overwrite a newer "canceled".
+create or replace function public.save_subscription(
+  p_user_id uuid, p_livemode boolean, p_customer text, p_status text,
+  p_period_end timestamptz, p_cancel_at timestamptz, p_read_at timestamptz
+) returns void
+language sql
+set search_path = public
+as $$
+  insert into public.subscriptions as s
+    (user_id, livemode, stripe_customer_id, status, current_period_end, cancel_at, updated_at)
+  values (p_user_id, p_livemode, p_customer, p_status, p_period_end, p_cancel_at, p_read_at)
+  on conflict (user_id, livemode) do update set
+    stripe_customer_id = excluded.stripe_customer_id,
+    status             = excluded.status,
+    current_period_end = excluded.current_period_end,
+    cancel_at          = excluded.cancel_at,
+    updated_at         = excluded.updated_at
+  where s.updated_at <= excluded.updated_at;
+$$;
+
+revoke all on function public.save_subscription(uuid, boolean, text, text, timestamptz, timestamptz, timestamptz)
+  from public, anon, authenticated;
+grant execute on function public.save_subscription(uuid, boolean, text, text, timestamptz, timestamptz, timestamptz)
+  to service_role;
+
 -- Nothing for anonymous visitors: the anon role gets no policies, so every
 -- query without a signed-in session returns zero rows.
 

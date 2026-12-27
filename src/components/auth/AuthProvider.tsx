@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { SupabaseClient, User } from "@supabase/supabase-js";
+import { deleteAccount } from "@/lib/delete-account";
 import { loadSupabaseBrowser } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import AgeConfirmModal from "@/components/auth/AgeConfirmModal";
@@ -61,7 +62,7 @@ function toAuthUser(u: User | null | undefined): AuthUser | null {
 
 export default function AuthProvider({ children }: { children: ReactNode }) {
   const [supabase, setSupabase] = useState<SupabaseClient | null>(null);
-  const [status, setStatus] = useState<AuthStatus>("disabled");
+  const [status, setStatus] = useState<AuthStatus>(isSupabaseConfigured() ? "loading" : "disabled");
   const [user, setUser] = useState<AuthUser | null>(null);
   // null = not checked yet, false = profile says confirmed, true = ask.
   const [needsAge, setNeedsAge] = useState<boolean | null>(null);
@@ -70,8 +71,6 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
     // Nothing configured → stay "disabled" and never download the Supabase
     // library. Otherwise load it after the page is interactive.
     if (!isSupabaseConfigured()) return;
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setStatus("loading");
 
     let cancelled = false;
     let subscription: { unsubscribe(): void } | null = null;
@@ -134,8 +133,7 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
   // just signed out, so we never keep a child's email address.
   const declineAge = useCallback(async () => {
     if (supabase) {
-      const { error } = await supabase.rpc("delete_my_account");
-      if (error) throw error;
+      if ((await deleteAccount(supabase)) !== "deleted") throw new Error("account not deleted");
     }
     await signOut();
   }, [supabase, signOut]);

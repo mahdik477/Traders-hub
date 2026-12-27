@@ -27,6 +27,7 @@ export function getStripe(): Stripe | null {
 export function launchBlockers(): string[] {
   const missing: string[] = [];
   if (!BUSINESS.legalName) missing.push("the business name (src/lib/business.ts)");
+  if (!BUSINESS.licence) missing.push("the licence or permit (src/lib/business.ts)");
   if (!BUSINESS.address) missing.push("the business address (src/lib/business.ts)");
   if (!PRO_BENEFITS_FINAL) missing.push("the final list of what Pro includes (src/lib/pro/plan.ts)");
   if (!process.env.STRIPE_WEBHOOK_SECRET) missing.push("STRIPE_WEBHOOK_SECRET");

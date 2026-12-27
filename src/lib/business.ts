@@ -2,7 +2,7 @@
 // Stripe checks that a real business and a way to reach it are on the site.
 //
 // `null` = not decided yet, and the site simply leaves that line out.
-// Real payments stay switched off until legalName and address are filled in
+// Real payments stay switched off until legalName, licence and address are filled in
 // (see launchBlockers in src/lib/pro/stripe.ts). They must match the trade
 // licence or permit exactly. Never guess them.
 

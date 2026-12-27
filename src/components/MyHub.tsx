@@ -10,6 +10,7 @@ import ProTag from "@/components/pro/ProTag";
 import { ProNotice } from "@/components/pro/ProNotice";
 import { usePro } from "@/components/pro/ProProvider";
 import PasswordForm from "@/components/auth/PasswordForm";
+import { deleteAccount as deleteOwnAccount } from "@/lib/delete-account";
 import { loadCatalog, getCachedCatalog } from "@/lib/catalog-client";
 import { CATALOG_KIND_LABELS, CATALOG_KIND_ORDER, type CatalogItem, type CatalogKind } from "@/lib/catalog-types";
 import {
@@ -119,17 +120,13 @@ export default function MyHub({
     if (!supabase) return;
     setDeleting(true);
     setDeleteError(null);
-    // End any Pro subscription first: once the account is gone the person
-    // could no longer cancel it, and would keep being charged.
-    const cancelled = await fetch("/api/pro/cancel", { method: "POST" }).then((r) => r.ok, () => false);
-    if (!cancelled) {
-      setDeleteError("We couldn't check for a Pro subscription, so nothing was deleted. Try again, or email us (see the privacy policy).");
-      setDeleting(false);
-      return;
-    }
-    const { error } = await supabase.rpc("delete_my_account");
-    if (error) {
-      setDeleteError("We couldn't delete the account just now. Try again, or email us (see the privacy policy).");
+    const result = await deleteOwnAccount(supabase);
+    if (result !== "deleted") {
+      setDeleteError(
+        result === "pro-ended-only" && pro
+          ? "Pro has been cancelled, but we couldn't delete the account just now. Try again, or email us (see the privacy policy)."
+          : "We couldn't delete the account just now. Try again, or email us (see the privacy policy).",
+      );
       setDeleting(false);
       return;
     }
@@ -478,8 +475,9 @@ export default function MyHub({
                 <p className="meta mt-2">
                   We hold your user id, email, the time you confirmed you&apos;re 18+, and what&apos;s on this page. If you set
                   a password, our account provider stores it hashed — we never see it. If you&apos;ve
-                  bought Pro, we also hold your plan&apos;s status and dates; Stripe holds the payment details. Deleting your
-                  account removes everything we hold, permanently{pro && ", and cancels Pro straight away"}.
+                  started buying Pro, we also hold your Stripe customer number, plan status and dates. Deleting your account
+                  removes all of it from our database, permanently{pro && ", and cancels Pro straight away"}. Stripe keeps its
+                  own records.
                 </p>
                 {!confirmDelete ? (
                   <button type="button" onClick={() => setConfirmDelete(true)} className="mt-3 inline-flex min-h-11 items-center text-xs text-danger underline">

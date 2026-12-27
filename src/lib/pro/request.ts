@@ -7,7 +7,7 @@ import { createSupabaseAdmin } from "@/lib/supabase/admin";
 import { createSupabaseServer } from "@/lib/supabase/server";
 import { getStripe } from "./stripe";
 
-export type ProProblem = "not-open" | "signed-out" | "age" | "no-billing" | "failed";
+export type ProProblem = "not-open" | "signed-out" | "age" | "unpaid" | "no-billing" | "failed";
 
 export const problem = (name: ProProblem, status: number) => NextResponse.json({ problem: name }, { status });
 

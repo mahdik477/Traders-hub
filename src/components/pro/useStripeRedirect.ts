@@ -6,9 +6,10 @@ const MESSAGES: Record<string, string> = {
   "not-open": "Pro isn't on sale just now. You haven't been charged.",
   "signed-out": "Your sign-in has expired. Sign in again, then try once more.",
   age: "Confirm you're 18 or over first. Refresh the page to see the question.",
+  unpaid: "Your last plan has an unpaid bill. Open My Hub and choose Manage or cancel to sort it out first.",
   "no-billing": "We couldn't find a plan on this account.",
 };
-const FAILED = "We couldn't reach the payment service. You haven't been charged. Try again in a minute.";
+const FAILED = "We couldn't open Stripe's page. If you've just paid, check My Hub first. Otherwise try again in a minute.";
 
 /** Ask our server for a Stripe page, then go there. */
 export function useStripeRedirect(endpoint: "/api/pro/checkout" | "/api/pro/portal") {
