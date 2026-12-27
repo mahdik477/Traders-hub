@@ -412,6 +412,9 @@ function Stage({ groups, lede }: { groups: SignalGroupView[]; lede: string }) {
           <p className="mt-6 max-w-xl text-[13px] leading-5 text-subtle">
             Member counts are snapshots. A larger number is not a better group, and the order is not a score of
             results.
+            {room.market === "gold" &&
+              room.sort === "random" &&
+              " Our partner m.04fx comes first in gold. We earn commission if you deposit with VT Markets."}
           </p>
         </section>
       )}
