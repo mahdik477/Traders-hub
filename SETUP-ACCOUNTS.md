@@ -153,10 +153,10 @@ Do this in Google Cloud, then paste the result into Supabase.
 
 ## Part 8 — Test it (5 min)
 
-1. Open the site. A **Sign in** button should now appear in the header (top
+1. Open the site. A **Sign up** button should now appear in the header (top
    right) and a **My Hub** tab in the phone bottom bar.
-2. Click **Sign in → Create an account** (this opens `/sign-up`) **→ Email me
-   a sign-up code**, use your own address, open the email, type the code on the
+2. Click **Sign up → Email code → Email me a sign-up code** (the page starts
+   on **Password**), use your own address, open the email, type the code on the
    site. You should then see the **"One quick check — I'm 18 or
    over"** box, confirm it, and then see your initial in the header.
    (The **Sign in** page itself never creates an account from a typed email
