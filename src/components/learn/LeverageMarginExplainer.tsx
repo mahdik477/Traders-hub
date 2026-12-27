@@ -17,7 +17,7 @@ export default function LeverageMarginExplainer() {
   const onePercentMoveEffect = leverage * 1;
 
   return (
-    <div className="kit-panel overflow-hidden">
+    <div className="border-t-[3px] border-[var(--color-gold)] bg-surface">
       <div className="border-b border-border bg-surface-2 px-5 py-3.5">
         <p className="text-lg font-bold text-foreground">Leverage &amp; margin, visualised</p>
       </div>
@@ -56,12 +56,12 @@ export default function LeverageMarginExplainer() {
         </label>
 
         <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div className="rounded-xl border border-border bg-background p-4">
+          <div className="border border-border bg-background p-4">
             <div className="eyebrow">Margin you&apos;d need to put up</div>
             <div className="figure-lg mt-1 text-3xl text-foreground">${margin.toLocaleString(undefined, { maximumFractionDigits: 0 })}</div>
             <div className="meta mt-1">{marginPercent.toFixed(1)}% of the position&apos;s full value</div>
           </div>
-          <div className="rounded-xl border border-danger/30 bg-danger/5 p-4">
+          <div className="border border-danger/30 bg-danger/5 p-4">
             <div className="eyebrow text-danger">A 1% price move against you</div>
             <div className="figure-lg mt-1 text-3xl text-danger">
               {onePercentMoveEffect.toFixed(0)}% of your margin

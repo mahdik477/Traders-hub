@@ -24,9 +24,9 @@ export default function MiniQuiz({
   const isCorrect = picked === correctIndex;
 
   return (
-    <div id={id} className="kit-panel scroll-mt-24 p-5 sm:p-6">
+    <div id={id} className="scroll-mt-24 border-t-[3px] border-[var(--color-gold)] bg-surface p-5 sm:p-6">
       <p className="text-sm font-semibold text-muted">Quick check</p>
-      <p className="mt-2 text-lg font-semibold text-foreground">{question}</p>
+      <p className="mt-2 text-xl font-semibold leading-snug text-foreground">{question}</p>
       <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
         {options.map((opt, i) => {
           const isPicked = picked === i;
@@ -38,7 +38,7 @@ export default function MiniQuiz({
               type="button"
               disabled={answered}
               onClick={() => setPicked(i)}
-              className={`min-h-12 rounded-lg border px-4 py-2.5 text-left text-sm font-medium transition-colors ${
+              className={`min-h-12 border px-4 py-2.5 text-left text-sm font-medium transition-colors ${
                 showCorrect
                   ? "border-success bg-success/10 text-success"
                   : showWrong
