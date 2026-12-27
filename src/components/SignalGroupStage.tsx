@@ -1,13 +1,17 @@
 "use client";
 
 import { Suspense, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ChevronLeft, ChevronRight, Search, Users, X } from "lucide-react";
 import { QuoteLine, TileChart, useMarketQuotes } from "@/components/MarketPrice";
+import ChoiceBeam from "@/components/ChoiceBeam";
 import EdgeFade from "@/components/EdgeFade";
 import Picker from "@/components/Picker";
 import FilterPanel from "@/components/FilterPanel";
 import SaveButton from "@/components/SaveButton";
+import SignalGroupBonusNote from "@/components/SignalGroupBonusNote";
+import { randomSignalOrder, useSignalOrderSeed } from "@/lib/signal-group-order";
 import { signalGroupSummary } from "@/lib/signal-group-summary";
 import { signalFiltersFromSearch, signalGroupMatchesFilters } from "@/lib/signal-group-filters";
 import { savedStore } from "@/lib/local-store";
@@ -62,7 +66,7 @@ const INK: Record<SignalMarket, string> = {
   "stocks-options": "#e07a7a",
 };
 
-type SortKey = "listed" | "name" | "members";
+type SortKey = "random" | "name" | "members";
 
 type Room = {
   market: SignalMarket | "all";
@@ -193,22 +197,23 @@ function Stage({ groups, lede }: { groups: SignalGroupView[]; lede: string }) {
     return [...set].sort((a, b) => a.localeCompare(b));
   }, [groups]);
 
+  const seed = useSignalOrderSeed();
   const filtered = useMemo(() => {
     const list = groups.filter((group) => {
       if (room.savedOnly && !savedIds.has(group.slug)) return false;
       if (!signalGroupMatchesFilters(group, room)) return false;
       return matchesQuery(group, room.query);
     });
-    list.sort((a, b) => compareGroups(a, b, room.sort));
-    return list;
-  }, [groups, room, savedIds]);
+    return room.sort === "random" ? randomSignalOrder(list, seed, room.market === "gold") : list.sort((a, b) => compareGroups(a, b, room.sort));
+  }, [groups, room, savedIds, seed]);
 
   const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE));
   const page = Math.min(room.page, pageCount);
   const slice = filtered.slice((page - 1) * PAGE, page * PAGE);
   const spotlight = useMemo(
-    () => [...groups].sort((a, b) => a.rank - b.rank || a.name.localeCompare(b.name)).slice(0, SPOTLIGHT),
-    [groups],
+    // The partner group stays off the main page. It leads the gold market only.
+    () => randomSignalOrder(groups.filter((group) => !group.recommended), seed).slice(0, SPOTLIGHT),
+    [groups, seed],
   );
 
   const landing =
@@ -389,7 +394,9 @@ function Stage({ groups, lede }: { groups: SignalGroupView[]; lede: string }) {
             <ul key={`${room.market}-${page}-${room.query}-${room.sort}`} className="sg-page listing-grid mt-5">
               {slice.map((group, index) => (
                 <li key={group.slug} className="sg-in" style={{ animationDelay: `${index * 45}ms` }}>
-                  <MiniCard group={group} market={room.market} onOpen={() => openPanel(group.slug)} />
+                  <ChoiceBeam active={group.recommended && room.market === "gold"}>
+                    <MiniCard group={group} market={room.market} onOpen={() => openPanel(group.slug)} />
+                  </ChoiceBeam>
                 </li>
               ))}
             </ul>
@@ -403,8 +410,11 @@ function Stage({ groups, lede }: { groups: SignalGroupView[]; lede: string }) {
             />
           )}
           <p className="mt-6 max-w-xl text-[13px] leading-5 text-subtle">
-            Member counts are snapshots. A larger number is not a better group, and listed order is not a score of
+            Member counts are snapshots. A larger number is not a better group, and the order is not a score of
             results.
+            {room.market === "gold" &&
+              room.sort === "random" &&
+              " Our partner m.04fx comes first in gold. We earn commission if you deposit with VT Markets."}
           </p>
         </section>
       )}
@@ -467,7 +477,7 @@ function MarketSwitch({
 }
 
 const SORT_OPTIONS: { value: SortKey; label: string }[] = [
-  { value: "listed", label: "Listed order" },
+  { value: "random", label: "Random" },
   { value: "name", label: "Name" },
   { value: "members", label: "Member count" },
 ];
@@ -487,7 +497,7 @@ function Filters({
     room.extras.length +
     room.languages.length +
     (room.savedOnly ? 1 : 0) +
-    (room.sort === "listed" ? 0 : 1);
+    (room.sort === "random" ? 0 : 1);
   return (
     <FilterPanel activeCount={activeCount}>
     <div className="flex flex-col gap-3">
@@ -626,8 +636,8 @@ function Spotlight({
             Six from the list
           </h2>
           <p className="mt-3 text-sm leading-6 text-muted">
-            These are the first six in listed order. That order is not a score of results. The member number on each
-            card is a snapshot, not a ranking.
+            Six picked at random. Reload for another six. The member number on each card is a snapshot, not a
+            ranking.
           </p>
         </div>
         <div className="hidden gap-2 sm:flex">
@@ -700,9 +710,14 @@ function MiniCard({
           {market ? SHORT[market] : "Telegram"}
         </p>
       </div>
-      <h3 className="mt-4 text-lg font-semibold leading-snug tracking-tight">
-        <span className="line-clamp-2">{group.name}</span>
-      </h3>
+      <div className="mt-4">
+        <SignalGroupBonusNote note={group.depositBonusNote}>
+          <h3 className="text-lg font-semibold leading-snug tracking-tight">
+            <span className="line-clamp-2">{group.name}</span>
+          </h3>
+        </SignalGroupBonusNote>
+      </div>
+      {group.partnerNote && <p className="mt-2 text-sm leading-5 text-muted">{group.partnerNote}</p>}
       <p className="sg-card-members mt-3 flex items-center gap-1.5 font-mono text-sm text-muted">
         <Users className="size-3.5" aria-hidden="true" />
         {group.memberCount ?? "Members not listed"}
@@ -837,9 +852,14 @@ function GroupDrawer({
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto px-5 py-6 pb-36 sm:px-8">
           <Monogram name={group.name} ink={accent ? INK[accent] : "var(--color-gold)"} large />
-          <h2 id={titleId} className="sg-display mt-5 break-words text-3xl leading-tight sm:text-4xl">
-            {group.name}
-          </h2>
+          <div className="mt-5">
+            <SignalGroupBonusNote note={group.depositBonusNote}>
+              <h2 id={titleId} className="sg-display break-words text-3xl leading-tight sm:text-4xl">
+                {group.name}
+              </h2>
+            </SignalGroupBonusNote>
+          </div>
+          {group.partnerNote && <p className="mt-2 text-sm text-muted">{group.partnerNote}</p>}
           <p className="mt-2 text-sm text-muted">
             This is the group&apos;s own name. It is not a result we checked. The letters are a placeholder, not the
             group&apos;s logo.
@@ -881,12 +901,12 @@ function GroupDrawer({
               Listing checked <time dateTime={group.checkedOn}>{checked}</time>.
             </p>
           )}
-          <a
+          <Link
             href={`/signal-groups/${group.slug}`}
             className="mt-6 inline-flex min-h-11 items-center text-sm font-medium underline decoration-border-strong underline-offset-4"
           >
             Open the full page
-          </a>
+          </Link>
         </div>
         <div className="sg-joinbar absolute inset-x-0 bottom-0 border-t border-border bg-background/[0.97] px-5 py-3 sm:px-8">
           <p className="mb-2 text-center text-[11px] leading-4 text-subtle">
@@ -1030,7 +1050,7 @@ function readRoom(search: string): Room {
   const filters = signalFiltersFromSearch(search);
   const params = new URLSearchParams(search.startsWith("?") ? search.slice(1) : search);
   const sortRaw = params.get("sort");
-  const sort: SortKey = sortRaw === "name" || sortRaw === "members" ? sortRaw : "listed";
+  const sort: SortKey = sortRaw === "name" || sortRaw === "members" ? sortRaw : "random";
   const pageRaw = Number(params.get("page"));
   const page = Number.isInteger(pageRaw) && pageRaw > 0 ? pageRaw : 1;
   return {
@@ -1051,7 +1071,7 @@ function writeRoom(room: Room): string {
   const params = new URLSearchParams();
   if (room.market !== "all") params.set("market", room.market);
   if (room.query.trim()) params.set("q", room.query.trim());
-  if (room.sort !== "listed") params.set("sort", room.sort);
+  if (room.sort !== "random") params.set("sort", room.sort);
   if (room.page > 1) params.set("page", String(room.page));
   if (room.styles.length) params.set("style", room.styles.join(","));
   if (room.prices.length) params.set("price", room.prices.join(","));
@@ -1079,8 +1099,9 @@ function matchesQuery(group: SignalGroupView, query: string): boolean {
   return haystack.includes(needle);
 }
 
+// Name and member count are plain sorts: the partner group gets no special
+// place in them. Only the random order in gold puts it first.
 function compareGroups(a: SignalGroupView, b: SignalGroupView, sort: SortKey): number {
-  if (sort === "name") return a.name.localeCompare(b.name, undefined, { sensitivity: "base" });
   if (sort === "members") {
     const av = memberValue(a.memberCount);
     const bv = memberValue(b.memberCount);
@@ -1090,12 +1111,13 @@ function compareGroups(a: SignalGroupView, b: SignalGroupView, sort: SortKey): n
     if (bv !== av) return bv - av;
     return a.name.localeCompare(b.name);
   }
-  return a.rank - b.rank || a.name.localeCompare(b.name);
+  return a.name.localeCompare(b.name, undefined, { sensitivity: "base" });
 }
 
 function memberValue(raw: string | null): number | null {
   if (!raw) return null;
-  const match = raw.match(/([\d.]+)\s*([KkMm])?/);
+  // The K or M must stand alone, or "42 members" would read as 42 million.
+  const match = raw.match(/([\d.]+)\s*(?:([KkMm])\b)?/);
   if (!match) return null;
   const value = Number(match[1]);
   if (!Number.isFinite(value)) return null;

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { ExternalLink } from "lucide-react";
 import SignalGroupBackLink from "@/components/SignalGroupBackLink";
+import SignalGroupBonusNote from "@/components/SignalGroupBonusNote";
 import SignalGroupLogo from "@/components/SignalGroupLogo";
 import SignalGroupRiskDisclaimer from "@/components/SignalGroupRiskDisclaimer";
 import SaveButton from "@/components/SaveButton";
@@ -43,9 +44,12 @@ export default function SignalGroupDetail({ group }: { group: SignalGroupView })
           <div className="flex min-w-0 items-start gap-3">
             <SignalGroupLogo name={group.name} logo={group.logo} size="lg" />
             <div className="min-w-0">
-              <h1 className="break-words text-[1.75rem] font-semibold leading-tight tracking-tight text-foreground sm:text-[2rem] sm:leading-10">
-                {group.name}
-              </h1>
+              <SignalGroupBonusNote note={group.depositBonusNote}>
+                <h1 className="break-words text-[1.75rem] font-semibold leading-tight tracking-tight text-foreground sm:text-[2rem] sm:leading-10">
+                  {group.name}
+                </h1>
+              </SignalGroupBonusNote>
+              {group.partnerNote && <p className="mt-2 text-sm leading-6 text-muted">{group.partnerNote}</p>}
               <p className="mt-1 text-sm text-muted">Telegram signal group</p>
               <p className="mt-1 text-xs leading-5 text-muted">
                 This is the group&apos;s own name. It is not a result we checked.
