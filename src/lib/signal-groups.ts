@@ -37,6 +37,7 @@ type RawFile = {
     logo?: string | null;
     rank?: number | null;
     recommended?: boolean | null;
+    partner_note?: string | null;
     deposit_bonus_note?: string | null;
   };
 };
@@ -113,6 +114,7 @@ function buildGroup(file: string, group: RawFile["group"], checkedOn: string): S
     checkedOn: /^\d{4}-\d{2}-\d{2}$/.test(checkedOn) ? checkedOn : null,
     rank: typeof group.rank === "number" ? group.rank : 100,
     recommended: group.recommended === true,
+    partnerNote: group.partner_note?.trim() || null,
     depositBonusNote: group.deposit_bonus_note?.trim() || null,
   };
 }
