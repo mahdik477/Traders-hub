@@ -1,4 +1,4 @@
-# Tola design system — "Aurora Terminal"
+# TolaTrade design system — "Aurora Terminal"
 
 This is the reference for the UI overhaul. The **homepage** (`src/app/page.tsx`)
 is built in this direction; every other page still wears the previous styling
@@ -16,7 +16,7 @@ listing data files are never touched by design work.
 ## Homepage (Dec 2026)
 
 The homepage (`src/app/page.tsx`, `src/components/home/`) is a big barred
-"Tola" on its own, one search line, a map of all eight sections (each tile is
+"TolaTrade" on its own, one search line, a map of all eight sections (each tile is
 one big link), then one big block per section in the same order, already open.
 Nothing is hidden behind a click and nothing changes by itself: an accordion
 and a flipping board were both tried and dropped. Square corners, flat colour,

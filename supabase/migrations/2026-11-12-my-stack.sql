@@ -1,4 +1,4 @@
--- Tola: "What I'm using" (my_stack). Run once in Supabase → SQL Editor.
+-- TolaTrade: "What I'm using" (my_stack). Run once in Supabase → SQL Editor.
 -- Safe to re-run. Adds one table; changes nothing that exists.
 --
 -- What a person ticks themselves on a firm / broker / course / tool page

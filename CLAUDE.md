@@ -3,7 +3,7 @@
 @AGENTS.md
 
 ## What this is
-Traders Hub is a UAE-based discovery site for **beginner traders**: it helps them
+TolaTrade (tolatrade.com; repo name Traders Hub) is a UAE-based discovery site for **beginner traders**: it helps them
 find and compare prop firms (funded accounts), courses, signal groups, brokers,
 tools and strategies in one place. We are NOT a broker, NOT a signal provider and
 NOT a financial adviser. Positioning: **discovery, not verification**. We earn
@@ -47,9 +47,9 @@ Pages built around that data (not sections, so they are not in `sections.ts`):
 | Drawdown explained | `/funded-accounts/drawdown-explained` | Static vs EOD vs intraday trailing on one synthetic chart, labelled an illustration |
 | Start here | `/start-here` | Guided path Learn → free strategies → funded accounts, with progress ticks |
 | My Hub | `/my-hub` | Profile dashboard: account card, 9-part Learn tracker, strategies being learned, "What I'm using" (self-ticked firms/brokers/courses/tools), saved listings and comparisons, alerts, recently viewed, password + account controls |
-| Sign in | `/sign-in` | For returning people: Google, email link or password via Supabase Auth. Never creates an account from a typed email. Hidden when the env variables are missing |
+| Sign in | `/sign-in` | For returning people: Google, emailed code or password via Supabase Auth. Never creates an account from a typed email. Hidden when the env variables are missing |
 | Create account | `/sign-up` | For new people: same three methods plus the benefits block. Both pages share `src/components/auth/AuthPanel.tsx` and must never reveal whether an email has an account (see the note at the top of that file) |
-| Choose a password | `/welcome/password` | Shown straight after the first email-link sign-in (optional, "Skip for now" sets the `tradox_pw_skip` cookie) and after a reset link |
+| Choose a password | `/welcome/password` | Shown straight after the first emailed-code sign-in (optional, "Skip for now" sets the `tradox_pw_skip` cookie) and after a reset code |
 
 The prop-firm loader also exposes raw numbers (`tier.rules`, `account.promoPrice`,
 `firm.countries`, `firm.lastVerified`) for these pages — see `src/lib/propfirm-types.ts`.
@@ -96,6 +96,9 @@ in `src/lib/` → a directory page with filters → a detail page per listing.
   **Read `AGENTS.md` above: this Next.js has breaking changes vs your training
   data — check `node_modules/next/dist/docs/` before using an API.**
 - Hosting: Vercel, auto-deploys from GitHub; every branch gets a preview link.
+- **Resend sends the account emails** (sign-up, sign-in and reset codes) as
+  Supabase's SMTP sender from tolatrade.com. Set-up: `supabase/templates/README.md`.
+  No marketing email goes through it.
 - **Supabase (accounts) is in use, optionally.** `@supabase/supabase-js` +
   `@supabase/ssr`; browser-side only (no session proxy) plus one Route Handler
   at `/auth/callback`. Everything account-related hides itself when
@@ -114,7 +117,7 @@ in `src/lib/` → a directory page with filters → a detail page per listing.
   Branded auth emails: `supabase/templates/` (pasted into the Supabase
   dashboard by a founder).
 - Not set up yet (don't add without asking): Stripe (payments, only for the
-  strategies paywall later), analytics, email tool. The per-firm alert opt-in
+  strategies paywall later), analytics, marketing email. The per-firm alert opt-in
   only records a preference — nothing sends email.
 - Visitor counting **is** set up ("analytics" above means anything beyond it):
   Vercel Web Analytics, no cookies (`src/components/SiteAnalytics.tsx`).

@@ -10,7 +10,7 @@ export type Section = {
   status: SectionStatus;
 };
 
-export const SITE_NAME = "Tola";
+export const SITE_NAME = "TolaTrade";
 
 export const sections: Section[] = [
   {

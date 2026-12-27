@@ -7,7 +7,7 @@ import { getStrategy } from "./strategies";
 export function strategyMetadata(slug: string): Metadata {
   const s = getStrategy(slug);
   if (!s) return {};
-  const image = { url: `/api/og/strategy/${s.slug}`, width: 1200, height: 630, alt: `${s.name} — strategy explained on Tola` };
+  const image = { url: `/api/og/strategy/${s.slug}`, width: 1200, height: 630, alt: `${s.name} — strategy explained on TolaTrade` };
   return {
     title: s.name,
     description: s.summaryOneLine,

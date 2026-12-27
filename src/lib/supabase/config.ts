@@ -15,10 +15,13 @@ export function isSupabaseConfigured(): boolean {
 
 /**
  * Cookie holding the user id of an account whose password was typed in THIS
- * browser (set by "Create a password" on /sign-up, read by /auth/callback).
- * See the note in src/app/auth/callback/route.ts for why it exists.
+ * browser (set by "Create a password" on /sign-up, read when the address is confirmed).
+ * See the note in src/lib/supabase/first-sign-in.ts for why it exists.
  */
 export const PW_OWNER_COOKIE = "tradox_pw_owner";
+
+/** Set by "Skip for now" on /welcome/password, so we stop offering it. Not personal data. */
+export const PW_SKIP_COOKIE = "tradox_pw_skip";
 
 /** Only ever send people back to a path on this site after sign-in. */
 export function safeNextPath(next: string | null | undefined, fallback = "/my-hub"): string {

@@ -6,8 +6,8 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
-// Shown straight after someone opens their email sign-in link for the first
-// time (see /auth/callback), and after a "Forgot password?" reset link.
+// Shown straight after someone enters their emailed code for the first
+// time (see src/lib/supabase/first-sign-in.ts), and after a "Forgot password?" reset code.
 export default function WelcomePasswordPage() {
   return <WelcomePassword />;
 }
