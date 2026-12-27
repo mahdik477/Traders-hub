@@ -1,61 +1,35 @@
-"use client";
-
-import Link from "next/link";
-import { useCallback, useLayoutEffect, useRef, useState } from "react";
+import Blocks from "@/components/blocks/Blocks";
 import {
   BROKER_CATEGORY_LABELS,
   BROKER_CATEGORY_ORDER,
   BROKER_CATEGORY_PATHS,
   type BrokerCategory,
 } from "@/lib/broker-types";
+import type { Tone } from "@/components/blocks/tones";
 
-export default function BrokerCategoryNav({ active }: { active: BrokerCategory }) {
-  const listRef = useRef<HTMLUListElement>(null);
-  const [indicator, setIndicator] = useState<{ left: number; width: number } | null>(null);
+const TONES: Record<BrokerCategory, Tone> = { cfd: "gold", stocks: "ivory", crypto: "ochre" };
 
-  const measure = useCallback(() => {
-    const list = listRef.current;
-    if (!list) return;
-    const current = list.querySelector<HTMLElement>('[aria-current="page"]');
-    if (!current) return;
-    setIndicator({ left: current.offsetLeft, width: current.offsetWidth });
-  }, []);
-
-  useLayoutEffect(() => {
-    measure();
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
-  }, [measure, active]);
-
+/** The three kinds of broker, each a colour block, and the question finder. */
+export default function BrokerCategoryNav({ active, counts }: { active: BrokerCategory; counts: Record<BrokerCategory, number> }) {
   return (
-    <nav aria-label="Broker types" className="mt-8">
-      <ul ref={listRef} className="nav-scroll relative flex gap-8 overflow-x-auto border-b border-border">
-        {BROKER_CATEGORY_ORDER.map((id) => {
-          const selected = id === active;
-          return (
-            <li key={id} className="shrink-0">
-              <Link
-                href={BROKER_CATEGORY_PATHS[id]}
-                aria-current={selected ? "page" : undefined}
-                className={`inline-flex min-h-11 items-center pb-3 text-[15px] tracking-tight ${
-                  selected ? "font-medium text-foreground" : "text-muted hover:text-foreground"
-                }`}
-              >
-                {BROKER_CATEGORY_LABELS[id]}
-              </Link>
-            </li>
-          );
-        })}
-        <span
-          aria-hidden="true"
-          className="broker-tab-indicator"
-          style={
-            indicator
-              ? { left: indicator.left, width: indicator.width }
-              : { left: 0, width: 0, opacity: 0 }
-          }
-        />
-      </ul>
-    </nav>
+    <div className="mt-2 grid grid-cols-1 gap-2 lg:grid-cols-[3fr_1fr]">
+      <Blocks
+        label="Broker types"
+        cols={3}
+        items={BROKER_CATEGORY_ORDER.map((id) => ({
+          key: id,
+          href: BROKER_CATEGORY_PATHS[id],
+          big: counts[id],
+          label: BROKER_CATEGORY_LABELS[id],
+          tone: TONES[id],
+          active: id === active,
+        }))}
+      />
+      <Blocks
+        label="Broker finder"
+        cols={1}
+        items={[{ key: "find", href: "/brokers/find-my-broker", big: 5, label: "Find my broker", note: "Questions to answer", tone: "umber" }]}
+      />
+    </div>
   );
 }

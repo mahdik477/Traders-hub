@@ -4,7 +4,7 @@ import PropFirmNotes from "@/components/PropFirmNotes";
 import PropFirmToolbar from "@/components/PropFirmToolbar";
 import { propFirms } from "@/lib/propfirms";
 import { getSection } from "@/lib/sections";
-import PageIntro from "@/components/PageIntro";
+import SectionTop from "@/components/blocks/SectionTop";
 import DealsStrip from "@/components/DealsStrip";
 import { collectDeals } from "@/lib/deals";
 
@@ -16,17 +16,18 @@ export const metadata: Metadata = {
 };
 
 export default function FundedAccountsPage() {
+  const deals = collectDeals(propFirms);
   const currencies = [...new Set(propFirms.map((f) => f.currency))];
 
   return (
     <>
-      <PageIntro eyebrow="Funded accounts" title={<>{section.title}</>} lede={<>Compare firms that fund traders: what they charge, their rules and how profits are shared.</>} />
+      <SectionTop title={section.title} facts={[`${propFirms.length} firms`]} />
 
-      <DealsStrip deals={collectDeals(propFirms)} builtAt={new Date().toISOString()} limit={4} id="firms-deals" className="mt-6" variant="line" />
-
-      <div className="mt-6">
+      <div className="mt-2">
         <PropFirmToolbar />
       </div>
+
+      <DealsStrip deals={deals} builtAt={new Date().toISOString()} limit={4} id="firms-deals" className="mt-2" variant="line" />
 
       <div className="mt-6">
         <PropFirmNotes currencies={currencies} filterNote />

@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
-import { KeyRound } from "lucide-react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import PasswordForm from "@/components/auth/PasswordForm";
 import { PW_SKIP_COOKIE, safeNextPath } from "@/lib/supabase/config";
@@ -69,10 +68,7 @@ function Inner() {
   return (
     <Shell>
       <div className="kit-panel p-6 sm:p-8">
-        <span className="icon-chip size-12" aria-hidden="true">
-          <KeyRound className="size-6" />
-        </span>
-        <p className="readout mt-5">{isReset ? "Reset password" : user.hasPassword ? "Password" : "One more step"}</p>
+        <p className="readout">{isReset ? "Reset password" : user.hasPassword ? "Password" : "One more step"}</p>
         <h1 className="page-title mt-1 text-[1.75rem] sm:text-[2rem]">
           {isReset ? "Choose a new password" : "Choose a password"}
         </h1>

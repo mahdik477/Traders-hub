@@ -98,7 +98,7 @@ export default function Home() {
   const biggestMarket = Math.max(...marketCounts.map((m) => m.count));
 
   return (
-    <div className={styles.home}>
+    <div className={styles.home} data-home>
       <h1 className="sr-only">{SITE_NAME}</h1>
       <div className={styles.top}>
         <Wordmark text={SITE_NAME} />

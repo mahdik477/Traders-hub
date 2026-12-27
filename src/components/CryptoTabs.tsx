@@ -1,34 +1,27 @@
-import Link from "next/link";
+import Blocks from "@/components/blocks/Blocks";
+import { MAINSTREAM, MEMES } from "@/lib/crypto-coins";
+import { memeCommunities } from "@/lib/memecoin-communities";
 
-const TABS = [
-  { href: "/crypto", id: "mainstream", label: "Mainstream" },
-  { href: "/crypto/memes", id: "memes", label: "Meme coins" },
-  { href: "/crypto/communities", id: "communities", label: "Communities" },
-] as const;
-
+// The groups come first: they are the main point of the Crypto section.
 export default function CryptoTabs({ active }: { active: "mainstream" | "memes" | "communities" }) {
   return (
-    <nav aria-label="Crypto topics" className="mt-8 border-b border-border">
-      <ul className="nav-scroll -mb-px flex gap-6 overflow-x-auto">
-        {TABS.map((tab) => {
-          const selected = tab.id === active;
-          return (
-            <li key={tab.href} className="shrink-0">
-              <Link
-                href={tab.href}
-                aria-current={selected ? "page" : undefined}
-                className={`inline-flex min-h-11 items-center border-b-2 px-1 text-[15px] tracking-tight ${
-                  selected
-                    ? "border-accent font-medium text-foreground"
-                    : "border-transparent text-muted hover:text-foreground"
-                }`}
-              >
-                {tab.label}
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-    </nav>
+    <Blocks
+      label="Crypto topics"
+      cols={3}
+      className="mt-2"
+      items={[
+        {
+          key: "communities",
+          href: "/crypto/communities",
+          big: memeCommunities.length,
+          label: "Meme coin and crypto groups",
+          note: "On Reddit and Telegram",
+          tone: "gold",
+          active: active === "communities",
+        },
+        { key: "memes", href: "/crypto/memes", big: MEMES.length, label: "Meme coins", tone: "ochre", active: active === "memes" },
+        { key: "mainstream", href: "/crypto", big: MAINSTREAM.length, label: "Major coins", tone: "ivory", active: active === "mainstream" },
+      ]}
+    />
   );
 }

@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import CourseDirectory from "@/components/CourseDirectory";
 import { courses } from "@/lib/courses";
 import { providers } from "@/lib/providers";
 import { getSection } from "@/lib/sections";
-import PageIntro from "@/components/PageIntro";
+import SectionTop from "@/components/blocks/SectionTop";
+import Blocks from "@/components/blocks/Blocks";
+import { LEARN_TOPICS } from "@/lib/learn-topics";
+import { strategies } from "@/lib/strategies";
 
 const section = getSection("courses");
 
@@ -16,20 +18,19 @@ export const metadata: Metadata = {
 export default function CoursesPage() {
   return (
     <>
-      <PageIntro
-        size="lg"
-        eyebrow="Trading education"
-        title={<>{section.title}</>}
-        lede={<>Compare trading courses by price, topic and what&apos;s included.</>}
-      >
-        <div className="flex flex-wrap items-center gap-3">
-            <Link href="/strategies" className="btn btn-outline">
-              Prefer to learn for free? Try a strategy
-            </Link>
-          </div>
-      </PageIntro>
+      <SectionTop title={section.title} facts={[`${courses.length + providers.length} courses and providers`]} />
+      <Blocks
+        label="More ways to learn"
+        cols={3}
+        className="mt-2"
+        items={[
+          { key: "learn", href: "/learn", big: LEARN_TOPICS.length, label: "Free lessons", note: "Written by us", tone: "ivory" },
+          { key: "strategies", href: "/strategies", big: strategies.length, label: "Strategies", note: "A practice chart and quiz in each", tone: "gold" },
+          { key: "compare", href: "/courses/compare", big: "Compare", label: "Courses side by side", note: "Price, platforms and what is included", tone: "umber" },
+        ]}
+      />
 
-      <div id="browse" className="mt-6 scroll-mt-20 border-t border-border pt-10">
+      <div id="browse" className="mt-6 scroll-mt-20">
         <CourseDirectory courses={courses} providers={providers} />
       </div>
     </>

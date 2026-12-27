@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import CopyButton from "@/components/CopyButton";
 import FirmBadge from "@/components/FirmBadge";
-import { ChevronRightIcon, TagIcon } from "@/components/icons";
+import { ChevronRightIcon } from "@/components/icons";
 import { daysSince, type Deal } from "@/lib/deals";
 
 /** Deals not re-checked for longer than this are left out of the strip (the
@@ -57,7 +57,6 @@ export default function DealsStrip({
       href="/deals"
       className="lift-card flex min-h-12 items-center gap-3 rounded-xl border border-accent/40 bg-accent/10 px-4 py-2.5 text-sm"
     >
-      <TagIcon className="size-4 shrink-0 text-accent" />
       <span className="min-w-0 flex-1">
         <span id={`${id}-heading`} className="font-semibold text-foreground">
           Deals &amp; promo codes
@@ -81,9 +80,6 @@ export default function DealsStrip({
       <div className={`rounded-2xl border border-accent/40 bg-accent/10 p-5 sm:p-6 ${variant === "cards-desktop" ? "max-sm:hidden" : ""}`}>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex min-w-0 items-start gap-3">
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-gold-fill text-gold-ink">
-              <TagIcon className="size-5" />
-            </span>
             <div className="min-w-0">
               <h2 id={variant === "cards-desktop" ? undefined : `${id}-heading`} className="section-title text-xl sm:text-2xl">
                 Deals &amp; promo codes

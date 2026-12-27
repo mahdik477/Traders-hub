@@ -3,12 +3,15 @@
 import { Suspense, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { ChevronLeft, ChevronRight, Search, Users, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Search, X } from "lucide-react";
 import { QuoteLine, TileChart, useMarketQuotes } from "@/components/MarketPrice";
 import ChoiceBeam from "@/components/ChoiceBeam";
 import EdgeFade from "@/components/EdgeFade";
 import Picker from "@/components/Picker";
 import FilterPanel from "@/components/FilterPanel";
+import SectionTop from "@/components/blocks/SectionTop";
+import type { Tone } from "@/components/blocks/tones";
+import blocks from "@/components/blocks/blocks.module.css";
 import SaveButton from "@/components/SaveButton";
 import SignalGroupBonusNote from "@/components/SignalGroupBonusNote";
 import { randomSignalOrder, useSignalOrderSeed } from "@/lib/signal-group-order";
@@ -55,15 +58,15 @@ const HINT: Record<SignalMarket, string> = {
   "stocks-options": "Shares in single companies, and contracts on them.",
 };
 
-/** Decorative identity only. Not a score, and not used on buttons. */
-const INK: Record<SignalMarket, string> = {
-  gold: "#e0b44a",
-  "forex-majors": "#7eb6ff",
-  "forex-minors": "#c4a1ff",
-  indices: "#7dcea0",
-  crypto: "#f0a35e",
-  oil: "#6ec6e6",
-  "stocks-options": "#e07a7a",
+/** Block colour and chart line of each market. Decoration, not a score. */
+const LOOK: Record<SignalMarket, { tone: Tone; line: string }> = {
+  gold: { tone: "gold", line: "#1a1408" },
+  "forex-majors": { tone: "ivory", line: "#1a1408" },
+  "forex-minors": { tone: "umber", line: "#e9b949" },
+  indices: { tone: "stone", line: "#1a1408" },
+  crypto: { tone: "ochre", line: "#1a1408" },
+  oil: { tone: "ink", line: "#e9b949" },
+  "stocks-options": { tone: "bronze", line: "#e9b949" },
 };
 
 type SortKey = "random" | "name" | "members";
@@ -83,19 +86,17 @@ type Room = {
 
 export default function SignalGroupStage({
   groups,
-  lede,
 }: {
   groups: SignalGroupView[];
-  lede: string;
 }) {
   return (
     <Suspense fallback={<p className="text-sm text-muted">Loading groups…</p>}>
-      <Stage groups={groups} lede={lede} />
+      <Stage groups={groups} />
     </Suspense>
   );
 }
 
-function Stage({ groups, lede }: { groups: SignalGroupView[]; lede: string }) {
+function Stage({ groups }: { groups: SignalGroupView[] }) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -238,26 +239,10 @@ function Stage({ groups, lede }: { groups: SignalGroupView[]; lede: string }) {
 
   return (
     <div className="sg-stage">
-      <section
-        className={
-          landing
-            ? "aurora-hero relative -mx-4 overflow-hidden px-4 pb-16 pt-10 sm:-mx-6 sm:px-6 sm:pb-20 sm:pt-16 lg:-mx-8 lg:px-8"
-            : ""
-        }
-      >
+      <section>
         <div key="sg-lead">
-          {landing && (
-            <div aria-hidden="true" className="aurora-layer pointer-events-none absolute inset-0">
-              <span className="aurora-blob aurora-blob-a" />
-              <span className="aurora-blob aurora-blob-b" />
-              <span className="aurora-blob aurora-blob-c" />
-              <span className="hero-grid absolute inset-0" />
-              <MeshField />
-              <span className="hero-fade absolute inset-x-0 bottom-0 h-32" />
-            </div>
-          )}
           {landing ? (
-            <LandingCopy lede={lede} total={groups.length} />
+            <SectionTop title="Signal Groups" facts={[`${groups.length} groups`, "On Telegram", "Results not checked"]} />
           ) : (
             <button
               type="button"
@@ -285,7 +270,7 @@ function Stage({ groups, lede }: { groups: SignalGroupView[]; lede: string }) {
             </button>
           )}
         </div>
-        <label key="sg-search" className={`sg-search relative z-10 block max-w-xl ${landing ? "mt-8" : ""}`}>
+        <label key="sg-search" className={`sg-search relative z-10 block ${landing ? "mt-2" : "max-w-xl"}`}>
           <span className="sr-only">Search signal groups</span>
           <span className="flex items-center gap-3 px-4 py-3">
             <Search className="size-4 shrink-0 text-subtle" aria-hidden="true" />
@@ -306,35 +291,28 @@ function Stage({ groups, lede }: { groups: SignalGroupView[]; lede: string }) {
 
       {landing ? (
         <>
-          <section aria-labelledby="sg-markets-heading" className="mt-14 sm:mt-20">
-            <div className="max-w-xl">
-              <p className="eyebrow">Markets</p>
-              <h2 id="sg-markets-heading" className="sg-display mt-2 text-[1.75rem] sm:text-4xl">
-                Pick a market
-              </h2>
-              <p className="mt-3 text-base leading-7 text-muted">
-                Pick a market to see its groups, nine at a time. Nothing here is a score of results.
-              </p>
-            </div>
-            <div className="sg-gallery mt-8">
+          <section aria-labelledby="sg-markets-heading" className="mt-8">
+            <h2 id="sg-markets-heading" className="block-title">
+              Pick a market
+            </h2>
+            <div className="sg-gallery mt-5">
               {SIGNAL_MARKET_ORDER.map((id, index) => (
                 <button
                   key={id}
                   type="button"
-                  className={`sg-tile sg-in sg-area-${id}`}
-                  style={{ ["--sg-ink-raw" as string]: INK[id], animationDelay: `${index * 70}ms` }}
+                  data-tone={LOOK[id].tone}
+                  className={`${blocks.tone} sg-tile sg-block sg-in sg-area-${id}`}
+                  style={{ animationDelay: `${index * 70}ms` }}
                   onClick={() => commit({ ...room, market: id, page: 1, panel: null }, true)}
                 >
-                  <MarketMotif id={id} />
-                  <span className="sg-tile-line" aria-hidden="true" />
-                  <span className="sg-tile-copy relative mt-3">
+                  <span className="sg-tile-copy">
                     <span className="sg-display block text-2xl sm:text-3xl">{SHORT[id]}</span>
                     <span className="sg-tile-hint">{HINT[id]}</span>
                     <QuoteLine id={id} quote={quotes?.quotes[id]} variant={id === "gold" ? "hero" : "small"} />
                   </span>
-                  <TileChart quote={quotes?.quotes[id]} color={INK[id]} variant={id === "gold" ? "hero" : "small"}>
-                    <span className="sg-tile-count font-mono text-sm text-muted">
-                      <span className="text-foreground">
+                  <TileChart quote={quotes?.quotes[id]} color={LOOK[id].line} variant={id === "gold" ? "hero" : "small"}>
+                    <span className="sg-tile-count text-base font-semibold">
+                      <span>
                         <CountUp to={counts.get(id) ?? 0} />
                       </span>{" "}
                       groups
@@ -361,7 +339,6 @@ function Stage({ groups, lede }: { groups: SignalGroupView[]; lede: string }) {
         </>
       ) : (
         <section ref={resultsRef} aria-labelledby="sg-results-heading" className="mt-8">
-          <p className="eyebrow">{room.savedOnly ? "Saved" : "Room"}</p>
           {/* The count sits right after the heading, not pushed to the far edge. */}
           <div className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1">
             <h2 id="sg-results-heading" className="sg-display text-3xl sm:text-4xl">
@@ -420,22 +397,7 @@ function Stage({ groups, lede }: { groups: SignalGroupView[]; lede: string }) {
       )}
 
       </div>
-      {open && <GroupDrawer group={open} market={room.market} onClose={closePanel} />}
-    </div>
-  );
-}
-
-function LandingCopy({ lede, total }: { lede: string; total: number }) {
-  return (
-    <div className="relative max-w-3xl pb-4 pt-6 sm:pt-10">
-      <p className="eyebrow">Telegram directory</p>
-      <h1 id="signal-hero-heading" className="title-rule page-title mt-2 text-[clamp(2rem,5vw,3rem)] leading-[1.05]">
-        Signal Groups
-      </h1>
-      <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{lede}</p>
-      <p className="mt-5 font-mono text-sm text-subtle">
-        <CountUp to={total} /> groups · shown nine at a time
-      </p>
+      {open && <GroupDrawer group={open} onClose={closePanel} />}
     </div>
   );
 }
@@ -596,7 +558,6 @@ function Spotlight({
   onOpen: (slug: string) => void;
 }) {
   const scroller = useRef<HTMLDivElement>(null);
-  const pause = useRef(false);
 
   function stepBy(direction: number) {
     const el = scroller.current;
@@ -610,29 +571,11 @@ function Spotlight({
     el.scrollTo({ left, behavior: "smooth" });
   }
 
-  useEffect(() => {
-    const el = scroller.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = window.setInterval(() => {
-      if (pause.current) return;
-      if (window.matchMedia("(max-width: 639px)").matches) return;
-      const card = el.querySelector("li");
-      const step = (card?.getBoundingClientRect().width ?? 280) + 16;
-      const max = el.scrollWidth - el.clientWidth;
-      if (max <= 8) return;
-      const next = el.scrollLeft + step;
-      el.scrollTo({ left: next > max - 4 ? 0 : next, behavior: "smooth" });
-    }, 2800);
-    return () => window.clearInterval(id);
-  }, [groups]);
-
   return (
     <section aria-labelledby="sg-look-heading" className="mt-16 sm:mt-24">
       <div className="flex items-end justify-between gap-4">
         <div className="max-w-xl">
-          <p className="eyebrow">A first look</p>
-          <h2 id="sg-look-heading" className="sg-display mt-2 text-[1.75rem] sm:text-4xl">
+          <h2 id="sg-look-heading" className="block-title">
             Six from the list
           </h2>
           <p className="mt-3 text-sm leading-6 text-muted">
@@ -652,18 +595,6 @@ function Spotlight({
       <div
         ref={scroller}
         className="sg-look mt-6"
-        onMouseEnter={() => {
-          pause.current = true;
-        }}
-        onMouseLeave={() => {
-          pause.current = false;
-        }}
-        onFocus={() => {
-          pause.current = true;
-        }}
-        onBlur={() => {
-          pause.current = false;
-        }}
       >
         <ul className="sg-look-row">
           {groups.map((group) => (
@@ -687,11 +618,9 @@ function MiniCard({
   onOpen: () => void;
 }) {
   const market = shownMarket(group, active);
-  const ink = market ? INK[market] : "var(--color-gold)";
   return (
     <article
       className="sg-card relative flex h-full min-h-44 cursor-pointer flex-col overflow-hidden rounded-2xl border border-border bg-surface p-5"
-      style={{ ["--sg-ink-raw" as string]: ink }}
       onClick={onOpen}
     >
       <button
@@ -703,9 +632,8 @@ function MiniCard({
           onOpen();
         }}
       />
-      <span className="sg-card-stripe" aria-hidden="true" />
       <div className="flex items-start justify-between gap-3">
-        <Monogram name={group.name} ink={ink} />
+        <Monogram name={group.name} />
         <p className="text-[11px] font-medium tracking-[0.14em] text-subtle uppercase">
           {market ? SHORT[market] : "Telegram"}
         </p>
@@ -719,7 +647,6 @@ function MiniCard({
       </div>
       {group.partnerNote && <p className="mt-2 text-sm leading-5 text-muted">{group.partnerNote}</p>}
       <p className="sg-card-members mt-3 flex items-center gap-1.5 font-mono text-sm text-muted">
-        <Users className="size-3.5" aria-hidden="true" />
         {group.memberCount ?? "Members not listed"}
       </p>
       <div className="relative z-10 mt-auto pt-5">
@@ -765,11 +692,9 @@ function Pager({ page, pageCount, onPage }: { page: number; pageCount: number; o
 
 function GroupDrawer({
   group,
-  market: active,
   onClose,
 }: {
   group: SignalGroupView;
-  market?: SignalMarket | "all";
   onClose: () => void;
 }) {
   const titleId = useId();
@@ -778,7 +703,6 @@ function GroupDrawer({
   const [copied, setCopied] = useState(false);
   const summary = signalGroupSummary(group);
   const markets = SIGNAL_MARKET_ORDER.filter((id) => group.markets.includes(id));
-  const accent = shownMarket(group, active);
   const membersAsOf = formatSignalDate(group.memberCountAsOf);
   const checked = formatSignalDate(group.checkedOn);
 
@@ -851,7 +775,7 @@ function GroupDrawer({
           </button>
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto px-5 py-6 pb-36 sm:px-8">
-          <Monogram name={group.name} ink={accent ? INK[accent] : "var(--color-gold)"} large />
+          <Monogram name={group.name} large />
           <div className="mt-5">
             <SignalGroupBonusNote note={group.depositBonusNote}>
               <h2 id={titleId} className="sg-display break-words text-3xl leading-tight sm:text-4xl">
@@ -934,13 +858,12 @@ function shownMarket(group: SignalGroupView, active?: SignalMarket | "all"): Sig
   return SIGNAL_MARKET_ORDER.find((id) => group.markets.includes(id));
 }
 
-function Monogram({ name, ink, large = false }: { name: string; ink: string; large?: boolean }) {
+function Monogram({ name, large = false }: { name: string; large?: boolean }) {
   const words = name.replace(/[^A-Za-z0-9 ]/g, " ").trim().split(/\s+/).filter(Boolean);
   const letters = (words.length >= 2 ? words[0][0] + words[1][0] : (words[0] ?? "SG").slice(0, 2)).toUpperCase();
   return (
     <span
       className={`sg-monogram ${large ? "sg-monogram-lg" : ""}`}
-      style={{ ["--sg-ink-raw" as string]: ink }}
       aria-hidden="true"
     >
       {letters}
@@ -967,35 +890,6 @@ function CountUp({ to }: { to: number }) {
     return () => cancelAnimationFrame(frame);
   }, [to]);
   return <span className="tabular-nums">{value.toLocaleString("en-US")}</span>;
-}
-
-function MeshField() {
-  return (
-    <div className="sg-mesh" aria-hidden="true">
-      <span className="sg-mesh-orb sg-mesh-orb-a" />
-      <span className="sg-mesh-orb sg-mesh-orb-b" />
-      <span className="sg-mesh-orb sg-mesh-orb-c" />
-      <span className="sg-mesh-shimmer" />
-    </div>
-  );
-}
-
-function MarketMotif({ id }: { id: SignalMarket }) {
-  return (
-    <svg className="sg-motif" viewBox="0 0 120 120" aria-hidden="true">
-      {id === "gold" && <rect x="28" y="36" width="64" height="18" rx="3" />}
-      {id === "gold" && <rect x="34" y="58" width="52" height="16" rx="3" />}
-      {id === "forex-majors" && <text x="14" y="78" fontSize="42" fontFamily="ui-monospace, monospace">€$</text>}
-      {id === "forex-minors" && <text x="18" y="78" fontSize="42" fontFamily="ui-monospace, monospace">£¥</text>}
-      {id === "indices" && <rect x="22" y="46" width="16" height="48" rx="3" />}
-      {id === "indices" && <rect x="52" y="46" width="16" height="48" rx="3" />}
-      {id === "indices" && <rect x="82" y="46" width="16" height="48" rx="3" />}
-      {id === "crypto" && <text x="22" y="82" fontSize="64" fontFamily="ui-sans-serif, system-ui">₿</text>}
-      {id === "oil" && <path d="M60 16c18 24 28 36 28 52a28 28 0 1 1-56 0c0-16 10-28 28-52z" />}
-      {id === "stocks-options" && <circle cx="48" cy="62" r="26" fill="none" stroke="currentColor" strokeWidth="6" />}
-      {id === "stocks-options" && <circle cx="74" cy="62" r="26" fill="none" stroke="currentColor" strokeWidth="6" />}
-    </svg>
-  );
 }
 
 function PriceRail({ prices, onChange }: { prices: SignalPrice[]; onChange: (prices: SignalPrice[]) => void }) {

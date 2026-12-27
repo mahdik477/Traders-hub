@@ -1,54 +1,7 @@
 /* Learn: the homepage's big type and flat colour blocks, with a drawing of
-   what each lesson teaches. No decorative numbers and no icons. */
+   what each lesson teaches. No decorative numbers and no icons. The tones and
+   the page top live in blocks/blocks.module.css. */
 
-.tone {
-  --fg: #1a1408;
-  --sub: #5c4d2c;
-  --line: rgb(0 0 0 / 0.2);
-  --pop: #fff1c9;
-  background: var(--tone);
-  color: var(--fg);
-}
-.tone[data-tone="ivory"] { --tone: #f6efdd; --pop: #e9b949; }
-.tone[data-tone="gold"] { --tone: #e9b949; --sub: #46370f; }
-.tone[data-tone="umber"] { --tone: #3d2b0b; }
-.tone[data-tone="ochre"] { --tone: #c98d2b; --sub: #2f220a; }
-.tone[data-tone="ink"] { --tone: #1d180d; }
-.tone[data-tone="sand"] { --tone: #f0d79a; --pop: #c98d2b; }
-.tone[data-tone="bronze"] { --tone: #6b460c; }
-.tone[data-tone="stone"] { --tone: #e4d8ba; --pop: #c98d2b; }
-.tone:is([data-tone="umber"], [data-tone="ink"], [data-tone="bronze"]) {
-  --fg: #f8f3e6;
-  --sub: #dccda6;
-  --line: rgb(255 255 255 / 0.2);
-  --pop: #e9b949;
-}
-.tone :global(.badge-success) {
-  border-color: transparent;
-  background: #1f5c36;
-  color: #f6efdd;
-}
-
-/* ---- Learn page ---- */
-.top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 18px 40px;
-  padding: 26px 0 22px;
-  border-top: 3px solid #e9b949;
-  border-bottom: 3px solid #e9b949;
-}
-.word {
-  display: block;
-  aspect-ratio: 3.42;
-  width: min(100%, 620px);
-}
-.facts {
-  font: 600 clamp(20px, 2vw, 28px) / 1.2 var(--font-heading);
-  letter-spacing: -0.02em;
-}
 .tiles {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

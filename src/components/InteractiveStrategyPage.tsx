@@ -1,4 +1,4 @@
-import type { JSX, ReactNode } from "react";
+import type { ReactNode } from "react";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import StrategyBackLink from "@/components/StrategyBackLink";
@@ -7,23 +7,14 @@ import GlossaryText from "@/components/GlossaryText";
 import SaveButton from "@/components/SaveButton";
 import TrackView from "@/components/TrackView";
 import MarkDoneButton from "@/components/MarkDoneButton";
-import {
-  ShieldIcon,
-  InfoIcon,
-  BookIcon,
-  LayersIcon,
-  TagIcon,
-  LinkIcon,
-  MonitorIcon,
-  PlayIcon,
-  CheckIcon,
-} from "@/components/icons";
+import { PlayIcon } from "@/components/icons";
+import StrategyDrawing, { STRATEGY_TONES } from "@/components/blocks/StrategyDrawing";
+import blocks from "@/components/blocks/blocks.module.css";
 import {
   STRATEGY_CATEGORY_LABELS,
   STRATEGY_DIFFICULTY_LABELS,
   STRATEGY_EXECUTION_LABELS,
   STRATEGY_MARKET_LABELS,
-  STRATEGY_TIER_LABELS,
   STRATEGY_TIMEFRAME_LABELS,
   youtubeThumbnail,
 } from "@/lib/strategy-types";
@@ -47,23 +38,17 @@ import { getStrategy } from "@/lib/strategies";
 // you got it (quiz). You should know what you're about to watch before you
 // watch it, not the other way around.
 
-// Every section heading looks the same: white display type with a gold icon
-// chip (DESIGN.md "Detail pages"). Green, amber and red are never used here
+// Every section heading looks the same: plain white display type. Green, amber and red are never used here
 // — on this site they only ever carry meaning (entry/stop, works/fails).
 function SectionHeading({
   id,
-  icon: Icon,
   children,
 }: {
   id: string;
-  icon: (p: { className?: string }) => JSX.Element;
   children: ReactNode;
 }) {
   return (
     <h2 id={id} className="section-title flex scroll-mt-24 items-center gap-3 text-foreground">
-      <span className="icon-chip">
-        <Icon className="size-4" />
-      </span>
       {children}
     </h2>
   );
@@ -82,15 +67,6 @@ function QuickNav({ items }: { items: { href: string; label: string }[] }) {
         </a>
       ))}
     </nav>
-  );
-}
-
-function Stat({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="min-w-0 bg-surface px-4 py-3 sm:px-5">
-      <div className="eyebrow">{label}</div>
-      <div className="mt-1 text-lg font-semibold tracking-tight text-foreground sm:text-xl">{value}</div>
-    </div>
   );
 }
 
@@ -115,36 +91,23 @@ export default function InteractiveStrategyPage({
       <StrategyBackLink />
       <TrackView kind="strategy" id={s.slug} />
 
-      <header className="detail-hero mt-5 overflow-hidden rounded-2xl border border-border bg-surface">
-        <div className="p-5 sm:p-6">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="pill">{STRATEGY_TIER_LABELS[s.tier]}</span>
-            {s.stepByStep.length > 0 && (
-              <span className="pill gap-1">
-                <PlayIcon className="size-3" />
-                In-depth guide
-              </span>
-            )}
-            <span className="pill gap-1">
-              <LinkIcon className="size-3" />
-              Interactive
-            </span>
-          </div>
-          <div className="mt-3 flex flex-wrap items-start justify-between gap-3">
-            <h1 className="page-title min-w-0 [overflow-wrap:anywhere]">{s.name}</h1>
-            <SaveButton kind="strategy" id={s.slug} name={s.name} variant="label" />
-          </div>
-          <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted">
-            <GlossaryText text={s.publicTeaser} />
+      <header className={`${blocks.tone} ${blocks.hero}`} data-tone={STRATEGY_TONES[s.category]}>
+        <div className="min-w-0">
+          <h1 className={blocks.heroTitle}>{s.name}</h1>
+          <p className={blocks.heroFacts}>
+            {STRATEGY_CATEGORY_LABELS[s.category]}
+            <br />
+            {STRATEGY_DIFFICULTY_LABELS[s.difficulty]}
+            <br />
+            {STRATEGY_EXECUTION_LABELS[s.executionType]}
           </p>
         </div>
-
-        <dl className="grid grid-cols-3 gap-px border-t border-border bg-border">
-          <Stat label="Style" value={STRATEGY_CATEGORY_LABELS[s.category]} />
-          <Stat label="Difficulty" value={STRATEGY_DIFFICULTY_LABELS[s.difficulty]} />
-          <Stat label="Execution" value={STRATEGY_EXECUTION_LABELS[s.executionType]} />
-        </dl>
+        <StrategyDrawing slug={s.slug} />
       </header>
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+        <p className="meta">The drawing shows the idea, not a real trade.</p>
+        <SaveButton kind="strategy" id={s.slug} name={s.name} variant="label" />
+      </div>
 
       <QuickNav
         items={[
@@ -165,7 +128,7 @@ export default function InteractiveStrategyPage({
           know what you're looking at before you read the rules, try the
           simulator, or do anything else on this page. */}
       <section aria-labelledby="concept-heading" className="mt-10 max-w-3xl">
-        <h2 id="concept-heading" className="text-sm font-bold uppercase tracking-wider text-accent scroll-mt-24">
+        <h2 id="concept-heading" className="section-title scroll-mt-24 text-foreground">
           What it is
         </h2>
         <div className="mt-3 border-l-4 border-accent pl-5 text-base leading-relaxed text-foreground sm:text-lg">
@@ -197,40 +160,25 @@ export default function InteractiveStrategyPage({
       {/* ---------------------------------------------------------------- */}
 
       <section aria-labelledby="rules-heading" className="mt-10">
-        <SectionHeading id="rules-heading" icon={BookIcon}>
+        <SectionHeading id="rules-heading">
           Rules as traditionally taught
         </SectionHeading>
         {s.rules.kind === "structured" ? (
           <dl className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
             <div className="rounded-xl border border-accent/30 bg-accent/5 p-4">
-              <div className="flex items-center gap-2.5">
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-accent text-base font-bold text-gold-ink">
-                  E
-                </span>
                 <dt className="text-lg font-bold text-foreground">Entry</dt>
-              </div>
               <dd className="mt-3 text-base leading-relaxed text-foreground/90">
                 <GlossaryText text={s.rules.entry} />
               </dd>
             </div>
             <div className="kit-panel p-4">
-              <div className="flex items-center gap-2.5">
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-surface-2 text-base font-bold text-foreground">
-                  X
-                </span>
                 <dt className="text-lg font-bold text-foreground">Exit</dt>
-              </div>
               <dd className="mt-3 text-base leading-relaxed text-foreground/90">
                 <GlossaryText text={s.rules.exit} />
               </dd>
             </div>
             <div className="rounded-xl border border-danger/30 bg-danger/5 p-4">
-              <div className="flex items-center gap-2.5">
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-danger text-base font-bold text-white">
-                  S
-                </span>
                 <dt className="text-lg font-bold text-foreground">Stop</dt>
-              </div>
               <dd className="mt-3 text-base leading-relaxed text-foreground/90">
                 <GlossaryText text={s.rules.stop} />
               </dd>
@@ -251,7 +199,6 @@ export default function InteractiveStrategyPage({
             href="#walkthrough-heading"
             className="mt-4 inline-flex items-center gap-1.5 min-h-11 text-sm font-medium text-accent hover:underline"
           >
-            <PlayIcon className="size-3.5" />
             That&apos;s the quick version — see the full step-by-step walkthrough below
           </a>
         )}
@@ -259,7 +206,7 @@ export default function InteractiveStrategyPage({
 
       {s.stepByStep.length > 0 && (
         <section aria-labelledby="walkthrough-heading" className="mt-10">
-          <SectionHeading id="walkthrough-heading" icon={PlayIcon}>
+          <SectionHeading id="walkthrough-heading">
             Step by step: how to actually trade this
           </SectionHeading>
           <p className="meta mt-2 max-w-2xl">
@@ -274,7 +221,7 @@ export default function InteractiveStrategyPage({
 
       {Object.keys(s.assetClassNotes).length > 0 && (
         <section aria-labelledby="markets-heading" className="mt-10">
-          <SectionHeading id="markets-heading" icon={LayersIcon}>
+          <SectionHeading id="markets-heading">
             How it plays out by market
           </SectionHeading>
           <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -296,13 +243,12 @@ export default function InteractiveStrategyPage({
       )}
 
       <section aria-labelledby="conditions-heading" className="mt-10">
-        <SectionHeading id="conditions-heading" icon={InfoIcon}>
+        <SectionHeading id="conditions-heading">
           Market conditions
         </SectionHeading>
         <dl className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div className="rounded-xl border border-success/30 bg-success/8 p-4">
             <dt className="flex items-center gap-2 text-lg font-bold text-success">
-              <CheckIcon className="size-5" />
               Works best
             </dt>
             <dd className="mt-2.5 text-base leading-relaxed text-foreground/90">
@@ -311,7 +257,6 @@ export default function InteractiveStrategyPage({
           </div>
           <div className="rounded-xl border border-warning/30 bg-warning/8 p-4">
             <dt className="flex items-center gap-2 text-lg font-bold text-warning">
-              <InfoIcon className="size-5" />
               Struggles
             </dt>
             <dd className="mt-2.5 text-base leading-relaxed text-foreground/90">
@@ -320,7 +265,6 @@ export default function InteractiveStrategyPage({
           </div>
           <div className="rounded-xl border border-danger/30 bg-danger/8 p-4">
             <dt className="flex items-center gap-2 text-lg font-bold text-danger">
-              <ShieldIcon className="size-5" />
               Common failure mode
             </dt>
             <dd className="mt-2.5 text-base leading-relaxed text-foreground/90">
@@ -331,7 +275,6 @@ export default function InteractiveStrategyPage({
         {s.commonPitfalls.length > 0 && (
           <div className="mt-5 rounded-xl border border-warning/30 bg-warning/5 p-4">
             <h3 className="flex items-center gap-2 text-lg font-bold text-foreground">
-              <InfoIcon className="size-5 text-warning" />
               Common pitfalls
             </h3>
             <ul className="mt-3 space-y-2 text-base leading-relaxed text-foreground/90">
@@ -349,7 +292,7 @@ export default function InteractiveStrategyPage({
       </section>
 
       <section aria-labelledby="practical-heading" className="mt-10">
-        <SectionHeading id="practical-heading" icon={MonitorIcon}>
+        <SectionHeading id="practical-heading">
           Testing this yourself
         </SectionHeading>
         <dl className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -370,7 +313,7 @@ export default function InteractiveStrategyPage({
 
       {/* Now that the whole explanation is behind you — the live demo. */}
       <section aria-labelledby="simulator-heading" className="mt-10">
-        <SectionHeading id="simulator-heading" icon={PlayIcon}>
+        <SectionHeading id="simulator-heading">
           {simulatorTitle}
         </SectionHeading>
         <div className="mt-5">{simulator}</div>
@@ -381,7 +324,7 @@ export default function InteractiveStrategyPage({
           from spotting one on an unlabelled chart, which is the actual
           real-world task. */}
       <section aria-labelledby="quiz-heading" className="mt-10">
-        <SectionHeading id="quiz-heading" icon={CheckIcon}>
+        <SectionHeading id="quiz-heading">
           {quizTitle}
         </SectionHeading>
         <div className="mt-5">{quiz}</div>
@@ -393,7 +336,7 @@ export default function InteractiveStrategyPage({
 
       {s.videos.length > 0 && (
         <section aria-labelledby="videos-heading" className="mt-10 max-w-3xl">
-          <SectionHeading id="videos-heading" icon={PlayIcon}>
+          <SectionHeading id="videos-heading">
             Watch and learn
           </SectionHeading>
           <p className="meta mt-2">
@@ -448,7 +391,7 @@ export default function InteractiveStrategyPage({
 
       {s.markets.length > 0 && (
         <section aria-labelledby="tags-heading" className="mt-10">
-          <SectionHeading id="tags-heading" icon={TagIcon}>
+          <SectionHeading id="tags-heading">
             Markets
           </SectionHeading>
           <ul className="mt-4 flex flex-wrap gap-2">

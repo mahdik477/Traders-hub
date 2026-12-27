@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useId } from "react";
-import { Bell } from "lucide-react";
 import { setAlertPref, useAlertPref } from "@/lib/local-store";
 import { useAuth } from "@/components/auth/AuthProvider";
 
@@ -23,9 +22,6 @@ export default function AlertOptIn({ firmId, firmName }: { firmId: string; firmN
       className={`mt-8 max-w-3xl rounded-xl border p-4 transition-colors ${optedIn ? "border-accent/40 bg-accent/5" : "border-border bg-surface"}`}
     >
       <div className="flex items-start gap-3">
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent/12 text-accent">
-          <Bell className="size-4" aria-hidden="true" />
-        </span>
         <div className="min-w-0 flex-1">
           <h2 id={`${inputId}-heading`} className="text-sm font-semibold text-foreground">
             Price &amp; promo alerts

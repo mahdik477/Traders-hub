@@ -3,9 +3,8 @@ import Link from "next/link";
 import { getSection } from "@/lib/sections";
 import { strategies, strategiesInDisplayOrder } from "@/lib/strategies";
 import StrategyDirectory from "@/components/StrategyDirectory";
-import { PlayIcon, CheckIcon } from "@/components/icons";
 import { ProgressSummary } from "@/components/ProgressBits";
-import PageIntro from "@/components/PageIntro";
+import SectionTop from "@/components/blocks/SectionTop";
 
 const section = getSection("strategies");
 
@@ -14,35 +13,19 @@ export const metadata: Metadata = { title: section.title };
 export default function StrategiesPage() {
   return (
     <div>
-      <PageIntro
-        size="lg"
-        eyebrow="Trading strategies"
-        title={<>{section.title}</>}
-        lede={<>Trading strategies explained simply, each with a practice chart and a short quiz.</>}
-      >
-        <div className="flex flex-wrap items-center gap-3">
-            <a href="#browse" className="btn btn-primary">
-              <PlayIcon className="size-4" />
-              Browse all strategies
-            </a>
-            <Link href="/disclaimer" className="btn btn-outline">
-              Read the disclaimer
-            </Link>
-          </div>
-      </PageIntro>
+      <SectionTop
+        title={section.title}
+        facts={[`${strategies.length} strategies`, "Chart and quiz in each"]}
+      />
 
-      <div id="browse" className="mt-6 scroll-mt-20 border-t border-border pt-10">
-        <h2 className="section-title flex items-center gap-2">
-          <CheckIcon className="size-5 text-accent" />
-          All strategies
-        </h2>
-        <p className="meta mt-1.5 max-w-2xl">
-          Educational write-ups only, never financial advice. The free tier is open to everyone;
-          the rest is open too while we finish building the paid library — see the{" "}
+      <div id="browse" className="mt-4 scroll-mt-20">
+        <p className="meta max-w-2xl">
+          Education only, not financial advice. The drawings show the shape of each idea, not real trades. All are
+          open for now; some may become paid later. See the{" "}
           <Link href="/disclaimer" className="text-accent hover:underline">
             disclaimer
-          </Link>{" "}
-          for the full picture.
+          </Link>
+          .
         </p>
         <ProgressSummary kind="quiz" ids={strategies.map((s) => s.slug)} noun="quizzes" className="mt-4 max-w-xl" hideWhenEmpty />
         <div className="mt-6">

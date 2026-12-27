@@ -15,7 +15,6 @@ export default function FindMyFirmPage() {
   return (
     <>
       <PageIntro
-        eyebrow="Prop firm tools"
         back={{ href: "/funded-accounts", label: "All firms" }}
         title={<>Find my firm</>}
         lede={<>Five quick questions to find firms that fit what you want.</>}

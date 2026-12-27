@@ -1,49 +1,21 @@
-import Link from "next/link";
-import type { JSX } from "react";
-import EdgeFade from "@/components/EdgeFade";
-import { CalculatorIcon, CompassIcon, GridIcon, TagIcon, WaveStructureIcon } from "@/components/icons";
+import Blocks from "@/components/blocks/Blocks";
+import type { Tone } from "@/components/blocks/tones";
 
-// The row of beginner tools under the Funded Accounts heading — one place
-// that links to everything built around the prop-firm data, so the
-// directory itself stays a directory.
-const TOOLS: { href: string; label: string; hint: string; icon: (p: { className?: string }) => JSX.Element }[] = [
-  { href: "/funded-accounts/find-my-firm", label: "Find my firm", hint: "5 quick questions", icon: CompassIcon },
-  { href: "/funded-accounts/compare", label: "Compare plans", hint: "Up to 3 side by side", icon: GridIcon },
-  { href: "/deals", label: "Deals & codes", hint: "Every active promo", icon: TagIcon },
-  { href: "/funded-accounts/cost-calculator", label: "Cost calculator", hint: "What a challenge really costs", icon: CalculatorIcon },
-  { href: "/funded-accounts/drawdown-explained", label: "Drawdown explained", hint: "Static vs trailing, live", icon: WaveStructureIcon },
+// The tools built around the prop-firm data, as five colour blocks.
+const TOOLS: { href: string; big: string; label: string; note: string; tone: Tone }[] = [
+  { href: "/funded-accounts/find-my-firm", big: "5", label: "Find my firm", note: "Questions to answer", tone: "ivory" },
+  { href: "/funded-accounts/compare", big: "3", label: "Compare plans", note: "Side by side", tone: "gold" },
+  { href: "/deals", big: "%", label: "Promo codes", note: "With the date we checked", tone: "umber" },
+  { href: "/funded-accounts/cost-calculator", big: "$", label: "Cost calculator", note: "Fees and resets", tone: "sand" },
+  { href: "/funded-accounts/drawdown-explained", big: "−6%", label: "Drawdown explained", note: "On a made-up account", tone: "ochre" },
 ];
 
 export default function PropFirmToolbar({ current }: { current?: string }) {
   return (
-    <nav aria-label="Prop firm tools">
-      <EdgeFade activeSelector='[aria-current="page"]'>
-      <div className="flex w-max gap-2 px-1 py-1">
-      {TOOLS.map(({ href, label, hint, icon: Icon }) => {
-        const active = current === href;
-        return (
-          <Link
-            key={href}
-            href={href}
-            aria-current={active ? "page" : undefined}
-            className={`lift-card flex min-h-12 shrink-0 items-center gap-2.5 rounded-xl border px-3.5 text-sm transition-colors ${
-              active
-                ? "border-accent bg-accent/12 text-foreground"
-                : "border-border bg-surface text-foreground hover:border-accent/50"
-            }`}
-          >
-            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-accent/12 text-accent">
-              <Icon className="size-4" />
-            </span>
-            <span className="leading-tight">
-              <span className="block font-semibold">{label}</span>
-              <span className="block text-xs text-muted">{hint}</span>
-            </span>
-          </Link>
-        );
-      })}
-      </div>
-      </EdgeFade>
-    </nav>
+    <Blocks
+      label="Prop firm tools"
+      cols={5}
+      items={TOOLS.map((tool) => ({ key: tool.href, ...tool, active: current === tool.href }))}
+    />
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import styles from "./home.module.css";
 
 type Rgb = [number, number, number];
@@ -20,7 +20,15 @@ const mix = (a: Rgb, b: Rgb, k: number): Rgb => [
  * once, then only the light moves. It stops when off screen, in a hidden tab
  * or under reduced motion.
  */
-export default function Wordmark({ text, className = styles.mark }: { text: string; className?: string }) {
+export default function Wordmark({
+  text,
+  className = styles.mark,
+  style,
+}: {
+  text: string;
+  className?: string;
+  style?: CSSProperties;
+}) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -141,5 +149,5 @@ export default function Wordmark({ text, className = styles.mark }: { text: stri
     };
   }, [text]);
 
-  return <canvas ref={ref} aria-hidden="true" className={className} />;
+  return <canvas ref={ref} aria-hidden="true" className={className} style={style} />;
 }

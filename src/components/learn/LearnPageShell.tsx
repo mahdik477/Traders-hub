@@ -5,6 +5,7 @@ import TrackView from "@/components/TrackView";
 import MarkDoneButton from "@/components/MarkDoneButton";
 import { DoneTick } from "@/components/ProgressBits";
 import LessonDrawing from "@/components/learn/LessonDrawing";
+import blocks from "@/components/blocks/blocks.module.css";
 import styles from "@/components/learn/learn.module.css";
 import { LEARN_TOPICS, learnTopicIndex, type LearnTopic } from "@/lib/learn-topics";
 
@@ -33,7 +34,7 @@ export default function LearnPageShell({
         Back to Learn
       </Link>
 
-      <header className={`${styles.tone} ${styles.hero}`} data-tone={topic.tone}>
+      <header className={`${blocks.tone} ${styles.hero}`} data-tone={topic.tone}>
         <div>
           <h1 className={styles.title}>{topic.title}</h1>
           <p className="mt-5 flex flex-wrap items-center gap-3 font-semibold">
@@ -93,7 +94,7 @@ export default function LearnPageShell({
 /** A block to the lesson before or after, in that lesson's colour. */
 function NearLesson({ label, topic }: { label: string; topic?: LearnTopic }) {
   return (
-    <Link href={topic ? `/learn/${topic.slug}` : "/learn"} className={styles.tone} data-tone={topic?.tone ?? "ink"}>
+    <Link href={topic ? `/learn/${topic.slug}` : "/learn"} className={blocks.tone} data-tone={topic?.tone ?? "ink"}>
       <small>{label}</small>
       <b>{topic?.title ?? "Learn"}</b>
     </Link>

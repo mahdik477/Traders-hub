@@ -4,7 +4,7 @@ import CryptoMarket from "@/components/CryptoMarket";
 import CryptoRelated from "@/components/CryptoRelated";
 import CryptoSectionLinks from "@/components/CryptoSectionLinks";
 import CryptoTabs from "@/components/CryptoTabs";
-import PageIntro from "@/components/PageIntro";
+import SectionTop from "@/components/blocks/SectionTop";
 import { getSection } from "@/lib/sections";
 
 const section = getSection("crypto");
@@ -18,12 +18,7 @@ export const metadata: Metadata = {
 export default function CryptoPage() {
   return (
     <>
-      <PageIntro
-        eyebrow="Markets"
-        title={section.title}
-        size="lg"
-        lede="What crypto is, explained simply, plus the main coins. Not a recommendation."
-      />
+      <SectionTop title={section.title} facts={["Not a recommendation"]} />
       <CryptoTabs active="mainstream" />
       <CryptoSectionLinks />
       <CryptoExplainer />

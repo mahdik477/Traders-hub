@@ -3,7 +3,7 @@ import { ChevronDown } from "lucide-react";
 import CryptoTabs from "@/components/CryptoTabs";
 import MemeCommunityDirectory from "@/components/MemeCommunityDirectory";
 import MemeCommunitySafety from "@/components/MemeCommunitySafety";
-import PageIntro from "@/components/PageIntro";
+import SectionTop from "@/components/blocks/SectionTop";
 import { memeCommunities } from "@/lib/memecoin-communities";
 import { getSection } from "@/lib/sections";
 
@@ -37,12 +37,7 @@ const faqs = [
 export default function MemeCommunitiesPage() {
   return (
     <>
-      <PageIntro
-        eyebrow="Markets"
-        title={section.title}
-        size="lg"
-        lede="Public Telegram channels and Reddit communities about meme coins, and a few chain communities. A directory only. We list them. We do not check what they post."
-      />
+      <SectionTop title={section.title} facts={["A directory only", "We do not check what they post"]} />
       <CryptoTabs active="communities" />
       <MemeCommunityDirectory communities={memeCommunities} />
 

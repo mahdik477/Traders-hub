@@ -103,7 +103,7 @@ export default function CryptoMarket({ view }: { view: "mainstream" | "memes" })
           <RiskNote />
           <Lessons />
           <section aria-labelledby="meme-coins-heading" className="mt-12">
-            <h2 id="meme-coins-heading" className="section-title text-2xl sm:text-3xl">
+            <h2 id="meme-coins-heading" className="block-title">
               A few meme coins
             </h2>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
@@ -116,7 +116,7 @@ export default function CryptoMarket({ view }: { view: "mainstream" | "memes" })
         </>
       ) : (
         <section aria-labelledby="major-coins-heading">
-          <h2 id="major-coins-heading" className="section-title text-2xl sm:text-3xl">
+          <h2 id="major-coins-heading" className="block-title">
             Major coins
           </h2>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
@@ -328,7 +328,7 @@ function CategoryBar({ filter, onChange }: { filter: Filter; onChange: (next: Fi
 function Lessons() {
   return (
     <section aria-labelledby="meme-lessons-heading" className="mt-10">
-      <h2 id="meme-lessons-heading" className="section-title text-2xl sm:text-3xl">
+      <h2 id="meme-lessons-heading" className="block-title">
         Before the coins
       </h2>
       <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
@@ -364,7 +364,7 @@ function Movers({
 
   return (
     <section aria-labelledby="meme-movers-heading" className="mt-12">
-      <h2 id="meme-movers-heading" className="section-title text-2xl sm:text-3xl">
+      <h2 id="meme-movers-heading" className="block-title">
         Biggest 24h moves
       </h2>
       <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">

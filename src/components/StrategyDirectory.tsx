@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 import {
-  STRATEGY_CATEGORY_ICONS,
   STRATEGY_CATEGORY_LABELS,
   STRATEGY_DIFFICULTY_LABELS,
   STRATEGY_MARKET_LABELS,
@@ -20,13 +19,16 @@ import {
   matchesFilters,
   type Filters,
 } from "@/lib/strategy-filters";
-import { SearchIcon, ShieldIcon } from "@/components/icons";
+import { SearchIcon } from "@/components/icons";
+import Blocks from "@/components/blocks/Blocks";
+import StrategyDrawing, { STRATEGY_TONES } from "@/components/blocks/StrategyDrawing";
+import blocks from "@/components/blocks/blocks.module.css";
 import SaveButton from "@/components/SaveButton";
 import Picker from "@/components/Picker";
 import { DoneTick } from "@/components/ProgressBits";
 
 // Strategy categories in a fixed, deliberate order (not alphabetical) for
-// the quick-pick pill row — trend-following and mean-reversion first since
+// the style blocks — trend-following and mean-reversion first since
 // they're the two a beginner hears about most.
 const CATEGORY_ORDER: StrategyCategory[] = [
   "trend_following",
@@ -85,33 +87,21 @@ function Directory({
 
   return (
     <div>
-      {/* One-click browse by style, leading with the icons from the cards
-          below so the same visual language carries through. */}
-      <ul className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
-        {CATEGORY_ORDER.filter((c) => categoriesPresent.has(c)).map((c) => {
-          const Icon = STRATEGY_CATEGORY_ICONS[c];
-          const active = filters.category === c;
-          return (
-            <li key={c} className="shrink-0">
-              <button
-                type="button"
-                onClick={() => updateFilters({ category: active ? "" : c })}
-                aria-pressed={active}
-                className={`flex min-h-11 items-center gap-2 rounded-full border px-3.5 text-sm font-medium whitespace-nowrap transition-colors ${
-                  active
-                    ? "border-accent bg-accent/12 text-foreground"
-                    : "border-border-strong bg-surface text-muted hover:border-subtle hover:text-foreground"
-                }`}
-              >
-                <Icon className="size-4" />
-                {STRATEGY_CATEGORY_LABELS[c]}
-              </button>
-            </li>
-          );
-        })}
-      </ul>
+      {/* One block per style. Its colour is the colour of that style's cards. */}
+      <Blocks
+        label="Strategy styles"
+        cols={4}
+        items={CATEGORY_ORDER.filter((c) => categoriesPresent.has(c)).map((c) => ({
+          key: c,
+          big: strategies.filter((s) => s.category === c).length,
+          label: STRATEGY_CATEGORY_LABELS[c],
+          tone: STRATEGY_TONES[c],
+          active: filters.category === c,
+          onClick: () => updateFilters({ category: filters.category === c ? "" : c }),
+        }))}
+      />
 
-      <label className="kit-panel mt-3 flex min-h-12 items-center gap-2.5 px-3.5">
+      <label className="kit-panel mt-2 flex min-h-12 items-center gap-2.5 px-3.5">
         <SearchIcon className="size-4.5 shrink-0 text-subtle" />
         <span className="sr-only">Search strategies by name</span>
         <input
@@ -207,18 +197,17 @@ function Directory({
 // score, which this site never shows.
 function StrategyCard({ strategy: s, listingQuery }: { strategy: StrategyView; listingQuery: string }) {
   const href = listingQuery ? `/strategies/${s.slug}${listingQuery}` : `/strategies/${s.slug}`;
-  const CategoryIcon = STRATEGY_CATEGORY_ICONS[s.category];
 
   return (
     <li className="lift-card kit-panel listing-card group flex cursor-pointer flex-col">
+      <div className={`${blocks.tone} px-5 py-6`} data-tone={STRATEGY_TONES[s.category]}>
+        <StrategyDrawing slug={s.slug} />
+      </div>
       <div className="flex flex-1 flex-col p-5">
         <div className="flex items-start gap-3">
-          <div className="flex size-14 shrink-0 items-center justify-center rounded-lg bg-surface-2 text-accent">
-            <CategoryIcon className="size-6" />
-          </div>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-              <h2 className="text-lg font-semibold leading-tight">
+              <h2 className="text-xl font-bold leading-tight tracking-tight">
                 <Link href={href} className="card-stretch rounded-2xl">
                   {s.name}
                 </Link>
@@ -252,7 +241,6 @@ function StrategyCard({ strategy: s, listingQuery }: { strategy: StrategyView; l
               <span className="pill">{STRATEGY_DIFFICULTY_LABELS[s.difficulty]}</span>
               {s.controversyFlag && (
                 <span className="badge badge-warning inline-flex items-center gap-1">
-                  <ShieldIcon className="size-3" />
                   Debated
                 </span>
               )}

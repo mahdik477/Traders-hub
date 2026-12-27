@@ -1,0 +1,284 @@
+/* The homepage's flat colour blocks and big type, for the pages behind it.
+   A tone sets the block's colours; everything inside reads --fg, --sub,
+   --line and --pop, so text always suits the colour under it. */
+
+.tone {
+  --fg: #1a1408;
+  --sub: #5c4d2c;
+  --line: rgb(0 0 0 / 0.2);
+  --pop: #fff1c9;
+  background: var(--tone);
+  color: var(--fg);
+}
+.tone[data-tone="ivory"] { --tone: #f6efdd; --pop: #e9b949; }
+.tone[data-tone="gold"] { --tone: #e9b949; --sub: #46370f; }
+.tone[data-tone="umber"] { --tone: #3d2b0b; }
+.tone[data-tone="ochre"] { --tone: #c98d2b; --sub: #2f220a; }
+.tone[data-tone="ink"] { --tone: #1d180d; }
+.tone[data-tone="sand"] { --tone: #f0d79a; --pop: #c98d2b; }
+.tone[data-tone="bronze"] { --tone: #6b460c; }
+.tone[data-tone="stone"] { --tone: #e4d8ba; --pop: #c98d2b; }
+.tone:is([data-tone="umber"], [data-tone="ink"], [data-tone="bronze"]) {
+  --fg: #f8f3e6;
+  --sub: #dccda6;
+  --line: rgb(255 255 255 / 0.2);
+  --pop: #e9b949;
+}
+.tone :global(.badge-success) {
+  border-color: transparent;
+  background: #1f5c36;
+  color: #f6efdd;
+}
+
+
+/* ---- Page top: the section's name in gold bars, facts on the right ---- */
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px 40px;
+  padding: 26px 0 22px;
+  border-top: 3px solid #e9b949;
+  border-bottom: 3px solid #e9b949;
+}
+.word {
+  display: block;
+  max-width: 100%;
+}
+.facts {
+  font: 600 clamp(20px, 2vw, 28px) / 1.2 var(--font-heading);
+  letter-spacing: -0.02em;
+}
+@media (min-width: 1024px) {
+  .word {
+    max-width: 68%;
+  }
+}
+
+/* ---- A row of blocks: links, tabs or filters ---- */
+.blocks {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: 8px;
+}
+.block {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 132px;
+  flex-direction: column;
+  padding: 16px 18px 16px;
+  text-align: left;
+  transition: filter 0.2s;
+}
+.block:hover {
+  filter: brightness(1.09);
+}
+.block:focus-visible {
+  outline: 3px solid var(--fg);
+  outline-offset: -7px;
+}
+.big {
+  font: 700 clamp(34px, 3.6vw, 56px) / 1 var(--font-heading);
+  letter-spacing: -0.05em;
+}
+.label {
+  margin-top: auto;
+  padding-top: 12px;
+  font: 700 clamp(17px, 1.4vw, 21px) / 1.12 var(--font-heading);
+  letter-spacing: -0.025em;
+}
+.note {
+  margin-top: 5px;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--sub);
+}
+.block[data-active="true"] {
+  box-shadow: inset 0 -6px 0 var(--fg);
+}
+
+/* ---- Coloured header of a strategy page ---- */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 24px 56px;
+  align-items: end;
+  margin-top: 12px;
+  padding: 34px 34px 32px;
+}
+.heroTitle {
+  margin: 0;
+  font: 700 clamp(34px, 4.6vw, 68px) / 1 var(--font-heading);
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.heroFacts {
+  margin-top: 18px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* ---- Strategy drawings ---- */
+.drawing {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  font: 700 15px var(--font-heading);
+}
+.drawing text,
+.drawing .solid {
+  fill: var(--fg);
+}
+.drawing .pop {
+  fill: var(--pop);
+}
+.drawing .zone {
+  fill: var(--fg);
+  opacity: 0.17;
+}
+.drawing .price {
+  fill: none;
+  stroke: var(--pop);
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+.drawing .second {
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.drawing .dash {
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 1.75;
+  stroke-dasharray: 5 5;
+}
+
+/* ---- Start here: one block per stage ---- */
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 24px 48px;
+  padding: 28px 28px 20px;
+}
+.stageName {
+  font: 700 clamp(32px, 4vw, 58px) / 0.98 var(--font-heading);
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.stageNote {
+  margin-top: 12px;
+  max-width: 34ch;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--sub);
+}
+.steps li + li {
+  border-top: 1px solid var(--line);
+}
+.steps a {
+  display: flex;
+  min-height: 56px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+}
+.steps a:hover b {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.steps a:focus-visible,
+.stageName a:focus-visible,
+.rows summary:focus-visible {
+  outline: 3px solid var(--fg);
+  outline-offset: 2px;
+}
+.steps b,
+.rows b {
+  display: block;
+  font: 700 clamp(18px, 1.5vw, 22px) / 1.2 var(--font-heading);
+  letter-spacing: -0.025em;
+}
+.steps small {
+  flex-shrink: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* ---- Rows that open, on one colour block ---- */
+.rows {
+  padding: 26px 28px 12px;
+}
+.rowsTitle {
+  font: 700 clamp(30px, 3.6vw, 52px) / 1 var(--font-heading);
+  letter-spacing: -0.045em;
+}
+.rows details {
+  border-top: 1px solid var(--line);
+}
+.rows summary {
+  display: flex;
+  min-height: 56px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 0;
+  cursor: pointer;
+  list-style: none;
+}
+.rows summary::-webkit-details-marker {
+  display: none;
+}
+.rows summary span span {
+  display: block;
+  margin-top: 4px;
+  color: var(--sub);
+}
+.rowBody {
+  max-width: 72ch;
+  padding: 2px 0 22px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.rowBody p + p {
+  margin-top: 12px;
+}
+
+@media (max-width: 1023px) {
+  .blocks {
+    grid-template-columns: repeat(min(var(--cols), 5), minmax(0, 1fr));
+  }
+}
+@media (max-width: 767px) {
+  .blocks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .blocks > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .block {
+    min-height: 108px;
+    padding: 13px 14px 13px;
+  }
+  .hero,
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 24px 18px 18px;
+  }
+  .rows {
+    padding: 22px 18px 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .block {
+    transition: none;
+  }
+}

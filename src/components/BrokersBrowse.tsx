@@ -5,10 +5,9 @@ import BrokerDirectory from "@/components/BrokerDirectory";
 import ScrollReveal from "@/components/ScrollReveal";
 import { sortBrokers } from "@/lib/broker-filters";
 import { brokers } from "@/lib/brokers";
-import { BROKER_CATEGORY_DESCRIPTIONS, BROKER_CATEGORY_LABELS, type BrokerCategory } from "@/lib/broker-types";
+import { BROKER_CATEGORY_DESCRIPTIONS, BROKER_CATEGORY_LABELS, BROKER_CATEGORY_ORDER, type BrokerCategory } from "@/lib/broker-types";
 import { SITE_NAME, getSection } from "@/lib/sections";
-import PageIntro from "@/components/PageIntro";
-import Link from "next/link";
+import SectionTop from "@/components/blocks/SectionTop";
 
 const DIRECTORY_RISK = `${SITE_NAME} is a discovery and comparison platform for informational purposes only. We do not verify trading performance, accuracy or results, and nothing on this site is financial advice.`;
 
@@ -32,25 +31,23 @@ export default function BrokersBrowse({ category }: { category: BrokerCategory }
     brokers.filter((broker) => broker.category === category),
     "name",
   );
+  const counts = Object.fromEntries(
+    BROKER_CATEGORY_ORDER.map((id) => [id, brokers.filter((broker) => broker.category === id).length]),
+  ) as Record<BrokerCategory, number>;
   return (
     <div className="pb-8">
-      <PageIntro eyebrow="Trade your own money" title={section.title} lede={BROKER_CATEGORY_DESCRIPTIONS[category]} />
+      <SectionTop title={section.title} facts={[`${brokers.length} listed`]} />
+
+      <BrokerCategoryNav active={category} counts={counts} />
+      <p className="meta mt-4 max-w-2xl">{BROKER_CATEGORY_DESCRIPTIONS[category]}</p>
 
       {category !== "cfd" && (
-        <div className="mt-8 rounded-lg bg-surface-2 px-4 py-4 sm:px-5">
+        <div className="mt-4 bg-surface-2 px-4 py-4 sm:px-5">
           <p className="text-[13px] leading-6 text-muted">{DIRECTORY_RISK}</p>
         </div>
       )}
 
-      <div className="mt-6 flex flex-wrap gap-x-4 gap-y-2">
-        <Link href="/brokers/find-my-broker" className="btn btn-primary">
-          Find my broker
-        </Link>
-      </div>
-
-      <BrokerCategoryNav active={category} />
-
-      <section aria-label={BROKER_CATEGORY_LABELS[category]} className="mt-16 sm:mt-20">
+      <section aria-label={BROKER_CATEGORY_LABELS[category]} className="mt-8">
         {listed.length === 0 ? (
           <BrokerCategoryEmpty category={category} />
         ) : (
