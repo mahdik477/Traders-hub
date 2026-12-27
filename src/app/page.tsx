@@ -8,9 +8,11 @@ import { providers } from "@/lib/providers";
 import { signalGroups } from "@/lib/signal-groups";
 import type { SignalMarket } from "@/lib/signal-group-types";
 import { brokers } from "@/lib/brokers";
+import { sortBrokers } from "@/lib/broker-filters";
 import { memeCommunities } from "@/lib/memecoin-communities";
 import { formatCommunityDate } from "@/lib/memecoin-community-types";
 import { tools } from "@/lib/tools";
+import { TOOL_CATEGORY_LABELS } from "@/lib/tool-types";
 import { strategies } from "@/lib/strategies";
 import { LEARN_TOPICS } from "@/lib/learn-topics";
 import Wordmark from "@/components/home/Wordmark";
@@ -18,6 +20,8 @@ import HomeSearch from "@/components/home/HomeSearch";
 import { HomeTile, HomeBlock } from "@/components/home/HomeSections";
 import FeeSlider, { type FeeFirm } from "@/components/home/FeeSlider";
 import CandleDiagram from "@/components/home/CandleDiagram";
+import CrossoverDrawing from "@/components/home/CrossoverDrawing";
+import HomeLogo from "@/components/home/HomeLogo";
 import styles from "@/components/home/home.module.css";
 
 // Wording rule for this page: no slogans or intro sentences. Names, numbers
@@ -83,6 +87,9 @@ const memeGroups = MEME_GROUPS.map((slug) => memeCommunities.find((group) => gro
 /** "https://www.reddit.com/r/dogecoin/" → "r/dogecoin". */
 const redditName = (url: string | null, name: string) => url?.match(/reddit\.com\/(r\/[^/?#]+)/i)?.[1] ?? name;
 
+const onePerCategory = tools.filter((tool, i) => tool.logo && tools.findIndex((t) => t.logo && t.category === tool.category) === i).slice(0, 8);
+
+const BROKER_KIND = { cfd: "CFD broker", stocks: "Stock broker", crypto: "Crypto exchange" };
 const brokerCount = (category: string) => brokers.filter((broker) => broker.category === category).length;
 
 export default function Home() {
@@ -192,10 +199,27 @@ export default function Home() {
         />
       </ul>
 
+      {/* The same order as the tiles above. */}
       <div className={styles.blocks}>
+        <HomeBlock tone="ivory" title={getSection("learn").title} fact="Free lessons" href="/learn" all="See all lessons">
+          <div className={styles.learn}>
+            <CandleDiagram />
+            <ol className={styles.lessons}>
+              {LEARN_TOPICS.map((topic, i) => (
+                <li key={topic.slug}>
+                  <Link href={`/learn/${topic.slug}`}>
+                    <b aria-hidden="true">{i + 1}</b>
+                    {topic.title}
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </HomeBlock>
+
         <HomeBlock
           tone="gold"
-          title="Prop firm entry fees"
+          title={getSection("funded-accounts").title}
           fact="Paid tests and funded accounts, often simulated"
           href="/funded-accounts"
           all="See all prop firms"
@@ -205,9 +229,84 @@ export default function Home() {
         </HomeBlock>
 
         <HomeBlock
+          tone="umber"
+          title={getSection("courses").title}
+          fact="In alphabetical order"
+          href="/courses"
+          all="See all courses"
+          note="First listed price, which may have changed. Other plans can cost more. We may earn commission on some."
+        >
+          <ul className={styles.pairs}>
+            {courses
+              .filter((course) => course.logo && course.pricing[0]?.price)
+              .slice(0, 8)
+              .map((course) => (
+                <li key={course.id}>
+                  <Link href={`/courses/${course.id}`}>
+                    <HomeLogo src={course.logo} dark={course.logoBg === "dark"} name={course.name} />
+                    <span>
+                      <b>{course.name}</b>
+                      <small>{course.pricing[0].price}</small>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+          </ul>
+        </HomeBlock>
+
+        <HomeBlock
+          tone="sand"
+          title={getSection("signal-groups").title}
+          fact="How many cover each market"
+          href="/signal-groups"
+          all="See all signal groups"
+          note="Many cover more than one. We don't check their results. We may earn commission on some."
+        >
+          <ul className={styles.markets}>
+            {marketCounts.map(({ market, label, count }) => (
+              <li key={market}>
+                <Link href={`/signal-groups?market=${market}`}>
+                  <span>{label}</span>
+                  <i aria-hidden="true">
+                    <i style={{ width: `${(count / biggestMarket) * 100}%` }} />
+                  </i>
+                  <b>{count}</b>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </HomeBlock>
+
+        <HomeBlock
+          tone="ochre"
+          title={getSection("brokers").title}
+          fact={`${brokerCount("cfd")} CFD, ${brokerCount("stocks")} stock, ${brokerCount("crypto")} crypto exchanges`}
+          href="/brokers"
+          all="See all brokers"
+          note="Partners first. We may earn commission."
+        >
+          <ul className={styles.pairs}>
+            {sortBrokers(brokers, "name")
+              .filter((broker) => broker.logo)
+              .slice(0, 8)
+              .map((broker) => (
+                <li key={broker.id}>
+                  <Link href={`/brokers/${broker.id}`}>
+                    <HomeLogo src={broker.logo} dark={broker.logoBg === "dark"} name={broker.name} />
+                    <span>
+                      <b>{broker.name}</b>
+                      <small>{BROKER_KIND[broker.category]}</small>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+          </ul>
+        </HomeBlock>
+
+        <HomeBlock
           tone="ink"
-          title="Meme coin and crypto groups"
-          fact={`${memeCommunities.filter((g) => g.platform === "reddit").length} on Reddit, ${memeCommunities.filter((g) => g.platform === "telegram").length} on Telegram`}
+          title={getSection("crypto").title}
+          fact={`Meme coin and crypto groups: ${memeCommunities.filter((g) => g.platform === "reddit").length} on Reddit, ${memeCommunities.filter((g) => g.platform === "telegram").length} on Telegram`}
           href="/crypto/communities"
           all="See all crypto groups"
           note={`Six we picked, by Reddit subscribers${membersCounted ? `, ${membersCounted}` : ""}. We don't run or verify these groups. A big group is not a reason to buy.`}
@@ -225,41 +324,37 @@ export default function Home() {
         </HomeBlock>
 
         <HomeBlock
-          tone="sand"
-          title="Signal groups by market"
-          href="/signal-groups"
-          all="See all signal groups"
-          note="Groups per market. Many cover more than one. We don't check their results. We may earn commission on some."
+          tone="stone"
+          title={getSection("tools").title}
+          fact="A different kind each"
+          href="/tools"
+          all="See all tools"
+          note="We may earn commission."
         >
-          <ul className={styles.markets}>
-            {marketCounts.map(({ market, label, count }) => (
-              <li key={market}>
-                <Link href={`/signal-groups?market=${market}`}>
-                  <span>{label}</span>
-                  <i aria-hidden="true">
-                    <i style={{ width: `${(count / biggestMarket) * 100}%` }} />
-                  </i>
-                  <b>{count}</b>
+          <ul className={styles.pairs}>
+            {onePerCategory.map((tool) => (
+              <li key={tool.slug}>
+                <Link href={`/tools/${tool.slug}`}>
+                  <HomeLogo src={tool.logo} name={tool.name} />
+                  <span>
+                    <b>{tool.name}</b>
+                    <small>{TOOL_CATEGORY_LABELS[tool.category]}</small>
+                  </span>
                 </Link>
               </li>
             ))}
           </ul>
         </HomeBlock>
 
-        <HomeBlock tone="ivory" title="Free lessons" href="/learn" all="See all lessons">
-          <div className={styles.learn}>
-            <CandleDiagram />
-            <ol className={styles.lessons}>
-              {LEARN_TOPICS.map((topic, i) => (
-                <li key={topic.slug}>
-                  <Link href={`/learn/${topic.slug}`}>
-                    <b aria-hidden="true">{i + 1}</b>
-                    {topic.title}
-                  </Link>
-                </li>
-              ))}
-            </ol>
-          </div>
+        <HomeBlock
+          tone="bronze"
+          title={getSection("strategies").title}
+          fact="Each with a practice chart and a quiz"
+          href="/strategies"
+          all="See all strategies"
+          note="Moving average crossover. Made-up prices."
+        >
+          <CrossoverDrawing />
         </HomeBlock>
       </div>
     </div>
