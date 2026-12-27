@@ -178,17 +178,6 @@ function Stage({ groups }: { groups: SignalGroupView[] }) {
     return () => window.cancelAnimationFrame(frame);
   }, [room.page, room.market, room.savedOnly]);
 
-  const counts = useMemo(() => {
-    const map = new Map<SignalMarket, number>();
-    for (const id of SIGNAL_MARKET_ORDER) map.set(id, 0);
-    for (const group of groups) {
-      for (const id of group.markets) {
-        if (map.has(id)) map.set(id, (map.get(id) ?? 0) + 1);
-      }
-    }
-    return map;
-  }, [groups]);
-
   const languages = useMemo(() => {
     const set = new Set<string>();
     for (const group of groups) {
@@ -310,14 +299,7 @@ function Stage({ groups }: { groups: SignalGroupView[] }) {
                     <span className="sg-tile-hint">{HINT[id]}</span>
                     <QuoteLine id={id} quote={quotes?.quotes[id]} variant={id === "gold" ? "hero" : "small"} />
                   </span>
-                  <TileChart quote={quotes?.quotes[id]} color={LOOK[id].line} variant={id === "gold" ? "hero" : "small"}>
-                    <span className="sg-tile-count text-base font-semibold">
-                      <span>
-                        <CountUp to={counts.get(id) ?? 0} />
-                      </span>{" "}
-                      groups
-                    </span>
-                  </TileChart>
+                  <TileChart quote={quotes?.quotes[id]} color={LOOK[id].line} variant={id === "gold" ? "hero" : "small"} />
                 </button>
               ))}
             </div>
@@ -353,7 +335,6 @@ function Stage({ groups }: { groups: SignalGroupView[] }) {
 
           <MarketSwitch
             active={room.market}
-            counts={counts}
             onPick={(market) => commit({ ...room, market, savedOnly: false, page: 1, panel: null })}
           />
 
@@ -408,11 +389,9 @@ function Stage({ groups }: { groups: SignalGroupView[] }) {
 // site-wide Picker — never a native <select>.
 function MarketSwitch({
   active,
-  counts,
   onPick,
 }: {
   active: SignalMarket | "all";
-  counts: Map<SignalMarket, number>;
   onPick: (market: SignalMarket) => void;
 }) {
   return (
@@ -430,7 +409,6 @@ function MarketSwitch({
             className="seg-btn"
           >
             {SHORT[id]}
-            <span className="seg-count">{counts.get(id) ?? 0}</span>
           </button>
         ))}
       </div>
@@ -869,27 +847,6 @@ function Monogram({ name, large = false }: { name: string; large?: boolean }) {
       {letters}
     </span>
   );
-}
-
-function CountUp({ to }: { to: number }) {
-  const [value, setValue] = useState(0);
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const frame = requestAnimationFrame(() => setValue(to));
-      return () => cancelAnimationFrame(frame);
-    }
-    const start = performance.now();
-    let frame = 0;
-    const tick = (now: number) => {
-      const progress = Math.min(1, (now - start) / 900);
-      const eased = 1 - (1 - progress) ** 3;
-      setValue(Math.round(to * eased));
-      if (progress < 1) frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [to]);
-  return <span className="tabular-nums">{value.toLocaleString("en-US")}</span>;
 }
 
 function PriceRail({ prices, onChange }: { prices: SignalPrice[]; onChange: (prices: SignalPrice[]) => void }) {

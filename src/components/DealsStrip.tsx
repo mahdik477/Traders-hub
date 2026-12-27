@@ -46,12 +46,11 @@ export default function DealsStrip({
     return age != null && age <= FRESH_DAYS;
   });
   if (deals.length === 0) return null;
-  const firms = new Set(deals.map((d) => d.firmId)).size;
   const seen = new Set<string>();
   const shown = deals
     .filter((d) => (seen.has(d.firmId) ? false : (seen.add(d.firmId), true)))
     .slice(0, limit);
-  const summary = `${deals.length} discount${deals.length === 1 ? "" : "s"} across ${firms} prop firm${firms === 1 ? "" : "s"}, seen in the last ${FRESH_DAYS} days.`;
+  const summary = `Seen in the last ${FRESH_DAYS} days.`;
   const line = (
     <Link
       href="/deals"
@@ -85,8 +84,7 @@ export default function DealsStrip({
                 Deals &amp; promo codes
               </h2>
               <p className="mt-1 text-sm text-muted sm:text-base">
-                {deals.length} discount{deals.length === 1 ? "" : "s"} across {firms} prop firm
-                {firms === 1 ? "" : "s"}, seen in the last {FRESH_DAYS} days. Copy a code and use it at checkout.
+                {summary} Copy a code and use it at checkout.
               </p>
             </div>
           </div>

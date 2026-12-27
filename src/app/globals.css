@@ -2649,17 +2649,6 @@ body:has(.explore-sheet[open]) {
   transform-origin: center;
 }
 
-.sg-tile-count {
-  position: absolute;
-  z-index: 1;
-  bottom: 0.85rem;
-  left: 1.35rem;
-  width: fit-content;
-  border-radius: 0.4rem;
-  background: color-mix(in srgb, var(--color-background) 82%, transparent);
-  padding: 0.1rem 0.45rem;
-}
-
 .sg-search {
   border-radius: 999px;
   border: 1px solid color-mix(in srgb, var(--color-gold) 28%, var(--color-border));
@@ -3060,7 +3049,7 @@ main:not(:has([data-home]))
   :is(
     .btn, .badge, .pill, .field, .rounded, .rounded-full, .our-choice-badge, .choice-shell, .kit-panel, .stat-strip, .seg,
     .seg-btn, .seg-toggle, .firm-step, .picker-trigger, .picker-trigger-search, .cmp-head, .cmp-same-tag, .cmp-bar, .avatar-gold,
-    .sg-tile, .sg-tile-count, .sg-search, .sg-monogram, .sg-sheet-body
+    .sg-tile, .sg-search, .sg-monogram, .sg-sheet-body
   ) {
   border-radius: 0;
 }
@@ -3142,11 +3131,6 @@ main .sg-block :is(.sg-tile-hint, .sg-ticker, .sg-quote-hold, .sg-quote-note) {
 main .sg-block :is(.sg-change, .sg-quote-price) {
   color: var(--fg);
   animation: none;
-}
-main .sg-block .sg-tile-count {
-  background: var(--tone);
-  padding-inline: 0.5rem;
-  margin-left: -0.5rem;
 }
 main .sg-search {
   background: var(--color-surface);

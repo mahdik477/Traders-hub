@@ -97,7 +97,6 @@ function Directory({ tools, initialQuery }: { tools: ToolView[]; initialQuery: s
         cols={4}
         items={TOOL_CATEGORY_ORDER.filter((id) => (counts.get(id) ?? 0) > 0).map((id) => ({
           key: id,
-          big: counts.get(id) ?? 0,
           label: TOOL_CATEGORY_LABELS[id],
           tone: TONES[id],
           active: activeCategory === id,
@@ -114,7 +113,7 @@ function Directory({ tools, initialQuery }: { tools: ToolView[]; initialQuery: s
         className="field mt-2"
       />
 
-      <p aria-live="polite" className="meta mt-4">
+      <p aria-live="polite" className={matching.length === tools.length ? "sr-only" : "meta mt-4"}>
         <span className="font-semibold text-foreground">{matching.length}</span> of {tools.length} shown
         {activeCategory !== "all" ? ` in ${TOOL_CATEGORY_LABELS[activeCategory]}` : ""}.
       </p>

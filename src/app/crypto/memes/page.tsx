@@ -4,6 +4,7 @@ import CryptoSectionLinks from "@/components/CryptoSectionLinks";
 import CryptoTabs from "@/components/CryptoTabs";
 import MemeSafetyToolkit from "@/components/MemeSafetyToolkit";
 import SectionTop from "@/components/blocks/SectionTop";
+import { memeCommunities } from "@/lib/memecoin-communities";
 import { getSection } from "@/lib/sections";
 
 const section = getSection("crypto");
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
 export default function MemeCoinsPage() {
   return (
     <>
-      <SectionTop title={section.title} facts={["Not a recommendation"]} />
+      <SectionTop title={section.title} facts={[`${memeCommunities.length} groups`, "Not a recommendation"]} />
       <CryptoTabs active="memes" />
       <CryptoSectionLinks />
       <CryptoMarket view="memes" />

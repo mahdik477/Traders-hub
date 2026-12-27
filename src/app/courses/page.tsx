@@ -5,8 +5,6 @@ import { providers } from "@/lib/providers";
 import { getSection } from "@/lib/sections";
 import SectionTop from "@/components/blocks/SectionTop";
 import Blocks from "@/components/blocks/Blocks";
-import { LEARN_TOPICS } from "@/lib/learn-topics";
-import { strategies } from "@/lib/strategies";
 
 const section = getSection("courses");
 
@@ -24,9 +22,9 @@ export default function CoursesPage() {
         cols={3}
         className="mt-2"
         items={[
-          { key: "learn", href: "/learn", big: LEARN_TOPICS.length, label: "Free lessons", note: "Written by us", tone: "ivory" },
-          { key: "strategies", href: "/strategies", big: strategies.length, label: "Strategies", note: "A practice chart and quiz in each", tone: "gold" },
-          { key: "compare", href: "/courses/compare", big: "Compare", label: "Courses side by side", note: "Price, platforms and what is included", tone: "umber" },
+          { key: "learn", href: "/learn", label: "Free lessons", note: "Written by us", tone: "ivory" },
+          { key: "strategies", href: "/strategies", label: "Strategies", note: "A practice chart and quiz in each", tone: "gold" },
+          { key: "compare", href: "/courses/compare", label: "Compare courses", note: "Price, platforms and what is included", tone: "umber" },
         ]}
       />
 

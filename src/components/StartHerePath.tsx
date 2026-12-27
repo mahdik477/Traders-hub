@@ -84,7 +84,7 @@ function Stage({ stage, done }: { stage: PathStage; done: Set<string> }) {
             <li key={step.href}>
               <Link href={step.href}>
                 <b>{step.title}</b>
-                <small>{isDone ? "Done" : step.detail}</small>
+                {(isDone || step.detail) && <small>{isDone ? "Done" : step.detail}</small>}
               </Link>
             </li>
           );

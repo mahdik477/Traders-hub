@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import ToolDirectory from "@/components/ToolDirectory";
 import { getSection } from "@/lib/sections";
-import { TOOL_CATEGORY_ORDER } from "@/lib/tool-types";
 import { tools } from "@/lib/tools";
 import SectionTop from "@/components/blocks/SectionTop";
 
@@ -28,11 +27,9 @@ const faqs = [
 ];
 
 export default function ToolsPage() {
-  const categoryCount = TOOL_CATEGORY_ORDER.filter((id) => tools.some((tool) => tool.category === id)).length;
-
   return (
     <>
-      <SectionTop title={section.title} facts={[`${tools.length} tools`, `${categoryCount} kinds`]} />
+      <SectionTop title={section.title} facts={[`${tools.length} tools`]} />
 
       <p className="meta mt-4 max-w-2xl">
         Descriptions are in our own words. Prices are copied from each provider&apos;s site on the date

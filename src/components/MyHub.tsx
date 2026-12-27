@@ -193,7 +193,7 @@ export default function MyHub({
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="min-w-0 space-y-8">
           {/* ---- Learn: the 9 parts ------------------------------------- */}
-          <Section title="Lessons" count={`${learnDone}/${LEARN_TOPICS.length}`}>
+          <Section title="Lessons">
             <Blocks
               label="Lessons"
               cols={3}
@@ -201,7 +201,7 @@ export default function MyHub({
                 key: t.slug,
                 href: `/learn/${t.slug}`,
                 label: t.shortTitle,
-                note: learnDoneSet.has(t.slug) ? "Done" : i === nextTopicIndex ? `Up next, ${t.readMinutes} min` : `${t.readMinutes} min`,
+                note: learnDoneSet.has(t.slug) ? "Done" : i === nextTopicIndex ? "Up next" : undefined,
                 // Colour fills in as lessons are finished.
                 tone: learnDoneSet.has(t.slug) || i === nextTopicIndex ? t.tone : "ink",
               }))}

@@ -5,7 +5,7 @@ import BrokerDirectory from "@/components/BrokerDirectory";
 import ScrollReveal from "@/components/ScrollReveal";
 import { sortBrokers } from "@/lib/broker-filters";
 import { brokers } from "@/lib/brokers";
-import { BROKER_CATEGORY_DESCRIPTIONS, BROKER_CATEGORY_LABELS, BROKER_CATEGORY_ORDER, type BrokerCategory } from "@/lib/broker-types";
+import { BROKER_CATEGORY_DESCRIPTIONS, BROKER_CATEGORY_LABELS, type BrokerCategory } from "@/lib/broker-types";
 import { SITE_NAME, getSection } from "@/lib/sections";
 import SectionTop from "@/components/blocks/SectionTop";
 
@@ -31,14 +31,11 @@ export default function BrokersBrowse({ category }: { category: BrokerCategory }
     brokers.filter((broker) => broker.category === category),
     "name",
   );
-  const counts = Object.fromEntries(
-    BROKER_CATEGORY_ORDER.map((id) => [id, brokers.filter((broker) => broker.category === id).length]),
-  ) as Record<BrokerCategory, number>;
   return (
     <div className="pb-8">
-      <SectionTop title={section.title} facts={[`${brokers.length} listed`]} />
+      <SectionTop title={section.title} facts={[`${brokers.length} brokers`]} />
 
-      <BrokerCategoryNav active={category} counts={counts} />
+      <BrokerCategoryNav active={category} />
       <p className="meta mt-4 max-w-2xl">{BROKER_CATEGORY_DESCRIPTIONS[category]}</p>
 
       {category !== "cfd" && (

@@ -11,7 +11,7 @@ import type { Tone } from "@/components/blocks/tones";
 
 export type PathStep = {
   title: string;
-  detail: string;
+  detail?: string;
   href: string;
   /** When set, the step shows a tick once this is marked done. */
   progress?: { kind: ProgressKind; id: string };
@@ -42,7 +42,6 @@ export const START_HERE_PATH: PathStage[] = [
     href: "/learn",
     steps: LEARN_TOPICS.map((t) => ({
       title: t.title,
-      detail: `${t.readMinutes} min`,
       href: `/learn/${t.slug}`,
       progress: { kind: "learn" as const, id: t.slug },
     })),
@@ -74,7 +73,7 @@ export const START_HERE_PATH: PathStage[] = [
       },
       {
         title: "Find my firm",
-        detail: "5 questions",
+        detail: "A few questions",
         href: "/funded-accounts/find-my-firm",
       },
       {

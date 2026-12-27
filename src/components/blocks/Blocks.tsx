@@ -5,8 +5,6 @@ import styles from "./blocks.module.css";
 export type Block = {
   key: string;
   label: string;
-  /** The large line: a count, or a short word. */
-  big?: string | number;
   note?: string;
   tone: Tone;
   /** A link, or (inside a client component) a button. */
@@ -43,7 +41,6 @@ export default function Blocks({
         };
         const body = (
           <>
-            {item.big != null && <span className={styles.big}>{item.big}</span>}
             <span className={styles.label}>{item.label}</span>
             {item.note && <span className={styles.note}>{item.note}</span>}
           </>

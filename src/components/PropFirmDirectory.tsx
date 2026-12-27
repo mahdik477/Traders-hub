@@ -184,13 +184,10 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
               className="seg-btn"
             >
               {label}
-              <span className="seg-count">
-                {value ? firms.filter((f) => f.markets.some((m) => m.market === value)).length : firms.length}
-              </span>
             </button>
           ))}
         </div>
-        <p aria-live="polite" className="readout">
+        <p aria-live="polite" className={matchingFirms.length === firms.length ? "sr-only" : "readout"}>
           <span className="text-foreground">{matchingFirms.length}</span> of {firms.length} firms match
         </p>
       </div>

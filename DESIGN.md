@@ -37,8 +37,8 @@ blocks through instead, with a drawing of what the thing teaches or does. Learn
 (`src/components/learn/learn.module.css`, `LessonDrawing.tsx`) is the example.
 
 Every section page uses the same three pieces from `src/components/blocks/`:
-`SectionTop` (barred gold section name + two or three facts), `Blocks` (a row
-of flat colour blocks that are links, tabs or filters) and, on strategies,
+`SectionTop` (barred gold section name + the section's overall total, the only count on the page), `Blocks` (a row
+of flat colour blocks that are links, tabs or filters; names only, no counts) and, on strategies,
 `StrategyDrawing` (one drawing per strategy). Colours come from the `Tone`
 classes in `blocks.module.css`. Corners inside `<main>` are square and flat:
 the rules are at the end of `globals.css`. The homepage opts out with

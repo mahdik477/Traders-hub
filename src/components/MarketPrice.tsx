@@ -105,7 +105,7 @@ export function TileChart({
   quote: MarketQuote | undefined;
   color: string;
   variant: "hero" | "small";
-  children: ReactNode;
+  children?: ReactNode;
 }) {
   const live = Boolean(quote) && !quote?.closed && !quote?.delayed;
   return (

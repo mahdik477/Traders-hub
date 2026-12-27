@@ -93,7 +93,6 @@ function Directory({
         cols={4}
         items={CATEGORY_ORDER.filter((c) => categoriesPresent.has(c)).map((c) => ({
           key: c,
-          big: strategies.filter((s) => s.category === c).length,
           label: STRATEGY_CATEGORY_LABELS[c],
           tone: STRATEGY_TONES[c],
           active: filters.category === c,
@@ -143,7 +142,7 @@ function Directory({
       </FilterPanel>
 
       <div className="mt-3 flex flex-wrap items-center gap-2">
-        <p aria-live="polite" className="meta mr-1">
+        <p aria-live="polite" className={matching.length === strategies.length ? "sr-only" : "meta mr-1"}>
           <span className="font-semibold text-foreground">{matching.length}</span> of {strategies.length} match
         </p>
         {chips.map(({ key, label }) => (

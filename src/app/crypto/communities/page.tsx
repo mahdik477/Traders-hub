@@ -37,7 +37,7 @@ const faqs = [
 export default function MemeCommunitiesPage() {
   return (
     <>
-      <SectionTop title={section.title} facts={["A directory only", "We do not check what they post"]} />
+      <SectionTop title={section.title} facts={[`${memeCommunities.length} groups`, "We do not check what they post"]} />
       <CryptoTabs active="communities" />
       <MemeCommunityDirectory communities={memeCommunities} />
 
