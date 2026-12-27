@@ -1,8 +1,8 @@
 {
   "_notes": {
-    "last_verified": "2026-12-19",
-    "source": "Live https://apextraderfunding.com/ plan picker re-read in the Claude browser on 2026-12-19 (Tradovate; Intraday and EOD Trail; Standard and No Activation Fee; all four sizes, via the picker's own URL parameters) and /coupon-code/ (SAVENOW, 90% off evals, banner said it ends in under 2 days). Prices updated; rules unchanged. The picker also offers an Instant Funding type, not yet added here. Earlier: Live Apex Trader Funding pages read in Chrome on 2026-10-20: the homepage product picker (https://apextraderfunding.com/ - every type, fee option and size clicked through), https://apextraderfunding.com/help-center/getting-started/restricted-countries/, https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-payouts/, https://apextraderfunding.com/help-center/helpful-items/affiliate-program/ and https://apextraderfunding.com/help-center/additional-helpful-items/payout-method-information/. Earlier rules came from official help-center pages read via Internet Archive copies (Sept 2026), listed in git history.",
-    "pricing": "All prices USD, one-time evaluation fees. standard = the crossed-out full price in the homepage product picker; promo = the price 'with Coupon Code' SAVENOW (90% off all evaluations; banner on 2026-12-19 said it ends in under 2 days, still live on 2026-12-20). Coupons do not apply to PA activation fees. Oddity as shown on the page (re-confirmed 2026-12-20): Intraday No Activation Fee 50K ($950) costs more than 100K ($790). 5-packs are also sold (not listed here).",
+    "last_verified": "2026-12-27",
+    "source": "Homepage product picker read 2026-12-27 for every type (EOD, Intraday), fee option (standard, no activation fee) and size via picker URL parameters (Tradovate). SAVENOW is now 50% off; several list prices changed. Earlier: Live https://apextraderfunding.com/ plan picker re-read in the Claude browser on 2026-12-19 (Tradovate; Intraday and EOD Trail; Standard and No Activation Fee; all four sizes, via the picker's own URL parameters) and /coupon-code/ (SAVENOW, 90% off evals, banner said it ends in under 2 days). Prices updated; rules unchanged. The picker also offers an Instant Funding type, not yet added here. Earlier: Live Apex Trader Funding pages read in Chrome on 2026-10-20: the homepage product picker (https://apextraderfunding.com/ - every type, fee option and size clicked through), https://apextraderfunding.com/help-center/getting-started/restricted-countries/, https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-payouts/, https://apextraderfunding.com/help-center/helpful-items/affiliate-program/ and https://apextraderfunding.com/help-center/additional-helpful-items/payout-method-information/. Earlier rules came from official help-center pages read via Internet Archive copies (Sept 2026), listed in git history.",
+    "pricing": "All prices USD, one-time evaluation fees. standard = the crossed-out full price in the homepage product picker; promo = the price 'with Coupon Code' SAVENOW, now 50% off all evaluations (re-read 2026-12-27; it was 90% off until about 26 Dec). Coupons do not apply to PA activation fees. Several list prices changed on 2026-12-27 (EOD No Activation Fee 25K/50K/150K down; Intraday 100K/150K and Intraday No Activation Fee 50K/100K changed), so the earlier 50K-costs-more-than-100K oddity is gone. 5-packs are also sold (not listed here).",
     "rule_units": "Futures rules are fixed USD amounts per account size.",
     "null_means": "Field not confirmed on an official Apex page. Check the live product selector / help center before publishing.",
     "billing": "New (post 1 March 2026) evaluations are a one-time fee for 30 calendar days of access, not a subscription, no resets and no refunds. After passing, a separate one-time, non-refundable PA (Performance Account) activation fee must be paid within 7 calendar days. 'No Activation Fee' versions of every Intraday and EOD evaluation (25K-150K) cost more up front but have a $0 PA fee; 5-pack bundles also exist. Level 1 data included. A site-wide coupon (code SAVENOW, 'up to 90% off') was shown on the site; coupons do not apply to PA activation fees.",
@@ -188,7 +188,7 @@
                     "max_loss": 1000,
                     "max_contracts": 4,
                     "payout_cap": null,
-                    "promo": 49,
+                    "promo": 245,
                     "standard": 490
                   },
                   {
@@ -198,7 +198,7 @@
                     "max_loss": 2000,
                     "max_contracts": 6,
                     "payout_cap": null,
-                    "promo": 59.9,
+                    "promo": 299.5,
                     "standard": 599
                   },
                   {
@@ -208,7 +208,7 @@
                     "max_loss": 3000,
                     "max_contracts": 8,
                     "payout_cap": null,
-                    "promo": 119,
+                    "promo": 595,
                     "standard": 1190
                   },
                   {
@@ -218,7 +218,7 @@
                     "max_loss": 4000,
                     "max_contracts": 12,
                     "payout_cap": null,
-                    "promo": 219,
+                    "promo": 1095,
                     "standard": 2190
                   }
                 ]
@@ -243,8 +243,8 @@
                     "max_loss": 1000,
                     "max_contracts": 4,
                     "payout_cap": null,
-                    "promo": 109,
-                    "standard": 1090
+                    "promo": 445,
+                    "standard": 890
                   },
                   {
                     "size": 50000,
@@ -253,8 +253,8 @@
                     "max_loss": 2000,
                     "max_contracts": 6,
                     "payout_cap": null,
-                    "promo": 129,
-                    "standard": 1290
+                    "promo": 545,
+                    "standard": 1090
                   },
                   {
                     "size": 100000,
@@ -263,7 +263,7 @@
                     "max_loss": 3000,
                     "max_contracts": 8,
                     "payout_cap": null,
-                    "promo": 159,
+                    "promo": 795,
                     "standard": 1590
                   },
                   {
@@ -273,8 +273,8 @@
                     "max_loss": 4000,
                     "max_contracts": 12,
                     "payout_cap": null,
-                    "promo": 279,
-                    "standard": 2790
+                    "promo": 1295,
+                    "standard": 2590
                   }
                 ]
               },
@@ -298,7 +298,7 @@
                     "max_loss": 1000,
                     "max_contracts": 4,
                     "payout_cap": null,
-                    "promo": 21.9,
+                    "promo": 109.5,
                     "standard": 219
                   },
                   {
@@ -308,7 +308,7 @@
                     "max_loss": 2000,
                     "max_contracts": 6,
                     "payout_cap": null,
-                    "promo": 26.9,
+                    "promo": 134.5,
                     "standard": 269
                   },
                   {
@@ -318,8 +318,8 @@
                     "max_loss": 3000,
                     "max_contracts": 8,
                     "payout_cap": null,
-                    "promo": 79,
-                    "standard": 790
+                    "promo": 495,
+                    "standard": 990
                   },
                   {
                     "size": 150000,
@@ -328,8 +328,8 @@
                     "max_loss": 4000,
                     "max_contracts": 12,
                     "payout_cap": null,
-                    "promo": 119,
-                    "standard": 1190
+                    "promo": 745,
+                    "standard": 1490
                   }
                 ]
               },
@@ -353,7 +353,7 @@
                     "max_loss": 1000,
                     "max_contracts": 4,
                     "payout_cap": null,
-                    "promo": 69,
+                    "promo": 345,
                     "standard": 690
                   },
                   {
@@ -363,8 +363,8 @@
                     "max_loss": 2000,
                     "max_contracts": 6,
                     "payout_cap": null,
-                    "promo": 95,
-                    "standard": 950
+                    "promo": 445,
+                    "standard": 890
                   },
                   {
                     "size": 100000,
@@ -373,8 +373,8 @@
                     "max_loss": 3000,
                     "max_contracts": 8,
                     "payout_cap": null,
-                    "promo": 79,
-                    "standard": 790
+                    "promo": 645,
+                    "standard": 1290
                   },
                   {
                     "size": 150000,
@@ -383,7 +383,7 @@
                     "max_loss": 4000,
                     "max_contracts": 12,
                     "payout_cap": null,
-                    "promo": 189,
+                    "promo": 945,
                     "standard": 1890
                   }
                 ]
