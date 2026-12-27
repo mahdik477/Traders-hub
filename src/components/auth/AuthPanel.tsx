@@ -534,7 +534,7 @@ function AuthCard({ intent, next, errorKey, loading }: { intent: AuthIntent; nex
               onClick={google}
               disabled={disabled}
               style={{ minHeight: "3.25rem" }}
-              className="btn btn-outline w-full text-base disabled:opacity-60"
+              className="btn btn-outline btn-google w-full text-base disabled:opacity-60"
             >
               <GoogleMark />
               {busy === "google" ? "Opening Google…" : isSignUp ? "Sign up with Google" : "Continue with Google"}
