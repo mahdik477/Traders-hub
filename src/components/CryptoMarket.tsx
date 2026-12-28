@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { TriangleAlert, X } from "lucide-react";
 import PriceChart from "@/components/PriceChart";
@@ -24,7 +24,14 @@ const INK = "#e8c56a";
 type Filter = "featured" | MemeCategory;
 type PriceStatus = "loading" | "live" | "unavailable";
 
-export default function CryptoMarket({ view }: { view: "mainstream" | "memes" }) {
+export default function CryptoMarket({
+  view,
+  children,
+}: {
+  view: "mainstream" | "memes";
+  /** Meme view only: shown after the short lessons and before the coins. */
+  children?: ReactNode;
+}) {
   const { payload, status } = useCryptoPrices();
   const [filter, setFilter] = useState<Filter>("featured");
   const [openId, setOpenId] = useState<string | null>(null);
@@ -63,6 +70,7 @@ export default function CryptoMarket({ view }: { view: "mainstream" | "memes" })
         <>
           <RiskNote />
           <Lessons />
+          {children}
           <section aria-labelledby="meme-coins-heading" className="mt-12">
             <h2 id="meme-coins-heading" className="block-title">
               A few meme coins

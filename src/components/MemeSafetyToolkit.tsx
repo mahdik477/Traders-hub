@@ -14,7 +14,7 @@ const CHECKS = [
 export default function MemeSafetyToolkit() {
   return (
     <section aria-labelledby="meme-toolkit-heading" className="mt-12">
-      <h2 id="meme-toolkit-heading" className="section-title text-2xl sm:text-3xl">Before you touch a new token</h2>
+      <h2 id="meme-toolkit-heading" className="scroll-mt-24 section-title text-2xl sm:text-3xl">Before you touch a new token</h2>
       <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
         Checks, not a score. None of them say a token is safe.{" "}
         <Link href="/crypto/communities" className="underline underline-offset-2 hover:text-foreground">
