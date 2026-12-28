@@ -94,7 +94,7 @@ export default function Home() {
         <h1 className={styles.siteName}>{SITE_NAME}</h1>
         <div className={styles.actions}>
           <HomeSearch />
-          <Link href="/start-here" className={styles.start}>
+          <Link href="/start-here" data-tour="start-here" className={styles.start}>
             Start here
           </Link>
         </div>
@@ -130,7 +130,7 @@ export default function Home() {
           title={getSection("funded-accounts").title}
           href="/funded-accounts"
           all="All prop firms"
-          note={`Three lowest first payments among our partners${feesChecked ? `, checked ${feesChecked}` : ""}. /mo is charged every month. Some firms charge more after you pass. Funded accounts are often simulated. Grey bar: full price. Gold bar: with the offer. We may earn commission.`}
+          note={`Three lowest first payments among our partners${feesChecked ? `, checked ${feesChecked}` : ""}. /mo is charged every month. Some firms charge more after you pass. Funded accounts are often simulated. Gold bar: what you pay first. Grey bar: the rest of the full price. We may earn commission.`}
         >
           <FeeSlider firms={feeFirms} sizes={FEE_SIZES} />
         </HomeSection>
@@ -197,7 +197,7 @@ export default function Home() {
           title={getSection("crypto").title}
           href="/crypto/communities"
           all="All crypto groups"
-          note={`Six Reddit groups we picked, largest first${membersCounted ? `, counted ${membersCounted}` : ""}. We don't run or verify these groups. A big group is not a reason to buy.`}
+          note={`Six Reddit groups we picked, most subscribers first${membersCounted ? `, counted ${membersCounted}` : ""}. We don't run or verify these groups. A big group is not a reason to buy.`}
         >
           <ul className={styles.words}>
             {memeGroups.map((group) => (

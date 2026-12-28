@@ -7,7 +7,7 @@ const STEP = 16;
 type Candle = { x: number; open: number; close: number; high: number; low: number };
 
 /** Made-up candles from a fixed seed, so the drawing is the same on every
- *  build. They swing around one level and end near where they started: a line
+ *  build. They swing around one level and never trend upwards: a line
  *  that climbs to the right would read as a promise of gains. */
 function madeUpCandles(): Candle[] {
   let seed = 29;
