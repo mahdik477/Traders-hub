@@ -22,24 +22,25 @@ export default function FundedAccountsPage() {
 
   return (
     <>
-      <SectionTop title={section.title} fact="Paid tests and funded accounts" />
+      <SectionTop title={section.title} fact="Paid tests and funded accounts" short />
 
       <div className="mt-2">
         <FindMyFirmCard />
       </div>
 
-      <div className="mt-8">
-        <PropFirmToolbar withQuiz={false} />
+      <div className="mt-1">
+        <PropFirmToolbar slim />
       </div>
 
-      <DealsStrip deals={deals} builtAt={new Date().toISOString()} limit={4} id="firms-deals" className="mt-2" variant="line" />
-
-      <div className="mt-6">
-        <PropFirmNotes currencies={currencies} filterNote />
-      </div>
-
-      <div className="mt-6">
+      <div className="mt-1">
         <PropFirmDirectory firms={propFirms} />
+      </div>
+
+      {/* Under the list, so the firms are in view when the page opens. */}
+      <DealsStrip deals={deals} builtAt={new Date().toISOString()} limit={4} id="firms-deals" className="mt-8" variant="line" />
+
+      <div className="mt-4">
+        <PropFirmNotes currencies={currencies} filterNote />
       </div>
     </>
   );

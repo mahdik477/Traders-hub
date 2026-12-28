@@ -2,7 +2,7 @@
 
 import { useCurrency } from "@/components/CurrencyProvider";
 
-// "How to read this page" — the notes shown above the prop firm listings and
+// "How to read this page" — the notes shown with the prop firm listings and
 // pricing tables, collapsed until clicked.
 export default function PropFirmNotes({
   currencies,
