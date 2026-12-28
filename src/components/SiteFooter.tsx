@@ -1,6 +1,7 @@
 import Link from "next/link";
 import TourLink from "@/components/TourLink";
 import CurrencySelect from "@/components/CurrencySelect";
+import { PRO_NAME } from "@/lib/pro/plan";
 import { SITE_NAME } from "@/lib/sections";
 
 // Shown on every page. The disclaimer line is required on every page
@@ -27,6 +28,18 @@ export default function SiteFooter() {
           </Link>
           <Link href="/privacy" className="underline hover:text-foreground">
             View our privacy policy
+          </Link>
+          <Link href="/terms" className="underline hover:text-foreground">
+            Terms
+          </Link>
+          <Link href="/refunds" className="underline hover:text-foreground">
+            Refunds and cancelling
+          </Link>
+          <Link href="/contact" className="underline hover:text-foreground">
+            Contact
+          </Link>
+          <Link href="/pro" className="underline hover:text-foreground">
+            {PRO_NAME}
           </Link>
           <TourLink />
         </p>
