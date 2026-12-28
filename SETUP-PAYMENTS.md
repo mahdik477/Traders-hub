@@ -97,6 +97,9 @@ benefits or the webhook secret is missing.
 
 ## Day to day
 
+- **Never remove the live Stripe key while anyone is subscribed.** Their plans
+  would keep charging, but the site could no longer cancel them. To pause new
+  sales, remove only `STRIPE_PRO_PRICE_ID` in Vercel and redeploy.
 - **Refund someone:** Stripe → the payment → **Refund**, then cancel their
   subscription **immediately**. Refunding alone doesn't end Pro.
 - **Raising the price or removing a benefit:** email everyone on Pro before their

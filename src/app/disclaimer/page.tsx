@@ -56,8 +56,7 @@ export default function DisclaimerPage() {
             we list a broker or a prop firm first, for example VT Markets and
             PU Prime on the Brokers page and in the Find my broker and Find my
             firm results, it is because we have affiliate links with them. The order is not a score of trading
-            results. We also sell an optional paid plan, {PRO_NAME}. Buying it doesn&apos;t change how listings are
-            ordered.
+            results. Our optional paid plan, {PRO_NAME}, never changes how listings are ordered.
           </p>
         </section>
       </div>

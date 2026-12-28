@@ -34,8 +34,8 @@ export default function RefundsPage() {
             email {email} and we&apos;ll cancel it for you.
           </p>
           <p className="mt-2">
-            Deleting your account also cancels {PRO_NAME}, but straight away, so you lose any time left. If you want a
-            refund, ask for it before you delete your account.
+            Deleting your account also cancels {PRO_NAME}, but straight away, so you lose any time left. You
+            can still ask for a refund within {REFUND_DAYS} days of your first payment.
           </p>
         </section>
         <section>

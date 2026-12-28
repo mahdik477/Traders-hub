@@ -27,6 +27,8 @@ const ENDED_STATUSES = ["canceled", "incomplete_expired"];
 const UNPAID_STATUSES = ["unpaid", "paused"];
 
 export const isProStatus = (status: string) => PRO_STATUSES.includes(status);
+/** Could still take money: anything that has started and not ended. */
+export const isLivePlan = (status: string) => status !== "none" && !ENDED_STATUSES.includes(status);
 export const isUnpaidStatus = (status: string) => UNPAID_STATUSES.includes(status);
 
 /** Postgres / Supabase: the table hasn't been created yet. */

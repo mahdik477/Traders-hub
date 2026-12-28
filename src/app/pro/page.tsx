@@ -84,9 +84,11 @@ export default async function ProPage() {
             </li>
             <li>For people aged 18 or over.</li>
           </ul>
-          <div className="mt-5">
-            <CardMarks />
-          </div>
+          {onSale && (
+            <div className="mt-5">
+              <CardMarks />
+            </div>
+          )}
           <p className="meta mt-5">
             Questions? Email{" "}
             <a href={`mailto:${BUSINESS.supportEmail}`} className="text-accent underline">
