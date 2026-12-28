@@ -1,9 +1,10 @@
+import type { ReactNode } from "react";
 import MarketBackdrop from "@/components/home/MarketBackdrop";
 import styles from "./blocks.module.css";
 
 /** The top of a section page: its name in plain gold over the homepage's
  *  made-up candles, with one line of facts under it. No counts, no slogans. */
-export default function SectionTop({ title, fact, id }: { title: string; fact?: string; id?: string }) {
+export default function SectionTop({ title, fact, id }: { title: ReactNode; fact?: string; id?: string }) {
   return (
     <header className={styles.top}>
       <MarketBackdrop className={styles.market} />
