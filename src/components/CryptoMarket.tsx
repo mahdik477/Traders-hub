@@ -72,7 +72,7 @@ export default function CryptoMarket({
           <Lessons />
           {children}
           <section aria-labelledby="meme-coins-heading" className="mt-12">
-            <h2 id="meme-coins-heading" className="block-title">
+            <h2 id="meme-coins-heading" className="block-title scroll-mt-24">
               A few meme coins
             </h2>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">

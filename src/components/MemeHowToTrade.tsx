@@ -14,11 +14,14 @@ import {
 const EU = ["AT", "BE", "BG", "CY", "CZ", "DE", "DK", "EE", "ES", "FI", "FR", "GR", "HR", "HU", "IE", "IT", "LT", "LU", "LV", "MT", "NL", "PL", "PT", "RO", "SE", "SI", "SK"];
 
 const REGIONS: { name: string; countries: string[] }[] = [
+  { name: "Argentina", countries: ["AR"] },
   { name: "Australia", countries: ["AU"] },
   { name: "Canada", countries: ["CA"] },
   { name: "European Union", countries: EU },
   { name: "Hong Kong", countries: ["HK"] },
+  { name: "Indonesia", countries: ["ID"] },
   { name: "Japan", countries: ["JP"] },
+  { name: "Mexico", countries: ["MX"] },
   { name: "South Africa", countries: ["ZA"] },
   { name: "South Korea", countries: ["KR"] },
   { name: "United Arab Emirates", countries: ["AE"] },
@@ -28,18 +31,25 @@ const REGIONS: { name: string; countries: string[] }[] = [
 
 // Read from the broker files, so this list follows the directory. An exchange
 // that says it does not serve a country is left out of that country's row.
+// Bullish is left out: its file notes the service is aimed at professional investors.
+const NOT_FOR_BEGINNERS = ["bullish"];
+
 const exchangesByRegion = REGIONS.map((region) => ({
   name: region.name,
   exchanges: brokers
     .filter(
       (broker) =>
         broker.category === "crypto" &&
+        !NOT_FOR_BEGINNERS.includes(broker.id) &&
         broker.regulators.some(
           (r) => region.countries.includes(r.country) && !broker.countriesExcluded?.includes(r.country),
         ),
     )
     .sort((a, b) => a.name.localeCompare(b.name)),
 })).filter((region) => region.exchanges.length > 0);
+
+// The "nobody paid" line must never sit above an exchange that pays us.
+const anyPaid = exchangesByRegion.some((region) => region.exchanges.some((broker) => broker.affiliateLink));
 
 const link = "underline decoration-border-strong underline-offset-4 hover:text-accent";
 
@@ -74,14 +84,18 @@ export default function MemeHowToTrade() {
 
       <h3 className="section-title mt-10 text-2xl sm:text-3xl">Platforms people use</h3>
       <p className="mt-3 max-w-2xl text-base leading-7 text-muted">
-        A to Z in each group, not a ranking and not a recommendation. Nobody paid to be named here.
+        A to Z in each group, not a ranking and not a recommendation.{" "}
+        {anyPaid
+          ? "We may earn a commission from some of the exchanges below."
+          : "Nobody paid to be named here."}
       </p>
 
       <div className="mt-6 border-t border-border-strong py-5">
         <h4 className="text-lg font-semibold text-foreground">Exchanges</h4>
         <p className="mt-1 max-w-2xl text-base leading-7 text-muted">
-          Where each one has a licence or registration recorded in our directory. That covers the company, not the coin,
-          and it does not mean every service is open to you.{" "}
+          Where each one has a licence or registration recorded in our directory. A registration can be only an
+          anti-money-laundering check, with no customer protection. Neither one vouches for a coin or means every service
+          is open to you. Not every country is listed.{" "}
           <Link href="/brokers/crypto" className={`text-foreground ${link}`}>
             All crypto exchanges
           </Link>
@@ -146,8 +160,8 @@ export default function MemeHowToTrade() {
         <div>
           <h3 className="section-title text-2xl sm:text-3xl">What the fees take</h3>
           <p className="mt-3 text-base leading-7 text-muted">
-            Buying $100 and selling it straight back, if the price does not move. Network fees, slippage and price impact
-            come on top.
+            Buying $100 and selling it straight back, if the price does not move. Network fees, card fees, slippage and
+            price impact come on top.
           </p>
           <ul className="mt-4">
             {MEME_COST_EXAMPLES.map((example) => (
@@ -189,9 +203,12 @@ function StepList({ steps, ordered = false }: { steps: MemeStep[]; ordered?: boo
   const List = ordered ? "ol" : "ul";
   return (
     <List className="mt-4">
-      {steps.map((step) => (
+      {steps.map((step, index) => (
         <li key={step.title} className="border-t border-border py-3">
-          <p className="text-base font-semibold text-foreground">{step.title}</p>
+          <p className="text-base font-semibold text-foreground">
+            {ordered ? `${index + 1}. ` : ""}
+            {step.title}
+          </p>
           <p className="mt-1 text-base leading-7 text-muted">{step.body}</p>
         </li>
       ))}

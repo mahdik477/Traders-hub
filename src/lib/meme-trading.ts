@@ -9,7 +9,7 @@ export type MemeStep = { title: string; body: string };
 export const EXCHANGE_STEPS: MemeStep[] = [
   {
     title: "Open an account",
-    body: "Use an exchange licensed where you live. It will ask for identity documents before you can trade.",
+    body: "Use an exchange licensed where you live. It will ask for identity documents, and most only accept people aged 18 or over.",
   },
   {
     title: "Add money",
@@ -109,6 +109,7 @@ export const MEME_PLATFORM_GROUPS: MemePlatformGroup[] = [
 /** Each trade's percentage fee, charged once to buy and once to sell. */
 export const MEME_COST_EXAMPLES: { route: string; parts: string; ratePct: number }[] = [
   { route: "An exchange charging 0.10%", parts: "0.10% each way", ratePct: 0.1 },
+  { route: "An exchange charging 0.80%", parts: "0.80% each way", ratePct: 0.8 },
   { route: "Phantom, through a 0.25% pool", parts: "0.85% + 0.25% each way", ratePct: 1.1 },
   { route: "A new token on pump.fun’s site", parts: "1.25% + 0.45% each way", ratePct: 1.7 },
   { route: "A new pump.fun token through a 1% terminal", parts: "1.25% + 1% each way", ratePct: 2.25 },
