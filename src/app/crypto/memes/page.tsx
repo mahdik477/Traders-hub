@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import CryptoMarket from "@/components/CryptoMarket";
-import CryptoSectionLinks from "@/components/CryptoSectionLinks";
 import CryptoTabs from "@/components/CryptoTabs";
 import MemeHowToTrade from "@/components/MemeHowToTrade";
 import MemeSafetyToolkit from "@/components/MemeSafetyToolkit";
@@ -26,13 +25,12 @@ export default function MemeCoinsPage() {
     <>
       <SectionTop title={section.title} fact="Not a recommendation" />
       <CryptoTabs active="memes" />
-      <CryptoSectionLinks />
-      <nav aria-label="On this page" className="mt-2 flex flex-wrap gap-x-4 gap-y-2">
+      <nav aria-label="On this page" className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
         {ON_THIS_PAGE.map((item) => (
           <a
             key={item.href}
             href={item.href}
-            className="inline-flex min-h-11 items-center text-sm font-medium text-foreground underline decoration-border-strong underline-offset-4 hover:text-accent"
+            className="flex min-h-14 items-center justify-center rounded-lg border border-accent px-4 text-lg font-semibold text-foreground hover:bg-accent/10 hover:text-accent"
           >
             {item.label}
           </a>
