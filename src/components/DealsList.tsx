@@ -129,11 +129,13 @@ function DealCard({ deal: d, index }: { deal: Deal; index: number }) {
           </>
         ) : (
           <div className="min-w-0 flex-1">
-            <p className="eyebrow">No code needed</p>
-            <p className="mt-0.5 text-sm text-foreground">The discount shows on the firm&apos;s pricing page automatically.</p>
+            <p className="eyebrow">{d.codesByPlan ? "Codes differ by plan" : "No code needed"}</p>
+            <p className="mt-0.5 text-sm text-foreground">{d.codesByPlan ? "Each plan has its own code. Open the full pricing to see it." : "The discount shows on the firm's pricing page automatically."}</p>
           </div>
         )}
       </div>
+
+      {d.terms && <p className="mt-3 text-sm text-foreground/90">{d.terms}</p>}
 
       {d.example && (
         <p className="mt-4 text-sm text-foreground/90">

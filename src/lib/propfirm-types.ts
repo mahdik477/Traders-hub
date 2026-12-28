@@ -103,6 +103,9 @@ export type MarketView = {
   market: Market;
   partner: string | null;
   promoCode: string | null;
+  /** A condition the visitor must know before using the code, e.g. which
+   *  platforms it covers. Null when there is none. */
+  promoTerms: string | null;
   challenges: ChallengeView[];
 };
 

@@ -15,6 +15,10 @@ export type Deal = {
   /** The code to enter at checkout, or null when the discount is applied
    *  automatically ("current promo"). */
   code: string | null;
+  /** True when there is no single code because each plan has its own. */
+  codesByPlan: boolean;
+  /** A condition on the offer, e.g. which platforms it covers. */
+  terms: string | null;
   /** Biggest percentage off across the discounted accounts, rounded. */
   maxDiscountPct: number;
   /** Smallest percentage off, so a range can be shown when they differ. */
@@ -32,6 +36,7 @@ export function collectDeals(firms: FirmView[]): Deal[] {
   for (const firm of firms) {
     for (const market of firm.markets) {
       let count = 0;
+      let planCode = false;
       let maxPct = 0;
       let minPct = 100;
       let example: Deal["example"] = null;
@@ -40,6 +45,7 @@ export function collectDeals(firms: FirmView[]): Deal[] {
           for (const a of t.accounts) {
             if (a.promoPrice == null || a.standardPrice == null || a.standardPrice <= 0 || a.promoPrice >= a.standardPrice) continue;
             count += 1;
+            if (t.prices.some((p) => p.discountLabel?.startsWith("with code"))) planCode = true;
             const pct = Math.round((1 - a.promoPrice / a.standardPrice) * 100);
             maxPct = Math.max(maxPct, pct);
             minPct = Math.min(minPct, pct);
@@ -64,6 +70,8 @@ export function collectDeals(firms: FirmView[]): Deal[] {
         currency: firm.currency,
         market: market.market,
         code: market.promoCode,
+        codesByPlan: market.promoCode == null && planCode,
+        terms: market.promoTerms,
         maxDiscountPct: maxPct,
         minDiscountPct: minPct,
         discountedAccounts: count,

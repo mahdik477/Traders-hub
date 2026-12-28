@@ -192,6 +192,9 @@ function checkCurrency(file, code) {
 }
 
 function checkVerified(file, notes) {
+  const p = notes?.promo_checked;
+  if (p != null && (!/^\d{4}-\d{2}-\d{2}$/.test(p) || Number.isNaN(new Date(p).getTime())))
+    err(file, `"_notes.promo_checked" is not a date (use YYYY-MM-DD)`);
   const d = notes?.last_verified;
   if (!d) {
     warn(file, `no "_notes.last_verified" date - add the date you checked the provider's site`);

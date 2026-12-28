@@ -38,7 +38,9 @@
       "Onyx",
       "Quantower (FundX)",
       "EdgeProX",
-      "MotiveWave Mobile"
+      "MotiveWave Mobile",
+      "Nexus Trader",
+      "Nexus Connect"
     ],
     "countries": {
       "restricted": null,
@@ -68,13 +70,14 @@
       {
         "market": "futures",
         "promo_code": "NEXUS",
+        "promo_terms": "70% off is for accounts on Nexus Trader or Nexus Connect. Other platforms get 50% off.",
         "programs": [
           {
             "program": "evaluation",
             "tiers": [
               {
                 "tier": "MAX Standard",
-                "tagline": "One-time fee · No activation fee · Daily loss limit · 40% consistency rule in evaluation and funded · 5 minimum trading days · 70% code price is for Nexus Trader or Nexus Connect; other platforms show 50% off",
+                "tagline": "One-time fee · No activation fee · Daily loss limit · 40% consistency rule in evaluation and funded · 5 minimum trading days · Code prices are for Nexus Trader or Nexus Connect (70% off); other platforms get 50% off",
                 "billing": "one-time",
                 "rules": {
                   "unit": "usd",
@@ -139,7 +142,7 @@
               },
               {
                 "tier": "Steady",
-                "tagline": "One-time fee · No activation fee · No daily loss limit · 52% consistency rule in the evaluation only · 2 minimum trading days · 70% code price is for Nexus Trader or Nexus Connect; other platforms show 50% off",
+                "tagline": "One-time fee · No activation fee · No daily loss limit · 52% consistency rule in the evaluation only · 2 minimum trading days · Code prices are for Nexus Trader or Nexus Connect (70% off); other platforms get 50% off",
                 "billing": "one-time",
                 "rules": {
                   "unit": "usd",

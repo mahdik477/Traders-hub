@@ -134,6 +134,7 @@ type RawFile = {
       market: string;
       partner?: string;
       promo_code?: string;
+      promo_terms?: string | null;
       programs?: RawProgram[];
     }[];
   };
@@ -196,6 +197,7 @@ function buildFirm(firm: RawFile["firm"], lastVerified: string | null, promoChec
       market: m.market,
       partner: m.partner ?? null,
       promoCode: m.promo_code ?? null,
+      promoTerms: m.promo_terms || null,
       challenges:
         programs.length === 0
           ? []

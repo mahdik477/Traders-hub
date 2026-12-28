@@ -117,9 +117,10 @@ export default function DealsStrip({
                   </div>
                 ) : (
                   <p className="rounded-lg border border-dashed border-border px-3 py-2 text-sm text-muted">
-                    No code needed. The discount shows on the firm&apos;s page.
+                    {d.codesByPlan ? "Codes differ by plan. See the firm's full pricing." : "No code needed. The discount shows on the firm's page."}
                   </p>
                 )}
+                {d.terms && <p className="meta">{d.terms}</p>}
               </li>
             );
           })}
