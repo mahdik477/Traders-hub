@@ -469,7 +469,7 @@
 }
 /* Two columns are too narrow for the lessons here, so the first and last
    sections take the full width and the six between them pair up. */
-@media (min-width: 768px) and (max-width: 1180px) {
+@media (min-width: 768px) and (max-width: 1320px) {
   .section:is(:first-child, :last-child) {
     grid-column: 1 / -1;
   }
@@ -490,6 +490,9 @@
 @media (max-width: 767px) {
   .section {
     padding: 20px 18px;
+  }
+  .head h2 {
+    font-size: 27px;
   }
   .lessons {
     grid-template-columns: minmax(0, 1fr);

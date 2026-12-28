@@ -173,7 +173,7 @@ export default function Home() {
         <HomeSection
           title={getSection("signal-groups").title}
           href="/signal-groups"
-          all="All signal groups"
+          all="All groups"
           note="Trade ideas on Telegram. We don't check any group's results. We may earn commission on some."
         >
           <ul className={styles.markets}>
