@@ -91,7 +91,7 @@ type RawRating = {
 };
 
 type RawFile = {
-  _notes?: { last_verified?: string | null } | null;
+  _notes?: { last_verified?: string | null; promo_checked?: string | null } | null;
   firm: {
     id: string;
     name: string;
@@ -177,7 +177,7 @@ function loadFirms(): FirmView[] {
       hiddenFirmList.push({ id: data.firm.id, name: data.firm.name });
       return [];
     }
-    return [buildFirm(data.firm, data._notes?.last_verified ?? null)];
+    return [buildFirm(data.firm, data._notes?.last_verified ?? null, data._notes?.promo_checked ?? null)];
   });
 
   const ids = firms.map((f) => f.id);
@@ -186,7 +186,7 @@ function loadFirms(): FirmView[] {
   return firms;
 }
 
-function buildFirm(firm: RawFile["firm"], lastVerified: string | null): FirmView {
+function buildFirm(firm: RawFile["firm"], lastVerified: string | null, promoChecked: string | null): FirmView {
   const markets: MarketView[] = [];
   for (const m of firm.markets ?? []) {
     if (m.market !== "forex" && m.market !== "futures" && m.market !== "stocks") continue;
@@ -204,10 +204,13 @@ function buildFirm(firm: RawFile["firm"], lastVerified: string | null): FirmView
             : programs.map((p) => forexChallenge(p, firm.currency, discountLabel)),
     });
   }
+  const isDate = (d: string | null) => /^\d{4}-\d{2}-\d{2}$/.test(d ?? "");
   return {
     id: firm.id,
     name: firm.name,
-    lastVerified: /^\d{4}-\d{2}-\d{2}$/.test(lastVerified ?? "") ? lastVerified : null,
+    lastVerified: isDate(lastVerified) ? lastVerified : null,
+    // The offer was seen on whichever check is newer: full or offer-only.
+    promoChecked: [lastVerified, promoChecked].filter(isDate).sort().at(-1) ?? null,
     website: safeLink(firm.website),
     founded: typeof firm.founded === "number" ? firm.founded : null,
     hq: firm.hq || null,

@@ -23,8 +23,8 @@ export type Deal = {
   discountedAccounts: number;
   /** Cheapest discounted price and what it was, for an example line. */
   example: { size: number; promo: number; standard: number; monthly: boolean; plan: string } | null;
-  /** YYYY-MM-DD we last checked the firm's pricing page. */
-  lastVerified: string | null;
+  /** YYYY-MM-DD we last saw this offer on the firm's own site. */
+  lastUpdated: string | null;
 };
 
 export function collectDeals(firms: FirmView[]): Deal[] {
@@ -68,7 +68,7 @@ export function collectDeals(firms: FirmView[]): Deal[] {
         minDiscountPct: minPct,
         discountedAccounts: count,
         example,
-        lastVerified: firm.lastVerified,
+        lastUpdated: firm.promoChecked,
       });
     }
   }

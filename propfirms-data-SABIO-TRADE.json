@@ -1,6 +1,8 @@
 {
   "_notes": {
     "last_verified": "2026-12-07",
+    "promo_checked": "2026-12-28",
+    "promo_note": "No code or discount shown any more (MAIN removed); full prices unchanged.",
     "source": null,
     "pricing": "One-time fees from the homepage plans section. Promo shown only on the $50K Plus ($216.75 with code MAIN, 25% off).",
     "rules": "From the homepage and /trading-rules: trailing drawdown on the highest closed balance (Single 6%, Intraday 5%), no minimum trading days, at least 1 trade every 30 days. Proprietary platform only (no MT4/MT5).",
@@ -33,7 +35,7 @@
     "markets": [
       {
         "market": "forex",
-        "promo_code": "MAIN",
+        "promo_code": null,
         "programs": [
           {
             "program": "1-step",
@@ -63,7 +65,7 @@
                   },
                   {
                     "size": 50000,
-                    "promo": 216.75,
+                    "promo": null,
                     "standard": 289
                   },
                   {

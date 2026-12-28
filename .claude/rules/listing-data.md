@@ -25,6 +25,9 @@ paths:
     Never guess a value; leave it null.
   - Always set `_notes.last_verified` (YYYY-MM-DD) to the day the data was
     checked against the provider's live pricing page.
+  - Prop firms: `_notes.promo_checked` (YYYY-MM-DD) is the day only the promo
+    code/discount was seen on the firm's own site (weekly check). It drives the
+    "Last updated" date on `/deals`. Never set it for an offer you did not see.
 - `affiliate_link` empty → the "Visit site" button is hidden. That's intended.
 - Logos go in `public/<section>/` and are referenced as `/<section>/file.webp`.
 - **Always run `npm run check:data` after touching a data file.** (A hook also

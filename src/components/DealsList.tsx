@@ -13,7 +13,7 @@ import { useCurrency } from "@/components/CurrencyProvider";
 
 // The Deals page body: filter chips (market, code vs automatic), then one
 // card per deal with the code, the discount, an example price and the date
-// we last checked. Dates older than a month get a "re-check" nudge, since
+// it was last updated. Dates older than a month get a "re-check" nudge, since
 // promo codes expire quietly.
 
 const STALE_DAYS = 30;
@@ -89,8 +89,8 @@ function DealCard({ deal: d, index }: { deal: Deal; index: number }) {
   const [age, setAge] = useState<number | null>(null);
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setAge(daysSince(d.lastVerified));
-  }, [d.lastVerified]);
+    setAge(daysSince(d.lastUpdated));
+  }, [d.lastUpdated]);
   const stale = age != null && age > STALE_DAYS;
   const pct = d.minDiscountPct === d.maxDiscountPct ? `${d.maxDiscountPct}%` : `${d.minDiscountPct}–${d.maxDiscountPct}%`;
   const period = d.example?.monthly ? "/month" : "";
@@ -150,14 +150,15 @@ function DealCard({ deal: d, index }: { deal: Deal; index: number }) {
       )}
 
       <p className={`meta mt-3 ${stale ? "text-warning" : ""}`}>
-        {d.lastVerified ? (
+        {d.lastUpdated ? (
           <>
-            Seen on the firm&apos;s pricing page {formatDate(d.lastVerified)}
-            {age != null && ` (${age === 0 ? "today" : `${age} day${age === 1 ? "" : "s"} ago`})`}.
+            Last updated {age === 0 && "today, "}
+            {formatDate(d.lastUpdated)}
+            {age != null && age > 0 && ` (${age} day${age === 1 ? "" : "s"} ago)`}.
             {stale && " Over a month old — the code may have ended, so check before you rely on it."}
           </>
         ) : (
-          "Date last seen not recorded for this firm."
+          "Last updated date not recorded for this firm."
         )}
       </p>
 

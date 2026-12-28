@@ -86,11 +86,11 @@
                   "fee_refund": null
                 },
                 "accounts": [
-                  { "size": 5000, "promo": 39, "standard": 49 },
-                  { "size": 10000, "promo": 71, "standard": 89 },
-                  { "size": 25000, "promo": 151, "standard": 189 },
-                  { "size": 50000, "promo": 247, "standard": 309 },
-                  { "size": 100000, "promo": 415, "standard": 519 }
+                  { "size": 5000, "promo": 28, "standard": 35 },
+                  { "size": 10000, "promo": 56, "standard": 69 },
+                  { "size": 25000, "promo": 128, "standard": 159 },
+                  { "size": 50000, "promo": 232, "standard": 289 },
+                  { "size": 100000, "promo": 416, "standard": 519 }
                 ]
               },
               {
@@ -112,7 +112,7 @@
                   "fee_refund": null
                 },
                 "accounts": [
-                  { "size": 200000, "promo": 831, "standard": 1039 }
+                  { "size": 200000, "promo": 832, "standard": 1039 }
                 ]
               },
               {

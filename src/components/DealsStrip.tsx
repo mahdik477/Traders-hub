@@ -42,7 +42,7 @@ export default function DealsStrip({
     setNow(new Date());
   }, []);
   const deals = allDeals.filter((d) => {
-    const age = daysSince(d.lastVerified, now);
+    const age = daysSince(d.lastUpdated, now);
     return age != null && age <= FRESH_DAYS;
   });
   if (deals.length === 0) return null;
@@ -50,7 +50,7 @@ export default function DealsStrip({
   const shown = deals
     .filter((d) => (seen.has(d.firmId) ? false : (seen.add(d.firmId), true)))
     .slice(0, limit);
-  const summary = `Seen in the last ${FRESH_DAYS} days.`;
+  const summary = `Updated in the last ${FRESH_DAYS} days.`;
   const line = (
     <Link
       href="/deals"

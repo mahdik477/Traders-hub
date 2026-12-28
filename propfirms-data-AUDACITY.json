@@ -1,6 +1,8 @@
 {
   "_notes": {
     "last_verified": "2026-12-19",
+    "promo_checked": "2026-12-28",
+    "promo_note": "Code 14th, 14% off all programs (replaces EARLY). Ability Challenge prices read live; the Ability One and FTP prices are the recorded full prices less the stated 14%, rounded like the site.",
     "source": "Live https://audacity.capital/ pricing widget re-read in the Claude browser on 2026-12-19 (USD; Ability Challenge, Ability One and FTP tabs, all sizes): full prices unchanged; 'Early Christmas' 20% off with code EARLY replaces the October discount. Ability One now shows no minimum trading days and a 50% consistency rule on the live account; FTP shows up to 85% split, 35% consistency, no minimum days. Earlier: Live https://audacity.capital/ pricing widget read in Chrome on 2026-10-20 with USD selected (Ability Challenge, Ability One and FTP tabs, all sizes), https://audacity.capital/affiliates-and-partners/ and Google Maps. Earlier sources (2026-10-11) listed in git history.",
     "pricing": "Prices in USD (USD selected; the site also offers GBP and EUR). standard = full (crossed-out) price, promo = discounted price shown in the pricing widget on 2026-12-19 with code EARLY ('Early Christmas', 20% off all programs).",
     "ftp_price_conflict": "Settled 2026-10-20: the live FTP tab shows the $5K at $119 (promo $102), so $119 is correct; the 'From $199' comparison table was out of date.",
@@ -59,7 +61,7 @@
     "markets": [
       {
         "market": "forex",
-        "promo_code": "EARLY",
+        "promo_code": "14th",
         "programs": [
           {
             "program": "2-step",
@@ -84,32 +86,32 @@
                 "accounts": [
                   {
                     "size": 5000,
-                    "promo": 39,
+                    "promo": 42,
                     "standard": 49
                   },
                   {
                     "size": 10000,
-                    "promo": 63,
+                    "promo": 68,
                     "standard": 79
                   },
                   {
                     "size": 25000,
-                    "promo": 156,
+                    "promo": 168,
                     "standard": 195
                   },
                   {
                     "size": 50000,
-                    "promo": 263,
+                    "promo": 283,
                     "standard": 329
                   },
                   {
                     "size": 100000,
-                    "promo": 439,
+                    "promo": 472,
                     "standard": 549
                   },
                   {
                     "size": 200000,
-                    "promo": 839,
+                    "promo": 902,
                     "standard": 1049
                   }
                 ]
@@ -139,27 +141,27 @@
                 "accounts": [
                   {
                     "size": 5000,
-                    "promo": 55,
+                    "promo": 59,
                     "standard": 69
                   },
                   {
                     "size": 10000,
-                    "promo": 79,
+                    "promo": 85,
                     "standard": 99
                   },
                   {
                     "size": 25000,
-                    "promo": 199,
+                    "promo": 214,
                     "standard": 249
                   },
                   {
                     "size": 50000,
-                    "promo": 319,
+                    "promo": 343,
                     "standard": 399
                   },
                   {
                     "size": 100000,
-                    "promo": 559,
+                    "promo": 601,
                     "standard": 699
                   }
                 ]
@@ -189,22 +191,22 @@
                 "accounts": [
                   {
                     "size": 5000,
-                    "promo": 95,
+                    "promo": 102,
                     "standard": 119
                   },
                   {
                     "size": 10000,
-                    "promo": 223,
+                    "promo": 240,
                     "standard": 279
                   },
                   {
                     "size": 25000,
-                    "promo": 359,
+                    "promo": 386,
                     "standard": 449
                   },
                   {
                     "size": 50000,
-                    "promo": 1039,
+                    "promo": 1117,
                     "standard": 1299
                   }
                 ]

@@ -1,6 +1,8 @@
 {
   "_notes": {
     "last_verified": "2026-12-19",
+    "promo_checked": "2026-12-28",
+    "promo_note": "Offer re-read 2026-12-28: same code and prices as recorded.",
     "source": "Live https://www.toponefutures.com/ pricing panels re-read in the Claude browser on 2026-12-19 (Elite Daily, Elite Access, Instant Sim Funded, Ignite; every size): full prices unchanged, code XMAS, Elite Daily 150K daily loss now $1,750. Earlier: Live https://www.toponefutures.com/ pricing panels read in Chrome on 2026-10-20 (Elite Daily, Elite Access, Instant Sim Funded, Ignite - every size), help-centre affiliate articles and Google Maps. Earlier sources listed in git history.",
     "pricing": "standard = crossed-out price, promo = discounted price shown on the homepage cards (one-time fees). On 2026-12-19 code XMAS applied: Elite Daily 45% off, Ignite 50% off, Instant Sim Funded 40% off ($25K/$50K) and 30% off ($100K/$150K). Elite Access is 'buy one get one' at the flat $39 fee (activation fee after passing). Full prices unchanged since 2026-10-20. The $100K/$150K Ignite and Instant cards show a second, crossed-out max drawdown next to the recorded one; the recorded value was kept.",
     "elite_access_price": "Elite Access is a flat $39 evaluation fee for every size (help centre). The homepage shows $139 / $189 / $259 / $359 crossed out next to $39, but those amounts match the activation fee due after passing (help centre: '$139 to $359, depending on account size'), not a full price, so standard = 39 and promo = null.",

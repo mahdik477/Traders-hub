@@ -1,6 +1,8 @@
 {
   "_notes": {
     "last_verified": "2026-12-19",
+    "promo_checked": "2026-12-27",
+    "promo_note": "Offer re-read 2026-12-27: same code and prices as recorded. Read from a copy of the site saved that day.",
     "source": "Live https://fxify.com/ re-read in the Claude browser on 2026-12-19 from the site's own pricingTableData (One Phase, Two Phase Classic/Standard/Pro, Three Phase, Instant Funding Standard/Lite, every size): all prices unchanged. Promo banner now: 'Holiday sale' 30% off all programs except Instant Lite with code MERRY30 (plus ONESTEP35 for new customers on One Step); discounted prices are not listed, so promo stays null. The Lightning Challenge no longer appears in the pricing table (a 'Pass Now, Pay Later' option does); kept here until confirmed. Earlier: Live https://fxify.com/ read in Chrome on 2026-10-20: the site's own pricing table data (pricingTableData: every program, account type, size, price and rule row) and the promotions banner - all prices unchanged from 2026-10-03. Other sources listed in git history.",
     "pricing": "All prices USD, one-time fees. standard = the price on the live pricing table; no discounted prices are listed, so promo = null. Codes on 2026-12-19: MERRY30 (30% off all programs except Instant Lite; recorded as promo_code) and ONESTEP35 (35% off One Phase, new customers).",
     "billing": "One-time assessment fee per account. The FAQ text on the program pages says 'We do not have any hidden fees' and that the fee is reimbursed with the first payout on request for 1, 2 and 3 Phase plans.",

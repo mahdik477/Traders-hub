@@ -164,6 +164,9 @@ export type FirmView = {
   /** YYYY-MM-DD the data file was last checked against the firm's live
    *  pricing page (from _notes.last_verified). Null if the file has none. */
   lastVerified: string | null;
+  /** YYYY-MM-DD the promo code or discount was last seen on the firm's site:
+   *  the newer of _notes.promo_checked (weekly offer check) and lastVerified. */
+  promoChecked: string | null;
   /** The firm's own website (not the affiliate link). */
   website: string | null;
   founded: number | null;

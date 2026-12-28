@@ -1,6 +1,8 @@
 {
   "_notes": {
     "last_verified": "2026-12-19",
+    "promo_checked": "2026-12-28",
+    "promo_note": "Code NEXUS gives 70% off Steady and Max on Nexus Trader / Nexus Connect; other platforms get 50%. MAX Standard prices and Steady 50K read from the site; the other Steady prices are the recorded full prices less 70%.",
     "source": "Live https://fundedfuturesnetwork.com/accounts re-read in the Claude browser on 2026-12-19 (MAX Standard and STEADY, every size, Rithmic and Nexus platforms): every full price up , code NEXUS. Earlier: Live https://fundedfuturesnetwork.com/accounts read in Chrome on 2026-10-20 (MAX Standard and Steady, every size, Nexus and Rithmic/Onyx platform options), /affiliate-program and Google Maps. Earlier sources (2026-10-11) listed in git history.",
     "pricing": "standard = full one-time evaluation price (crossed out). promo = the discounted price shown on 2026-12-19 with the Rithmic/Onyx platform selected (50% off with code NEXUS). With Nexus Trader / Nexus Connect the discount is 70% (e.g. MAX Standard 50K $54.90). All full prices rose by $5 since 2026-10-20.",
     "promo_code_note": "On 2026-12-19 the site applies its own code NEXUS ('70% OFF Nexus Accounts' banner): 70% off on Nexus Trader / Nexus Connect, 50% off on Rithmic/Onyx and DeepCharts. It is the firm's platform promotion, not a creator's code, so it is shown. Earlier (2026-10-11) the site pre-applied a creator's referral code, which we chose not to show.",
@@ -72,7 +74,7 @@
             "tiers": [
               {
                 "tier": "MAX Standard",
-                "tagline": "One-time fee · No activation fee · Daily loss limit · 40% consistency rule in evaluation and funded · 5 minimum trading days",
+                "tagline": "One-time fee · No activation fee · Daily loss limit · 40% consistency rule in evaluation and funded · 5 minimum trading days · 70% code price is for Nexus Trader or Nexus Connect; other platforms show 50% off",
                 "billing": "one-time",
                 "rules": {
                   "unit": "usd",
@@ -90,7 +92,7 @@
                     "max_loss": 1500,
                     "max_contracts": 3,
                     "payout_cap": 1000,
-                    "promo": 76.5,
+                    "promo": 45.9,
                     "standard": 153
                   },
                   {
@@ -100,7 +102,7 @@
                     "max_loss": 2000,
                     "max_contracts": 4,
                     "payout_cap": 1500,
-                    "promo": 91.5,
+                    "promo": 54.9,
                     "standard": 183
                   },
                   {
@@ -110,7 +112,7 @@
                     "max_loss": 3600,
                     "max_contracts": 10,
                     "payout_cap": 2000,
-                    "promo": 176.5,
+                    "promo": 105.9,
                     "standard": 353
                   },
                   {
@@ -120,7 +122,7 @@
                     "max_loss": 5000,
                     "max_contracts": 15,
                     "payout_cap": 2500,
-                    "promo": 206.5,
+                    "promo": 123.9,
                     "standard": 413
                   },
                   {
@@ -130,14 +132,14 @@
                     "max_loss": 6000,
                     "max_contracts": 20,
                     "payout_cap": 3000,
-                    "promo": 331.5,
+                    "promo": 198.9,
                     "standard": 663
                   }
                 ]
               },
               {
                 "tier": "Steady",
-                "tagline": "One-time fee · No activation fee · No daily loss limit · 52% consistency rule in the evaluation only · 2 minimum trading days",
+                "tagline": "One-time fee · No activation fee · No daily loss limit · 52% consistency rule in the evaluation only · 2 minimum trading days · 70% code price is for Nexus Trader or Nexus Connect; other platforms show 50% off",
                 "billing": "one-time",
                 "rules": {
                   "unit": "usd",
@@ -155,7 +157,7 @@
                     "max_loss": 1200,
                     "max_contracts": 3,
                     "payout_cap": 1000,
-                    "promo": 77,
+                    "promo": 46.2,
                     "standard": 154
                   },
                   {
@@ -165,7 +167,7 @@
                     "max_loss": 2000,
                     "max_contracts": 4,
                     "payout_cap": 1500,
-                    "promo": 117,
+                    "promo": 70.2,
                     "standard": 234
                   },
                   {
@@ -175,7 +177,7 @@
                     "max_loss": 3200,
                     "max_contracts": 10,
                     "payout_cap": 2000,
-                    "promo": 156.5,
+                    "promo": 93.9,
                     "standard": 313
                   },
                   {
@@ -185,7 +187,7 @@
                     "max_loss": 4700,
                     "max_contracts": 15,
                     "payout_cap": 2500,
-                    "promo": 295,
+                    "promo": 177,
                     "standard": 590
                   },
                   {
@@ -195,7 +197,7 @@
                     "max_loss": 5500,
                     "max_contracts": 20,
                     "payout_cap": 3000,
-                    "promo": 377.5,
+                    "promo": 226.5,
                     "standard": 755
                   }
                 ]

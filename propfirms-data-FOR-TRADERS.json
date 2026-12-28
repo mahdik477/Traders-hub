@@ -1,6 +1,8 @@
 {
   "_notes": {
     "last_verified": "2026-12-07",
+    "promo_checked": "2026-12-28",
+    "promo_note": "Code XMASBOGO, 25% off plus a second challenge free after the first reward (replaces TRADE15). Banner read live; it ends about 4 Jan 2027. Prices from fortraders.com/challenges.",
     "source": "Live https://fortraders.com/challenges ('All plans & prices' table) and https://fortraders.com/our-rules fetched over plain HTTP on 2026-12-07.",
     "pricing": "standard = struck-through regular price, promo = current offer with code TRADE15 (-15%, applied at checkout). 24/7 Trading Fast ($5K $46 ... $50K $493) and Instant / Pay After Pass not listed.",
     "rules_detail": "Profit split 80% on these plans (site says 'up to 90%', reached through the loyalty club). Drawdown protection: open positions may not reach -2% floating loss. News trading restricted on Master accounts (no new trades 5 min around high-impact news). Max reward per cycle $15,000.",
@@ -34,7 +36,7 @@
     "markets": [
       {
         "market": "forex",
-        "promo_code": "TRADE15",
+        "promo_code": "XMASBOGO",
         "programs": [
           {
             "program": "1-step",
@@ -59,27 +61,27 @@
                 "accounts": [
                   {
                     "size": 6000,
-                    "promo": 41,
+                    "promo": 36,
                     "standard": 49
                   },
                   {
                     "size": 15000,
-                    "promo": 84,
+                    "promo": 74,
                     "standard": 99
                   },
                   {
                     "size": 25000,
-                    "promo": 152,
+                    "promo": 134,
                     "standard": 179
                   },
                   {
                     "size": 50000,
-                    "promo": 211,
+                    "promo": 186,
                     "standard": 249
                   },
                   {
                     "size": 100000,
-                    "promo": 398,
+                    "promo": 351,
                     "standard": 469
                   }
                 ]
@@ -104,27 +106,27 @@
                 "accounts": [
                   {
                     "size": 6000,
-                    "promo": 58,
+                    "promo": 51,
                     "standard": 69
                   },
                   {
                     "size": 15000,
-                    "promo": 118,
+                    "promo": 104,
                     "standard": 139
                   },
                   {
                     "size": 25000,
-                    "promo": 194,
+                    "promo": 171,
                     "standard": 229
                   },
                   {
                     "size": 50000,
-                    "promo": 330,
+                    "promo": 291,
                     "standard": 389
                   },
                   {
                     "size": 100000,
-                    "promo": 543,
+                    "promo": 479,
                     "standard": 639
                   }
                 ]
@@ -154,27 +156,27 @@
                 "accounts": [
                   {
                     "size": 6000,
-                    "promo": 56,
+                    "promo": 50,
                     "standard": 67
                   },
                   {
                     "size": 15000,
-                    "promo": 99,
+                    "promo": 87,
                     "standard": 117
                   },
                   {
                     "size": 25000,
-                    "promo": 186,
+                    "promo": 164,
                     "standard": 219
                   },
                   {
                     "size": 50000,
-                    "promo": 305,
+                    "promo": 269,
                     "standard": 359
                   },
                   {
                     "size": 100000,
-                    "promo": 509,
+                    "promo": 449,
                     "standard": 599
                   }
                 ]
