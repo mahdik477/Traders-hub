@@ -9,7 +9,7 @@
     "category": "crypto",
     "logo": "/brokers/okx.png",
     "tagline": "The US pages place OKX United States at 99 South Almaden Blvd, San Jose. The fee table did not show a maker or taker rate.",
-    "about": "OKX's US pages give the address 99 South Almaden Blvd, Suite 600, San Jose, CA 95113, and NMLS 1767779. The about page says the products include spot, margin, expiry, options, perpetual futures and P2P trading. The proof-of-reserves page says reserves are held 1:1 and that reports are monthly. The fees page did not render maker or taker percentages, so no fee is stored. Earn products are listed. The word staking was not used for a rate. No UAE licence was on these US pages.",
+    "about": "OKX's US pages give the address 99 South Almaden Blvd, Suite 600, San Jose, CA 95113, and NMLS 1767779. The about page says the products include spot, margin, expiry, options, perpetual futures and P2P trading. The proof-of-reserves page says reserves are held 1:1 and that reports are monthly. The fees page did not render maker or taker percentages, so no fee is stored. Earn products are listed. The word staking was not used for a rate.",
     "founded": null,
     "headquarters": "99 South Almaden Blvd, Suite 600, San Jose, CA 95113, United States",
     "min_deposit": null,
@@ -124,7 +124,7 @@
       "GB"
     ],
     "country_basis": "regulated-entity",
-    "regulators_note": "US about page, 14 December 2026: OKX United States, 99 South Almaden Blvd, Suite 600, San Jose, CA 95113, NMLS 1767779. No UAE licence was on these US pages. Maker and taker rates did not render.",
+    "regulators_note": "US about page, 14 December 2026: OKX United States, 99 South Almaden Blvd, Suite 600, San Jose, CA 95113, NMLS 1767779. Maker and taker rates did not render.",
     "other_fees": [
       {
         "label": "US options exercise fee",

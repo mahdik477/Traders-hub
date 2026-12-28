@@ -1,6 +1,6 @@
 // Filter-bar logic for the Brokers page — same idea as course-filters.ts.
 
-import { countryCheck, hasAed, hasPlatform } from "./broker-suits";
+import { countryCheck, hasPlatform } from "./broker-suits";
 import { brokerIsRecommended, type BrokerMarket, type BrokerView } from "./broker-types";
 import { BROKER_RANK, compareRank } from "./listing-order";
 
@@ -14,7 +14,6 @@ export type Filters = {
   tier: string;
   platform: string;
   islamic: string;
-  aed: string;
   country: string;
 };
 
@@ -26,7 +25,6 @@ export const EMPTY_FILTERS: Filters = {
   tier: "",
   platform: "",
   islamic: "",
-  aed: "",
   country: "",
 };
 
@@ -45,7 +43,6 @@ export function matchesFilters(b: BrokerView, f: Filters): boolean {
     (!f.tier || b.regulators.some((r) => r.tier === f.tier)) &&
     platformOk &&
     (!f.islamic || b.islamicAccount === true) &&
-    (!f.aed || hasAed(b)) &&
     (!f.country || countryCheck(b, f.country) === "yes")
   );
 }
@@ -60,7 +57,6 @@ const QUERY_KEYS: Record<keyof Filters, string> = {
   tier: "tier",
   platform: "platform",
   islamic: "islamic",
-  aed: "aed",
   country: "country",
 };
 
@@ -86,7 +82,7 @@ export function sortFromQuery(value: string | null): SortKey {
   return "name";
 }
 
-const LISTING_QUERY_KEYS = ["market", "regulator", "deposit", "rating", "tier", "platform", "islamic", "aed", "country", "sort", "compare"] as const;
+const LISTING_QUERY_KEYS = ["market", "regulator", "deposit", "rating", "tier", "platform", "islamic", "country", "sort", "compare"] as const;
 
 /** Turn the directory's current filters into a query string, without the "?". */
 export function currentListingQuery(filters: Filters, sort: SortKey, compare: string[]): string {

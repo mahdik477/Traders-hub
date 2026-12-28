@@ -8,8 +8,8 @@
     "name": "markets.com",
     "category": "cfd",
     "logo": "/brokers/markets-com.svg",
-    "tagline": "A CFD broker. Negative balance protection is stated for eligible retail accounts. The UAE page does not state a UAE licence.",
-    "about": "Markets.com states negative balance protection in its descriptions of the FSCA, CySEC and Saint Vincent arrangements, and again on the UAE page for eligible retail accounts. The group page lists Markets International Ltd, Saint Vincent and the Grenadines registration 27030 BC 2023, and describes it as registered rather than as holding a named licence. The UAE page still cites CySEC and the FSCA and does not state a UAE licence. Safecap's company number in the extract is HE186196. A minimum deposit and a spread were not in the text we kept.",
+    "tagline": "A CFD broker. Negative balance protection is stated. Eligibility depends on the company and account.",
+    "about": "Markets.com states negative balance protection in its descriptions of the FSCA, CySEC and Saint Vincent arrangements. The group page lists Markets International Ltd, Saint Vincent and the Grenadines registration 27030 BC 2023, and describes it as registered rather than as holding a named licence. Safecap's company number in the extract is HE186196. A minimum deposit and a spread were not in the text we kept.",
     "founded": null,
     "headquarters": null,
     "min_deposit": 100,
@@ -39,7 +39,7 @@
       {
         "name": "CFD account",
         "price": "Not stated",
-        "billing_note": "Pages read on 14 December 2026 do not state a minimum deposit or a spread in the text we kept. Negative balance protection is stated for eligible retail accounts.",
+        "billing_note": "Pages read on 14 December 2026 do not state a minimum deposit or a spread in the text we kept. Negative balance protection is stated. Eligibility depends on the company and account.",
         "highlight": null
       }
     ],
@@ -138,7 +138,7 @@
     ],
     "countries_excluded": null,
     "country_basis": "regulated-entity",
-    "regulators_note": "Markets International Ltd, Saint Vincent and the Grenadines registration 27030 BC 2023, is described as registered rather than as holding a named licence, so it is not added as a regulator row. The UAE page does not state a UAE licence. Safecap company number HE186196.",
+    "regulators_note": "Markets International Ltd, Saint Vincent and the Grenadines registration 27030 BC 2023, is described as registered rather than as holding a named licence, so it is not added as a regulator row. Safecap company number HE186196.",
     "other_fees": [
       {
         "label": "Inactive account",

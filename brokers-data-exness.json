@@ -9,7 +9,7 @@
     "category": "cfd",
     "logo": "/brokers/exness.png",
     "tagline": "A CFD broker. The regulation page says the UK and Cyprus companies do not offer services to retail clients.",
-    "about": "Exness's homepage states negative balance protection and a mobile app. The regulation page says Exness (UK) Ltd and Exness (Cy) Ltd do not offer services to retail clients, and that Exness (MU) Ltd does not currently provide retail services. The group says it does not serve residents of several places. The only country named in the text we could read is the United States. A regulation FAQ names the UAE Capital Market Authority and does not give a UAE entity or a licence number, so no UAE licence is stored. An EUR/USD spread was on the homepage but the number did not render, so no spread is stored.",
+    "about": "Exness's homepage states negative balance protection and a mobile app. The regulation page says Exness (UK) Ltd and Exness (Cy) Ltd do not offer services to retail clients, and that Exness (MU) Ltd does not currently provide retail services. The group says it does not serve residents of several places. The only country named in the text we could read is the United States. An EUR/USD spread was on the homepage but the number did not render, so no spread is stored.",
     "founded": null,
     "headquarters": null,
     "min_deposit": null,
@@ -132,6 +132,6 @@
       "ZA"
     ],
     "country_basis": "regulated-entity",
-    "regulators_note": "Exness (UK) Ltd and Exness (Cy) Ltd do not offer services to retail clients. Exness (MU) Ltd does not currently provide retail services. The group says it does not serve residents of several places, and the text we could read names the United States. A FAQ names the UAE Capital Market Authority and does not give an entity or a licence number."
+    "regulators_note": "Exness (UK) Ltd and Exness (Cy) Ltd do not offer services to retail clients. Exness (MU) Ltd does not currently provide retail services. The group says it does not serve residents of several places, and the text we could read names the United States."
   }
 }

@@ -198,12 +198,6 @@ export type BrokerView = {
   affiliateLink: string | null;
   /** Account currencies the broker lists. Empty when the page did not list them. */
   baseCurrencies: string[];
-  /** True only when the broker's page says AED is an account or deposit currency. */
-  aedAvailable: boolean | null;
-  /** The company the broker says a UAE resident would sign up with. */
-  uaeEntity: string | null;
-  /** A UAE licence name the broker states, such as VARA or DFSA. */
-  uaeLicence: string | null;
   /** ISO codes. Null when the broker did not publish a list. */
   countriesAccepted: string[] | null;
   /** ISO codes. Null when the broker did not publish a list. */

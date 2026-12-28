@@ -128,7 +128,7 @@ function Directory({ brokers, initialQuery }: { brokers: BrokerView[]; initialQu
   const shown = matching.slice(0, visibleCount);
   // Starts open when a rarer filter is already in use (e.g. from a shared link); after that the visitor decides.
   const [moreOpen, setMoreOpen] = useState(() =>
-    Boolean(filters.regulator || filters.minRating || filters.tier || filters.platform || filters.islamic || filters.aed),
+    Boolean(filters.regulator || filters.minRating || filters.tier || filters.platform || filters.islamic),
   );
 
   return (
@@ -233,13 +233,6 @@ function Directory({ brokers, initialQuery }: { brokers: BrokerView[]; initialQu
               value={filters.islamic}
               onChange={(v) => updateFilters({ islamic: v })}
               options={[["yes", "Published as available"]]}
-            />
-            <Select
-              label="AED"
-              anyLabel="Any"
-              value={filters.aed}
-              onChange={(v) => updateFilters({ aed: v })}
-              options={[["yes", "AED listed"]]}
             />
           </div>
         </details>
@@ -487,7 +480,6 @@ function activeFilterChips(f: Filters): { key: keyof Filters; label: string }[] 
   if (f.tier) chips.push({ key: "tier", label: f.tier === "tier-1" ? "Tier-1 regulated" : "Offshore regulator" });
   if (f.platform) chips.push({ key: "platform", label: f.platform });
   if (f.islamic) chips.push({ key: "islamic", label: "Islamic account" });
-  if (f.aed) chips.push({ key: "aed", label: "AED" });
   if (f.country) chips.push({ key: "country", label: countryName(f.country) });
   return chips;
 }

@@ -8,8 +8,8 @@
     "name": "FXTM",
     "category": "cfd",
     "logo": "/brokers/fxtm.svg",
-    "tagline": "A CFD broker. The lowest stated minimum is the Micro account, at 30 USD, 30 EUR or 110 AED.",
-    "about": "FXTM's account pages list several minimums. Micro is 30 USD or 30 EUR, or 110 AED. Rewards Plus is 100 USD, EUR or GBP, or 350 AED. Rewards and Advantage Stocks are 200 USD. Advantage is 500 USD, EUR or GBP, or 1,800 AED. Advantage forex commission is 3.50 USD per lot per side, stated as 7 USD round turn. Rewards, Rewards Plus, Micro and Advantage Stocks list no commission. Micro can be held in AEC, which the page describes as dirham cents, for the UAE only. AED account currencies are marked UAE only. The card keeps 30 as the lowest stated USD minimum and lists the others on the account rows.",
+    "tagline": "A CFD broker. The lowest stated minimum is the Micro account, at 30 USD or 30 EUR.",
+    "about": "FXTM's account pages list several minimums. Micro is 30 USD or 30 EUR. Rewards Plus is 100 USD, EUR or GBP. Rewards and Advantage Stocks are 200 USD. Advantage is 500 USD, EUR or GBP. Advantage forex commission is 3.50 USD per lot per side, stated as 7 USD round turn. Rewards, Rewards Plus, Micro and Advantage Stocks list no commission. The card keeps 30 as the lowest stated USD minimum and lists the others on the account rows.",
     "founded": null,
     "headquarters": null,
     "min_deposit": 30,
@@ -52,13 +52,13 @@
       {
         "name": "Micro",
         "price": "30 USD",
-        "billing_note": "Accounts page, 14 December 2026: 30 USD or 30 EUR, or 110 AED. No commission. AEC, dirham cents, is UAE only.",
+        "billing_note": "Accounts page, 14 December 2026: 30 USD or 30 EUR. No commission.",
         "highlight": null
       },
       {
         "name": "Rewards Plus",
         "price": "100 USD",
-        "billing_note": "Same page: 100 USD, EUR or GBP, or 350 AED. No commission.",
+        "billing_note": "Same page: 100 USD, EUR or GBP. No commission.",
         "highlight": null
       },
       {
@@ -70,7 +70,7 @@
       {
         "name": "Advantage",
         "price": "500 USD",
-        "billing_note": "Same page: 500 USD, EUR or GBP, or 1,800 AED. Forex commission 3.50 USD per lot per side, 7 USD round turn.",
+        "billing_note": "Same page: 500 USD, EUR or GBP. Forex commission 3.50 USD per lot per side, 7 USD round turn.",
         "highlight": null
       }
     ],
@@ -140,7 +140,7 @@
     ],
     "countries_excluded": null,
     "country_basis": "regulated-entity",
-    "deposit_label": "Lowest stated minimum is Micro at 30 USD. Other accounts are 100, 200 or 500 USD, with AED amounts on the same page.",
+    "deposit_label": "Lowest stated minimum is Micro at 30 USD. Other accounts are 100, 200 or 500 USD.",
     "other_fees": [
       {
         "label": "Deposits and withdrawals",
