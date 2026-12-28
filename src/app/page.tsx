@@ -236,7 +236,7 @@ export default function Home() {
           title={getSection("strategies").title}
           href="/strategies"
           all="All strategies"
-          note="Four of the free ones. Drawings only, not real prices or results."
+          note="Some of the free ones. Drawings only, not real prices or results."
         >
           <ul className={styles.strategies}>
             {shownStrategies.map((strategy) => (
