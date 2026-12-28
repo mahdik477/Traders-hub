@@ -58,13 +58,17 @@ export default function FirmMatcher({ firms }: { firms: FirmView[] }) {
 
 function MatcherFromAddress({ firms }: { firms: FirmView[] }) {
   const params = useSearchParams();
-  return <Matcher firms={firms} initial={answersFromQuery(params)} />;
+  // The card on the Prop Firms page answers question 1 and links to ?step=2.
+  const askedStep = Number(params.get("step"));
+  const startStep = Number.isInteger(askedStep) && askedStep >= 1 && askedStep <= STEPS.length ? askedStep - 1 : undefined;
+  return <Matcher firms={firms} initial={answersFromQuery(params)} startStep={startStep} />;
 }
 
-function Matcher({ firms, initial }: { firms: FirmView[]; initial: MatcherAnswers }) {
+function Matcher({ firms, initial, startStep }: { firms: FirmView[]; initial: MatcherAnswers; startStep?: number }) {
   const [answers, setAnswers] = useState<MatcherAnswers>(initial);
-  // Jump straight to results when the address already holds answers.
-  const [step, setStep] = useState<number>(answeredCount(initial) > 0 ? STEPS.length : 0);
+  // Jump straight to results when the address already holds answers, unless it
+  // also says which question to open.
+  const [step, setStep] = useState<number>(startStep ?? (answeredCount(initial) > 0 ? STEPS.length : 0));
   const [sort, setSort] = useState<"name" | "price">("name");
   const { convert, format } = useCurrency();
   const [countries, setCountries] = useState<{ code: string; name: string }[]>([]);
