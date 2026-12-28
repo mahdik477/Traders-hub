@@ -25,7 +25,7 @@ export default function ExchangeMatcher({ brokers }: { brokers: BrokerView[] }) 
         Show exchanges
       </button>
       <p className="meta mt-4 max-w-2xl">
-        Alphabetical inside each group.
+        Listed alphabetically. This is not a ranking.
       </p>
       {show && (
         <>

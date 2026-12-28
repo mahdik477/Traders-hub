@@ -121,6 +121,7 @@
       "USD",
       "EUR",
       "GBP",
+      "AED",
       "NGN"
     ],
     "aed_available": true,
