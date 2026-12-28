@@ -206,12 +206,6 @@ export default async function StrategyPage({ params }: PageProps<"/strategies/[s
                 Premium library
               </span>
             )}
-            {s.controversyFlag && (
-              <span className="badge badge-warning inline-flex items-center gap-1">
-                <ShieldIcon className="size-3" />
-                Debated among traders
-              </span>
-            )}
           </div>
           <p className="meta mt-3">{s.refId}</p>
           <div className="flex flex-wrap items-start justify-between gap-3">
@@ -237,15 +231,6 @@ export default async function StrategyPage({ params }: PageProps<"/strategies/[s
           ...(s.videos.length > 0 ? [{ href: "#videos-heading", label: "Videos" }] : []),
         ]}
       />
-
-      {s.controversyFlag && (
-        <p className="badge-warning mt-6 flex items-start gap-2 rounded-lg px-4 py-3 text-base font-medium leading-relaxed max-w-3xl">
-          <ShieldIcon className="mt-0.5 size-5 shrink-0" />
-          This is one of the more debated methods on the site. It&apos;s widely taught and widely
-          marketed — read Market conditions and Common pitfalls below with extra scepticism before
-          treating it as proven.
-        </p>
-      )}
 
       {s.image && (
         <figure className="mt-8 overflow-hidden rounded-xl border border-accent/30 bg-surface shadow-glow">

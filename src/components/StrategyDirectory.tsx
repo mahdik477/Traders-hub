@@ -20,14 +20,13 @@ import {
   type Filters,
 } from "@/lib/strategy-filters";
 import { SearchIcon } from "@/components/icons";
-import Blocks from "@/components/blocks/Blocks";
 import StrategyDrawing from "@/components/blocks/StrategyDrawing";
 import SaveButton from "@/components/SaveButton";
 import Picker from "@/components/Picker";
 import { DoneTick } from "@/components/ProgressBits";
 
 // Strategy categories in a fixed, deliberate order (not alphabetical) for
-// the style blocks — trend-following and mean-reversion first since
+// the Type filter — trend-following and mean-reversion first since
 // they're the two a beginner hears about most.
 const CATEGORY_ORDER: StrategyCategory[] = [
   "trend_following",
@@ -42,8 +41,8 @@ const CATEGORY_ORDER: StrategyCategory[] = [
 
 // Same filter-bar pattern as CourseDirectory/PropFirmDirectory: state saved
 // in the address so a trip into a strategy page and back keeps the filters.
-// Only 5 of the research doc's ~11 facets became real filter controls (tier — its control is hidden for now, a ?tier= link still works —
-// market, difficulty, style, controversy) — execution type, data requirement,
+// Only 4 of the research doc's ~11 facets became real filter controls (tier — its control is hidden for now, a ?tier= link still works —
+// market, difficulty, type) — execution type, data requirement,
 // platform testability and independent-evidence rating still exist in the
 // data but aren't surfaced in the UI, to keep the bar usable on a phone and
 // because a rating badge reads as a performance score, which this site
@@ -86,17 +85,6 @@ function Directory({
 
   return (
     <div>
-      <Blocks
-        label="Strategy styles"
-        cols={4}
-        items={CATEGORY_ORDER.filter((c) => categoriesPresent.has(c)).map((c) => ({
-          key: c,
-          label: STRATEGY_CATEGORY_LABELS[c],
-          active: filters.category === c,
-          onClick: () => updateFilters({ category: filters.category === c ? "" : c }),
-        }))}
-      />
-
       <label className="kit-panel mt-2 flex min-h-12 items-center gap-2.5 px-3.5">
         <SearchIcon className="size-4.5 shrink-0 text-subtle" />
         <span className="sr-only">Search strategies by name</span>
@@ -117,6 +105,12 @@ function Directory({
       >
         {/* No "Tier" filter while every strategy is open to everyone. */}
         <Select
+          label="Type"
+          value={filters.category}
+          onChange={(v) => updateFilters({ category: v })}
+          options={CATEGORY_ORDER.filter((c) => categoriesPresent.has(c)).map((c) => [c, STRATEGY_CATEGORY_LABELS[c]])}
+        />
+        <Select
           label="Market"
           value={filters.market}
           onChange={(v) => updateFilters({ market: v })}
@@ -127,13 +121,6 @@ function Directory({
           value={filters.difficulty}
           onChange={(v) => updateFilters({ difficulty: v })}
           options={(["beginner", "intermediate", "advanced"] as const).map((d) => [d, STRATEGY_DIFFICULTY_LABELS[d]])}
-        />
-        <Select
-          label="Debated methods"
-          anyLabel="Show all"
-          value={filters.controversial}
-          onChange={(v) => updateFilters({ controversial: v })}
-          options={[["hide", "Hide methods many traders doubt"]]}
         />
       </form>
       </FilterPanel>
@@ -235,11 +222,6 @@ function StrategyCard({ strategy: s, listingQuery }: { strategy: StrategyView; l
           <div className="flex flex-wrap items-end justify-between gap-3 border-t border-border pt-4">
             <div className="flex flex-wrap gap-1.5">
               <span className="pill">{STRATEGY_DIFFICULTY_LABELS[s.difficulty]}</span>
-              {s.controversyFlag && (
-                <span className="badge badge-warning inline-flex items-center gap-1">
-                  Debated
-                </span>
-              )}
             </div>
           </div>
 
@@ -268,20 +250,18 @@ function Select({
   value,
   onChange,
   options,
-  anyLabel = "All",
 }: {
   label: string;
   value: string;
   onChange: (value: string) => void;
   options: [string, string][];
-  anyLabel?: string;
 }) {
   return (
     <Picker
       label={label}
       value={value}
       onChange={onChange}
-      options={[{ value: "", label: anyLabel }, ...options.map(([v, text]) => ({ value: v, label: text }))]}
+      options={[{ value: "", label: "All" }, ...options.map(([v, text]) => ({ value: v, label: text }))]}
     />
   );
 }
@@ -295,6 +275,5 @@ function activeFilterChips(f: Filters): { key: keyof Filters; label: string }[] 
     chips.push({ key: "difficulty", label: STRATEGY_DIFFICULTY_LABELS[f.difficulty as keyof typeof STRATEGY_DIFFICULTY_LABELS] });
   if (f.category)
     chips.push({ key: "category", label: STRATEGY_CATEGORY_LABELS[f.category as keyof typeof STRATEGY_CATEGORY_LABELS] });
-  if (f.controversial) chips.push({ key: "controversial", label: "Hiding debated methods" });
   return chips;
 }

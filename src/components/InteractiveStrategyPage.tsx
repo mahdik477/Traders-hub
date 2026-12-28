@@ -100,12 +100,6 @@ export default function InteractiveStrategyPage({
             {STRATEGY_DIFFICULTY_LABELS[s.difficulty]}
             <br />
             {STRATEGY_EXECUTION_LABELS[s.executionType]}
-            {s.controversyFlag && (
-              <>
-                <br />
-                Debated: not everyone agrees this method works
-              </>
-            )}
           </p>
         </div>
         <StrategyDrawing slug={s.slug} />

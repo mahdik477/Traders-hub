@@ -168,7 +168,6 @@ export type StrategyView = {
   markets: StrategyMarket[];
   tags: string[];
   sources: StrategySource[];
-  controversyFlag: boolean;
   image: StrategyImage | null;
   /** Numbered "how to actually trade this" walkthrough. Empty for strategies
    *  that haven't had the deeper research pass yet. */
