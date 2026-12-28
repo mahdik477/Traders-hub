@@ -21,6 +21,9 @@
   padding: 0 var(--page-pad);
   isolation: isolate;
 }
+.top.short {
+  height: clamp(176px, 13vw, 220px);
+}
 .market {
   position: absolute;
   inset: 0;
@@ -241,6 +244,9 @@
 @media (max-width: 767px) {
   .top {
     height: 210px;
+  }
+  .top.short {
+    height: 144px;
   }
   .market {
     mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.05) 45%, rgb(0 0 0 / 0.55));
