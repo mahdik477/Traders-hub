@@ -101,6 +101,8 @@ function Matcher({ firms, initial, startStep }: { firms: FirmView[]; initial: Ma
 
   function go(n: number) {
     setStep(Math.max(0, Math.min(STEPS.length, n)));
+    // On the results, drop ?step= so a reload or a shared link opens the results.
+    if (n >= STEPS.length) window.history.replaceState(null, "", window.location.pathname + answersToQuery(answers));
   }
 
   function restart() {
