@@ -9,7 +9,7 @@
     "category": "stocks",
     "logo": "/brokers/aj-bell.svg",
     "tagline": "A UK stockbroker. Share orders must be large enough for at least one share. Regular investing can start from £25 a month.",
-    "about": "AJ Bell's charges pages say a share order must be large enough to buy at least one share, so fractional shares are not offered. Regular investing can start from £25 a month, and dealing on that service is free. That £25 is not described as the minimum to open an account, so no account minimum is stored. Cash payments are in pounds sterling. A Dealing account cannot be opened by a US or Canadian citizen or tax resident. ISAs and SIPPs require UK tax residence. No page stated a UAE company. Platform names were not in the text we kept.",
+    "about": "AJ Bell's charges pages say a share order must be large enough to buy at least one share, so fractional shares are not offered. Regular investing can start from £25 a month, and dealing on that service is free. That £25 is not described as the minimum to open an account, so no account minimum is stored. Cash payments are in pounds sterling. A Dealing account cannot be opened by a US or Canadian citizen or tax resident. ISAs and SIPPs require UK tax residence. Platform names were not in the text we kept.",
     "founded": null,
     "headquarters": null,
     "min_deposit": null,
@@ -82,7 +82,7 @@
       "GB"
     ],
     "country_basis": "regulated-entity",
-    "regulators_note": "A Dealing account cannot be opened by a US or Canadian citizen or tax resident. ISAs and SIPPs require UK tax residence. No UAE company was stated.",
+    "regulators_note": "A Dealing account cannot be opened by a US or Canadian citizen or tax resident. ISAs and SIPPs require UK tax residence.",
     "other_fees": [
       {
         "label": "Withdrawal fee",

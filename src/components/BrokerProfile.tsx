@@ -34,7 +34,7 @@ export default function BrokerProfile({ broker }: { broker: BrokerView }) {
   const hasOverview = Boolean(broker.about || broker.markets.length || broker.headquarters || broker.trustpilot);
   const hasRegulation = broker.regulators.length > 0 || Boolean(broker.companyRegistration);
   const hasWhere = Boolean(
-    broker.uaeEntity || broker.countriesExcluded || broker.countriesAccepted || broker.islamicConditions || broker.uaeLicence,
+    broker.countriesExcluded || broker.countriesAccepted || broker.islamicConditions,
   );
   const hasFees = broker.costs.length > 0 || broker.otherFees.length > 0 || broker.leverage.length > 0;
   const hasRail = facts.length > 0 || suits.length > 0 || hasRegulation || broker.plans.length > 0 || broker.platforms.length > 0 || Boolean(visitHref);
@@ -306,18 +306,6 @@ export default function BrokerProfile({ broker }: { broker: BrokerView }) {
                 <h2 id="where-heading" className="broker-heading text-xl font-semibold tracking-tight">
                   Where the account is offered
                 </h2>
-                {broker.uaeEntity && (
-                  <p className="mt-6 text-sm leading-6 text-muted">
-                    <span className="font-medium text-foreground">UAE entity named by the broker. </span>
-                    {broker.uaeEntity}
-                  </p>
-                )}
-                {broker.uaeLicence && (
-                  <p className="mt-3 text-sm leading-6 text-muted">
-                    <span className="font-medium text-foreground">UAE licence named. </span>
-                    {broker.uaeLicence}
-                  </p>
-                )}
                 {broker.countriesAccepted && broker.countriesAccepted.length > 0 && (
                   <p className="mt-3 text-sm leading-6 text-muted">
                     <span className="font-medium text-foreground">Countries the page accepts. </span>

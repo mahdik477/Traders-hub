@@ -9,7 +9,7 @@
     "category": "crypto",
     "logo": "/brokers/kraken.png",
     "tagline": "A crypto exchange. At the first spot-fee tier, maker is 0.40% and taker is 0.80%.",
-    "about": "Kraken's fee page lists tier 1, for 30-day spot volume from $0, at 0.40% maker and 0.80% taker on spot. Futures at that tier are 0.02% maker and 0.05% taker. Higher tiers are lower. The legal page says UAE residents are on separate UAE terms, which means the service is offered there. No UAE entity or UAE licence number was on the pages opened. No exchange licence number was on the legal text that was read. The proof-of-reserves page describes the review method, including futures wallet balances.",
+    "about": "Kraken's fee page lists tier 1, for 30-day spot volume from $0, at 0.40% maker and 0.80% taker on spot. Futures at that tier are 0.02% maker and 0.05% taker. Higher tiers are lower. No exchange licence number was on the legal text that was read. The proof-of-reserves page describes the review method, including futures wallet balances.",
     "founded": 2011,
     "headquarters": "Cheyenne, Wyoming",
     "min_deposit": 10,

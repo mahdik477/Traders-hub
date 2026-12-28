@@ -16,8 +16,6 @@ export default function ExchangeMatcher({ brokers }: { brokers: BrokerView[] }) 
     <div className="mt-8 max-w-3xl">
       <FilterPanel activeCount={Object.values(answers).filter(Boolean).length}>
       <form className="grid grid-cols-1 gap-4 sm:grid-cols-2" onSubmit={(event) => event.preventDefault()}>
-        <Picker label="Where do you live?" value={answers.country} onChange={(value) => setAnswers({ ...answers, country: value as ExchangeAnswers["country"] })} searchable={false} options={[{ value: "", label: "Skip" }, { value: "AE", label: "United Arab Emirates" }, { value: "other", label: "Somewhere else" }]} />
-        <Picker label="Do you need AED deposits?" value={answers.aed} onChange={(value) => setAnswers({ ...answers, aed: value as ExchangeAnswers["aed"] })} searchable={false} options={[{ value: "", label: "Skip" }, { value: "yes", label: "Yes" }, { value: "no", label: "No" }]} />
         <Picker label="How do you want to use it?" value={answers.style} onChange={(value) => setAnswers({ ...answers, style: value as ExchangeAnswers["style"] })} searchable={false} options={[{ value: "", label: "Skip" }, { value: "hold", label: "Buy and hold" }, { value: "active", label: "Active trading" }, { value: "futures", label: "Futures" }]} />
         <Picker label="Card or bank?" value={answers.method} onChange={(value) => setAnswers({ ...answers, method: value as ExchangeAnswers["method"] })} searchable={false} options={[{ value: "", label: "Skip" }, { value: "card", label: "Card" }, { value: "bank", label: "Bank transfer" }]} />
         <Picker label="A beginner-friendly app?" value={answers.app} onChange={(value) => setAnswers({ ...answers, app: value as ExchangeAnswers["app"] })} searchable={false} options={[{ value: "", label: "Skip" }, { value: "yes", label: "Yes, I want an app" }, { value: "no", label: "No preference" }]} />
@@ -27,7 +25,7 @@ export default function ExchangeMatcher({ brokers }: { brokers: BrokerView[] }) 
         Show exchanges
       </button>
       <p className="meta mt-4 max-w-2xl">
-        Alphabetical inside each group. If you live in the UAE, exchanges that name a VARA, DFSA, ADGM or SCA licence are listed first, and the reason is the licence name. That is not a score.
+        Alphabetical inside each group.
       </p>
       {show && (
         <>
@@ -48,7 +46,6 @@ function MatchList({ title, rows }: { title: string; rows: ReturnType<typeof mat
           {rows.map((row) => (
             <li key={row.broker.id} className="px-4 py-3">
               <Link href={`/brokers/${row.broker.id}`} className="font-medium text-foreground hover:text-accent">{row.broker.name}</Link>
-              {row.licenceReason && <p className="mt-1 text-sm leading-6 text-foreground">{row.licenceReason}</p>}
               <ul className="mt-1">
                 {row.lines.map((line) => (
                   <li key={line.text} className="text-sm leading-6 text-muted">{line.state === "unknown" ? "Not enough data to check. " : ""}{line.text}</li>

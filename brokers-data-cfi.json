@@ -9,7 +9,7 @@
     "category": "cfd",
     "logo": "/brokers/cfi.png",
     "tagline": "A CFD broker. The UAE accounts page says there is no minimum deposit.",
-    "about": "CFI's UAE accounts page says the minimum deposit is none. The Zero Commission account is described as $0 commission, with an EUR/USD spread between 0.4 and 1.1 pips. Dynamic Trader quotes EUR/USD from 0.0 pips, with a commission that depends on volume. That commission is not given as a number. Account currencies named are USD, EUR and GBP, plus others that are not named, so AED is not recorded. A Bahrain number on the regulation page is a commercial registration, not stored as a financial licence. Egypt is described by a Financial Regulatory Authority authorisation and company registration 101 of 1995. The extract does not give the Egypt licence number.",
+    "about": "CFI's UAE accounts page says the minimum deposit is none. The Zero Commission account is described as $0 commission, with an EUR/USD spread between 0.4 and 1.1 pips. Dynamic Trader quotes EUR/USD from 0.0 pips, with a commission that depends on volume. That commission is not given as a number. Account currencies named are USD, EUR and GBP, plus others that are not named. A Bahrain number on the regulation page is a commercial registration, not stored as a financial licence. Egypt is described by a Financial Regulatory Authority authorisation and company registration 101 of 1995. The extract does not give the Egypt licence number.",
     "founded": null,
     "headquarters": null,
     "min_deposit": 0,

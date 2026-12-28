@@ -6,7 +6,7 @@
     "logo": "/brokers/changelly.png",
     "logo_bg": "white",
     "tagline": "An instant crypto swap and fiat on-ramp. The homepage says the service is unavailable in Hong Kong. A numeric fee was not on the pages that rendered.",
-    "about": "Changelly describes itself as an instant crypto swap and a fiat on-ramp, with iOS and Android apps. The homepage says services are unavailable in Hong Kong. The about and FAQ pages that rendered did not state a numeric swap fee, a maker or taker schedule, a licence or a UAE company.",
+    "about": "Changelly describes itself as an instant crypto swap and a fiat on-ramp, with iOS and Android apps. The homepage says services are unavailable in Hong Kong. The about and FAQ pages that rendered did not state a numeric swap fee, a maker or taker schedule or a licence.",
     "founded": 2015,
     "headquarters": null,
     "min_deposit": null,

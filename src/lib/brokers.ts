@@ -45,9 +45,6 @@ type RawFile = {
       register_url?: string | null;
     }[];
     base_currencies?: string[] | null;
-    aed_available?: boolean | null;
-    uae_entity?: string | null;
-    uae_licence?: string | null;
     countries_accepted?: string[] | null;
     countries_excluded?: string[] | null;
     accepted_countries?: string[] | null;
@@ -219,9 +216,6 @@ function buildBroker(b: RawFile["broker"], file: string): BrokerView {
     ourChoice: b.our_choice === true,
     directoryPin: Number.isInteger(b.directory_pin) && (b.directory_pin as number) > 0 ? (b.directory_pin as number) : null,
     baseCurrencies: (b.base_currencies ?? []).map((code) => code.trim().toUpperCase()).filter(Boolean),
-    aedAvailable: boolOrNull(b.aed_available),
-    uaeEntity: b.uae_entity?.trim() || null,
-    uaeLicence: b.uae_licence?.trim() || null,
     countriesAccepted: codeList(b.accepted_countries ?? b.countries_accepted),
     countriesExcluded: codeList(b.restricted_countries ?? b.countries_excluded),
     countryBasis:

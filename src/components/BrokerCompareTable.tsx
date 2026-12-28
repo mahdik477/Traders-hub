@@ -46,10 +46,6 @@ export default function BrokerCompareTable({ brokers }: { brokers: BrokerView[] 
               label="Islamic account"
               values={brokers.map((b) => (b.islamicAccount == null ? "Not published" : b.islamicAccount ? "Yes" : "No"))}
             />
-            <Row
-              label="AED"
-              values={brokers.map((b) => (b.aedAvailable == null && !b.baseCurrencies.includes("AED") ? "Not published" : b.aedAvailable || b.baseCurrencies.includes("AED") ? "Listed" : "Not listed as available"))}
-            />
           </tbody>
         </table>
       </div>
