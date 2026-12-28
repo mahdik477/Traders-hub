@@ -5,7 +5,12 @@ import Link from "next/link";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { LogOut } from "lucide-react";
 import { useAuth } from "@/components/auth/AuthProvider";
+import ProPanel from "@/components/pro/ProPanel";
+import ProTag from "@/components/pro/ProTag";
+import { ProNotice } from "@/components/pro/ProNotice";
+import { usePro } from "@/components/pro/ProProvider";
 import PasswordForm from "@/components/auth/PasswordForm";
+import { deleteAccount as deleteOwnAccount } from "@/lib/delete-account";
 import { loadCatalog, getCachedCatalog } from "@/lib/catalog-client";
 import { CATALOG_KIND_LABELS, CATALOG_KIND_ORDER, type CatalogItem, type CatalogKind } from "@/lib/catalog-types";
 import {
@@ -51,6 +56,7 @@ export default function MyHub({
   unlistedFirms: Record<string, string>;
 }) {
   const { status, user, supabase, signOut } = useAuth();
+  const { pro } = usePro();
   const saved = savedStore.use();
   const recents = recentsStore.use();
   const comparisons = comparisonsStore.use();
@@ -115,9 +121,13 @@ export default function MyHub({
     if (!supabase) return;
     setDeleting(true);
     setDeleteError(null);
-    const { error } = await supabase.rpc("delete_my_account");
-    if (error) {
-      setDeleteError("We couldn't delete the account just now. Try again, or email us (see the privacy policy).");
+    const result = await deleteOwnAccount(supabase);
+    if (result !== "deleted") {
+      setDeleteError(
+        result === "pro-ended-only" && pro
+          ? "Pro has been cancelled, but we couldn't delete the account just now. Try again, or email us (see the privacy policy)."
+          : "We couldn't delete the account just now. Try again, or email us (see the privacy policy).",
+      );
       setDeleting(false);
       return;
     }
@@ -130,18 +140,20 @@ export default function MyHub({
 
   return (
     <div className="mt-6 space-y-8">
+      <ProNotice />
       {/* ---- Profile ---------------------------------------------------- */}
       <section aria-label="Your account" className="kit-panel p-5 sm:p-6">
         <div className="flex flex-wrap items-center gap-4">
-          <span aria-hidden="true" className="avatar-gold size-12 text-xl sm:size-16 sm:text-2xl">
+          <span aria-hidden="true" className={`avatar-gold size-12 text-xl sm:size-16 sm:text-2xl ${pro ? "avatar-pro" : ""}`}>
             {signedIn ? (user.email ?? "?").charAt(0).toUpperCase() : "?"}
+            {pro && <ProTag onAvatar />}
           </span>
           <div className="min-w-[11rem] flex-1">
             {status === "loading" ? (
               <div className="skeleton h-12 w-64 rounded-lg" />
             ) : signedIn ? (
               <>
-                <p className="readout">Signed in</p>
+                <p className="readout">{pro ? "Pro account" : "Signed in"}</p>
                 <p className="truncate text-xl font-semibold text-foreground sm:text-2xl" title={user.email ?? undefined}>
                   {user.email}
                 </p>
@@ -406,6 +418,7 @@ export default function MyHub({
 
         {/* ---- Account column ------------------------------------------- */}
         <aside className="space-y-4 lg:sticky lg:top-28 lg:self-start">
+          {signedIn && <ProPanel />}
           {signedIn && (
             <div className="kit-panel p-5">
               <p className="font-semibold text-foreground">
@@ -447,8 +460,10 @@ export default function MyHub({
               <>
                 <p className="meta mt-2">
                   We hold your user id, email, the time you confirmed you&apos;re 18+, and what&apos;s on this page. If you set
-                  a password, our account provider stores it hashed — we never see it. Deleting your account removes all of
-                  it, permanently.
+                  a password, our account provider stores it hashed — we never see it. If you&apos;ve
+                  started buying Pro, we also hold your Stripe customer number, plan status and dates. Deleting your account
+                  removes all of it from our database, permanently{pro && ", and cancels Pro straight away"}. Stripe keeps its
+                  own records.
                 </p>
                 {!confirmDelete ? (
                   <button type="button" onClick={() => setConfirmDelete(true)} className="mt-3 inline-flex min-h-11 items-center text-xs text-danger underline">
