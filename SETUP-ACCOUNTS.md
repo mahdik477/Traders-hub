@@ -139,10 +139,6 @@ Do this in Google Cloud, then paste the result into Supabase.
 3. Click **Save**. Vercel only applies variables to **new** deployments, so go
    to **Deployments** → the latest one → **⋯** → **Redeploy**.
 
-   Optional: `NEXT_PUBLIC_SITE_URL` = your public address (e.g.
-   `https://www.tolatrade.com`). It is used for share-image links. Without it the
-   site uses the Vercel production URL automatically.
-
 ## Part 7 — Add the variables for your own computer (2 min)
 
 1. In the repo folder, copy `env.example` and name the copy `.env.local`.
