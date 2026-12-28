@@ -22,7 +22,7 @@ export async function generateMetadata({
   if (!found) return {};
   return {
     title: `${found.course.name} — ${found.provider.name} | ${getSection("courses").title}`,
-    description: found.course.tagline ?? undefined,
+    description: found.course.tagline ?? `${found.course.name} by ${found.provider.name}: price and what the course covers.`,
   };
 }
 

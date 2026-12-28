@@ -10,7 +10,7 @@ import { getLearnTopic } from "@/lib/learn-topics";
 
 const topic = getLearnTopic("costs-fees-and-platforms")!;
 
-export const metadata: Metadata = { title: topic.title };
+export const metadata: Metadata = { title: `${topic.title} for beginners`, description: topic.summary };
 
 const TOC = [
   { id: "the-costs", label: "The main costs" },

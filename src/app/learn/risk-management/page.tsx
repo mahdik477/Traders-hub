@@ -11,7 +11,7 @@ import { getLearnTopic } from "@/lib/learn-topics";
 
 const topic = getLearnTopic("risk-management")!;
 
-export const metadata: Metadata = { title: topic.title };
+export const metadata: Metadata = { title: `${topic.title} for beginners`, description: topic.summary };
 
 const TOC = [
   { id: "why-it-matters", label: "Why it matters most" },

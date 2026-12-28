@@ -21,6 +21,7 @@ import FeeSlider, { type FeeFirm } from "@/components/home/FeeSlider";
 import StrategyDrawing from "@/components/blocks/StrategyDrawing";
 import HomeLogo from "@/components/home/HomeLogo";
 import styles from "@/components/home/home.module.css";
+import { SITE_URL } from "@/lib/site-url";
 
 // Wording rule for this page: no slogans, intro sentences or listing counts.
 // Names, facts and the notes we have to show (commission, dates, made-up prices).
@@ -96,6 +97,13 @@ export default function Home() {
 
   return (
     <div className={styles.home}>
+      {/* Tells Google the site's name, so results say "TolaTrade", not the web address. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, url: `${SITE_URL}/` }),
+        }}
+      />
       <div className={styles.hero}>
         <MarketBackdrop />
         <h1 className={styles.siteName}>{SITE_NAME}</h1>

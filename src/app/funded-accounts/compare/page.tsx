@@ -5,7 +5,7 @@ import { propFirms } from "@/lib/propfirms";
 import PageIntro from "@/components/PageIntro";
 
 export const metadata: Metadata = {
-  title: "Compare prop firms",
+  title: "Compare prop firm plans side by side",
   description:
     "Put up to three prop firm plans side by side: price, profit target, loss limits, drawdown type, profit split and rules.",
 };

@@ -4,7 +4,10 @@ import { SITE_NAME } from "@/lib/sections";
 import { PRO_NAME } from "@/lib/pro/plan";
 import PageIntro from "@/components/PageIntro";
 
-export const metadata: Metadata = { title: "Privacy Policy" };
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description: "What information TolaTrade stores, why, and how to delete it.",
+};
 
 // Not yet reviewed by a lawyer (same for /disclaimer). Written to match what the site actually does today:
 //   * optional accounts (Supabase Auth: Google, emailed code or an optional

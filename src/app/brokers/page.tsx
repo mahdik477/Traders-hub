@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
 import BrokersBrowse from "@/components/BrokersBrowse";
-import { getSection } from "@/lib/sections";
-
-const section = getSection("brokers");
+import { BROKER_CATEGORY_DESCRIPTIONS } from "@/lib/broker-types";
 
 export const metadata: Metadata = {
-  title: section.title,
-  description: section.summary,
+  title: "Forex and CFD brokers compared",
+  description: BROKER_CATEGORY_DESCRIPTIONS.cfd,
 };
 
 export default function BrokersPage() {

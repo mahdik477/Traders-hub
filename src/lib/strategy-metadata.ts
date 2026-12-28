@@ -8,8 +8,10 @@ export function strategyMetadata(slug: string): Metadata {
   const s = getStrategy(slug);
   if (!s) return {};
   const image = { url: `/api/og/strategy/${s.slug}`, width: 1200, height: 630, alt: `${s.name} — strategy explained on TolaTrade` };
+  // Long names drop their bracketed examples so Google doesn't cut them off.
+  const shortName = s.name.length > 40 ? s.name.replace(/\s*\(.*\)$/, "") : s.name;
   return {
-    title: s.name,
+    title: `${shortName} explained`,
     description: s.summaryOneLine,
     openGraph: { title: s.name, description: s.summaryOneLine, type: "article", images: [image] },
     twitter: { card: "summary_large_image", title: s.name, description: s.summaryOneLine, images: [image.url] },

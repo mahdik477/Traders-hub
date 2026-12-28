@@ -9,7 +9,7 @@ import { getSection } from "@/lib/sections";
 const section = getSection("crypto");
 
 export const metadata: Metadata = {
-  title: `${section.title} — meme coins`,
+  title: "Meme coins explained: what they are and the risks",
   description:
     "What meme coins are, how they are traded, the platforms and fees involved, and the risks. Not a recommendation.",
 };

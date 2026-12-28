@@ -8,7 +8,11 @@ import SectionTop from "@/components/blocks/SectionTop";
 
 const section = getSection("strategies");
 
-export const metadata: Metadata = { title: section.title };
+export const metadata: Metadata = {
+  title: "Trading strategies explained, with practice charts",
+  description:
+    "Moving averages, RSI, chart patterns, order flow and more: what each trading strategy is and how it is traditionally traded, with a practice chart and a quiz.",
+};
 
 export default function StrategiesPage() {
   return (

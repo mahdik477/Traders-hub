@@ -10,7 +10,7 @@ import styles from "@/components/learn/learn.module.css";
 const section = getSection("learn");
 
 export const metadata: Metadata = {
-  title: section.title,
+  title: "Learn trading: free beginner lessons",
   description: section.summary,
 };
 

@@ -15,7 +15,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ coin: string }> }): Promise<Metadata> {
   const coin = cryptoProfile((await params).coin);
   if (!coin) return {};
-  return { title: coin.name, description: coin.hint };
+  return { title: `${coin.name} (${coin.symbol}): what it is and price`, description: coin.hint };
 }
 
 export default async function CoinPage({ params }: { params: Promise<{ coin: string }> }) {

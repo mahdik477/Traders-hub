@@ -3,7 +3,7 @@ import { GLOSSARY } from "@/lib/glossary";
 import PageIntro from "@/components/PageIntro";
 
 export const metadata: Metadata = {
-  title: "Glossary",
+  title: "Trading glossary: terms in plain English",
   description: "Plain-English definitions of the trading terms used across the site.",
 };
 

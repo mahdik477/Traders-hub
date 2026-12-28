@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: PageProps<"/tools/[slug]">): 
   const tool = getTool((await params).slug);
   if (!tool) return {};
   return {
-    title: tool.name,
+    title: `${tool.name}: price and features`,
     description: tool.description,
   };
 }
