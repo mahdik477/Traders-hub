@@ -24,12 +24,12 @@ import {
   type PlanKey,
 } from "@/lib/propfirm-compare";
 import CountrySwitch, { useCountry } from "@/components/CountrySwitch";
-import { collectDeals, type Deal } from "@/lib/deals";
+import { bestDeal } from "@/lib/deals";
 import { useCurrency } from "@/components/CurrencyProvider";
 import SaveButton from "@/components/SaveButton";
 import { firmAvailability } from "@/lib/countries";
 import Picker from "@/components/Picker";
-import OurChoiceBadge from "@/components/OurChoiceBadge";
+import PartnerTag from "@/components/PartnerTag";
 import { firmVisit } from "@/lib/firm-visit";
 import { FIRM_RANK, compareRank } from "@/lib/listing-order";
 
@@ -61,11 +61,7 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
   const [filters, setFilters] = useState<Filters>(initialFilters);
   const { code: currencyCode, toChosen, format } = useCurrency();
   // The best current discount per firm, shown as a gold tag on its card.
-  const dealByFirm = new Map<string, Deal>();
-  for (const deal of collectDeals(firms)) {
-    const seen = dealByFirm.get(deal.firmId);
-    if (!seen || deal.maxDiscountPct > seen.maxDiscountPct) dealByFirm.set(deal.firmId, deal);
-  }
+  const dealByFirm = new Map(firms.map((firm) => [firm.id, bestDeal(firm)]));
   // Plans ticked for the compare page. Each is the first plan of that firm
   // that matches the current filters, so "Compare" on a futures-filtered
   // list lines up futures plans, not whatever the firm lists first.
@@ -280,7 +276,11 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
           </button>
         </div>
       ) : (
-        <ul className="listing-grid mt-5">
+        <>
+        <p className="meta mt-5">
+          Partners are listed first. We earn commission if you buy through their links. Codes are the firms&apos; own.
+        </p>
+        <ul className="listing-grid mt-3">
           {matchingFirms.map(({ firm, matches, availability }) => {
             // "From" is the lowest full price (the code price sits underneath it).
             const fullOf = (a: (typeof matches)[number]) => a.standardPrice ?? a.lowestPrice!;
@@ -316,7 +316,7 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
                         </span>
                       ))}
                     </div>
-                    {dealByFirm.get(firm.id) && (
+                    {!firm.affiliateLink && dealByFirm.get(firm.id) && (
                       <p className="mt-2">
                         <span className="badge badge-promo whitespace-normal">
                           {dealByFirm.get(firm.id)!.maxDiscountPct}% off
@@ -330,8 +330,9 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
                   </div>
                 </div>
                 {firm.affiliateLink && (
-                  <div className="mt-3 flex flex-wrap gap-1.5">
-                    <OurChoiceBadge />
+                  <div className="mt-3">
+                    <PartnerTag deal={dealByFirm.get(firm.id)} />
+                    {firm.partnerFact && <p className="mt-2 text-sm text-muted">{firm.partnerFact}</p>}
                   </div>
                 )}
 
@@ -448,6 +449,7 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
             );
           })}
         </ul>
+        </>
       )}
 
       {restrictedFirms.length > 0 && (

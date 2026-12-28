@@ -10,7 +10,7 @@ import type { ProviderView } from "@/lib/provider-types";
 import { MARKET_LABELS } from "@/lib/course-types";
 import { resolveComparableEntries, type ComparableEntry } from "@/lib/course-compare";
 import TrustpilotStars from "@/components/TrustpilotStars";
-import OurChoiceBadge from "@/components/OurChoiceBadge";
+import PartnerTag from "@/components/PartnerTag";
 import PlatformPill from "@/components/PlatformPill";
 import { CheckIcon } from "@/components/icons";
 import SaveComparisonButton from "@/components/SaveComparisonButton";
@@ -192,7 +192,7 @@ function HeaderCell({ entry: e }: { entry: ComparableEntry }) {
           <span className="block break-words font-semibold text-foreground">{e.name}</span>
           {e.affiliateLink && (
             <div className="mt-1.5">
-              <OurChoiceBadge label="Recommended" />
+              <PartnerTag />
             </div>
           )}
         </div>

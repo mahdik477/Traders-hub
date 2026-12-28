@@ -184,6 +184,8 @@ export type FirmView = {
   /** "Visit site" link. Only shown when filled in; null if empty or not a
    *  normal web address. */
   affiliateLink: string | null;
+  /** One checkable fact shown under the Partner tag. Null = none. */
+  partnerFact: string | null;
   platforms: string[] | null;
   /** null = no reviews block in the data file yet. */
   reviews: FirmReviews | null;

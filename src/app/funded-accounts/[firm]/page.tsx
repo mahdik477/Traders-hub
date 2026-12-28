@@ -9,7 +9,8 @@ import SaveButton from "@/components/SaveButton";
 import UsingButton from "@/components/UsingButton";
 import TrackView from "@/components/TrackView";
 import AlertOptIn from "@/components/AlertOptIn";
-import OurChoiceBadge from "@/components/OurChoiceBadge";
+import PartnerTag from "@/components/PartnerTag";
+import { bestDeal } from "@/lib/deals";
 import Link from "next/link";
 import { MARKET_LABELS } from "@/lib/propfirm-types";
 import VisitSiteLink from "@/components/VisitSiteLink";
@@ -63,7 +64,9 @@ export default async function FirmPage({ params }: PageProps<"/funded-accounts/[
             <h1 className="page-title mt-1 break-words">{firm.name}</h1>
             {firm.affiliateLink && (
               <div className="mt-2">
-                <OurChoiceBadge />
+                <PartnerTag deal={bestDeal(firm)} />
+                {firm.partnerFact && <p className="mt-2 text-sm text-muted">{firm.partnerFact}</p>}
+                <p className="meta mt-1">We earn commission if you buy through our link.</p>
               </div>
             )}
           </div>

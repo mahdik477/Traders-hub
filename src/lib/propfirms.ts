@@ -114,6 +114,8 @@ type RawFile = {
     about_note?: string | null;
     currency: string;
     affiliate_link?: string | null;
+    /** Partners only: one checkable fact from this file, shown under the Partner tag. */
+    partner_fact?: string | null;
     platforms: string[] | null;
     reviews?: {
       checked?: string | null;
@@ -220,6 +222,7 @@ function buildFirm(firm: RawFile["firm"], lastVerified: string | null): FirmView
     aboutNote: firm.about_note || null,
     currency: firm.currency,
     affiliateLink: safeLink(firm.affiliate_link),
+    partnerFact: firm.partner_fact?.trim() || null,
     platforms: firm.platforms,
     reviews: firm.reviews
       ? {

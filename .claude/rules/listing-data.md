@@ -26,6 +26,10 @@ paths:
   - Always set `_notes.last_verified` (YYYY-MM-DD) to the day the data was
     checked against the provider's live pricing page.
 - `affiliate_link` empty → the "Visit site" button is hidden. That's intended.
+- `partner_fact` (prop firms and courses with an `affiliate_link`): one short fact
+  that is already true in the same file, such as a rule or what is included. It
+  shows under the Partner tag. Re-check it whenever the file's rules or plans
+  change. No praise and nothing about results.
 - Logos go in `public/<section>/` and are referenced as `/<section>/file.webp`.
 - **Always run `npm run check:data` after touching a data file.** (A hook also
   runs it automatically after every edit to a data file.)

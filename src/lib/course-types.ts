@@ -131,4 +131,6 @@ export type CourseView = {
   website: string | null;
   /** Null until a real affiliate deal is in place. */
   affiliateLink: string | null;
+  /** One checkable fact shown under the Partner tag. Null = none. */
+  partnerFact: string | null;
 };

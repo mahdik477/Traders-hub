@@ -24,7 +24,7 @@ import { useCurrency } from "@/components/CurrencyProvider";
 const plainSize = (s: number) => (s < 10_000 ? s.toLocaleString("en-US") : new Intl.NumberFormat("en-US", { notation: "compact" }).format(s));
 import { planToString } from "@/lib/propfirm-compare";
 import FirmBadge from "@/components/FirmBadge";
-import OurChoiceBadge from "@/components/OurChoiceBadge";
+import PartnerTag from "@/components/PartnerTag";
 import Picker from "@/components/Picker";
 import { flagEmoji } from "@/components/CountrySwitch";
 import VisitSiteLink from "@/components/VisitSiteLink";
@@ -307,6 +307,7 @@ function Matcher({ firms, initial }: { firms: FirmView[]; initial: MatcherAnswer
             </div>
           ) : (
             <>
+              <p className="meta mt-4">We earn commission if you buy through the links of firms marked Partner.</p>
               <ResultGroup title="Recommended" rows={results.recommended} empty="No firm matches every answer. See the solid fits below." />
               {results.solid.length > 0 && (
                 <ResultGroup
@@ -366,7 +367,7 @@ function ResultCard({ r, i }: { r: FirmMatch; i: number }) {
                   </div>
                   {r.firm.affiliateLink && (
                     <div className="mt-3 flex flex-wrap gap-1.5">
-                      <OurChoiceBadge label="Recommended" />
+                      <PartnerTag />
                     </div>
                   )}
                   <ul className="mt-4 space-y-1.5 text-sm text-foreground/90">
