@@ -11,7 +11,7 @@ import { collectDeals } from "@/lib/deals";
 const section = getSection("funded-accounts");
 
 export const metadata: Metadata = {
-  title: section.title,
+  title: "Prop firms compared: fees, rules and drawdown",
   description: section.summary,
 };
 

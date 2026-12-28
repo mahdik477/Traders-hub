@@ -13,8 +13,8 @@ export async function generateMetadata({ params }: PageProps<"/brokers/[id]">): 
   const broker = getBroker((await params).id);
   if (!broker) return {};
   return {
-    title: broker.name,
-    description: broker.tagline ?? undefined,
+    title: `${broker.name} fees, platforms and regulation`,
+    description: broker.tagline ?? `${broker.name}: published fees, platforms and regulation.`,
   };
 }
 

@@ -4,7 +4,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { courses, getCourse } from "@/lib/courses";
 import { providers, getProvider } from "@/lib/providers";
-import { getSection } from "@/lib/sections";
 import CourseDetail from "@/components/CourseDetail";
 import TrustpilotStars from "@/components/TrustpilotStars";
 import PartnerFirmPill from "@/components/PartnerFirmPill";
@@ -31,7 +30,7 @@ export async function generateMetadata({ params }: PageProps<"/courses/[id]">): 
   const provider = course ? null : getProvider(id);
   const entry = course ?? provider;
   if (!entry) return {};
-  const title = `${entry.name} — ${getSection("courses").title}`;
+  const title = `${entry.name}: ${course ? "course price and contents" : "courses and prices"}`;
   const description = entry.tagline ?? `${entry.name} trading course: what it covers, formats and pricing.`;
   const image = { url: `/api/og/course/${entry.id}`, width: 1200, height: 630, alt: `${entry.name} on TolaTrade` };
   return {

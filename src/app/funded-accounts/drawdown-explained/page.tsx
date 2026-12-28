@@ -6,7 +6,7 @@ import { propFirms } from "@/lib/propfirms";
 import PageIntro from "@/components/PageIntro";
 
 export const metadata: Metadata = {
-  title: "Drawdown explained",
+  title: "Static vs trailing drawdown explained",
   description:
     "Static, end-of-day trailing and intraday trailing drawdown, shown side by side on the same example account so you can see how each rule behaves.",
 };

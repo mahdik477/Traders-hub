@@ -18,7 +18,6 @@ import { firmVisit } from "@/lib/firm-visit";
 import { formatDate } from "@/components/PropFirmReviews";
 import { defaultPlanFor, plansToQuery } from "@/lib/propfirm-compare";
 import { getPropFirm, propFirms } from "@/lib/propfirms";
-import { getSection } from "@/lib/sections";
 
 // One page per firm data file, e.g. /funded-accounts/ftmo. Built ahead of
 // time; any other address shows "not found".
@@ -33,7 +32,7 @@ export async function generateMetadata({
 }: PageProps<"/funded-accounts/[firm]">): Promise<Metadata> {
   const firm = getPropFirm((await params).firm);
   if (!firm) return {};
-  const title = `${firm.name} — ${getSection("funded-accounts").title}`;
+  const title = `${firm.name} fees, rules and drawdown`;
   const description = firm.about ?? `${firm.name} prop firm pricing and rules, from its own pricing page.`;
   const image = { url: `/api/og/firm/${firm.id}`, width: 1200, height: 630, alt: `${firm.name} on TolaTrade` };
   return {

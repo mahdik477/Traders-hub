@@ -11,6 +11,7 @@ import SiteTour from "@/components/SiteTour";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { SITE_NAME } from "@/lib/sections";
+import { SITE_URL } from "@/lib/site-url";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -39,27 +40,19 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-// Absolute URL base for share images and canonical links. Vercel fills
-// VERCEL_PROJECT_PRODUCTION_URL in production; set NEXT_PUBLIC_SITE_URL to
-// override (e.g. once a custom domain is live).
-function siteUrl(): URL {
-  const explicit = process.env.NEXT_PUBLIC_SITE_URL;
-  if (explicit) return new URL(explicit);
-  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-  if (vercel) return new URL(`https://${vercel}`);
-  return new URL("http://localhost:3000");
-}
-
 export const metadata: Metadata = {
-  metadataBase: siteUrl(),
+  // Base for share images and the address below.
+  metadataBase: new URL(SITE_URL),
+  // "./" means "this page, without any ?extras": each page names its own address.
+  alternates: { canonical: "./" },
   applicationName: SITE_NAME,
   appleWebApp: { capable: true, title: SITE_NAME, statusBarStyle: "black-translucent" },
   title: {
-    default: `${SITE_NAME} | Compare trading products`,
+    default: `${SITE_NAME} | Learn trading, compare brokers, prop firms and courses`,
     template: `%s | ${SITE_NAME}`,
   },
   description:
-    "Discover and compare prop firms, brokers, courses, tools and signal groups. For information only — we do not verify trading performance.",
+    "Free trading lessons and strategies, plus prop firms, brokers, courses, signal groups and tools to compare by price and rules. For information only.",
 };
 
 // Dark only. Runs before paint so a saved "light" choice cannot flash a

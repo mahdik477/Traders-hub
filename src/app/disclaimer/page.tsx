@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import { SITE_NAME } from "@/lib/sections";
 import PageIntro from "@/components/PageIntro";
 
-export const metadata: Metadata = { title: "Disclaimer" };
+export const metadata: Metadata = {
+  title: "Disclaimer",
+  description: "What TolaTrade is and is not: a directory for information only, not a broker, signal provider or financial adviser.",
+};
 
 // Not yet reviewed by a lawyer.
 export default function DisclaimerPage() {

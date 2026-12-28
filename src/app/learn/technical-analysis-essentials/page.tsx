@@ -10,7 +10,7 @@ import { getLearnTopic } from "@/lib/learn-topics";
 
 const topic = getLearnTopic("technical-analysis-essentials")!;
 
-export const metadata: Metadata = { title: topic.title };
+export const metadata: Metadata = { title: `${topic.title} for beginners`, description: topic.summary };
 
 const TOC = [
   { id: "what-is-ta", label: "What is TA?" },

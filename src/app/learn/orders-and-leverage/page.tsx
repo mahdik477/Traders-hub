@@ -10,7 +10,7 @@ import { getLearnTopic } from "@/lib/learn-topics";
 
 const topic = getLearnTopic("orders-and-leverage")!;
 
-export const metadata: Metadata = { title: topic.title };
+export const metadata: Metadata = { title: `${topic.title} for beginners`, description: topic.summary };
 
 const TOC = [
   { id: "long-and-short", label: "Long vs short" },

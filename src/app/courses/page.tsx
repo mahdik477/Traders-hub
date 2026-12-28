@@ -9,7 +9,7 @@ import Blocks from "@/components/blocks/Blocks";
 const section = getSection("courses");
 
 export const metadata: Metadata = {
-  title: section.title,
+  title: "Trading courses compared by price and topic",
   description: section.summary,
 };
 

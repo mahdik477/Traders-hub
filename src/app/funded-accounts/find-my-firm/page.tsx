@@ -6,7 +6,7 @@ import { propFirms } from "@/lib/propfirms";
 import PageIntro from "@/components/PageIntro";
 
 export const metadata: Metadata = {
-  title: "Find my firm",
+  title: "Find a prop firm by budget, size and drawdown",
   description:
     "Answer five quick questions — market, account size, budget, drawdown type and country — and see which listed prop firms have a plan that fits, with the reasons.",
 };

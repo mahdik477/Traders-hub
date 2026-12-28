@@ -10,7 +10,7 @@ import { getLearnTopic } from "@/lib/learn-topics";
 
 const topic = getLearnTopic("timeframes-and-styles")!;
 
-export const metadata: Metadata = { title: topic.title };
+export const metadata: Metadata = { title: `${topic.title} for beginners`, description: topic.summary };
 
 const TOC = [
   { id: "what-is-a-timeframe", label: "What's a timeframe?" },

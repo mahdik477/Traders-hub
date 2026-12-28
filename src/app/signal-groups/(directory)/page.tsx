@@ -8,7 +8,7 @@ import { getSection } from "@/lib/sections";
 const section = getSection("signal-groups");
 
 export const metadata: Metadata = {
-  title: section.title,
+  title: "Telegram trading signal groups by market and price",
   description: section.summary,
 };
 

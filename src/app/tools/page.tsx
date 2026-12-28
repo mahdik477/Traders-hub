@@ -7,7 +7,7 @@ import SectionTop from "@/components/blocks/SectionTop";
 const section = getSection("tools");
 
 export const metadata: Metadata = {
-  title: section.title,
+  title: "Trading tools: charting, backtesting and journals",
   description: section.summary,
 };
 

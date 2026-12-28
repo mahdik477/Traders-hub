@@ -5,7 +5,7 @@ import { propFirms } from "@/lib/propfirms";
 import PageIntro from "@/components/PageIntro";
 
 export const metadata: Metadata = {
-  title: "Challenge cost calculator",
+  title: "Prop firm challenge cost calculator",
   description:
     "Add up the real cost of a prop firm challenge: the fee, extra attempts or months, resets, activation fee and monthly extras. Costs only — no profit or payout estimates.",
 };

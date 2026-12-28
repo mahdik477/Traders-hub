@@ -7,7 +7,7 @@ import { propFirms } from "@/lib/propfirms";
 import PageIntro from "@/components/PageIntro";
 
 export const metadata: Metadata = {
-  title: "Deals & promo codes",
+  title: "Prop firm promo codes and discounts",
   description:
     "Every active prop firm promo code and discount we've checked on each firm's own pricing page, with the discount, an example price and the date we last looked.",
 };
