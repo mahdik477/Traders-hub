@@ -31,10 +31,13 @@ const OTHER_PAGES = [
   "/courses/compare",
   "/crypto/memes",
   "/crypto/communities",
-  "/crypto/fee-calculator",
   "/crypto/find-exchange",
   "/disclaimer",
   "/privacy",
+  "/pro",
+  "/terms",
+  "/refunds",
+  "/contact",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
