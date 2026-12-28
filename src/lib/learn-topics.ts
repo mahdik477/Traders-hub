@@ -88,6 +88,12 @@ export const LEARN_TOPICS: LearnTopic[] = [
   },
 ];
 
+/** The lessons in order, three at a time. Used on the Learn page and the homepage. */
+export const LEARN_GROUPS = ["The basics", "Reading the market", "Risk, mindset and costs"].map((title, i) => ({
+  title,
+  topics: LEARN_TOPICS.slice(i * 3, i * 3 + 3),
+}));
+
 export function getLearnTopic(slug: string): LearnTopic | undefined {
   return LEARN_TOPICS.find((t) => t.slug === slug);
 }

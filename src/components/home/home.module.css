@@ -1,7 +1,8 @@
 /* The homepage: the site name over a quiet candlestick chart, one search line,
    a plain list of the eight sections, then each section with something from it
    already open. One dark background, gold only for the name, drawings and
-   links. No filled boxes, no listing counts, no slogans. */
+   links. Each section has a thin gold outline. No filled boxes, no listing
+   counts, no slogans. */
 
 .home {
   --ease: cubic-bezier(0.25, 0.8, 0.25, 1);
@@ -141,13 +142,17 @@
 .sections {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(72px, 7vw, 120px) clamp(48px, 6vw, 120px);
-  margin-top: clamp(72px, 7vw, 120px);
+  gap: clamp(16px, 1.7vw, 32px);
+  margin-top: clamp(40px, 4vw, 72px);
 }
+/* An outline, never a fill: filled colour boxes were tried and dropped. */
 .section {
   display: flex;
   flex-direction: column;
   min-width: 0;
+  padding: clamp(22px, 2.2vw, 44px);
+  border: 1px solid #a98a3f;
+  border-radius: 12px;
 }
 .head {
   display: flex;
@@ -184,26 +189,57 @@
   color: var(--sub);
 }
 
-.withDrawing {
+.lessons {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 32px;
-  height: 100%;
 }
-.candle {
-  width: 100%;
-  height: 100%;
-  min-height: 220px;
-  max-height: 400px;
+.lessons h3 {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+  color: var(--sub);
 }
-.lines a {
-  display: flex;
+.lessons a {
+  display: block;
+  padding: 16px 0 6px;
+}
+.lessons b {
+  display: block;
+  font: 600 clamp(19px, 1.5vw, 26px) / 1.15 var(--font-heading);
+  letter-spacing: -0.03em;
+  color: #e8c56a;
+}
+.lessons small {
+  display: block;
+  margin-top: 6px;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: #cfc6b8;
+}
+
+.markets a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 20px;
   align-items: center;
-  min-height: 44px;
+  min-height: 52px;
   border-top: 1px solid var(--line);
 }
-.lines li:first-child a {
+.markets li:first-child a {
   border-top: 0;
+}
+.markets b {
+  font: 500 clamp(21px, 1.7vw, 30px) / 1.2 var(--font-heading);
+  letter-spacing: -0.03em;
+}
+.markets small {
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--sub);
+}
+.markets a:hover b {
+  color: #e8c56a;
 }
 
 .logos {
@@ -424,15 +460,22 @@
   .index {
     column-gap: 24px;
   }
-  .withDrawing,
   .logos {
     grid-template-columns: minmax(0, 1fr);
   }
   .logos li:nth-child(n + 6) {
     display: none;
   }
-  .candle {
-    height: 250px;
+}
+/* Two columns are too narrow for the lessons here, so the first and last
+   sections take the full width and the six between them pair up. */
+@media (min-width: 768px) and (max-width: 1180px) {
+  .section:is(:first-child, :last-child) {
+    grid-column: 1 / -1;
+  }
+  .strategies {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
   }
 }
 @media (max-width: 1180px) {
@@ -445,6 +488,12 @@
   }
 }
 @media (max-width: 767px) {
+  .section {
+    padding: 20px 18px;
+  }
+  .lessons {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .hero {
     height: 400px;
   }
