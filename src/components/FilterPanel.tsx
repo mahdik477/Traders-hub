@@ -21,7 +21,7 @@ export default function FilterPanel({
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((current) => !current)}
-        className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-border bg-surface px-3 text-sm font-medium text-foreground transition-colors hover:border-border-strong sm:w-auto sm:justify-start"
+        className="mt-2 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-border bg-surface px-3 text-sm font-medium text-foreground transition-colors hover:border-border-strong sm:w-auto sm:justify-start"
       >
         {label}
         {activeCount > 0 ? (

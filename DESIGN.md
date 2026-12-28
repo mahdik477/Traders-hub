@@ -32,8 +32,19 @@ beside headings, cards or list items: both read as template design. Keep
 numbers that say something (prices, counts, minutes, progress) and icons that
 do a job (close, search, back, open/shut, save, the phone menu). Use plain
 bold type, a firm's own logo, or real data instead. A plain list of text
-was tried on Learn and was too basic: use a drawing of what the thing teaches or does. Learn
-(`src/components/learn/learn.module.css`, `LessonDrawing.tsx`) is the example.
+was tried on Learn and was too basic: use a drawing of what the thing teaches or does. Drawings
+on the Learn page itself were too much: it is three groups of lesson cards with
+no pictures, and each lesson page has its own (`LessonDrawing.tsx`).
+
+Every other page follows the homepage, with three pieces from
+`src/components/blocks/`: `SectionTop` (the section's name in plain gold over the
+homepage's made-up candles, one line of facts), `Blocks` (a plain list of names
+under hairlines, used as links, tabs or filters; the chosen one turns gold) and,
+on strategies, `StrategyDrawing` (one drawing per strategy). One dark
+background, no filled colour boxes, no listing counts. Cards are flat with a
+hairline border and 8px corners; the rules are at the end of `globals.css`.
+Loading charts go sideways, never up. Notes below about corner glows, eyebrows
+and icon chips describe an older look.
 
 ## 1. The three directions we considered
 
@@ -197,15 +208,14 @@ feature rows, not for dense card grids.
 
 ### Detail pages — reference `src/app/funded-accounts/[firm]/page.tsx`, `src/components/CourseDetail.tsx`
 - `back-link` (← Back to …) first.
-- Hero panel: `detail-hero rounded-2xl border bg-surface p-6` with a soft
-  gold radial in the corner, logo tile (56–96px), `page-title`, tagline in
+- Hero panel: `detail-hero rounded-2xl border bg-surface p-6` flat with a
+  hairline border, logo tile (56–96px), `page-title`, tagline in
   `text-muted`, a `pill`/`badge` row, and the action cluster on the right
   (Save label button + Visit). Under it, a 3-up stat strip
   (`grid grid-cols-3 gap-px bg-border` with `eyebrow` + value cells).
 - Warning box (`PropFirmReviewAlert.tsx`) sits immediately after the title
   when a firm has a review alert.
-- Sections: `section-title` with an 32px icon chip (`bg-accent/12
-  text-accent`), `mt-10` between sections, `max-w-3xl` for prose.
+- Sections: `section-title` (no icon), `mt-10` between sections, `max-w-3xl` for prose.
 - Long pages get a `QuickNav` pill row under the hero (`InteractiveStrategyPage.tsx`).
 - Every detail page ends with the "not advice" `meta` paragraph.
 - Sticky visit bar (`StickyVisitBar.tsx`) appears after 420px of scroll;
@@ -309,13 +319,12 @@ Plain classes at the end of `globals.css`. Reference pages:
 | `kit-panel` | The lit surface: border, 1rem radius, a hair of gold on the top edge. Use for cards, filter forms, asides. |
 | `listing-card` | Add to a `kit-panel` card in a grid: gold top hairline that brightens on hover/focus; `is-selected` when chosen for compare. |
 | `stat-strip` / `stat-cell` / `stat-value` | A row of 2–4 facts with mono figures (add `grid-cols-N`). |
-| `seg` / `seg-btn` / `seg-count` | Segmented switch for 2–4 exclusive views; state via `aria-pressed`. |
+| `seg` / `seg-btn` | Segmented switch for 2–4 exclusive views; state via `aria-pressed`. |
 | `seg-toggle` (+ `is-on`) | A checkbox drawn as a pill. |
 | `btn-soft` | Gold-tinted button for actions repeated down a grid; turns solid gold on card hover. `btn-primary` stays one-per-view. |
 | `readout` | Mono uppercase caption ("STEP 1", "29 OF 29 FIRMS MATCH"). |
-| `icon-chip` | 32px gold-tinted icon square for section heads and link rows. |
 | `firm-step` | A 56px link row inside a "Next steps" panel. |
-| `PageIntro` (component) | The top of every page: back link, eyebrow, title, lede, optional aside. |
+| `PageIntro` (component) | The top of every page: back link, title, one-line lede. |
 
 Page rhythm: `PageIntro` → tools/notes → switch + filter panel → card grid
 (`gap-4`, 1/2/3 columns) → collapsed extras. Detail pages: hero panel with
@@ -332,8 +341,7 @@ Status and the step-by-step recipe live in `docs/ROLLOUT.md`.
 2. Swap hard-coded durations/easings for `--dur-*` / `--ease-*`.
 3. Give each directory hero (Learn, Strategies, Courses) the same
    `AuroraHero` treatment? **No** — rule 6: one weather layer per *site*
-   entry point. Directory pages keep `TerminalStatPanel` and get scroll
-   reveals + spotlight rows only.
+   entry point. Directory pages use `SectionTop` + `Blocks`.
 4. Keep every card's warning badge, "Sponsored"/"Recommended" label and
    "not a ranking" copy exactly where it is.
 5. Re-run Lighthouse mobile on each migrated page; the budget in

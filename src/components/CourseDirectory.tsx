@@ -219,7 +219,7 @@ function Directory({
 
       {/* Result count + active filters as removable chips */}
       <div className="mt-3 flex flex-wrap items-center gap-2">
-        <p aria-live="polite" className="meta mr-1">
+        <p aria-live="polite" className={matching.length === entries.length ? "sr-only" : "meta mr-1"}>
           <span className="font-semibold text-foreground">{matching.length}</span> of {entries.length}{" "}
           match
         </p>

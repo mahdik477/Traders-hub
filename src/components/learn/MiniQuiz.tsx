@@ -24,7 +24,7 @@ export default function MiniQuiz({
   const isCorrect = picked === correctIndex;
 
   return (
-    <div id={id} className="scroll-mt-24 border-t-[3px] border-[var(--color-gold)] bg-surface p-5 sm:p-6">
+    <div id={id} className="scroll-mt-24 rounded-lg border border-border bg-surface p-5 sm:p-6">
       <p className="text-sm font-semibold text-muted">Quick check</p>
       <p className="mt-2 text-xl font-semibold leading-snug text-foreground">{question}</p>
       <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">

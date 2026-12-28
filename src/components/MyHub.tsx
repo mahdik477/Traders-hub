@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { Bell, Bookmark, Briefcase, Clock, Columns3, GraduationCap, KeyRound, LineChart, LogOut, ShieldCheck } from "lucide-react";
+import { LogOut } from "lucide-react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import PasswordForm from "@/components/auth/PasswordForm";
 import { loadCatalog, getCachedCatalog } from "@/lib/catalog-client";
@@ -22,6 +22,7 @@ import {
   type SavedKind,
   type StackKind,
 } from "@/lib/local-store";
+import Blocks from "@/components/blocks/Blocks";
 import { useProgress } from "@/lib/progress-store";
 import { LEARN_TOPICS } from "@/lib/learn-topics";
 import { CheckIcon, ChevronRightIcon } from "@/components/icons";
@@ -192,44 +193,31 @@ export default function MyHub({
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="min-w-0 space-y-8">
           {/* ---- Learn: the 9 parts ------------------------------------- */}
-          <Section icon={GraduationCap} title="Learn to trade — the 9 parts" count={`${learnDone}/${LEARN_TOPICS.length}`}>
-            <ol className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-              {LEARN_TOPICS.map((t, i) => {
-                const done = learnDoneSet.has(t.slug);
-                const isNext = i === nextTopicIndex;
-                return (
-                  <li key={t.slug}>
-                    <Link
-                      href={`/learn/${t.slug}`}
-                      className={`learn-step ${done ? "is-done" : ""} ${isNext ? "is-next" : ""}`}
-                      aria-label={`Part ${i + 1}: ${t.title}${done ? " (done)" : isNext ? " (up next)" : ""}`}
-                    >
-                      <span className="learn-step-dot" aria-hidden="true">
-                        {done ? <CheckIcon className="size-3.5" /> : i + 1}
-                      </span>
-                      <span className="min-w-0 truncate text-sm font-medium">{t.shortTitle}</span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ol>
+          <Section title="Lessons">
+            <Blocks
+              label="Lessons"
+              cols={3}
+              items={LEARN_TOPICS.map((t, i) => ({
+                key: t.slug,
+                href: `/learn/${t.slug}`,
+                label: t.shortTitle,
+                note: learnDoneSet.has(t.slug) ? "Done" : i === nextTopicIndex ? "Up next" : undefined,
+              }))}
+            />
             <div className="mt-4 flex flex-wrap items-center gap-3">
               {nextTopicIndex >= 0 ? (
                 <Link href={`/learn/${LEARN_TOPICS[nextTopicIndex].slug}`} className="btn btn-primary">
-                  {learnDone === 0 ? "Start with part 1" : `Continue with part ${nextTopicIndex + 1}`}
+                  {learnDone === 0 ? "Start" : "Continue"}: {LEARN_TOPICS[nextTopicIndex].title}
                   <ChevronRightIcon className="size-4" />
                 </Link>
               ) : (
-                <p className="badge badge-success">All 9 parts done</p>
+                <p className="badge badge-success">All {LEARN_TOPICS.length} lessons done</p>
               )}
-              <span className="meta">
-                {nextTopicIndex >= 0 ? `Up next: ${LEARN_TOPICS[nextTopicIndex].title} · ${LEARN_TOPICS[nextTopicIndex].readMinutes} min` : "Revisit any part from the list above."}
-              </span>
             </div>
           </Section>
 
           {/* ---- Strategies ---------------------------------------------- */}
-          <Section icon={LineChart} title="Strategies you're learning" count={strategyIds.length || undefined}>
+          <Section title="Strategies you're learning" count={strategyIds.length || undefined}>
             {strategyIds.length === 0 ? (
               <Empty text="Open any strategy to start — each has a live chart and a short quiz." href="/strategies" action="Browse strategies" />
             ) : (
@@ -257,7 +245,7 @@ export default function MyHub({
           </Section>
 
           {/* ---- What I'm using ------------------------------------------ */}
-          <Section icon={Briefcase} title="What I'm using" count={stack.length || undefined}>
+          <Section title="What I'm using" count={stack.length || undefined}>
             <p className="meta mb-3">
               Firms, brokers, courses and tools you&apos;ve ticked on their pages. Only you see this — we don&apos;t check it
               or share it.
@@ -305,7 +293,7 @@ export default function MyHub({
           </Section>
 
           {/* ---- Saved listings ------------------------------------------ */}
-          <Section icon={Bookmark} title="Saved listings" count={saved.length || undefined}>
+          <Section title="Saved listings" count={saved.length || undefined}>
             {saved.length === 0 ? (
               <Empty text="Tap the bookmark on any firm, course, broker, tool, signal group or strategy to save it here." href="/funded-accounts" action="Browse prop firms" />
             ) : (
@@ -344,7 +332,7 @@ export default function MyHub({
 
           {/* ---- Saved comparisons --------------------------------------- */}
           {comparisons.length > 0 && (
-            <Section icon={Columns3} title="Saved comparisons" count={comparisons.length}>
+            <Section title="Saved comparisons" count={comparisons.length}>
               <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border">
                 {comparisons.map((c) => (
                   <li key={`${c.kind}:${c.query}`} className="flex items-center gap-3 p-3">
@@ -367,7 +355,7 @@ export default function MyHub({
 
           {/* ---- Alerts --------------------------------------------------- */}
           {optedIn.length > 0 && (
-            <Section icon={Bell} title="Price & promo alerts" count={optedIn.length}>
+            <Section title="Price & promo alerts" count={optedIn.length}>
               <p className="meta mb-3">
                 Firms you&apos;ve asked to hear about. No emails go out yet — this is the consented list for when alerts
                 launch.
@@ -397,7 +385,7 @@ export default function MyHub({
 
           {/* ---- Recently viewed ------------------------------------------ */}
           {recents.length > 0 && (
-            <Section icon={Clock} title="Recently viewed" count={recents.length}>
+            <Section title="Recently viewed" count={recents.length}>
               <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border">
                 {recents.slice(0, 12).map((r) => (
                   <ItemRow
@@ -420,8 +408,7 @@ export default function MyHub({
         <aside className="space-y-4 lg:sticky lg:top-28 lg:self-start">
           {signedIn && (
             <div className="kit-panel p-5">
-              <p className="flex items-center gap-2 font-semibold text-foreground">
-                <KeyRound className="size-4 text-accent" aria-hidden="true" />
+              <p className="font-semibold text-foreground">
                 Password
               </p>
               {user.hasPassword && !changingPassword ? (
@@ -453,8 +440,7 @@ export default function MyHub({
           )}
 
           <div className="kit-panel p-5">
-            <p className="flex items-center gap-2 font-semibold text-foreground">
-              <ShieldCheck className="size-4 text-accent" aria-hidden="true" />
+            <p className="font-semibold text-foreground">
               Your data
             </p>
             {signedIn ? (
@@ -518,12 +504,10 @@ function Stat({ label, value }: { label: string; value: string }) {
 }
 
 function Section({
-  icon: Icon,
   title,
   count,
   children,
 }: {
-  icon: (p: { className?: string }) => ReactNode;
   title: string;
   count?: number | string;
   children: ReactNode;
@@ -531,9 +515,6 @@ function Section({
   return (
     <section>
       <h2 className="section-title flex items-center gap-2.5">
-        <span className="icon-chip" aria-hidden="true">
-          <Icon className="size-4" />
-        </span>
         {title}
         {count != null && <span className="pill ml-1 font-mono">{count}</span>}
       </h2>

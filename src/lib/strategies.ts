@@ -43,7 +43,6 @@ type RawStrategy = {
   markets: StrategyMarket[];
   tags?: string[];
   sources?: string[];
-  controversy_flag?: boolean;
   image?: { kind: "synthetic" | "diagram"; src: string; caption: string } | null;
   step_by_step?: { title: string; detail: string }[];
   videos?: { title: string; url: string; note?: string | null }[];
@@ -101,7 +100,6 @@ function buildStrategy(r: RawStrategy): StrategyView {
     markets: r.markets ?? [],
     tags: r.tags ?? [],
     sources: buildSources(r.sources),
-    controversyFlag: r.controversy_flag ?? false,
     image: buildImage(r.image ?? null),
     stepByStep: buildSteps(r.step_by_step),
     videos: buildVideos(r.videos),

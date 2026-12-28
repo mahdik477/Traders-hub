@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useMemo, useState } from "react";
 import SaveButton from "@/components/SaveButton";
+import Blocks from "@/components/blocks/Blocks";
 import ToolLogo from "@/components/ToolLogo";
 import {
   TOOL_CATEGORY_LABELS,
@@ -78,39 +79,35 @@ function Directory({ tools, initialQuery }: { tools: ToolView[]; initialQuery: s
 
   return (
     <div>
-      <label className="flex flex-col gap-1">
-        <span className="eyebrow">Search</span>
-        <input
-          type="search"
-          value={query}
-          onChange={(e) => updateQuery(e.target.value)}
-          placeholder="Search by name, feature or platform"
-          className="field"
-        />
-      </label>
+      <Blocks
+        label="Tool categories"
+        cols={4}
+        items={TOOL_CATEGORY_ORDER.filter((id) => (counts.get(id) ?? 0) > 0).map((id) => ({
+          key: id,
+          label: TOOL_CATEGORY_LABELS[id],
+          active: activeCategory === id,
+          onClick: () => updateCategory(activeCategory === id ? "all" : id),
+        }))}
+      />
 
-      <div className="mt-4 -mx-1 flex gap-2 overflow-x-auto px-1 pb-1 sm:flex-wrap sm:overflow-visible" role="tablist" aria-label="Tool categories">
-        <CategoryChip
-          label="All"
-          count={tools.length}
-          pressed={activeCategory === "all"}
-          onClick={() => updateCategory("all")}
-        />
-        {TOOL_CATEGORY_ORDER.filter((id) => (counts.get(id) ?? 0) > 0).map((id) => (
-          <CategoryChip
-            key={id}
-            label={TOOL_CATEGORY_LABELS[id]}
-            count={counts.get(id) ?? 0}
-            pressed={activeCategory === id}
-            onClick={() => updateCategory(id)}
-          />
-        ))}
-      </div>
+      <input
+        type="search"
+        aria-label="Search tools"
+        value={query}
+        onChange={(e) => updateQuery(e.target.value)}
+        placeholder="Search by name, feature or platform"
+        className="field mt-2"
+      />
 
-      <p aria-live="polite" className="meta mt-4">
+      <p aria-live="polite" className={matching.length === tools.length ? "sr-only" : "meta mt-4"}>
         <span className="font-semibold text-foreground">{matching.length}</span> of {tools.length} shown
         {activeCategory !== "all" ? ` in ${TOOL_CATEGORY_LABELS[activeCategory]}` : ""}.
       </p>
+      {activeCategory !== "all" && (
+        <button type="button" onClick={() => updateCategory("all")} className="btn btn-outline mt-3">
+          Show all {tools.length} tools
+        </button>
+      )}
 
       {matching.length === 0 ? (
         <p className="mt-8 rounded-xl border border-dashed border-border-strong px-6 py-12 text-center text-muted">
@@ -124,35 +121,6 @@ function Directory({ tools, initialQuery }: { tools: ToolView[]; initialQuery: s
         </ul>
       )}
     </div>
-  );
-}
-
-function CategoryChip({
-  label,
-  count,
-  pressed,
-  onClick,
-}: {
-  label: string;
-  count: number;
-  pressed: boolean;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      role="tab"
-      aria-selected={pressed}
-      onClick={onClick}
-      className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-3.5 text-sm font-medium transition-colors duration-150 ${
-        pressed
-          ? "border-accent bg-accent/15 text-foreground"
-          : "border-border-strong bg-surface text-muted hover:border-subtle hover:text-foreground"
-      }`}
-    >
-      {label}
-      <span className={`tabular-nums ${pressed ? "text-foreground" : "text-subtle"}`}>{count}</span>
-    </button>
   );
 }
 

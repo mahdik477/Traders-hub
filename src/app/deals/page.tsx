@@ -18,7 +18,7 @@ export default function DealsPage() {
 
   return (
     <>
-      <PageIntro eyebrow="Prop firm deals" title={<>Deals &amp; promo codes</>} lede={<>Current discounts and promo codes from prop firms, with the date we last saw each one. Codes can expire without notice.</>} />
+      <PageIntro title={<>Deals &amp; promo codes</>} lede={<>Current discounts and promo codes from prop firms, with the date we last saw each one. Codes can expire without notice.</>} />
       <div className="mt-6">
         <PropFirmToolbar current="/deals" />
       </div>

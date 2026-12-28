@@ -44,10 +44,10 @@ const bodies = (up: boolean) =>
     })
     .join("");
 
-/** The candlestick chart behind the site name. Decoration, never real prices. */
-export default function MarketBackdrop() {
+/** The candlestick chart behind the site name and each section name. Decoration, never real prices. */
+export default function MarketBackdrop({ className = styles.market }: { className?: string }) {
   return (
-    <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true" className={styles.market}>
+    <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true" className={className}>
       <path d={wicks} className={styles.wick} />
       <path d={bodies(true)} className={styles.up} />
       <path d={bodies(false)} className={styles.down} />

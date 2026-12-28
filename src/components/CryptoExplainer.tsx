@@ -1,4 +1,6 @@
+import type { ReactNode } from "react";
 import { ChevronDown } from "lucide-react";
+import styles from "@/components/blocks/blocks.module.css";
 
 type Piece = {
   title: string;
@@ -121,83 +123,49 @@ const GLOSSARY: { term: string; meaning: string }[] = [
 
 export default function CryptoExplainer() {
   return (
-    <section aria-labelledby="crypto-explainer-heading" className="mt-10">
-      <p className="eyebrow">Start here</p>
-      <h2 id="crypto-explainer-heading" className="section-title mt-2 text-2xl sm:text-3xl">
+    <section
+      aria-labelledby="crypto-explainer-heading"
+      className={`${styles.sheet} ${styles.rows} mt-12`}
+    >
+      <h2 id="crypto-explainer-heading" className={styles.rowsTitle}>
         What crypto is
       </h2>
-      <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
-        Eleven short pieces for someone starting from zero. The line under each title is the whole idea. Open one
-        when you want the rest. This is an explanation, not a suggestion to buy, sell or hold anything.
-      </p>
-      <ol className="mt-5 grid grid-cols-1 gap-3">
-        {PIECES.map((piece, index) => (
-          <li key={piece.title} className="sg-in" style={{ animationDelay: `${index * 40}ms` }}>
-            <PieceRow index={index + 1} piece={piece} />
-          </li>
-        ))}
-        <li className="sg-in" style={{ animationDelay: `${PIECES.length * 40}ms` }}>
-          <details className="group rounded-2xl border border-border bg-surface open:border-accent/40">
-            <summary className="flex min-h-11 cursor-pointer list-none items-start gap-3 px-4 py-4 sm:items-center sm:px-5 [&::-webkit-details-marker]:hidden">
-              <Number n={PIECES.length + 1} />
-              <span className="min-w-0 flex-1">
-                <span className="block text-sm font-semibold text-foreground">A short glossary</span>
-                <span className="mt-0.5 block text-sm leading-5 text-muted">
-                  Twelve words the rest of this page uses, in one line each.
-                </span>
-              </span>
-              <ChevronDown
-                aria-hidden="true"
-                className="mt-1 size-4 shrink-0 text-muted transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none sm:mt-0"
-              />
-            </summary>
-            <dl className="grid grid-cols-1 gap-x-8 gap-y-3 border-t border-border px-4 py-4 sm:grid-cols-2 sm:px-5">
-              {GLOSSARY.map((entry) => (
-                <div key={entry.term}>
-                  <dt className="text-sm font-medium text-foreground">{entry.term}</dt>
-                  <dd className="mt-0.5 text-sm leading-5 text-muted">{entry.meaning}</dd>
-                </div>
-              ))}
-            </dl>
-          </details>
-        </li>
-      </ol>
+      <p className="mt-3 mb-5 text-base">An explanation, not a suggestion to buy, sell or hold anything.</p>
+      {PIECES.map((piece) => (
+        <Row key={piece.title} title={piece.title} summary={piece.summary}>
+          {piece.body.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </Row>
+      ))}
+      <Row title="A short glossary" summary={`${GLOSSARY.length} words, one line each.`}>
+        <dl className="grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
+          {GLOSSARY.map((entry) => (
+            <div key={entry.term}>
+              <dt className="font-semibold">{entry.term}</dt>
+              <dd>{entry.meaning}</dd>
+            </div>
+          ))}
+        </dl>
+      </Row>
     </section>
   );
 }
 
-function PieceRow({ index, piece }: { index: number; piece: Piece }) {
+function Row({ title, summary, children }: { title: string; summary: string; children: ReactNode }) {
   return (
-    <details className="group rounded-2xl border border-border bg-surface open:border-accent/40">
-      <summary className="flex min-h-11 cursor-pointer list-none items-start gap-3 px-4 py-4 sm:items-center sm:px-5 [&::-webkit-details-marker]:hidden">
-        <Number n={index} />
-        <span className="min-w-0 flex-1">
-          <span className="block text-sm font-semibold text-foreground">{piece.title}</span>
-          <span className="mt-0.5 block text-sm leading-5 text-muted">{piece.summary}</span>
+    <details className="group">
+      <summary>
+        <span>
+          <b>{title}</b>
+          <span>{summary}</span>
         </span>
         <ChevronDown
           aria-hidden="true"
-          className="mt-1 size-4 shrink-0 text-muted transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none sm:mt-0"
+          className="size-5 shrink-0 transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"
         />
       </summary>
-      <div className="space-y-3 border-t border-border px-4 py-4 sm:px-5 sm:pl-16">
-        {piece.body.map((paragraph) => (
-          <p key={paragraph} className="max-w-2xl text-sm leading-6 text-muted">
-            {paragraph}
-          </p>
-        ))}
-      </div>
+      <div className={styles.rowBody}>{children}</div>
     </details>
-  );
-}
-
-function Number({ n }: { n: number }) {
-  return (
-    <span
-      aria-hidden="true"
-      className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-accent/12 font-mono text-xs text-accent sm:mt-0"
-    >
-      {String(n).padStart(2, "0")}
-    </span>
   );
 }

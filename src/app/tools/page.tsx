@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import ToolDirectory from "@/components/ToolDirectory";
 import { getSection } from "@/lib/sections";
-import { TOOL_CATEGORY_ORDER } from "@/lib/tool-types";
 import { tools } from "@/lib/tools";
-import PageIntro from "@/components/PageIntro";
+import SectionTop from "@/components/blocks/SectionTop";
 
 const section = getSection("tools");
 
@@ -28,16 +27,9 @@ const faqs = [
 ];
 
 export default function ToolsPage() {
-  const categoryCount = TOOL_CATEGORY_ORDER.filter((id) => tools.some((tool) => tool.category === id)).length;
-
   return (
     <>
-      <PageIntro eyebrow="Trading tools" title={<>{section.title}</>} lede={<>Compare the tools traders use, like charts, journals, backtesting and hosting.</>} />
-
-      <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border">
-        <Fact value={String(tools.length)} label="Tools listed" />
-        <Fact value={String(categoryCount)} label="Categories" />
-      </dl>
+      <SectionTop title={section.title} fact="Charts, backtesting, hosting" />
 
       <p className="meta mt-4 max-w-2xl">
         Descriptions are in our own words. Prices are copied from each provider&apos;s site on the date
@@ -45,7 +37,7 @@ export default function ToolsPage() {
         be added at checkout.
       </p>
 
-      <div className="mt-8">
+      <div className="mt-4">
         <ToolDirectory tools={tools} />
       </div>
 
@@ -70,14 +62,5 @@ export default function ToolsPage() {
         </div>
       </section>
     </>
-  );
-}
-
-function Fact({ value, label }: { value: string; label: string }) {
-  return (
-    <div className="bg-surface px-4 py-3">
-      <dt className="eyebrow">{label}</dt>
-      <dd className="mt-1 text-lg font-semibold tracking-tight text-foreground">{value}</dd>
-    </div>
   );
 }

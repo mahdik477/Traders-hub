@@ -3,7 +3,7 @@ import MyHub from "@/components/MyHub";
 import { hiddenFirms, propFirms } from "@/lib/propfirms";
 import { strategies } from "@/lib/strategies";
 import { SITE_NAME } from "@/lib/sections";
-import PageIntro from "@/components/PageIntro";
+import SectionTop from "@/components/blocks/SectionTop";
 
 export const metadata: Metadata = {
   title: "My Hub",
@@ -22,11 +22,7 @@ export default function MyHubPage() {
   const unlistedFirms = Object.fromEntries(hiddenFirms.map((f) => [f.id, f.name]));
   return (
     <>
-      <PageIntro
-        eyebrow="Your account"
-        title={<>My Hub</>}
-        lede={<>Your progress, what you use and what you&apos;ve saved, all in one place. Free account optional.</>}
-      />
+      <SectionTop title="My Hub" />
       <MyHub quizCount={strategies.length} firmNames={firmNames} unlistedFirms={unlistedFirms} />
     </>
   );

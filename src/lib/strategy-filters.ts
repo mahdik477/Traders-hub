@@ -1,5 +1,5 @@
 // Filter-bar logic for the Strategies page — same shape as course-filters.ts
-// and propfirm-filters.ts. The research doc lists ~11 facets; these 6 became
+// and propfirm-filters.ts. The research doc lists ~11 facets; these became
 // real filter controls (the ones people actually narrow by first), the rest
 // (execution type, data requirement, platform testability) still show on
 // every card and detail page as plain metadata rather than filters, to keep
@@ -13,7 +13,6 @@ export type Filters = {
   market: string;
   difficulty: string;
   category: string;
-  controversial: string; // "hide" | "" (never defaults to hiding)
 };
 
 export const EMPTY_FILTERS: Filters = {
@@ -22,7 +21,6 @@ export const EMPTY_FILTERS: Filters = {
   market: "",
   difficulty: "",
   category: "",
-  controversial: "",
 };
 
 export function matchesFilters(s: StrategyView, f: Filters): boolean {
@@ -31,8 +29,7 @@ export function matchesFilters(s: StrategyView, f: Filters): boolean {
     (!f.tier || s.tier === (f.tier as StrategyPricingTier)) &&
     (!f.market || s.markets.includes(f.market as StrategyMarket)) &&
     (!f.difficulty || s.difficulty === (f.difficulty as StrategyDifficulty)) &&
-    (!f.category || s.category === (f.category as StrategyCategory)) &&
-    (!f.controversial || !s.controversyFlag)
+    (!f.category || s.category === (f.category as StrategyCategory))
   );
 }
 
@@ -44,7 +41,6 @@ const QUERY_KEYS: Record<keyof Filters, string> = {
   market: "market",
   difficulty: "level",
   category: "style",
-  controversial: "hide_controversial",
 };
 
 export function filtersToQuery(f: Filters): string {
@@ -75,7 +71,6 @@ const VALID_VALUES: Record<string, readonly string[]> = {
     "quantitative",
   ],
   market: ["forex", "stocks", "crypto", "futures", "commodities", "etfs"],
-  controversial: ["hide"],
 };
 
 export function filtersFromQuery(params: { get(name: string): string | null }): Filters {

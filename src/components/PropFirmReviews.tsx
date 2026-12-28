@@ -1,4 +1,3 @@
-import { QuoteIcon } from "@/components/icons";
 import TrustpilotStars, { StarRow } from "@/components/TrustpilotStars";
 import type { FirmReviews, ReviewRating } from "@/lib/propfirm-types";
 
@@ -48,7 +47,6 @@ export default function PropFirmReviews({ reviews }: { reviews: FirmReviews }) {
             {reviews.trustpilotQuotes.map((q, i) => (
               <li key={i} className="rounded-lg border border-border bg-surface-2 p-4">
                 <div className="flex items-start gap-3">
-                  <QuoteIcon className="size-5 shrink-0 text-accent/50" />
                   <p className="text-sm text-foreground">&ldquo;{q.quote}&rdquo;</p>
                 </div>
                 <p className="meta mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 pl-8">

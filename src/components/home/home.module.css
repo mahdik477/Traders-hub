@@ -9,12 +9,6 @@
   --sub: #b3a898;
 }
 
-/* Default size for Wordmark.tsx, in the shape of the word "TolaTrade". */
-.mark {
-  display: block;
-  aspect-ratio: 6.4;
-  width: 100%;
-}
 /* Edge to edge: the page column has side padding, the chart does not. */
 .hero {
   position: relative;
