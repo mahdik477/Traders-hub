@@ -15,15 +15,15 @@ listing data files are never touched by design work.
 
 ## Homepage (Dec 2026)
 
-The homepage (`src/app/page.tsx`, `src/components/home/`) is a big barred
-"TolaTrade" on its own, one search line, a map of all eight sections (each tile is
-one big link), then one big block per section in the same order, already open.
-Nothing is hidden behind a click and nothing changes by itself: an accordion
-and a flipping board were both tried and dropped. Square corners, flat colour,
-huge numbers. **No slogans or intro sentences:** only names, numbers, facts
-and required notes. On the map no section is given more room than
-another. Older notes below about the homepage (aurora, search box) describe
-the previous version.
+The homepage (`src/app/page.tsx`, `src/components/home/`) is the site name in
+plain gold over a quiet, made-up candlestick chart, one search line with a
+Start here button, a plain list of all eight sections, then each section in the
+same order with something from it already open. One dark background; gold only
+for the name, drawings, links and buttons. **No filled colour boxes, no listing
+counts, no slogans or intro sentences.** Nothing is hidden behind a click and
+nothing changes by itself. The striped full-width name and the coloured tiles
+with huge numbers were dropped: they looked unprofessional. Older notes below
+about the homepage (aurora, search box) describe an earlier version.
 
 ## Numbers and icons (Dec 2026)
 
@@ -32,8 +32,7 @@ beside headings, cards or list items: both read as template design. Keep
 numbers that say something (prices, counts, minutes, progress) and icons that
 do a job (close, search, back, open/shut, save, the phone menu). Use plain
 bold type, a firm's own logo, or real data instead. A plain list of text
-was tried on Learn and was too basic: carry the homepage's scale and colour
-blocks through instead, with a drawing of what the thing teaches or does. Learn
+was tried on Learn and was too basic: use a drawing of what the thing teaches or does. Learn
 (`src/components/learn/learn.module.css`, `LessonDrawing.tsx`) is the example.
 
 ## 1. The three directions we considered
