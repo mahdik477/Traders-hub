@@ -18,7 +18,7 @@ import {
 } from "@/lib/course-filters";
 import TrustpilotStars from "@/components/TrustpilotStars";
 import FilterPanel from "@/components/FilterPanel";
-import OurChoiceBadge from "@/components/OurChoiceBadge";
+import PartnerTag from "@/components/PartnerTag";
 import SaveButton from "@/components/SaveButton";
 import Picker from "@/components/Picker";
 import { SearchIcon } from "@/components/icons";
@@ -36,10 +36,10 @@ type Entry = {
   /** Set only for a multi-course provider, e.g. "6 courses". */
   courseCountLabel: string | null;
   listing: Listing;
-  /** A real tracked affiliate link means we actually earn from this listing
-   *  — those are the ones we vouch for enough to put our name behind, so
-   *  they get the Recommended badge and sort first. Not a performance claim. */
+  /** A tracked affiliate link means we earn from this listing, so it gets
+   *  the Partner tag and sorts first. Not a performance claim. */
   affiliateLink: string | null;
+  partnerFact: string | null;
 };
 
 const RATING_OPTIONS = ["3", "3.5", "4", "4.5"];
@@ -115,6 +115,7 @@ function Directory({
       courseCountLabel: null,
       listing: listingFromCourse(c),
       affiliateLink: c.affiliateLink,
+      partnerFact: c.partnerFact,
     })),
     ...providers.map((p) => {
       const prices = p.courses.flatMap((c) => c.pricing[0]?.price ?? []);
@@ -131,6 +132,7 @@ function Directory({
         courseCountLabel: `${p.courses.length} courses`,
         listing: listingFromProvider(p),
         affiliateLink: p.affiliateLink,
+        partnerFact: p.partnerFact,
       };
     }),
   ];
@@ -256,7 +258,9 @@ function Directory({
           </button>
         </div>
       ) : (
-        <ul className="listing-grid mt-6">
+        <>
+        <p className="meta mt-6">Partners are listed first. We earn commission if you buy through their links.</p>
+        <ul className="listing-grid mt-3">
           {matching.map((entry) => (
             <li
               key={entry.id}
@@ -303,8 +307,9 @@ function Directory({
                   </div>
                 </div>
                 {entry.affiliateLink && (
-                  <div className="mt-3 flex flex-wrap gap-1.5">
-                    <OurChoiceBadge />
+                  <div className="mt-3">
+                    <PartnerTag />
+                    {entry.partnerFact && <p className="mt-2 text-sm text-muted">{entry.partnerFact}</p>}
                   </div>
                 )}
 
@@ -365,6 +370,7 @@ function Directory({
             </li>
           ))}
         </ul>
+        </>
       )}
 
       {compareIds.length > 0 && (

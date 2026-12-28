@@ -7,7 +7,8 @@ and is to be migrated by following the patterns below. Tokens live in
 
 Non-negotiables carried over from `CLAUDE.md`: no performance, win-rate or
 "best" claims; payout-complaint warnings stay visible wherever a firm appears;
-every page keeps the footer disclaimer; "Sponsored"/"Recommended" labels stay;
+every page keeps the footer disclaimer; "Sponsored"/"Partner"/"Recommended" labels stay (prop firms and courses use
+`PartnerTag`: "Partner deal" with a discount, otherwise "Partner");
 listing data files are never touched by design work.
 
 ---

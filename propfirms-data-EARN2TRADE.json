@@ -28,6 +28,7 @@
     "currency": "USD",
     "website": "https://www.earn2trade.com/",
     "affiliate_link": "https://www.earn2trade.com/?a_pid=TRADOX",
+    "partner_fact": "No minimum trading days",
     "platforms": [
       "NinjaTrader",
       "Finamark",

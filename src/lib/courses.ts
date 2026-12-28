@@ -49,6 +49,8 @@ type RawFile = {
     testimonials_note?: string | null;
     website?: string | null;
     affiliate_link?: string | null;
+    /** Partners only: one checkable fact from this file, shown under the Partner tag. */
+    partner_fact?: string | null;
   };
 };
 
@@ -132,6 +134,7 @@ function buildCourse(c: RawFile["course"]): CourseView {
     testimonialsNote: c.testimonials_note || DEFAULT_TESTIMONIALS_NOTE,
     website: safeLink(c.website),
     affiliateLink: safeLink(c.affiliate_link),
+    partnerFact: c.partner_fact?.trim() || null,
   };
 }
 

@@ -113,8 +113,8 @@ export const BROKER_RANK: Record<string, number> = {
   "backpack": 360,
 };
 
-/** Recommended prop firms, highest commission first as of 7 Dec 2026.
- *  The site never explains this order. */
+/** Partner prop firms, highest commission first as of 7 Dec 2026. The Prop
+ *  Firms page lists partners A to Z instead, and says so. */
 export const AFFILIATED_FIRM_ORDER = [
   "city-traders-imperium",
   "earn2trade",

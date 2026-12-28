@@ -66,6 +66,8 @@ export type ProviderView = {
   whop: TrustpilotRating | null;
   website: string | null;
   affiliateLink: string | null;
+  /** One checkable fact shown under the Partner tag. Null = none. */
+  partnerFact: string | null;
   /** Prop firms this provider promotes/partners with — distinct from a
    *  course's `platforms` (software), since this is specifically about
    *  funded-account firms, some of which we may already list ourselves. */

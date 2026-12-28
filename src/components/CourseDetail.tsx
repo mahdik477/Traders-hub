@@ -12,7 +12,7 @@ import type {
 } from "@/lib/course-types";
 import TrustpilotStars from "@/components/TrustpilotStars";
 import VisitSiteLink from "@/components/VisitSiteLink";
-import OurChoiceBadge from "@/components/OurChoiceBadge";
+import PartnerTag from "@/components/PartnerTag";
 import CoursePricing from "@/components/CoursePricing";
 import CourseCurriculum from "@/components/CourseCurriculum";
 import StickyVisitBar from "@/components/StickyVisitBar";
@@ -82,6 +82,7 @@ export default function CourseDetail({
   testimonialsNote,
   visitHref,
   ourChoice = false,
+  partnerFact = null,
   backHref,
   backLabel,
   saveId = null,
@@ -117,6 +118,8 @@ export default function CourseDetail({
    *  by the page, not guessed here, since this component doesn't know
    *  where visitHref came from (could just be the plain website). */
   ourChoice?: boolean;
+  /** One checkable fact shown under the Partner tag. */
+  partnerFact?: string | null;
   backHref: string;
   backLabel: string;
   /** The id to save under (/courses/<id>). Omit for a provider's sub-course,
@@ -152,24 +155,27 @@ export default function CourseDetail({
             </div>
           )}
           <div className="min-w-0 flex-1">
-            <div className="flex items-start gap-3">
-              <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-start gap-3 sm:flex-nowrap">
+              <div className="min-w-0 basis-full sm:flex-1 sm:basis-0">
                 <h1 className="page-title break-words">{name}</h1>
                 {ourChoice && (
                   <div className="mt-2">
-                    <OurChoiceBadge label="Recommended" />
+                    <PartnerTag />
                   </div>
                 )}
               </div>
               {saveId && (
-                <span className="relative z-10 flex shrink-0 flex-wrap justify-end gap-2">
+                <span className="relative z-10 flex shrink-0 flex-wrap gap-2 sm:justify-end">
                   <SaveButton kind="course" id={saveId} name={name} variant="label" />
                   <UsingButton kind="course" id={saveId} name={name} />
                 </span>
               )}
             </div>
             {ourChoice && (
-              <p className="meta mt-2">Featured listing on TolaTrade. It is not a score of trading results.</p>
+              <div className="mt-2">
+                {partnerFact && <p className="text-sm text-muted">{partnerFact}</p>}
+                <p className="meta mt-1">We earn commission if you buy through our link.</p>
+              </div>
             )}
             {tagline && <p className="mt-2 max-w-2xl text-base text-muted">{tagline}</p>}
             <div className="mt-3 flex flex-col flex-wrap gap-x-4 gap-y-1.5">

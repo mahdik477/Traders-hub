@@ -29,6 +29,7 @@
     "currency": "USD",
     "website": "https://audacity.capital/",
     "affiliate_link": "https://trade.audacity.capital/user-auth/register?referral_code=7aec62&utm_source=client&utm_medium=referral",
+    "partner_fact": "No minimum trading days on the Ability One plan",
     "platforms": [
       "MT5",
       "DXtrade"

@@ -10,7 +10,7 @@ import type { ProviderView } from "@/lib/provider-types";
 import { MARKET_LABELS } from "@/lib/course-types";
 import { resolveComparableEntries, type ComparableEntry } from "@/lib/course-compare";
 import TrustpilotStars from "@/components/TrustpilotStars";
-import OurChoiceBadge from "@/components/OurChoiceBadge";
+import PartnerTag from "@/components/PartnerTag";
 import PlatformPill from "@/components/PlatformPill";
 import { CheckIcon } from "@/components/icons";
 import SaveComparisonButton from "@/components/SaveComparisonButton";
@@ -64,6 +64,9 @@ function CompareFromAddress({
       <SaveComparisonButton kind="courses" title={entries.map((e) => e.name).join(" vs ")} />
       <p className="meta">Saved comparisons live in My Hub.</p>
     </div>
+    {entries.some((e) => e.affiliateLink) && (
+      <p className="meta mt-3">We earn commission if you buy through the links of courses marked Partner.</p>
+    )}
     <div className="mt-4 overflow-x-auto rounded-xl border border-border">
       <table className="w-full border-collapse text-sm">
         <thead>
@@ -192,7 +195,7 @@ function HeaderCell({ entry: e }: { entry: ComparableEntry }) {
           <span className="block break-words font-semibold text-foreground">{e.name}</span>
           {e.affiliateLink && (
             <div className="mt-1.5">
-              <OurChoiceBadge label="Recommended" />
+              <PartnerTag />
             </div>
           )}
         </div>

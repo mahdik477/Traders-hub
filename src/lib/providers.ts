@@ -54,6 +54,8 @@ type RawFile = {
     whop?: RawRating | null;
     website?: string | null;
     affiliate_link?: string | null;
+    /** Partners only: one checkable fact from this file, shown under the Partner tag. */
+    partner_fact?: string | null;
     partner_firms?: { name: string; internal_id?: string | null }[];
     partner_firms_note?: string | null;
     courses: RawCourse[];
@@ -113,6 +115,7 @@ function buildProvider(p: RawFile["provider"]): ProviderView {
     whop: buildRating(p.whop),
     website: safeLink(p.website),
     affiliateLink: safeLink(p.affiliate_link),
+    partnerFact: p.partner_fact?.trim() || null,
     partnerFirms: (p.partner_firms ?? []).map(buildPartnerFirm),
     partnerFirmsNote: p.partner_firms_note || null,
     courses: p.courses.map(buildCourse),

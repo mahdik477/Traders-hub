@@ -8,7 +8,7 @@ import { getSection } from "@/lib/sections";
 import CourseDetail from "@/components/CourseDetail";
 import TrustpilotStars from "@/components/TrustpilotStars";
 import PartnerFirmPill from "@/components/PartnerFirmPill";
-import OurChoiceBadge from "@/components/OurChoiceBadge";
+import PartnerTag from "@/components/PartnerTag";
 import SaveButton from "@/components/SaveButton";
 import UsingButton from "@/components/UsingButton";
 import TrackView from "@/components/TrackView";
@@ -69,6 +69,7 @@ export default async function CourseOrProviderPage({ params }: PageProps<"/cours
         testimonialsNote={course.testimonialsNote}
         visitHref={course.affiliateLink ?? course.website}
         ourChoice={course.affiliateLink != null}
+        partnerFact={course.partnerFact}
         backHref="/courses"
         backLabel="Back to courses"
         saveId={course.id}
@@ -108,22 +109,25 @@ export default async function CourseOrProviderPage({ params }: PageProps<"/cours
             </div>
           )}
           <div className="min-w-0 flex-1">
-            <div className="flex items-start gap-3">
-              <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-start gap-3 sm:flex-nowrap">
+              <div className="min-w-0 basis-full sm:flex-1 sm:basis-0">
                 <h1 className="page-title break-words">{provider.name}</h1>
                 {provider.affiliateLink && (
                   <div className="mt-2">
-                    <OurChoiceBadge label="Recommended" />
+                    <PartnerTag />
                   </div>
                 )}
               </div>
-              <span className="relative z-10 flex shrink-0 flex-wrap justify-end gap-2">
+              <span className="relative z-10 flex shrink-0 flex-wrap gap-2 sm:justify-end">
                 <SaveButton kind="course" id={provider.id} name={provider.name} variant="label" />
                 <UsingButton kind="course" id={provider.id} name={provider.name} />
               </span>
             </div>
             {provider.affiliateLink && (
-              <p className="meta mt-2">Featured listing on TolaTrade. It is not a score of trading results.</p>
+              <div className="mt-2">
+                {provider.partnerFact && <p className="text-sm text-muted">{provider.partnerFact}</p>}
+                <p className="meta mt-1">We earn commission if you buy through our link.</p>
+              </div>
             )}
             {provider.tagline && <p className="mt-2 max-w-2xl text-base text-muted">{provider.tagline}</p>}
             {(provider.trustpilot || provider.whop) && (

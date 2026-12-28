@@ -294,6 +294,15 @@ function checkReviews(file, r) {
     warn(file, `firm.reviews.trustpilot_quotes are all ${stars[0] >= 4 ? "positive" : "negative"} - aim for a range of opinions`);
 }
 
+// Partners show one checkable fact under their Partner tag.
+function checkPartnerFact(file, kind, listing) {
+  const fact = listing.partner_fact;
+  if (fact != null && typeof fact !== "string") return err(file, `${kind}.partner_fact must be text or null`);
+  if (listing.affiliate_link && !fact?.trim())
+    warn(file, `${kind}.partner_fact is empty - add one checkable fact from this file for the Partner tag`);
+  if (fact && !listing.affiliate_link) warn(file, `${kind}.partner_fact only shows when affiliate_link is set`);
+}
+
 function checkPropFirm(file, data) {
   const f = data?.firm;
   if (!f) return err(file, `missing top-level "firm"`);
@@ -305,6 +314,7 @@ function checkPropFirm(file, data) {
   checkCurrency(file, f.currency);
   checkLink(file, "firm.website", f.website);
   checkLink(file, "firm.affiliate_link", f.affiliate_link);
+  checkPartnerFact(file, "firm", f);
   if (!f.affiliate_link && !f.website) warn(file, `no affiliate_link and no website - Visit site stays hidden`);
   if (f.platforms !== null && !Array.isArray(f.platforms)) err(file, `firm.platforms must be a list or null`);
   checkCountries(file, f.countries);
@@ -402,6 +412,7 @@ function checkCourse(file, data) {
     err(file, `course.logo_bg must be "white", "dark" or left out (got "${c.logo_bg}")`);
   checkLink(file, "course.website", c.website);
   checkLink(file, "course.affiliate_link", c.affiliate_link);
+  checkPartnerFact(file, "course", c);
   checkLink(file, "course.instructor.link", c.instructor?.link);
   checkRating(file, "course.trustpilot", c.trustpilot);
   checkRating(file, "course.whop", c.whop);
@@ -447,6 +458,7 @@ function checkProvider(file, data) {
   }
   checkLink(file, "provider.website", p.website);
   checkLink(file, "provider.affiliate_link", p.affiliate_link);
+  checkPartnerFact(file, "provider", p);
   checkRating(file, "provider.trustpilot", p.trustpilot);
   checkRating(file, "provider.whop", p.whop);
   if (p.logo_bg != null && p.logo_bg !== "white" && p.logo_bg !== "dark")

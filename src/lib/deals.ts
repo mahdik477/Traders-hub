@@ -15,6 +15,8 @@ export type Deal = {
   /** The code to enter at checkout, or null when the discount is applied
    *  automatically ("current promo"). */
   code: string | null;
+  /** Set by bestDeal when the firm's other market has a different deal. */
+  marketOnly?: boolean;
   /** Biggest percentage off across the discounted accounts, rounded. */
   maxDiscountPct: number;
   /** Smallest percentage off, so a range can be shown when they differ. */
@@ -75,6 +77,17 @@ export function collectDeals(firms: FirmView[]): Deal[] {
   // Codes first (they need action), then by firm name — not by size of
   // discount, which would read as a recommendation.
   return deals.sort((a, b) => Number(b.code != null) - Number(a.code != null) || a.firmName.localeCompare(b.firmName));
+}
+
+/** A firm's biggest current discount, for its card and page. */
+export function bestDeal(firm: FirmView): Deal | null {
+  const deals = collectDeals([firm]);
+  if (deals.length === 0) return null;
+  const best = deals.reduce((a, b) => (b.maxDiscountPct > a.maxDiscountPct ? b : a));
+  const sameEverywhere = firm.markets.every((m) =>
+    deals.some((d) => d.market === m.market && d.code === best.code && d.maxDiscountPct === best.maxDiscountPct),
+  );
+  return { ...best, marketOnly: !sameEverywhere };
 }
 
 /** Days between a YYYY-MM-DD date and today, for the "checked N days ago" label. */
