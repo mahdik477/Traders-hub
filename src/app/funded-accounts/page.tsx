@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import FindMyFirmCard from "@/components/FindMyFirmCard";
 import PropFirmDirectory from "@/components/PropFirmDirectory";
 import PropFirmNotes from "@/components/PropFirmNotes";
 import PropFirmToolbar from "@/components/PropFirmToolbar";
@@ -24,7 +25,11 @@ export default function FundedAccountsPage() {
       <SectionTop title={section.title} fact="Paid tests and funded accounts" />
 
       <div className="mt-2">
-        <PropFirmToolbar />
+        <FindMyFirmCard />
+      </div>
+
+      <div className="mt-8">
+        <PropFirmToolbar withQuiz={false} />
       </div>
 
       <DealsStrip deals={deals} builtAt={new Date().toISOString()} limit={4} id="firms-deals" className="mt-2" variant="line" />

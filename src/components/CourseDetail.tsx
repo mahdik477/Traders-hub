@@ -152,8 +152,8 @@ export default function CourseDetail({
             </div>
           )}
           <div className="min-w-0 flex-1">
-            <div className="flex items-start gap-3">
-              <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-start gap-3 sm:flex-nowrap">
+              <div className="min-w-0 basis-full sm:flex-1 sm:basis-0">
                 <h1 className="page-title break-words">{name}</h1>
                 {ourChoice && (
                   <div className="mt-2">
@@ -162,7 +162,7 @@ export default function CourseDetail({
                 )}
               </div>
               {saveId && (
-                <span className="relative z-10 flex shrink-0 flex-wrap justify-end gap-2">
+                <span className="relative z-10 flex shrink-0 flex-wrap gap-2 sm:justify-end">
                   <SaveButton kind="course" id={saveId} name={name} variant="label" />
                   <UsingButton kind="course" id={saveId} name={name} />
                 </span>
