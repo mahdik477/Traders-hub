@@ -64,6 +64,9 @@ function CompareFromAddress({
       <SaveComparisonButton kind="courses" title={entries.map((e) => e.name).join(" vs ")} />
       <p className="meta">Saved comparisons live in My Hub.</p>
     </div>
+    {entries.some((e) => e.affiliateLink) && (
+      <p className="meta mt-3">We earn commission if you buy through the links of courses marked Partner.</p>
+    )}
     <div className="mt-4 overflow-x-auto rounded-xl border border-border">
       <table className="w-full border-collapse text-sm">
         <thead>

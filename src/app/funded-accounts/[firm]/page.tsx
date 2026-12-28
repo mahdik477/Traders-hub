@@ -66,7 +66,10 @@ export default async function FirmPage({ params }: PageProps<"/funded-accounts/[
               <div className="mt-2">
                 <PartnerTag deal={bestDeal(firm)} />
                 {firm.partnerFact && <p className="mt-2 text-sm text-muted">{firm.partnerFact}</p>}
-                <p className="meta mt-1">We earn commission if you buy through our link.</p>
+                <p className="meta mt-1">
+                  We earn commission if you buy through our link.
+                  {bestDeal(firm)?.code && " The code is the firm's own."}
+                </p>
               </div>
             )}
           </div>

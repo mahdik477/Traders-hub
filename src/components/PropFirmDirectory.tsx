@@ -119,10 +119,10 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
     .filter((x) => firmStaysListed(x.firm, x.matches, filters, accountsByFirm.get(x.firm.id)!.length));
   const matchingFirms = withAvailability
     .filter((x) => x.availability?.status !== "restricted")
-    .sort(recommendedFirst);
+    .sort(partnersFirst);
   const restrictedFirms = withAvailability
     .filter((x) => x.availability?.status === "restricted")
-    .sort(recommendedFirst);
+    .sort(partnersFirst);
 
   function updateFilters(changes: Partial<Filters>) {
     const next = { ...filters, ...changes };
@@ -278,7 +278,7 @@ function Directory({ firms, initialFilters }: { firms: FirmView[]; initialFilter
       ) : (
         <>
         <p className="meta mt-5">
-          Partners are listed first. We earn commission if you buy through their links. Codes are the firms&apos; own.
+          Partners are listed first, A to Z. We earn commission if you buy through their links. Codes are the firms&apos; own.
         </p>
         <ul className="listing-grid mt-3">
           {matchingFirms.map(({ firm, matches, availability }) => {
@@ -565,10 +565,11 @@ function firmStaysListed(
   return true;
 }
 
-function recommendedFirst<T extends { firm: { id: string; name: string; affiliateLink: string | null } }>(a: T, b: T) {
+function partnersFirst<T extends { firm: { id: string; name: string; affiliateLink: string | null } }>(a: T, b: T) {
   const aAff = a.firm.affiliateLink != null;
   const bAff = b.firm.affiliateLink != null;
   if (aAff !== bAff) return aAff ? -1 : 1;
+  if (aAff) return a.firm.name.localeCompare(b.firm.name);
   return compareRank(FIRM_RANK, a.firm, b.firm);
 }
 

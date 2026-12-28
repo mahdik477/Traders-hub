@@ -307,7 +307,7 @@ function Matcher({ firms, initial }: { firms: FirmView[]; initial: MatcherAnswer
             </div>
           ) : (
             <>
-              <p className="meta mt-4">We earn commission if you buy through the links of firms marked Partner.</p>
+              <p className="meta mt-4">Partners are listed first in each group. We earn commission if you buy through their links.</p>
               <ResultGroup title="Recommended" rows={results.recommended} empty="No firm matches every answer. See the solid fits below." />
               {results.solid.length > 0 && (
                 <ResultGroup
