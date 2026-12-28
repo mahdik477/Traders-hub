@@ -39,6 +39,7 @@
       {
         "market": "forex",
         "promo_code": "NEWYEAR",
+        "promo_percent": 35,
         "programs": [
           {
             "program": "1-step",

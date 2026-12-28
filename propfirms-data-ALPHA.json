@@ -1,6 +1,8 @@
 {
   "_notes": {
     "last_verified": "2026-12-19",
+    "promo_checked": "2026-12-28",
+    "promo_note": "Read live: FRIDAY26, 70% off all challenges, auto-applied, ends 28 Dec (replaces XMAS 60%). Discounted prices per size not re-read, so promo is null.",
     "source": "Live https://alphafunded.com/ challenge builder re-read in the Claude browser on 2026-12-19 (Forex: 1 Step Lite/PRO, 2 Step Classic/Standard, Instant Standard/PRO, every size; Futures: Evaluations Flex/Daily and Instant Flex/Zero/Daily, every size). Code XMAS (60% off). Earlier: Live https://alphafunded.com/ challenge builder read in Chrome on 2026-10-20 (Forex: every funding model, plan and size; Futures: Flex, Daily, Instant Funding, both rule stages) and https://alphafunded.com/affiliates. Earlier: screenshots (2026-09-30) and help-centre rule pages (2026-10-02).",
     "pricing": "promo = the 'Current XMAS offer' price, standard = the crossed-out price, both from the live challenge builder on 2026-12-19 (60% off every plan with code XMAS, which the site now names). The $10K forex size is no longer offered. Futures Flex and Instant Flex prices are shown with the daily loss limit ON (the site default); the 100% profit split is a paid add-on.",
     "rule_units": "Forex rules are % of account size. Futures rules are fixed USD amounts.",
@@ -92,6 +94,9 @@
     "markets": [
       {
         "market": "forex",
+        "promo_code": "FRIDAY26",
+        "promo_percent": 70,
+        "promo_ends": "2026-12-28",
         "programs": [
           {
             "program": "1-step",
@@ -115,32 +120,32 @@
                 "accounts": [
                   {
                     "size": 25000,
-                    "promo": 140,
+                    "promo": null,
                     "standard": 350
                   },
                   {
                     "size": 50000,
-                    "promo": 280,
+                    "promo": null,
                     "standard": 700
                   },
                   {
                     "size": 100000,
-                    "promo": 360,
+                    "promo": null,
                     "standard": 900
                   },
                   {
                     "size": 200000,
-                    "promo": 720,
+                    "promo": null,
                     "standard": 1800
                   },
                   {
                     "size": 300000,
-                    "promo": 1080,
+                    "promo": null,
                     "standard": 2700
                   },
                   {
                     "size": 400000,
-                    "promo": 1440,
+                    "promo": null,
                     "standard": 3600
                   }
                 ]
@@ -164,32 +169,32 @@
                 "accounts": [
                   {
                     "size": 25000,
-                    "promo": 110,
+                    "promo": null,
                     "standard": 275
                   },
                   {
                     "size": 50000,
-                    "promo": 220,
+                    "promo": null,
                     "standard": 550
                   },
                   {
                     "size": 100000,
-                    "promo": 320,
+                    "promo": null,
                     "standard": 800
                   },
                   {
                     "size": 200000,
-                    "promo": 640,
+                    "promo": null,
                     "standard": 1600
                   },
                   {
                     "size": 300000,
-                    "promo": 960,
+                    "promo": null,
                     "standard": 2400
                   },
                   {
                     "size": 400000,
-                    "promo": 1280,
+                    "promo": null,
                     "standard": 3200
                   }
                 ]
@@ -218,32 +223,32 @@
                 "accounts": [
                   {
                     "size": 25000,
-                    "promo": 140,
+                    "promo": null,
                     "standard": 350
                   },
                   {
                     "size": 50000,
-                    "promo": 240,
+                    "promo": null,
                     "standard": 600
                   },
                   {
                     "size": 100000,
-                    "promo": 360,
+                    "promo": null,
                     "standard": 900
                   },
                   {
                     "size": 200000,
-                    "promo": 720,
+                    "promo": null,
                     "standard": 1800
                   },
                   {
                     "size": 300000,
-                    "promo": 1080,
+                    "promo": null,
                     "standard": 2700
                   },
                   {
                     "size": 400000,
-                    "promo": 1440,
+                    "promo": null,
                     "standard": 3600
                   }
                 ]
@@ -267,32 +272,32 @@
                 "accounts": [
                   {
                     "size": 25000,
-                    "promo": 120,
+                    "promo": null,
                     "standard": 300
                   },
                   {
                     "size": 50000,
-                    "promo": 200,
+                    "promo": null,
                     "standard": 500
                   },
                   {
                     "size": 100000,
-                    "promo": 320,
+                    "promo": null,
                     "standard": 800
                   },
                   {
                     "size": 200000,
-                    "promo": 640,
+                    "promo": null,
                     "standard": 1600
                   },
                   {
                     "size": 300000,
-                    "promo": 960,
+                    "promo": null,
                     "standard": 2400
                   },
                   {
                     "size": 400000,
-                    "promo": 1280,
+                    "promo": null,
                     "standard": 3200
                   }
                 ]
@@ -321,37 +326,37 @@
                 "accounts": [
                   {
                     "size": 25000,
-                    "promo": 119.6,
+                    "promo": null,
                     "standard": 299
                   },
                   {
                     "size": 50000,
-                    "promo": 179.6,
+                    "promo": null,
                     "standard": 449
                   },
                   {
                     "size": 100000,
-                    "promo": 360,
+                    "promo": null,
                     "standard": 900
                   },
                   {
                     "size": 200000,
-                    "promo": 720,
+                    "promo": null,
                     "standard": 1800
                   },
                   {
                     "size": 300000,
-                    "promo": 1080,
+                    "promo": null,
                     "standard": 2700
                   },
                   {
                     "size": 400000,
-                    "promo": 1440,
+                    "promo": null,
                     "standard": 3600
                   },
                   {
                     "size": 500000,
-                    "promo": 2400,
+                    "promo": null,
                     "standard": 6000
                   }
                 ]
@@ -375,45 +380,46 @@
                 "accounts": [
                   {
                     "size": 25000,
-                    "promo": 239.2,
+                    "promo": null,
                     "standard": 598
                   },
                   {
                     "size": 50000,
-                    "promo": 359.2,
+                    "promo": null,
                     "standard": 898
                   },
                   {
                     "size": 100000,
-                    "promo": 599.2,
+                    "promo": null,
                     "standard": 1498
                   },
                   {
                     "size": 200000,
-                    "promo": 1080,
+                    "promo": null,
                     "standard": 2700
                   },
                   {
                     "size": 300000,
-                    "promo": 1680,
+                    "promo": null,
                     "standard": 4200
                   },
                   {
                     "size": 400000,
-                    "promo": 2160,
+                    "promo": null,
                     "standard": 5400
                   }
                 ]
               }
             ]
           }
-        ],
-        "promo_code": "XMAS"
+        ]
       },
       {
         "market": "futures",
         "partner": "Tradesea",
-        "promo_code": "XMAS",
+        "promo_code": "FRIDAY26",
+        "promo_percent": 70,
+        "promo_ends": "2026-12-28",
         "programs": [
           {
             "program": "evaluation",
@@ -435,7 +441,7 @@
                     "max_loss": 2500,
                     "max_contracts": 4,
                     "payout_cap": 2500,
-                    "promo": 153.56,
+                    "promo": null,
                     "standard": 383.9
                   },
                   {
@@ -445,7 +451,7 @@
                     "max_loss": 5000,
                     "max_contracts": 8,
                     "payout_cap": 5000,
-                    "promo": 241.56,
+                    "promo": null,
                     "standard": 603.9
                   },
                   {
@@ -455,7 +461,7 @@
                     "max_loss": 7500,
                     "max_contracts": 12,
                     "payout_cap": 7500,
-                    "promo": 329.56,
+                    "promo": null,
                     "standard": 823.9
                   },
                   {
@@ -465,7 +471,7 @@
                     "max_loss": 15000,
                     "max_contracts": 15,
                     "payout_cap": 15000,
-                    "promo": 643.06,
+                    "promo": null,
                     "standard": 1607.65
                   },
                   {
@@ -475,7 +481,7 @@
                     "max_loss": 22500,
                     "max_contracts": 15,
                     "payout_cap": 22500,
-                    "promo": 951.06,
+                    "promo": null,
                     "standard": 2377.65
                   }
                 ]
@@ -498,7 +504,7 @@
                     "max_loss": 1500,
                     "max_contracts": 4,
                     "payout_cap": 750,
-                    "promo": 138,
+                    "promo": null,
                     "standard": 345
                   },
                   {
@@ -508,7 +514,7 @@
                     "max_loss": 3000,
                     "max_contracts": 8,
                     "payout_cap": 1500,
-                    "promo": 195.5,
+                    "promo": null,
                     "standard": 488.75
                   },
                   {
@@ -518,7 +524,7 @@
                     "max_loss": 4500,
                     "max_contracts": 12,
                     "payout_cap": 2250,
-                    "promo": 310.5,
+                    "promo": null,
                     "standard": 776.25
                   }
                 ]
@@ -545,7 +551,7 @@
                     "max_loss": 2500,
                     "max_contracts": 4,
                     "payout_cap": null,
-                    "promo": 355.87,
+                    "promo": null,
                     "standard": 889.68
                   },
                   {
@@ -555,7 +561,7 @@
                     "max_loss": 5000,
                     "max_contracts": 8,
                     "payout_cap": null,
-                    "promo": 553.87,
+                    "promo": null,
                     "standard": 1384.68
                   },
                   {
@@ -565,7 +571,7 @@
                     "max_loss": 7500,
                     "max_contracts": 12,
                     "payout_cap": null,
-                    "promo": 817.87,
+                    "promo": null,
                     "standard": 2044.68
                   },
                   {
@@ -575,7 +581,7 @@
                     "max_loss": 15000,
                     "max_contracts": 15,
                     "payout_cap": null,
-                    "promo": 1635.74,
+                    "promo": null,
                     "standard": 4089.36
                   },
                   {
@@ -585,7 +591,7 @@
                     "max_loss": 22500,
                     "max_contracts": 15,
                     "payout_cap": null,
-                    "promo": 2453.62,
+                    "promo": null,
                     "standard": 6134.04
                   }
                 ]
@@ -607,7 +613,7 @@
                     "max_loss": 5000,
                     "max_contracts": 4,
                     "payout_cap": null,
-                    "promo": 259.6,
+                    "promo": null,
                     "standard": 649
                   },
                   {
@@ -617,7 +623,7 @@
                     "max_loss": 10000,
                     "max_contracts": 8,
                     "payout_cap": null,
-                    "promo": 339.6,
+                    "promo": null,
                     "standard": 849
                   },
                   {
@@ -627,7 +633,7 @@
                     "max_loss": 15000,
                     "max_contracts": 12,
                     "payout_cap": null,
-                    "promo": 419.6,
+                    "promo": null,
                     "standard": 1049
                   },
                   {
@@ -637,7 +643,7 @@
                     "max_loss": 30000,
                     "max_contracts": 15,
                     "payout_cap": null,
-                    "promo": 824.2,
+                    "promo": null,
                     "standard": 2060.5
                   },
                   {
@@ -647,7 +653,7 @@
                     "max_loss": 45000,
                     "max_contracts": 15,
                     "payout_cap": null,
-                    "promo": 1223.8,
+                    "promo": null,
                     "standard": 3059.5
                   }
                 ]
@@ -669,7 +675,7 @@
                     "max_loss": 1500,
                     "max_contracts": 4,
                     "payout_cap": null,
-                    "promo": 549,
+                    "promo": null,
                     "standard": 1372.5
                   },
                   {
@@ -679,7 +685,7 @@
                     "max_loss": 3000,
                     "max_contracts": 8,
                     "payout_cap": null,
-                    "promo": 999,
+                    "promo": null,
                     "standard": 2497.5
                   },
                   {
@@ -689,7 +695,7 @@
                     "max_loss": 4500,
                     "max_contracts": 12,
                     "payout_cap": null,
-                    "promo": 1499,
+                    "promo": null,
                     "standard": 3747.5
                   }
                 ]

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 import type { FirmView } from "@/lib/propfirm-types";
+import { useLiveFirms } from "@/components/useLiveFirms";
 import { MARKET_LABELS } from "@/lib/propfirm-types";
 import {
   allAccounts,
@@ -44,7 +45,8 @@ function sizeLabel(size: number) {
 // The filters live in the web address (?market=forex&...) so they survive a
 // trip to a firm's page and back. The page is built ahead of time without an
 // address, so until the browser reads it we show the unfiltered list.
-export default function PropFirmDirectory({ firms }: { firms: FirmView[] }) {
+export default function PropFirmDirectory({ firms: builtFirms }: { firms: FirmView[] }) {
+  const firms = useLiveFirms(builtFirms);
   return (
     <Suspense fallback={<Directory firms={firms} initialFilters={EMPTY_FILTERS} />}>
       <DirectoryFromAddress firms={firms} />

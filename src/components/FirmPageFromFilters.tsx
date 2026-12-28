@@ -7,9 +7,10 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Suspense, useState } from "react";
+import { Suspense, useMemo, useState } from "react";
 import PropFirmPricing from "@/components/PropFirmPricing";
 import RulesInMoney from "@/components/RulesInMoney";
+import { useLiveFirms } from "@/components/useLiveFirms";
 import {
   EMPTY_FILTERS,
   allAccounts,
@@ -22,7 +23,8 @@ import {
 import type { FirmView } from "@/lib/propfirm-types";
 
 /** The toggle table, starting on the market / challenge / tier that match the filters. */
-export function FirmPricingFromFilters({ firm }: { firm: FirmView }) {
+export function FirmPricingFromFilters({ firm: builtFirm }: { firm: FirmView }) {
+  const [firm] = useLiveFirms(useMemo(() => [builtFirm], [builtFirm]));
   return (
     <Suspense fallback={<FirmPricing firm={firm} filters={EMPTY_FILTERS} />}>
       <FirmPricingFromAddress firm={firm} />

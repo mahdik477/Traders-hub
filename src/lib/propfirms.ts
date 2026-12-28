@@ -9,6 +9,7 @@
 
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
+import { withoutEndedPromos } from "./ended-promos";
 import type {
   Cell,
   ChallengeView,
@@ -135,6 +136,8 @@ type RawFile = {
       partner?: string;
       promo_code?: string;
       promo_terms?: string | null;
+      promo_percent?: number | null;
+      promo_ends?: string | null;
       programs?: RawProgram[];
     }[];
   };
@@ -178,7 +181,8 @@ function loadFirms(): FirmView[] {
       hiddenFirmList.push({ id: data.firm.id, name: data.firm.name });
       return [];
     }
-    return [buildFirm(data.firm, data._notes?.last_verified ?? null, data._notes?.promo_checked ?? null)];
+    const view = buildFirm(data.firm, data._notes?.last_verified ?? null, data._notes?.promo_checked ?? null);
+    return [withoutEndedPromos(view, new Date())];
   });
 
   const ids = firms.map((f) => f.id);
@@ -198,6 +202,8 @@ function buildFirm(firm: RawFile["firm"], lastVerified: string | null, promoChec
       partner: m.partner ?? null,
       promoCode: m.promo_code ?? null,
       promoTerms: m.promo_terms || null,
+      promoPercent: m.promo_percent ?? null,
+      promoEnds: m.promo_ends || null,
       challenges:
         programs.length === 0
           ? []
@@ -437,6 +443,7 @@ function buildTier(
     drawdownKind: classifyDrawdown(rules.drawdownType),
     sizes: accounts.map((a) => compactMoney(a.size, currency)),
     rows,
+    promoCode: t.promo_code ?? null,
     prices: accounts.map((a) => {
       const full = a.standard ?? a.promo;
       const hasDiscount = a.promo != null && a.standard != null;

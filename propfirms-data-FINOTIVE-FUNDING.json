@@ -1,6 +1,8 @@
 {
   "_notes": {
     "last_verified": "2026-12-07",
+    "promo_checked": "2026-12-28",
+    "promo_note": "XMAS65, 65% off every account type, ends 1 Jan 2027 23:59 CET.",
     "source": "Live https://finotivefunding.com/challenge, /instant-funding and /accounts fetched over plain HTTP on 2026-12-07: plan data embedded in the pages (Alpine x-data JSON with targets, drawdowns, split, winning days and per-size prices).",
     "pricing": "One-time fees in USD as embedded in the page; swap-free add-on extra. Finotive Pro Trader accounts (1-step $50K $514 / $100K $914 / $200K $1,799; 2-step $469 / $744 / $1,484, wider drawdown) are on /accounts but not listed.",
     "rules_detail": "min_trading_days here = minimum winning days (0.5% of balance each). Max drawdown static. Profit split rises with the scaling plan every 3 months (up to $5.4M allocation).",
@@ -31,6 +33,9 @@
     "markets": [
       {
         "market": "forex",
+        "promo_code": "XMAS65",
+        "promo_percent": 65,
+        "promo_ends": "2027-01-01",
         "programs": [
           {
             "program": "1-step",

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import type { Deal } from "@/lib/deals";
-import { daysSince } from "@/lib/deals";
+import { daysSince, hasEnded } from "@/lib/deals";
 import { sizeLabel } from "@/lib/format-money";
 import { MARKET_LABELS } from "@/lib/propfirm-types";
 import CopyButton from "@/components/CopyButton";
@@ -18,7 +18,15 @@ import { useCurrency } from "@/components/CurrencyProvider";
 
 const STALE_DAYS = 30;
 
-export default function DealsList({ deals }: { deals: Deal[] }) {
+export default function DealsList({ deals: allDeals }: { deals: Deal[] }) {
+  // Ended offers drop off by the visitor's own clock, since the page is only
+  // rebuilt when the site changes.
+  const [now, setNow] = useState<Date | null>(null);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setNow(new Date());
+  }, []);
+  const deals = useMemo(() => (now ? allDeals.filter((d) => !hasEnded(d, now)) : allDeals), [allDeals, now]);
   const [market, setMarket] = useState<"" | "forex" | "futures" | "stocks">("");
   const [onlyCodes, setOnlyCodes] = useState(false);
 
@@ -137,6 +145,12 @@ function DealCard({ deal: d, index }: { deal: Deal; index: number }) {
 
       {d.terms && <p className="mt-3 text-sm text-foreground/90">{d.terms}</p>}
 
+      {!d.example && (
+        <p className="mt-4 text-sm text-foreground/90">
+          This is the discount {d.firmName} advertises. Check the final price at checkout.
+        </p>
+      )}
+
       {d.example && (
         <p className="mt-4 text-sm text-foreground/90">
           <span className="font-semibold">Example: </span>
@@ -154,6 +168,7 @@ function DealCard({ deal: d, index }: { deal: Deal; index: number }) {
       <p className={`meta mt-3 ${stale ? "text-warning" : ""}`}>
         {d.lastUpdated ? (
           <>
+            {d.ends && `Ends ${formatDate(d.ends)}. `}
             Last updated {age === 0 && "today, "}
             {formatDate(d.lastUpdated)}
             {age != null && age > 0 && ` (${age} day${age === 1 ? "" : "s"} ago)`}.

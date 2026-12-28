@@ -1,6 +1,8 @@
 {
   "_notes": {
     "last_verified": "2026-12-07",
+    "promo_checked": "2026-12-28",
+    "promo_note": "From the firm's own discount codes page: ALPHA20, 20% off all accounts, 1-31 Dec. Alpha Direct also has BOGO and FUNDED40.",
     "source": "Prices: the checkout catalog embedded in https://alphacapitalgroup.uk/ (window.__CHECKOUT_BOOT__, fetched 2026-12-07). Rules: help-centre articles Alpha Pro 8%/10% (updated 2026-07-22), Alpha One (2026-07-22), Alpha Swing (2026-07-24).",
     "pricing": "Alpha Pro and Alpha One prices are the catalog 'ondemand_price' field; the help article https://help.alphacapitalgroup.uk/en/articles/16004122 confirms this field (25K Alpha Pro 8% base on-demand price $177, +$18 for 90% split = $195). Swing uses the catalog 'Price' field (Swing is on-demand only and has no other price). The catalog also has a bi-weekly 'Price' for Pro/One that does not follow the same pattern, so it is not used. Alpha Pro 6% (catalog only, no help article rules check) and unpublished plans (Alpha Direct, Alpha One 6%/12%) are not listed. 90% profit split costs about 10% extra.",
     "fee_refund": "not confirmed",
@@ -51,6 +53,9 @@
     "markets": [
       {
         "market": "forex",
+        "promo_code": "ALPHA20",
+        "promo_percent": 20,
+        "promo_ends": "2026-12-31",
         "programs": [
           {
             "program": "1-step",

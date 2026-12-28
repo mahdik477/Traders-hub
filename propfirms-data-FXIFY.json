@@ -119,6 +119,9 @@
       {
         "market": "forex",
         "promo_code": "MERRY30",
+        "promo_percent": 30,
+        "promo_terms": "All programs except Instant Lite.",
+        "promo_ends": "2026-12-31",
         "programs": [
           {
             "program": "1-step",

@@ -183,6 +183,14 @@ function checkRating(file, field, r) {
   if (!isNum(r.rating) || r.rating < 0 || r.rating > 5) err(file, `${field}.rating must be between 0 and 5`);
 }
 
+function checkPromo(file, market) {
+  const { promo_percent: pct, promo_ends: ends } = market;
+  if (pct != null && !(typeof pct === "number" && pct > 0 && pct < 100)) err(file, `"promo_percent" must be a number between 0 and 100`);
+  if (ends != null && (!/^\d{4}-\d{2}-\d{2}$/.test(ends) || Number.isNaN(new Date(ends).getTime())))
+    err(file, `"promo_ends" is not a date (use YYYY-MM-DD)`);
+  else if (ends && ends < new Date().toISOString().slice(0, 10)) warn(file, `offer ended ${ends} - remove it or re-check the firm's site`);
+}
+
 function checkCurrency(file, code) {
   try {
     new Intl.NumberFormat("en-US", { style: "currency", currency: code });
@@ -306,6 +314,7 @@ function checkPropFirm(file, data) {
     err(file, `firm.hidden must be true or false (got ${JSON.stringify(f.hidden)}) - only true takes the firm off the site`);
   if (!f.about) warn(file, `firm.about is empty - add a short description in our own words`);
   checkCurrency(file, f.currency);
+  for (const m of f.markets ?? []) checkPromo(file, m);
   checkLink(file, "firm.website", f.website);
   checkLink(file, "firm.affiliate_link", f.affiliate_link);
   if (!f.affiliate_link && !f.website) warn(file, `no affiliate_link and no website - Visit site stays hidden`);

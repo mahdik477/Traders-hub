@@ -83,6 +83,8 @@ export type TierView = {
   /** Rule rows down the side; each has one value per account size. */
   rows: { label: string; values: Cell[] }[];
   prices: PriceCell[];
+  /** This tier's own code, when it differs from the market's. */
+  promoCode: string | null;
   /** Raw numbers, one per account size — used by the filter bar, the
    *  compare page, the cost calculator and the deals page. */
   accounts: AccountView[];
@@ -106,6 +108,11 @@ export type MarketView = {
   /** A condition the visitor must know before using the code, e.g. which
    *  platforms it covers. Null when there is none. */
   promoTerms: string | null;
+  /** The percentage the firm advertises. Only used when we
+   *  have no discounted prices, so promoPrice is null on every size. */
+  promoPercent: number | null;
+  /** YYYY-MM-DD last day of the offer, when the firm states one. */
+  promoEnds: string | null;
   challenges: ChallengeView[];
 };
 

@@ -38,6 +38,7 @@
       {
         "market": "forex",
         "promo_code": "MENTMAX",
+        "promo_percent": 40,
         "programs": [
           {
             "program": "1-step",
@@ -104,6 +105,7 @@
       {
         "market": "futures",
         "promo_code": "MENTMAX",
+        "promo_percent": 40,
         "programs": [
           {
             "program": "evaluation",

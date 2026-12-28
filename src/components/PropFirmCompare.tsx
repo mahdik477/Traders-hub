@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import { X } from "lucide-react";
 import type { FirmView, RuleValue } from "@/lib/propfirm-types";
+import { useLiveFirms } from "@/components/useLiveFirms";
 import {
   MAX_COMPARE,
   defaultPlanFor,
@@ -40,7 +41,8 @@ import { useCurrency } from "@/components/CurrencyProvider";
 // scale, plus an "only differences" toggle and example comparisons when
 // empty. None of it ranks — it's the firms' published terms side by side.
 
-export default function PropFirmCompare({ firms }: { firms: FirmView[] }) {
+export default function PropFirmCompare({ firms: builtFirms }: { firms: FirmView[] }) {
+  const firms = useLiveFirms(builtFirms);
   return (
     <Suspense fallback={null}>
       <CompareFromAddress firms={firms} />

@@ -1,6 +1,8 @@
 {
   "_notes": {
     "last_verified": "2026-12-07",
+    "promo_checked": "2026-12-28",
+    "promo_note": "PF2027, 30% off all programs, ends 31 Dec 22:00 UTC (program pages). Replaces NEWREBEL.",
     "source": "Price list API behind the official RF-Zone programme widget (https://rf-zone.rebelsfunding.com/api/cennik), plus the programme pages on rebelsfunding.com.",
     "pricing": "standard = priceUSD from the price list (EUR and CZK also published). Code NEWREBEL is 40% off and is not applied; there are also per-size 'specialDiscountPerc' values that are not applied.",
     "min_trading": "The firm uses a minimum number of trades (Gold 8, Silver 6, Bronze 5, Diamond 5, Copper 4), not trading days, so min_trading_days is left null.",
@@ -34,7 +36,9 @@
     "markets": [
       {
         "market": "forex",
-        "promo_code": "NEWREBEL",
+        "promo_code": "PF2027",
+        "promo_percent": 30,
+        "promo_ends": "2026-12-31",
         "programs": [
           {
             "program": "1-step",

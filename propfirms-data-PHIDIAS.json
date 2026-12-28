@@ -119,6 +119,7 @@
       {
         "market": "futures",
         "promo_code": "XMAS",
+        "promo_ends": "2026-12-31",
         "programs": [
           {
             "program": "evaluation",

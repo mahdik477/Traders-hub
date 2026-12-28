@@ -171,6 +171,7 @@
       {
         "market": "futures",
         "promo_code": "SALE60",
+        "promo_ends": "2027-01-01",
         "programs": [
           {
             "program": "evaluation",

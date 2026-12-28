@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useMemo, useState } from "react";
 import type { FirmView } from "@/lib/propfirm-types";
+import { useLiveFirms } from "@/components/useLiveFirms";
 import { defaultPlanFor, resolvePlan, type PlanKey } from "@/lib/propfirm-compare";
 import { sizeLabel } from "@/lib/format-money";
 import { useCurrency } from "@/components/CurrencyProvider";
@@ -40,7 +41,8 @@ const DEFAULT_INPUTS: Inputs = {
   feeOverride: "",
 };
 
-export default function ChallengeCostCalculator({ firms }: { firms: FirmView[] }) {
+export default function ChallengeCostCalculator({ firms: builtFirms }: { firms: FirmView[] }) {
+  const firms = useLiveFirms(builtFirms);
   return (
     <Suspense fallback={<Calculator firms={firms} initialFirm={null} />}>
       <CalculatorFromAddress firms={firms} />

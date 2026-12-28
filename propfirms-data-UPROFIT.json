@@ -69,6 +69,8 @@
       {
         "market": "futures",
         "promo_code": "UPTXMAS60",
+        "promo_percent": 60,
+        "promo_terms": "Limited to the first 200 evaluations.",
         "programs": [
           {
             "program": "evaluation",

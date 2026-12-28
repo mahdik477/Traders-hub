@@ -37,6 +37,7 @@
       {
         "market": "forex",
         "promo_code": "XMASBOGO",
+        "promo_ends": "2027-01-04",
         "programs": [
           {
             "program": "1-step",

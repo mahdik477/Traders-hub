@@ -31,7 +31,7 @@ export default function DealsPage() {
         <ul className="meta mt-3 list-disc space-y-1.5 pl-5 marker:text-subtle">
           <li>
             The percentage compares the full price with the discounted price. Where we could not read a discounted
-            price, we worked it out from the discount the firm advertises.
+            price, we use the discount the firm advertises.
           </li>
           <li>Deals are listed with codes first and then alphabetically, never by how big the discount is.</li>
           <li>

@@ -1,6 +1,8 @@
 {
   "_notes": {
     "last_verified": "2026-12-27",
+    "promo_checked": "2026-12-28",
+    "promo_note": "Read live: SAVENOW, every evaluation $20.27 at any size; the 25K Intraday showed $202.70 before the code (90% off). Countdown ended about 30 Dec. Full prices of the other sizes not re-read.",
     "source": "Homepage product picker read 2026-12-27 for every type (EOD, Intraday), fee option (standard, no activation fee) and size via picker URL parameters (Tradovate). SAVENOW is now 50% off; several list prices changed. Earlier: Live https://apextraderfunding.com/ plan picker re-read in the Claude browser on 2026-12-19 (Tradovate; Intraday and EOD Trail; Standard and No Activation Fee; all four sizes, via the picker's own URL parameters) and /coupon-code/ (SAVENOW, 90% off evals, banner said it ends in under 2 days). Prices updated; rules unchanged. The picker also offers an Instant Funding type, not yet added here. Earlier: Live Apex Trader Funding pages read in Chrome on 2026-10-20: the homepage product picker (https://apextraderfunding.com/ - every type, fee option and size clicked through), https://apextraderfunding.com/help-center/getting-started/restricted-countries/, https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-payouts/, https://apextraderfunding.com/help-center/helpful-items/affiliate-program/ and https://apextraderfunding.com/help-center/additional-helpful-items/payout-method-information/. Earlier rules came from official help-center pages read via Internet Archive copies (Sept 2026), listed in git history.",
     "pricing": "All prices USD, one-time evaluation fees. standard = the crossed-out full price in the homepage product picker; promo = the price 'with Coupon Code' SAVENOW, now 50% off all evaluations (re-read 2026-12-27; it was 90% off until about 26 Dec). Coupons do not apply to PA activation fees. Several list prices changed on 2026-12-27 (EOD No Activation Fee 25K/50K/150K down; Intraday 100K/150K and Intraday No Activation Fee 50K/100K changed), so the earlier 50K-costs-more-than-100K oddity is gone. 5-packs are also sold (not listed here).",
     "rule_units": "Futures rules are fixed USD amounts per account size.",
@@ -164,6 +166,9 @@
       {
         "market": "futures",
         "promo_code": "SAVENOW",
+        "promo_percent": 90,
+        "promo_terms": "Every evaluation is $20.27 with the code, any size from 25K.",
+        "promo_ends": "2026-12-30",
         "programs": [
           {
             "program": "evaluation",
@@ -188,7 +193,7 @@
                     "max_loss": 1000,
                     "max_contracts": 4,
                     "payout_cap": null,
-                    "promo": 245,
+                    "promo": null,
                     "standard": 490
                   },
                   {
@@ -198,7 +203,7 @@
                     "max_loss": 2000,
                     "max_contracts": 6,
                     "payout_cap": null,
-                    "promo": 299.5,
+                    "promo": null,
                     "standard": 599
                   },
                   {
@@ -208,7 +213,7 @@
                     "max_loss": 3000,
                     "max_contracts": 8,
                     "payout_cap": null,
-                    "promo": 595,
+                    "promo": null,
                     "standard": 1190
                   },
                   {
@@ -218,7 +223,7 @@
                     "max_loss": 4000,
                     "max_contracts": 12,
                     "payout_cap": null,
-                    "promo": 1095,
+                    "promo": null,
                     "standard": 2190
                   }
                 ]
@@ -243,7 +248,7 @@
                     "max_loss": 1000,
                     "max_contracts": 4,
                     "payout_cap": null,
-                    "promo": 445,
+                    "promo": null,
                     "standard": 890
                   },
                   {
@@ -253,7 +258,7 @@
                     "max_loss": 2000,
                     "max_contracts": 6,
                     "payout_cap": null,
-                    "promo": 545,
+                    "promo": null,
                     "standard": 1090
                   },
                   {
@@ -263,7 +268,7 @@
                     "max_loss": 3000,
                     "max_contracts": 8,
                     "payout_cap": null,
-                    "promo": 795,
+                    "promo": null,
                     "standard": 1590
                   },
                   {
@@ -273,7 +278,7 @@
                     "max_loss": 4000,
                     "max_contracts": 12,
                     "payout_cap": null,
-                    "promo": 1295,
+                    "promo": null,
                     "standard": 2590
                   }
                 ]
@@ -298,7 +303,7 @@
                     "max_loss": 1000,
                     "max_contracts": 4,
                     "payout_cap": null,
-                    "promo": 109.5,
+                    "promo": null,
                     "standard": 219
                   },
                   {
@@ -308,7 +313,7 @@
                     "max_loss": 2000,
                     "max_contracts": 6,
                     "payout_cap": null,
-                    "promo": 134.5,
+                    "promo": null,
                     "standard": 269
                   },
                   {
@@ -318,7 +323,7 @@
                     "max_loss": 3000,
                     "max_contracts": 8,
                     "payout_cap": null,
-                    "promo": 495,
+                    "promo": null,
                     "standard": 990
                   },
                   {
@@ -328,7 +333,7 @@
                     "max_loss": 4000,
                     "max_contracts": 12,
                     "payout_cap": null,
-                    "promo": 745,
+                    "promo": null,
                     "standard": 1490
                   }
                 ]
@@ -353,7 +358,7 @@
                     "max_loss": 1000,
                     "max_contracts": 4,
                     "payout_cap": null,
-                    "promo": 345,
+                    "promo": null,
                     "standard": 690
                   },
                   {
@@ -363,7 +368,7 @@
                     "max_loss": 2000,
                     "max_contracts": 6,
                     "payout_cap": null,
-                    "promo": 445,
+                    "promo": null,
                     "standard": 890
                   },
                   {
@@ -373,7 +378,7 @@
                     "max_loss": 3000,
                     "max_contracts": 8,
                     "payout_cap": null,
-                    "promo": 645,
+                    "promo": null,
                     "standard": 1290
                   },
                   {
@@ -383,7 +388,7 @@
                     "max_loss": 4000,
                     "max_contracts": 12,
                     "payout_cap": null,
-                    "promo": 945,
+                    "promo": null,
                     "standard": 1890
                   }
                 ]

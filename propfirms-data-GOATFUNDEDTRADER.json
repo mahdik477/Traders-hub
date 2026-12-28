@@ -1,6 +1,8 @@
 {
   "_notes": {
     "last_verified": "2026-12-19",
+    "promo_checked": "2026-12-28",
+    "promo_note": "XMAS50 (1-Step and 2-Step) and XMAS55 (Instant) both on the site. List prices have changed since 19 Dec and could not be matched to plans, so promo is null until re-read.",
     "source": "Live https://www.goatfundedtrader.com/ account picker re-read in the Claude browser on 2026-12-19 (1 step: GOAT; 2 step: GOAT and PREMIUM; Instant: DAILY, HERO, GOAT, PREMIUM; every size, default options): every price rebuilt. Codes: XMAS50 (50% off 1 and 2 step) and XMAS55 (55% off instant), replacing GFT45. 2-Step 'Standard' is now called PREMIUM on the site (new prices, 85% split, selectable daily loss). New Instant Daily tier added. The picker's $99 100K 2-step 'Limited Time' special is not recorded. Earlier: Live https://www.goatfundedtrader.com/ read in Chrome on 2026-10-20: pricing widget (2-Step GOAT $5K/$100K/$150K confirmed on screen) and the page's own pricing script (all list prices - identical to 2026-10-11), /affiliate, Trustpilot (20 newest reviews) and Google Maps. Earlier sources listed in git history.",
     "pricing": "standard = list price from the account picker; promo = the discounted price the picker shows with the current code (2026-12-19): XMAS50, 50% off 1-step and 2-step plans (market code); XMAS55, 55% off Instant plans (set per tier). These replace GFT45.",
     "rules_detail": "1-Step: 10% target, 3% daily (accounts bought from 1 Aug 2026), 6% static max loss, 3 profitable days, $3,000 daily profit cap on the funded account. 2-Step GOAT: 8% then 6%, 4% daily, 10% static, 3 profitable days per phase. 2-Step Standard: 10% then 5%, 5% daily, 10% static. Instant GOAT: 3% daily and 6% max (both trailing), 15% consistency, 5 profitable days per payout, 2% floating-loss limit. Instant HERO: 3% / 5% trailing, 15% consistency, 6 profitable days, 1% floating-loss limit, 90% split (100% add-on). Instant Premium: 3% daily, 6% intraday trailing, no consistency rule, 5 profitable days, 80% split. Funded accounts on evaluation models need 4 profitable days per payout for accounts bought from late July 2026.",
@@ -91,6 +93,8 @@
       {
         "market": "forex",
         "promo_code": "XMAS50",
+        "promo_percent": 50,
+        "promo_terms": "1-Step and 2-Step plans. Instant plans get 55% off with code XMAS55.",
         "programs": [
           {
             "program": "1-step",
@@ -115,32 +119,32 @@
                 "accounts": [
                   {
                     "size": 5000,
-                    "promo": 34,
+                    "promo": null,
                     "standard": 57
                   },
                   {
                     "size": 10000,
-                    "promo": 45,
+                    "promo": null,
                     "standard": 90
                   },
                   {
                     "size": 25000,
-                    "promo": 82,
+                    "promo": null,
                     "standard": 163
                   },
                   {
                     "size": 50000,
-                    "promo": 123,
+                    "promo": null,
                     "standard": 247
                   },
                   {
                     "size": 100000,
-                    "promo": 207,
+                    "promo": null,
                     "standard": 413
                   },
                   {
                     "size": 200000,
-                    "promo": 373,
+                    "promo": null,
                     "standard": 747
                   }
                 ]
@@ -170,32 +174,32 @@
                 "accounts": [
                   {
                     "size": 5000,
-                    "promo": 22,
+                    "promo": null,
                     "standard": 37
                   },
                   {
                     "size": 10000,
-                    "promo": 39,
+                    "promo": null,
                     "standard": 78
                   },
                   {
                     "size": 25000,
-                    "promo": 88,
+                    "promo": null,
                     "standard": 176
                   },
                   {
                     "size": 50000,
-                    "promo": 173,
+                    "promo": null,
                     "standard": 346
                   },
                   {
                     "size": 100000,
-                    "promo": 261,
+                    "promo": null,
                     "standard": 521
                   },
                   {
                     "size": 150000,
-                    "promo": 421,
+                    "promo": null,
                     "standard": 842
                   }
                 ]
@@ -220,32 +224,32 @@
                 "accounts": [
                   {
                     "size": 5000,
-                    "promo": 16,
+                    "promo": null,
                     "standard": 27
                   },
                   {
                     "size": 10000,
-                    "promo": 25,
+                    "promo": null,
                     "standard": 50
                   },
                   {
                     "size": 25000,
-                    "promo": 67,
+                    "promo": null,
                     "standard": 133
                   },
                   {
                     "size": 50000,
-                    "promo": 117,
+                    "promo": null,
                     "standard": 233
                   },
                   {
                     "size": 100000,
-                    "promo": 225,
+                    "promo": null,
                     "standard": 450
                   },
                   {
                     "size": 200000,
-                    "promo": 475,
+                    "promo": null,
                     "standard": 950
                   }
                 ]
@@ -275,32 +279,32 @@
                 "accounts": [
                   {
                     "size": 1000,
-                    "promo": 14,
+                    "promo": null,
                     "standard": 28
                   },
                   {
                     "size": 2500,
-                    "promo": 31,
+                    "promo": null,
                     "standard": 68
                   },
                   {
                     "size": 5000,
-                    "promo": 58,
+                    "promo": null,
                     "standard": 128
                   },
                   {
                     "size": 10000,
-                    "promo": 103,
+                    "promo": null,
                     "standard": 228
                   },
                   {
                     "size": 25000,
-                    "promo": 238,
+                    "promo": null,
                     "standard": 528
                   },
                   {
                     "size": 50000,
-                    "promo": 412,
+                    "promo": null,
                     "standard": 916
                   }
                 ],
@@ -326,42 +330,42 @@
                 "accounts": [
                   {
                     "size": 5000,
-                    "promo": 49,
+                    "promo": null,
                     "standard": 108
                   },
                   {
                     "size": 10000,
-                    "promo": 76,
+                    "promo": null,
                     "standard": 170
                   },
                   {
                     "size": 25000,
-                    "promo": 154,
+                    "promo": null,
                     "standard": 343
                   },
                   {
                     "size": 50000,
-                    "promo": 237,
+                    "promo": null,
                     "standard": 527
                   },
                   {
                     "size": 100000,
-                    "promo": 396,
+                    "promo": null,
                     "standard": 880
                   },
                   {
                     "size": 200000,
-                    "promo": 808,
+                    "promo": null,
                     "standard": 1796
                   },
                   {
                     "size": 300000,
-                    "promo": 1165,
+                    "promo": null,
                     "standard": 2589
                   },
                   {
                     "size": 400000,
-                    "promo": 1457,
+                    "promo": null,
                     "standard": 3237
                   }
                 ],
@@ -387,47 +391,47 @@
                 "accounts": [
                   {
                     "size": 5000,
-                    "promo": 17,
+                    "promo": null,
                     "standard": 28
                   },
                   {
                     "size": 10000,
-                    "promo": 48,
+                    "promo": null,
                     "standard": 107
                   },
                   {
                     "size": 15000,
-                    "promo": 71,
+                    "promo": null,
                     "standard": 157
                   },
                   {
                     "size": 25000,
-                    "promo": 108,
+                    "promo": null,
                     "standard": 240
                   },
                   {
                     "size": 50000,
-                    "promo": 161,
+                    "promo": null,
                     "standard": 357
                   },
                   {
                     "size": 100000,
-                    "promo": 296,
+                    "promo": null,
                     "standard": 657
                   },
                   {
                     "size": 200000,
-                    "promo": 521,
+                    "promo": null,
                     "standard": 1157
                   },
                   {
                     "size": 300000,
-                    "promo": 748,
+                    "promo": null,
                     "standard": 1663
                   },
                   {
                     "size": 400000,
-                    "promo": 1049,
+                    "promo": null,
                     "standard": 2330
                   }
                 ],
@@ -453,37 +457,37 @@
                 "accounts": [
                   {
                     "size": 5000,
-                    "promo": 67,
+                    "promo": null,
                     "standard": 148
                   },
                   {
                     "size": 10000,
-                    "promo": 148,
+                    "promo": null,
                     "standard": 330
                   },
                   {
                     "size": 15000,
-                    "promo": 216,
+                    "promo": null,
                     "standard": 480
                   },
                   {
                     "size": 25000,
-                    "promo": 298,
+                    "promo": null,
                     "standard": 663
                   },
                   {
                     "size": 50000,
-                    "promo": 418,
+                    "promo": null,
                     "standard": 930
                   },
                   {
                     "size": 100000,
-                    "promo": 666,
+                    "promo": null,
                     "standard": 1480
                   },
                   {
                     "size": 150000,
-                    "promo": 1116,
+                    "promo": null,
                     "standard": 2480
                   }
                 ],

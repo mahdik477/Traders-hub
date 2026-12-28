@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import CopyButton from "@/components/CopyButton";
 import FirmBadge from "@/components/FirmBadge";
 import { ChevronRightIcon } from "@/components/icons";
-import { daysSince, type Deal } from "@/lib/deals";
+import { daysSince, hasEnded, type Deal } from "@/lib/deals";
 
 /** Deals not re-checked for longer than this are left out of the strip (the
  *  full /deals page still lists them, with a "may have ended" warning). */
@@ -43,7 +43,7 @@ export default function DealsStrip({
   }, []);
   const deals = allDeals.filter((d) => {
     const age = daysSince(d.lastUpdated, now);
-    return age != null && age <= FRESH_DAYS;
+    return age != null && age <= FRESH_DAYS && !hasEnded(d, now);
   });
   if (deals.length === 0) return null;
   const seen = new Set<string>();

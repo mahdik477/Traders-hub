@@ -1,8 +1,9 @@
 // Every active promotion across the prop firm data, in one list for the
 // Deals page. A "deal" is one firm + market that has at least one account
-// with a discounted price. The discount is worked out from the firm's own
-// standard vs promo prices — we never invent a percentage. Browser-safe.
+// with a discounted price, or an advertised percentage when we have no
+// discounted price. We never invent a percentage. Browser-safe.
 
+import { promoEnded } from "./ended-promos";
 import type { FirmView, Market } from "./propfirm-types";
 
 export type Deal = {
@@ -29,6 +30,8 @@ export type Deal = {
   codesByPlan: boolean;
   /** A condition on the offer, e.g. which platforms it covers. */
   terms: string | null;
+  /** YYYY-MM-DD last day of the offer, when the firm states one. */
+  ends: string | null;
 };
 
 export function collectDeals(firms: FirmView[]): Deal[] {
@@ -61,7 +64,11 @@ export function collectDeals(firms: FirmView[]): Deal[] {
           }
         }
       }
-      if (count === 0) continue;
+      // No discounted price recorded: use the percentage it advertises.
+      if (count === 0) {
+        if (market.promoPercent == null) continue;
+        maxPct = minPct = market.promoPercent;
+      }
       deals.push({
         firmId: firm.id,
         firmName: firm.name,
@@ -72,6 +79,7 @@ export function collectDeals(firms: FirmView[]): Deal[] {
         code: market.promoCode,
         codesByPlan: market.promoCode == null && planCode,
         terms: market.promoTerms,
+        ends: market.promoEnds,
         maxDiscountPct: maxPct,
         minDiscountPct: minPct,
         discountedAccounts: count,
@@ -83,6 +91,11 @@ export function collectDeals(firms: FirmView[]): Deal[] {
   // Codes first (they need action), then by firm name — not by size of
   // discount, which would read as a recommendation.
   return deals.sort((a, b) => Number(b.code != null) - Number(a.code != null) || a.firmName.localeCompare(b.firmName));
+}
+
+/** True once the offer's last day has passed. */
+export function hasEnded(deal: Deal, now: Date): boolean {
+  return promoEnded(deal.ends, now);
 }
 
 /** Days between a YYYY-MM-DD date and today, for the "checked N days ago" label. */
