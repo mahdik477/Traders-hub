@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import type { Deal } from "@/lib/deals";
-import { daysSince, hasEnded } from "@/lib/deals";
+import { daysSince } from "@/lib/deals";
+import { promoEnded } from "@/lib/ended-promos";
 import { sizeLabel } from "@/lib/format-money";
 import { MARKET_LABELS } from "@/lib/propfirm-types";
 import CopyButton from "@/components/CopyButton";
@@ -26,7 +27,7 @@ export default function DealsList({ deals: allDeals }: { deals: Deal[] }) {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setNow(new Date());
   }, []);
-  const deals = useMemo(() => (now ? allDeals.filter((d) => !hasEnded(d, now)) : allDeals), [allDeals, now]);
+  const deals = useMemo(() => (now ? allDeals.filter((d) => !promoEnded(d.ends, now)) : allDeals), [allDeals, now]);
   const [market, setMarket] = useState<"" | "forex" | "futures" | "stocks">("");
   const [onlyCodes, setOnlyCodes] = useState(false);
 

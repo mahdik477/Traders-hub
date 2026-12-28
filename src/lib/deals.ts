@@ -3,7 +3,6 @@
 // with a discounted price, or an advertised percentage when we have no
 // discounted price. We never invent a percentage. Browser-safe.
 
-import { promoEnded } from "./ended-promos";
 import type { FirmView, Market } from "./propfirm-types";
 
 export type Deal = {
@@ -91,11 +90,6 @@ export function collectDeals(firms: FirmView[]): Deal[] {
   // Codes first (they need action), then by firm name — not by size of
   // discount, which would read as a recommendation.
   return deals.sort((a, b) => Number(b.code != null) - Number(a.code != null) || a.firmName.localeCompare(b.firmName));
-}
-
-/** True once the offer's last day has passed. */
-export function hasEnded(deal: Deal, now: Date): boolean {
-  return promoEnded(deal.ends, now);
 }
 
 /** Days between a YYYY-MM-DD date and today, for the "checked N days ago" label. */
