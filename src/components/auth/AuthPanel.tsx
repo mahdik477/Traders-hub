@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { ArrowRight, Bookmark, Briefcase, Columns3, GraduationCap, LogOut, Mail } from "lucide-react";
+import { Suspense, useEffect, useId, useRef, useState } from "react";
+import { ArrowRight, LogOut, Mail } from "lucide-react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { PasswordInput, PasswordStrengthHint } from "@/components/auth/PasswordInput";
 import { passwordProblem } from "@/lib/password-rules";
@@ -710,23 +710,20 @@ function SentMessage({ sent, isSignUp, address }: { sent: "code" | "confirm" | "
 }
 
 function Benefits() {
-  const rows: { icon: (p: { className?: string }) => ReactNode; title: string; text: string }[] = [
-    { icon: Bookmark, title: "Your saved listings, everywhere", text: "Firms, courses, brokers and tools you bookmark follow you to your phone." },
-    { icon: GraduationCap, title: "Your learning progress", text: "Where you are in the 9-part Learn course and which strategy quizzes you've done." },
-    { icon: Briefcase, title: "What you're using", text: "Tick the firms, brokers, courses and tools you use, and see them all in My Hub." },
-    { icon: Columns3, title: "Saved comparisons", text: "Come back to a side-by-side without rebuilding it." },
+  const rows: { title: string; text: string }[] = [
+    { title: "Your saved listings, everywhere", text: "Firms, courses, brokers and tools you bookmark follow you to your phone." },
+    { title: "Your learning progress", text: "Where you are in the 9 lessons and which strategy quizzes you've done." },
+    { title: "What you're using", text: "Tick the firms, brokers, courses and tools you use, and see them all in My Hub." },
+    { title: "Saved comparisons", text: "Come back to a side-by-side without rebuilding it." },
   ];
   return (
     <div className="min-w-0">
-      <p className="readout">What an account gives you</p>
+      <h2 className="section-title">What an account gives you</h2>
       <ul className="mt-4 space-y-4">
-        {rows.map(({ icon: Icon, title, text }) => (
-          <li key={title} className="flex gap-3">
-            <span className="icon-chip mt-0.5" aria-hidden="true">
-              <Icon className="size-4" />
-            </span>
+        {rows.map(({ title, text }) => (
+          <li key={title} className="border-t border-border pt-4">
             <span className="min-w-0">
-              <span className="block font-semibold text-foreground">{title}</span>
+              <span className="block text-lg font-semibold text-foreground">{title}</span>
               <span className="block text-sm leading-relaxed text-muted">{text}</span>
             </span>
           </li>

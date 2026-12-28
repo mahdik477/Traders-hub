@@ -33,7 +33,7 @@ export default function RiskRewardCalculator() {
   }, [entry, stop, target, accountSize, riskPercent]);
 
   return (
-    <div className="border-t-[3px] border-[var(--color-gold)] bg-surface">
+    <div className="rounded-lg border border-border bg-surface">
       <div className="border-b border-border bg-surface-2 px-5 py-3.5">
         <p className="text-lg font-bold text-foreground">Risk : reward calculator</p>
       </div>

@@ -20,7 +20,6 @@ export default function DrawdownExplainedPage() {
   return (
     <>
       <PageIntro
-        eyebrow="Prop firm tools"
         back={{ href: "/funded-accounts", label: "All firms" }}
         title={<>Drawdown, explained on a chart</>}
         lede={<>&ldquo;Max loss&rdquo; isn&apos;t one number. See how the three drawdown rules change it, using the same example account.</>}

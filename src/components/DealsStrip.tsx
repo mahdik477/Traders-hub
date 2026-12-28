@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import CopyButton from "@/components/CopyButton";
 import FirmBadge from "@/components/FirmBadge";
-import { ChevronRightIcon, TagIcon } from "@/components/icons";
+import { ChevronRightIcon } from "@/components/icons";
 import { daysSince, type Deal } from "@/lib/deals";
 
 /** Deals not re-checked for longer than this are left out of the strip (the
@@ -46,18 +46,16 @@ export default function DealsStrip({
     return age != null && age <= FRESH_DAYS;
   });
   if (deals.length === 0) return null;
-  const firms = new Set(deals.map((d) => d.firmId)).size;
   const seen = new Set<string>();
   const shown = deals
     .filter((d) => (seen.has(d.firmId) ? false : (seen.add(d.firmId), true)))
     .slice(0, limit);
-  const summary = `${deals.length} discount${deals.length === 1 ? "" : "s"} across ${firms} prop firm${firms === 1 ? "" : "s"}, seen in the last ${FRESH_DAYS} days.`;
+  const summary = `Seen in the last ${FRESH_DAYS} days.`;
   const line = (
     <Link
       href="/deals"
       className="lift-card flex min-h-12 items-center gap-3 rounded-xl border border-accent/40 bg-accent/10 px-4 py-2.5 text-sm"
     >
-      <TagIcon className="size-4 shrink-0 text-accent" />
       <span className="min-w-0 flex-1">
         <span id={`${id}-heading`} className="font-semibold text-foreground">
           Deals &amp; promo codes
@@ -81,16 +79,12 @@ export default function DealsStrip({
       <div className={`rounded-2xl border border-accent/40 bg-accent/10 p-5 sm:p-6 ${variant === "cards-desktop" ? "max-sm:hidden" : ""}`}>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex min-w-0 items-start gap-3">
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-gold-fill text-gold-ink">
-              <TagIcon className="size-5" />
-            </span>
             <div className="min-w-0">
               <h2 id={variant === "cards-desktop" ? undefined : `${id}-heading`} className="section-title text-xl sm:text-2xl">
                 Deals &amp; promo codes
               </h2>
               <p className="mt-1 text-sm text-muted sm:text-base">
-                {deals.length} discount{deals.length === 1 ? "" : "s"} across {firms} prop firm
-                {firms === 1 ? "" : "s"}, seen in the last {FRESH_DAYS} days. Copy a code and use it at checkout.
+                {summary} Copy a code and use it at checkout.
               </p>
             </div>
           </div>

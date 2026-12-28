@@ -1,4 +1,4 @@
-import type { JSX, ReactNode } from "react";
+import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type {
@@ -20,15 +20,7 @@ import PlatformPill from "@/components/PlatformPill";
 import SaveButton from "@/components/SaveButton";
 import UsingButton from "@/components/UsingButton";
 import {
-  BookIcon,
   ChevronLeftIcon,
-  InfoIcon,
-  LayersIcon,
-  LinkIcon,
-  MonitorIcon,
-  QuoteIcon,
-  TagIcon,
-  formatIcon,
 } from "@/components/icons";
 
 // The full rich "course page" body — hero, pricing, formats, platforms,
@@ -41,18 +33,13 @@ export type InstructorInfo = { name: string; role?: string | null; link?: string
 
 function SectionHeading({
   id,
-  icon: Icon,
   children,
 }: {
   id: string;
-  icon: (p: { className?: string }) => JSX.Element;
   children: ReactNode;
 }) {
   return (
     <h2 id={id} className="section-title flex items-center gap-2.5">
-      <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-accent/12 text-accent">
-        <Icon className="size-4" />
-      </span>
       {children}
     </h2>
   );
@@ -147,10 +134,6 @@ export default function CourseDetail({
 
       {/* Hero */}
       <div className="detail-hero relative mt-5 overflow-hidden rounded-2xl border border-border bg-surface p-6 sm:p-8">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-24 size-64 rounded-full bg-accent/20 blur-3xl"
-        />
         <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center">
           {logo && (
             <div
@@ -239,7 +222,7 @@ export default function CourseDetail({
 
       {(about || extraNote) && (
         <section aria-labelledby="about-heading" className="mt-10 max-w-3xl">
-          <SectionHeading id="about-heading" icon={InfoIcon}>
+          <SectionHeading id="about-heading">
             About
           </SectionHeading>
           {about && <p className="mt-3 text-muted">{about}</p>}
@@ -249,7 +232,7 @@ export default function CourseDetail({
 
       {pricing.length > 0 && (
         <section aria-labelledby="pricing-heading" className="mt-10">
-          <SectionHeading id="pricing-heading" icon={TagIcon}>
+          <SectionHeading id="pricing-heading">
             Pricing
           </SectionHeading>
           <div className="mt-4">
@@ -264,34 +247,28 @@ export default function CourseDetail({
 
       {formats.length > 0 && (
         <section aria-labelledby="formats-heading" className="mt-10">
-          <SectionHeading id="formats-heading" icon={LayersIcon}>
+          <SectionHeading id="formats-heading">
             What&apos;s included
           </SectionHeading>
           <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {formats.map((format) => {
-              const Icon = formatIcon(format.label);
-              return (
-                <li
-                  key={format.label}
-                  className="flex gap-3 rounded-xl border border-border bg-surface p-5 transition hover:border-border-strong hover:bg-surface-2"
-                >
-                  <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent/12 text-accent">
-                    <Icon className="size-5" />
-                  </span>
-                  <div>
-                    <h3 className="font-semibold text-foreground">{format.label}</h3>
-                    <p className="mt-1 text-sm text-muted">{format.description}</p>
-                  </div>
-                </li>
-              );
-            })}
+            {formats.map((format) => (
+              <li
+                key={format.label}
+                className="flex gap-3 rounded-xl border border-border bg-surface p-5 transition hover:border-border-strong hover:bg-surface-2"
+              >
+                <div>
+                  <h3 className="font-semibold text-foreground">{format.label}</h3>
+                  <p className="mt-1 text-sm text-muted">{format.description}</p>
+                </div>
+              </li>
+            ))}
           </ul>
         </section>
       )}
 
       {platforms.length > 0 && (
         <section aria-labelledby="platforms-heading" className="mt-10">
-          <SectionHeading id="platforms-heading" icon={MonitorIcon}>
+          <SectionHeading id="platforms-heading">
             Platforms recommended by this course
           </SectionHeading>
           <p className="meta mt-2">
@@ -310,7 +287,7 @@ export default function CourseDetail({
 
       {brokerPartnership && (
         <section aria-labelledby="broker-partnership-heading" className="mt-10 max-w-3xl">
-          <SectionHeading id="broker-partnership-heading" icon={LinkIcon}>
+          <SectionHeading id="broker-partnership-heading">
             Broker partnership
           </SectionHeading>
           <div className="mt-4 rounded-xl border border-border bg-surface p-5">
@@ -332,7 +309,7 @@ export default function CourseDetail({
 
       {curriculum.length > 0 && (
         <section aria-labelledby="curriculum-heading" className="mt-10">
-          <SectionHeading id="curriculum-heading" icon={BookIcon}>
+          <SectionHeading id="curriculum-heading">
             What you&apos;ll learn
           </SectionHeading>
           <div className="mt-4">
@@ -343,7 +320,7 @@ export default function CourseDetail({
 
       {testimonials.length > 0 && (
         <section aria-labelledby="testimonials-heading" className="mt-10">
-          <SectionHeading id="testimonials-heading" icon={QuoteIcon}>
+          <SectionHeading id="testimonials-heading">
             Testimonials
           </SectionHeading>
           <p className="meta mt-2 max-w-2xl italic">{testimonialsNote}</p>
@@ -353,7 +330,6 @@ export default function CourseDetail({
                 key={i}
                 className="lift-card flex flex-col rounded-xl border border-border bg-surface p-5"
               >
-                <QuoteIcon className="size-6 text-accent/50" />
                 <p className="mt-2 flex-1 text-sm text-foreground">&ldquo;{t.quote}&rdquo;</p>
                 <p className="meta mt-4 border-t border-border pt-3">
                   <span className="font-medium text-foreground">{t.author}</span>

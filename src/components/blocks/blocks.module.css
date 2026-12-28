@@ -1,0 +1,269 @@
+/* The homepage's look for the pages behind it: one dark background, hairlines
+   instead of filled boxes, gold only for the page's name, drawings, links and
+   whatever is chosen. */
+
+.sheet {
+  --line: #2f2a21;
+  --sub: #b3a898;
+}
+
+/* ---- Page top: the section's name over the homepage's candles ---- */
+.top {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  /* Edge to edge: the page column has side padding, the chart does not. */
+  width: 100vw;
+  height: clamp(230px, 32svh, 340px);
+  margin: -3.5rem 0 0 calc(50% - 50vw);
+  padding: 0 var(--page-pad);
+  isolation: isolate;
+}
+.market {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  /* Quiet on the left, where the name sits. */
+  mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.06) 38%, #000 92%);
+}
+.name {
+  margin: 0;
+  font: 700 clamp(48px, 7.4vw, 128px) / 1 var(--font-heading);
+  letter-spacing: -0.055em;
+  color: #e8c56a;
+}
+.facts {
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.5;
+  color: #cfc6b8;
+}
+
+/* ---- A plain list of links, tabs or filters ---- */
+.blocks {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: 40px;
+}
+.block {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  min-height: 64px;
+  align-content: start;
+  gap: 4px;
+  padding: 16px 0 20px;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  transition: border-color 0.2s;
+}
+.label {
+  font: 600 clamp(19px, 1.5vw, 25px) / 1.15 var(--font-heading);
+  letter-spacing: -0.03em;
+  overflow-wrap: break-word;
+}
+.note {
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--sub);
+}
+.block:hover,
+.block[data-active="true"] {
+  border-color: #e8c56a;
+}
+.block:hover .label,
+.block[data-active="true"] .label {
+  color: #e8c56a;
+}
+.block[data-active="true"] {
+  box-shadow: inset 0 2px 0 #e8c56a;
+}
+
+/* ---- Top of a strategy page: name on the left, drawing on the right ---- */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 24px 72px;
+  align-items: center;
+  margin-top: 12px;
+  padding: 24px 0 20px;
+}
+.heroTitle {
+  margin: 0;
+  font: 600 clamp(34px, 4.2vw, 64px) / 1.03 var(--font-heading);
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.heroFacts {
+  margin-top: 18px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--sub);
+}
+
+/* ---- Strategy drawings ---- */
+.drawing {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  font: 500 15px var(--font-heading);
+}
+.drawing text,
+.drawing .dot {
+  fill: #f6f3ec;
+}
+.drawing .solid {
+  fill: #7d682f;
+}
+.drawing .pop {
+  fill: #e8c56a;
+}
+.drawing .up,
+.drawing .down {
+  stroke: #e8c56a;
+  stroke-width: 1.5;
+}
+.drawing .up {
+  fill: #e8c56a;
+}
+.drawing .down {
+  fill: #0b0a08;
+}
+.drawing .zone {
+  fill: #e8c56a;
+  opacity: 0.16;
+}
+.drawing .price {
+  fill: none;
+  stroke: #e8c56a;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.drawing .second {
+  fill: none;
+  stroke: #f6f3ec;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.drawing .dash {
+  fill: none;
+  stroke: #8d8271;
+  stroke-width: 1.5;
+  stroke-dasharray: 5 5;
+}
+
+/* ---- Start here: one row per stage ---- */
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 20px 72px;
+}
+.stageName,
+.rowsTitle {
+  font: 600 clamp(30px, 2.9vw, 48px) / 1.05 var(--font-heading);
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.stageNote {
+  margin-top: 12px;
+  max-width: 34ch;
+  line-height: 1.5;
+  color: var(--sub);
+}
+.steps li,
+.rows details {
+  border-top: 1px solid var(--line);
+}
+.steps a {
+  display: flex;
+  min-height: 56px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+}
+.steps a:hover b,
+.stageName a:hover,
+.rows summary:hover b {
+  color: #e8c56a;
+}
+.steps b,
+.rows b {
+  display: block;
+  font: 500 clamp(17px, 1.3vw, 20px) / 1.25 var(--font-heading);
+  letter-spacing: -0.02em;
+}
+.steps small {
+  flex-shrink: 0;
+  font-size: 15px;
+  color: var(--sub);
+}
+
+/* ---- Rows that open ---- */
+.rows summary {
+  display: flex;
+  min-height: 56px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 0;
+  cursor: pointer;
+  list-style: none;
+}
+.rows summary::-webkit-details-marker {
+  display: none;
+}
+.rows summary span span {
+  display: block;
+  margin-top: 4px;
+  color: var(--sub);
+}
+.rowBody {
+  max-width: 72ch;
+  padding: 2px 0 22px;
+  line-height: 1.6;
+  color: #cfc6b8;
+}
+.rowBody p + p {
+  margin-top: 12px;
+}
+
+@media (max-width: 1023px) {
+  .blocks {
+    grid-template-columns: repeat(min(var(--cols), 4), minmax(0, 1fr));
+    column-gap: 24px;
+  }
+}
+@media (max-width: 767px) {
+  .top {
+    height: 210px;
+  }
+  .market {
+    mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.05) 45%, rgb(0 0 0 / 0.55));
+  }
+  .blocks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 20px;
+  }
+  .block {
+    padding: 14px 0 16px;
+  }
+  .hero,
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 639px) {
+  .top {
+    margin-top: -2.5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .block {
+    transition: none;
+  }
+}

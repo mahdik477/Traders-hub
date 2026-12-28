@@ -1,109 +1,55 @@
-/* Learn: the homepage's big type and flat colour blocks, with a drawing of
-   what each lesson teaches. No decorative numbers and no icons. */
+/* Learn: the lessons in three groups, no pictures. The interest comes from
+   type, spacing and gold. Each lesson page has its own drawing. The page top
+   and the line colours live in blocks.module.css. */
 
-.tone {
-  --fg: #1a1408;
-  --sub: #5c4d2c;
-  --line: rgb(0 0 0 / 0.2);
-  --pop: #fff1c9;
-  background: var(--tone);
-  color: var(--fg);
+.groups {
+  display: grid;
+  gap: clamp(48px, 5vw, 80px);
 }
-.tone[data-tone="ivory"] { --tone: #f6efdd; --pop: #e9b949; }
-.tone[data-tone="gold"] { --tone: #e9b949; --sub: #46370f; }
-.tone[data-tone="umber"] { --tone: #3d2b0b; }
-.tone[data-tone="ochre"] { --tone: #c98d2b; --sub: #2f220a; }
-.tone[data-tone="ink"] { --tone: #1d180d; }
-.tone[data-tone="sand"] { --tone: #f0d79a; --pop: #c98d2b; }
-.tone[data-tone="bronze"] { --tone: #6b460c; }
-.tone[data-tone="stone"] { --tone: #e4d8ba; --pop: #c98d2b; }
-.tone:is([data-tone="umber"], [data-tone="ink"], [data-tone="bronze"]) {
-  --fg: #f8f3e6;
-  --sub: #dccda6;
-  --line: rgb(255 255 255 / 0.2);
-  --pop: #e9b949;
+.group h2 {
+  font: 600 clamp(30px, 2.9vw, 48px) / 1.05 var(--font-heading);
+  letter-spacing: -0.04em;
 }
-.tone :global(.badge-success) {
-  border-color: transparent;
-  background: #1f5c36;
-  color: #f6efdd;
-}
-
-/* ---- Learn page ---- */
-.top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 18px 40px;
-  padding: 26px 0 22px;
-  border-top: 3px solid #e9b949;
-  border-bottom: 3px solid #e9b949;
-}
-.word {
-  display: block;
-  aspect-ratio: 3.42;
-  width: min(100%, 620px);
-}
-.facts {
-  font: 600 clamp(20px, 2vw, 28px) / 1.2 var(--font-heading);
-  letter-spacing: -0.02em;
-}
-.tiles {
+.group ol {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  margin-top: 8px;
+  gap: 16px;
+  margin-top: 24px;
 }
-.tile {
+.group ol > li {
   position: relative;
   display: flex;
   flex-direction: column;
-  min-width: 0;
-  padding: 24px 24px 20px;
-  transition: filter 0.2s;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 176px;
+  padding: 24px;
 }
-.tile:hover {
-  filter: brightness(1.09);
-}
-.name {
-  margin: 26px 0 0;
-  font: 700 clamp(25px, 2.3vw, 34px) / 1.05 var(--font-heading);
-  letter-spacing: -0.035em;
+.group h3 {
+  font: 600 clamp(21px, 1.8vw, 28px) / 1.14 var(--font-heading);
+  letter-spacing: -0.03em;
   text-wrap: balance;
+  color: #e8c56a;
 }
-/* The link's own box is stretched over the tile. */
-.name a::after {
+/* The link's own box is stretched over the card. */
+.group h3 a::after {
   content: "";
   position: absolute;
   inset: 0;
 }
-.name a:focus-visible {
+.group h3 a:focus-visible {
   outline: none;
 }
-.name a:focus-visible::after {
-  outline: 3px solid var(--fg);
-  outline-offset: -7px;
+.group h3 a:focus-visible::after {
+  border-radius: 8px;
+  outline: 2px solid #e8c56a;
+  outline-offset: 2px;
 }
-.tile:hover .name a {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 5px;
-}
-.covers {
-  margin: 10px 0 18px;
-  font-size: 15px;
-  line-height: 1.45;
-  color: var(--sub);
-}
-.time {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 26px;
+.group li p {
   margin-top: auto;
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #cfc6b8;
 }
 
 /* ---- Drawings ---- */
@@ -113,70 +59,79 @@
   overflow: visible;
   font-family: var(--font-heading);
 }
-.drawing text {
-  fill: var(--fg);
+.drawing text,
+.drawing .dot {
+  fill: #f6f3ec;
 }
 .drawing .huge {
-  font-size: 74px;
-  font-weight: 700;
-  letter-spacing: -0.06em;
+  font-size: 70px;
+  font-weight: 600;
+  letter-spacing: -0.05em;
 }
 .drawing .big {
-  font-size: 36px;
-  font-weight: 700;
+  font-size: 34px;
+  font-weight: 600;
   letter-spacing: -0.04em;
 }
 .drawing .label,
-.drawing .onInk {
-  font-size: 18px;
-  font-weight: 600;
+.drawing .onGold {
+  font-size: 17px;
+  font-weight: 500;
 }
-.drawing .onInk {
-  fill: var(--tone);
+.drawing .onGold {
+  fill: #161208;
 }
 .drawing .small {
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
 }
 .ink {
-  fill: var(--fg);
+  fill: #5b5243;
 }
 .pop {
-  fill: var(--pop);
+  fill: #e8c56a;
+}
+.up,
+.down {
+  stroke: #e8c56a;
+  stroke-width: 1.5;
+}
+.up {
+  fill: #e8c56a;
+}
+.down {
+  fill: #0b0a08;
 }
 .line {
   fill: none;
-  stroke: var(--pop);
-  stroke-width: 6;
+  stroke: #e8c56a;
+  stroke-width: 3;
   stroke-linejoin: round;
 }
 .dash {
   fill: none;
-  stroke: var(--fg);
-  stroke-width: 2;
-  stroke-dasharray: 6 6;
+  stroke: #8d8271;
+  stroke-width: 1.5;
+  stroke-dasharray: 5 5;
 }
 
 /* ---- Lesson pages ---- */
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  gap: 28px 56px;
-  align-items: end;
+  gap: 28px 72px;
+  align-items: center;
   margin-top: 12px;
-  padding: 34px 34px 32px;
+  padding: 24px 0 20px;
 }
 .title {
   margin: 0;
-  font: 700 clamp(38px, 5.4vw, 76px) / 0.98 var(--font-heading);
-  letter-spacing: -0.05em;
+  font: 600 clamp(38px, 5vw, 72px) / 1.02 var(--font-heading);
+  letter-spacing: -0.045em;
   text-wrap: balance;
 }
-.takeaways {
-  padding: 26px 28px 12px;
-}
 .takeaways p {
-  font: 700 28px / 1.1 var(--font-heading);
+  font: 600 26px / 1.15 var(--font-heading);
   letter-spacing: -0.03em;
 }
 .takeaways ul {
@@ -191,71 +146,53 @@
 .near {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  margin-top: 40px;
+  gap: 0 40px;
+  margin-top: 48px;
 }
 .near a {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 28px;
-  min-height: 150px;
-  padding: 20px 24px 22px;
-  transition: filter 0.2s;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 18px 0 22px;
+  border-top: 1px solid var(--line);
+  transition: border-color 0.2s;
 }
 .near a:hover {
-  filter: brightness(1.09);
+  border-color: #e8c56a;
 }
-.near a:focus-visible {
-  outline: 3px solid var(--fg);
-  outline-offset: -7px;
+.near a:hover b {
+  color: #e8c56a;
 }
 .near small {
   font-size: 15px;
-  font-weight: 600;
+  color: var(--sub);
 }
 .near b {
-  font: 700 clamp(22px, 2.4vw, 34px) / 1.05 var(--font-heading);
-  letter-spacing: -0.035em;
+  font: 600 clamp(20px, 1.9vw, 30px) / 1.12 var(--font-heading);
+  letter-spacing: -0.03em;
 }
 
 @media (max-width: 1023px) {
-  .tiles {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .group ol {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
   }
-  .tile {
-    padding: 20px 18px 16px;
-  }
-  /* Nine lessons in two columns: the last one fills its row. */
-  .tile:last-child {
-    grid-column: 1 / -1;
-  }
-  .tile:last-child .drawing {
-    max-width: 360px;
+  .group ol > li {
+    min-height: 0;
+    padding: 20px;
   }
 }
 @media (max-width: 767px) {
   .hero {
     grid-template-columns: minmax(0, 1fr);
-    padding: 24px 18px 22px;
-  }
-  .takeaways {
-    padding: 22px 18px 8px;
   }
 }
 @media (max-width: 599px) {
-  .tiles,
   .near {
     grid-template-columns: minmax(0, 1fr);
-    gap: 6px;
-  }
-  .near a {
-    min-height: 112px;
-    gap: 18px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .tile,
   .near a {
     transition: none;
   }

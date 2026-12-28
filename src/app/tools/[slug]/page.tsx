@@ -1,4 +1,4 @@
-import type { JSX, ReactNode } from "react";
+import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import BrokerReveal from "@/components/BrokerReveal";
@@ -9,7 +9,6 @@ import SaveButton from "@/components/SaveButton";
 import UsingButton from "@/components/UsingButton";
 import TrackView from "@/components/TrackView";
 import VisitSiteLink from "@/components/VisitSiteLink";
-import { InfoIcon, LayersIcon, MonitorIcon, TagIcon } from "@/components/icons";
 import { TOOL_CATEGORY_LABELS, toolOutboundUrl, toolPriceLabel } from "@/lib/tool-types";
 import { getTool, tools } from "@/lib/tools";
 
@@ -30,18 +29,13 @@ export async function generateMetadata({ params }: PageProps<"/tools/[slug]">): 
 
 function SectionHeading({
   id,
-  icon: Icon,
   children,
 }: {
   id: string;
-  icon: (p: { className?: string }) => JSX.Element;
   children: ReactNode;
 }) {
   return (
     <h2 id={id} className="section-title flex items-center gap-2.5 scroll-mt-24">
-      <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-accent/12 text-accent">
-        <Icon className="size-4" />
-      </span>
       {children}
     </h2>
   );
@@ -92,7 +86,7 @@ export default async function ToolPage({ params }: PageProps<"/tools/[slug]">) {
 
       <BrokerReveal className="mt-10">
         <section aria-labelledby="about-heading" className="max-w-3xl">
-          <SectionHeading id="about-heading" icon={InfoIcon}>
+          <SectionHeading id="about-heading">
             About
           </SectionHeading>
           <p className="mt-3 leading-relaxed text-muted">{tool.description}</p>
@@ -102,7 +96,7 @@ export default async function ToolPage({ params }: PageProps<"/tools/[slug]">) {
       {tool.features.length > 0 && (
         <BrokerReveal className="mt-10">
           <section aria-labelledby="features-heading">
-            <SectionHeading id="features-heading" icon={LayersIcon}>
+            <SectionHeading id="features-heading">
               Key features
             </SectionHeading>
             <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -118,7 +112,7 @@ export default async function ToolPage({ params }: PageProps<"/tools/[slug]">) {
 
       <BrokerReveal className="mt-10">
         <section aria-labelledby="pricing-heading">
-          <SectionHeading id="pricing-heading" icon={TagIcon}>
+          <SectionHeading id="pricing-heading">
             Pricing
           </SectionHeading>
           {tool.plans.length === 0 ? (
@@ -143,7 +137,7 @@ export default async function ToolPage({ params }: PageProps<"/tools/[slug]">) {
       {tool.platforms.length > 0 && (
         <BrokerReveal className="mt-10">
           <section aria-labelledby="platforms-heading">
-            <SectionHeading id="platforms-heading" icon={MonitorIcon}>
+            <SectionHeading id="platforms-heading">
               Platforms
             </SectionHeading>
             <ul className="mt-4 flex flex-wrap gap-2">

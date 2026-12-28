@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 import {
-  STRATEGY_CATEGORY_ICONS,
   STRATEGY_CATEGORY_LABELS,
   STRATEGY_DIFFICULTY_LABELS,
   STRATEGY_MARKET_LABELS,
@@ -20,13 +19,14 @@ import {
   matchesFilters,
   type Filters,
 } from "@/lib/strategy-filters";
-import { SearchIcon, ShieldIcon } from "@/components/icons";
+import { SearchIcon } from "@/components/icons";
+import StrategyDrawing from "@/components/blocks/StrategyDrawing";
 import SaveButton from "@/components/SaveButton";
 import Picker from "@/components/Picker";
 import { DoneTick } from "@/components/ProgressBits";
 
 // Strategy categories in a fixed, deliberate order (not alphabetical) for
-// the quick-pick pill row — trend-following and mean-reversion first since
+// the Type filter — trend-following and mean-reversion first since
 // they're the two a beginner hears about most.
 const CATEGORY_ORDER: StrategyCategory[] = [
   "trend_following",
@@ -41,8 +41,8 @@ const CATEGORY_ORDER: StrategyCategory[] = [
 
 // Same filter-bar pattern as CourseDirectory/PropFirmDirectory: state saved
 // in the address so a trip into a strategy page and back keeps the filters.
-// Only 5 of the research doc's ~11 facets became real filter controls (tier — its control is hidden for now, a ?tier= link still works —
-// market, difficulty, style, controversy) — execution type, data requirement,
+// Only 4 of the research doc's ~11 facets became real filter controls (tier — its control is hidden for now, a ?tier= link still works —
+// market, difficulty, type) — execution type, data requirement,
 // platform testability and independent-evidence rating still exist in the
 // data but aren't surfaced in the UI, to keep the bar usable on a phone and
 // because a rating badge reads as a performance score, which this site
@@ -85,33 +85,7 @@ function Directory({
 
   return (
     <div>
-      {/* One-click browse by style, leading with the icons from the cards
-          below so the same visual language carries through. */}
-      <ul className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
-        {CATEGORY_ORDER.filter((c) => categoriesPresent.has(c)).map((c) => {
-          const Icon = STRATEGY_CATEGORY_ICONS[c];
-          const active = filters.category === c;
-          return (
-            <li key={c} className="shrink-0">
-              <button
-                type="button"
-                onClick={() => updateFilters({ category: active ? "" : c })}
-                aria-pressed={active}
-                className={`flex min-h-11 items-center gap-2 rounded-full border px-3.5 text-sm font-medium whitespace-nowrap transition-colors ${
-                  active
-                    ? "border-accent bg-accent/12 text-foreground"
-                    : "border-border-strong bg-surface text-muted hover:border-subtle hover:text-foreground"
-                }`}
-              >
-                <Icon className="size-4" />
-                {STRATEGY_CATEGORY_LABELS[c]}
-              </button>
-            </li>
-          );
-        })}
-      </ul>
-
-      <label className="kit-panel mt-3 flex min-h-12 items-center gap-2.5 px-3.5">
+      <label className="kit-panel mt-2 flex min-h-12 items-center gap-2.5 px-3.5">
         <SearchIcon className="size-4.5 shrink-0 text-subtle" />
         <span className="sr-only">Search strategies by name</span>
         <input
@@ -131,6 +105,12 @@ function Directory({
       >
         {/* No "Tier" filter while every strategy is open to everyone. */}
         <Select
+          label="Type"
+          value={filters.category}
+          onChange={(v) => updateFilters({ category: v })}
+          options={CATEGORY_ORDER.filter((c) => categoriesPresent.has(c)).map((c) => [c, STRATEGY_CATEGORY_LABELS[c]])}
+        />
+        <Select
           label="Market"
           value={filters.market}
           onChange={(v) => updateFilters({ market: v })}
@@ -142,18 +122,11 @@ function Directory({
           onChange={(v) => updateFilters({ difficulty: v })}
           options={(["beginner", "intermediate", "advanced"] as const).map((d) => [d, STRATEGY_DIFFICULTY_LABELS[d]])}
         />
-        <Select
-          label="Debated methods"
-          anyLabel="Show all"
-          value={filters.controversial}
-          onChange={(v) => updateFilters({ controversial: v })}
-          options={[["hide", "Hide methods many traders doubt"]]}
-        />
       </form>
       </FilterPanel>
 
       <div className="mt-3 flex flex-wrap items-center gap-2">
-        <p aria-live="polite" className="meta mr-1">
+        <p aria-live="polite" className={matching.length === strategies.length ? "sr-only" : "meta mr-1"}>
           <span className="font-semibold text-foreground">{matching.length}</span> of {strategies.length} match
         </p>
         {chips.map(({ key, label }) => (
@@ -207,18 +180,17 @@ function Directory({
 // score, which this site never shows.
 function StrategyCard({ strategy: s, listingQuery }: { strategy: StrategyView; listingQuery: string }) {
   const href = listingQuery ? `/strategies/${s.slug}${listingQuery}` : `/strategies/${s.slug}`;
-  const CategoryIcon = STRATEGY_CATEGORY_ICONS[s.category];
 
   return (
     <li className="lift-card kit-panel listing-card group flex cursor-pointer flex-col">
+      <div className="border-b border-border px-5 py-6">
+        <StrategyDrawing slug={s.slug} />
+      </div>
       <div className="flex flex-1 flex-col p-5">
         <div className="flex items-start gap-3">
-          <div className="flex size-14 shrink-0 items-center justify-center rounded-lg bg-surface-2 text-accent">
-            <CategoryIcon className="size-6" />
-          </div>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-              <h2 className="text-lg font-semibold leading-tight">
+              <h2 className="text-xl font-bold leading-tight tracking-tight">
                 <Link href={href} className="card-stretch rounded-2xl">
                   {s.name}
                 </Link>
@@ -250,12 +222,6 @@ function StrategyCard({ strategy: s, listingQuery }: { strategy: StrategyView; l
           <div className="flex flex-wrap items-end justify-between gap-3 border-t border-border pt-4">
             <div className="flex flex-wrap gap-1.5">
               <span className="pill">{STRATEGY_DIFFICULTY_LABELS[s.difficulty]}</span>
-              {s.controversyFlag && (
-                <span className="badge badge-warning inline-flex items-center gap-1">
-                  <ShieldIcon className="size-3" />
-                  Debated
-                </span>
-              )}
             </div>
           </div>
 
@@ -284,20 +250,18 @@ function Select({
   value,
   onChange,
   options,
-  anyLabel = "All",
 }: {
   label: string;
   value: string;
   onChange: (value: string) => void;
   options: [string, string][];
-  anyLabel?: string;
 }) {
   return (
     <Picker
       label={label}
       value={value}
       onChange={onChange}
-      options={[{ value: "", label: anyLabel }, ...options.map(([v, text]) => ({ value: v, label: text }))]}
+      options={[{ value: "", label: "All" }, ...options.map(([v, text]) => ({ value: v, label: text }))]}
     />
   );
 }
@@ -311,6 +275,5 @@ function activeFilterChips(f: Filters): { key: keyof Filters; label: string }[] 
     chips.push({ key: "difficulty", label: STRATEGY_DIFFICULTY_LABELS[f.difficulty as keyof typeof STRATEGY_DIFFICULTY_LABELS] });
   if (f.category)
     chips.push({ key: "category", label: STRATEGY_CATEGORY_LABELS[f.category as keyof typeof STRATEGY_CATEGORY_LABELS] });
-  if (f.controversial) chips.push({ key: "controversial", label: "Hiding debated methods" });
   return chips;
 }

@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Picker from "@/components/Picker";
-import { MapPin } from "lucide-react";
 import { countryName, countryOptions, isCountryCode } from "@/lib/countries";
 
 // "Available where I live" — a country picker that remembers itself in the
@@ -86,9 +85,6 @@ export default function CountrySwitch({
         country ? "border-accent/40 bg-accent/5" : "border-border bg-surface"
       }`}
     >
-      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent/12 text-accent">
-        <MapPin className="size-4" aria-hidden="true" />
-      </span>
       {/* From sm up the picker has a fixed width and never shrinks — it used
           to collapse to ~11px beside the long sentence on wide screens. The
           sentence takes whatever room is left, and drops onto its own line
@@ -101,7 +97,7 @@ export default function CountrySwitch({
         onChange={onChange}
         searchPlaceholder="Search countries"
         options={[
-          { value: "", label: "Any country — show every firm", icon: MapPin },
+          { value: "", label: "Any country — show every firm" },
           ...options.map((o) => ({ value: o.code, label: o.name, emoji: flagEmoji(o.code), keywords: o.code })),
         ]}
       />

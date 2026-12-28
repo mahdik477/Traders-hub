@@ -5,7 +5,7 @@ import type { StrategyStep } from "@/lib/strategy-types";
 import { CheckIcon, ChevronDownIcon } from "@/components/icons";
 import GlossaryText from "@/components/GlossaryText";
 
-// Same controlled-accordion pattern as CourseCurriculum.tsx (numbered circles,
+// Same controlled-accordion pattern as CourseCurriculum.tsx (plain step numbers,
 // smooth grid-rows height animation, Expand/Collapse all) — adapted for a
 // linear "do this, then this" walkthrough instead of nested course modules.
 // Step 1 starts open so a visitor sees the shape immediately.
@@ -133,7 +133,7 @@ export default function StrategyWalkthrough({ slug, steps }: { slug: string; ste
                   className="flex flex-1 cursor-pointer items-center justify-between gap-3 rounded-xl py-4 pl-1 pr-3 text-left transition-colors hover:bg-surface-2"
                 >
                   <span className="flex items-center gap-3">
-                    <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-gold-fill text-xs font-bold text-gold-ink">
+                    <span className="w-5 shrink-0 text-right font-semibold text-muted">
                       {i + 1}
                     </span>
                     <span className={`font-semibold ${isDone ? "text-muted line-through decoration-success/60" : "text-foreground"}`}>

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import CourseDirectory from "@/components/CourseDirectory";
 import { courses } from "@/lib/courses";
 import { providers } from "@/lib/providers";
 import { getSection } from "@/lib/sections";
-import PageIntro from "@/components/PageIntro";
+import SectionTop from "@/components/blocks/SectionTop";
+import Blocks from "@/components/blocks/Blocks";
 
 const section = getSection("courses");
 
@@ -16,20 +16,19 @@ export const metadata: Metadata = {
 export default function CoursesPage() {
   return (
     <>
-      <PageIntro
-        size="lg"
-        eyebrow="Trading education"
-        title={<>{section.title}</>}
-        lede={<>Compare trading courses by price, topic and what&apos;s included.</>}
-      >
-        <div className="flex flex-wrap items-center gap-3">
-            <Link href="/strategies" className="btn btn-outline">
-              Prefer to learn for free? Try a strategy
-            </Link>
-          </div>
-      </PageIntro>
+      <SectionTop title={section.title} fact="Courses and providers" />
+      <Blocks
+        label="More ways to learn"
+        cols={3}
+        className="mt-2"
+        items={[
+          { key: "learn", href: "/learn", label: "Free lessons", note: "Written by us" },
+          { key: "strategies", href: "/strategies", label: "Strategies", note: "A practice chart and quiz in each" },
+          { key: "compare", href: "/courses/compare", label: "Compare courses", note: "Price, platforms and what is included" },
+        ]}
+      />
 
-      <div id="browse" className="mt-6 scroll-mt-20 border-t border-border pt-10">
+      <div id="browse" className="mt-6 scroll-mt-20">
         <CourseDirectory courses={courses} providers={providers} />
       </div>
     </>

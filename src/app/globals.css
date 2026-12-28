@@ -155,26 +155,40 @@ body {
    numbers) stay on the body sans so paragraphs keep reading normally. */
 @utility page-title {
   font-family: var(--font-heading);
-  font-size: 2rem;
-  line-height: 1.15;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  @media (width >= 40rem) {
-    font-size: 2.5rem;
-  }
-  @media (width >= 64rem) {
-    font-size: clamp(2.5rem, 1.35rem + 1.6vw, 4.5rem);
-  }
+  font-size: clamp(2.25rem, 1.5rem + 2.4vw, 4.5rem);
+  line-height: 1.02;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+/* The title of a page without a gold name (PageIntro). */
+@utility big-title {
+  max-width: 20ch;
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 1.4rem + 3.6vw, 5.25rem);
+  line-height: 0.98;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+
+/* A large heading between blocks. */
+@utility block-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.875rem, 1.3rem + 1.8vw, 3.25rem);
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.045em;
 }
 
 @utility section-title {
   font-family: var(--font-heading);
-  font-size: 1.25rem;
-  line-height: 1.4;
+  font-size: 1.5rem;
+  line-height: 1.15;
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.03em;
   @media (width >= 64rem) {
-    font-size: clamp(1.25rem, 0.85rem + 0.7vw, 2.15rem);
+    font-size: clamp(1.625rem, 1.05rem + 0.9vw, 2.4rem);
   }
 }
 
@@ -504,14 +518,6 @@ body {
   letter-spacing: -0.02em;
 }
 
-.broker-tab-indicator {
-  position: absolute;
-  bottom: 0;
-  height: 2px;
-  background: var(--color-foreground);
-  pointer-events: none;
-}
-
 .broker-panel {
   transition:
     transform 180ms ease,
@@ -532,16 +538,10 @@ body {
     transform: none;
     box-shadow: none;
   }
-  .broker-tab-indicator {
-    transition:
-      left 280ms cubic-bezier(0.22, 1, 0.36, 1),
-      width 280ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .broker-panel,
-  .broker-tab-indicator,
   .choice-shell,
   .choice-beam {
     transition: none;
@@ -917,8 +917,7 @@ input.signal-filter-search {
   }
 }
 
-/* Terminal-style stat panel (TerminalStatPanel.tsx) — a faint graph-paper
-   texture so it reads as a data readout, not just another bordered card. */
+/* Faint graph paper behind the cost calculator total. */
 .terminal-panel {
   background-image:
     linear-gradient(90deg, color-mix(in srgb, var(--color-gold) 7%, transparent) 1px, transparent 1px),
@@ -1644,29 +1643,6 @@ body:has(.explore-sheet[open]) {
    chrome). Static — nothing here animates except on interaction.
    ========================================================================== */
 
-/* The calm gold wash behind every PageIntro. Full-bleed: the element
-   itself breaks out of the centred container to span the true viewport
-   width (see the left-1/2 + w-screen + -translate-x-1/2 trick on the
-   span in PageIntro.tsx), and the two radial washes are anchored at the
-   true left and right edges (0%/100%) rather than inset into the
-   content column - otherwise, on any screen wider than the ~1280px
-   content container, the margins either side of the page were left
-   completely flat black with no glow reaching them at all. Wide enough
-   that they still overlap generously through the middle (so there's no
-   repeat of the seam a plain two-corner version of this used to have). */
-.page-glow {
-  background:
-    radial-gradient(
-      70% 100% at 0% 0%,
-      color-mix(in srgb, var(--color-gold) 16%, transparent),
-      color-mix(in srgb, var(--color-gold) 5%, transparent) 55%,
-      transparent 100%
-    ),
-    radial-gradient(60% 90% at 100% 15%, color-mix(in srgb, #2fb7a6 8%, transparent), transparent 100%);
-  mask-image: linear-gradient(to bottom, black, transparent);
-  -webkit-mask-image: linear-gradient(to bottom, black, transparent);
-}
-
 /* Detail heroes pick up the terminal grid texture so firm/course/strategy
    pages share the homepage's data-readout feel. */
 .detail-hero {
@@ -1696,18 +1672,6 @@ body:has(.explore-sheet[open]) {
 .signal-filter-bar {
   backdrop-filter: none;
   background: color-mix(in srgb, var(--color-background) 97%, transparent);
-}
-
-/* Section headings on directory pages get the same short gold rule as
-   page titles, so a page reads as one system top to bottom. */
-.section-rule::after {
-  content: "";
-  display: block;
-  width: 2rem;
-  height: 2px;
-  margin-top: 0.6rem;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--color-gold-fill), transparent);
 }
 
 /* ==========================================================================
@@ -1841,13 +1805,6 @@ body:has(.explore-sheet[open]) {
   background: color-mix(in srgb, var(--color-gold-fill) 16%, transparent);
   color: var(--color-accent);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-gold-fill) 45%, transparent);
-}
-
-.seg-count {
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.75rem;
-  font-weight: 500;
-  opacity: 0.75;
 }
 
 /* A labelled on/off switch drawn as a pill ("Only show differences"). */
@@ -2540,62 +2497,6 @@ body:has(.explore-sheet[open]) {
   font-size: 1.125rem;
 }
 
-/* My Hub: one step of the 9-part Learn tracker. */
-.learn-step {
-  display: flex;
-  min-height: 2.75rem;
-  align-items: center;
-  gap: 0.625rem;
-  padding: 0.375rem 0.75rem 0.375rem 0.375rem;
-  border: 1px solid var(--color-border);
-  border-radius: 0.75rem;
-  background: var(--color-surface);
-  color: var(--color-muted);
-  transition:
-    border-color var(--dur-fast) ease,
-    color var(--dur-fast) ease;
-}
-
-.learn-step:hover {
-  border-color: color-mix(in srgb, var(--color-gold) 45%, var(--color-border));
-  color: var(--color-foreground);
-}
-
-.learn-step-dot {
-  display: inline-flex;
-  width: 1.75rem;
-  height: 1.75rem;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  border-radius: 9999px;
-  border: 1px solid var(--color-border-strong);
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.75rem;
-  font-weight: 600;
-}
-
-.learn-step.is-done {
-  color: var(--color-foreground);
-}
-
-.learn-step.is-done .learn-step-dot {
-  border-color: transparent;
-  background: var(--color-success);
-  color: var(--color-background);
-}
-
-.learn-step.is-next {
-  border-color: var(--color-accent);
-  background: color-mix(in srgb, var(--color-gold-fill) 10%, var(--color-surface));
-  color: var(--color-foreground);
-}
-
-.learn-step.is-next .learn-step-dot {
-  border-color: var(--color-gold-fill);
-  color: var(--color-accent);
-}
-
 /* Signal Groups stage — a market gallery, not a long list. */
 .sg-display {
   font-family: var(--font-heading);
@@ -2672,36 +2573,13 @@ body:has(.explore-sheet[open]) {
   color: var(--color-muted);
 }
 
-.sg-motif {
-  position: absolute;
-  top: 1.15rem;
-  right: 1.15rem;
-  width: 3.75rem;
-  height: 3.75rem;
-  overflow: hidden;
-  color: var(--sg-ink, var(--color-gold));
-  fill: currentColor;
-  opacity: 0.28;
-  pointer-events: none;
-}
-
 @container (max-width: 18rem) {
-  .sg-motif {
-    top: 1.05rem;
-    right: 0.75rem;
-    width: 2.5rem;
-    height: 2.5rem;
-  }
   .sg-tile-copy {
     padding-right: 3.15rem;
   }
 }
 
 @container (min-width: 26rem) {
-  .sg-area-gold .sg-motif {
-    width: 5.25rem;
-    height: 5.25rem;
-  }
   .sg-area-gold .sg-tile-copy {
     padding-right: 5.5rem;
   }
@@ -2803,28 +2681,6 @@ body:has(.explore-sheet[open]) {
   transform-origin: center;
 }
 
-.sg-tile-count {
-  position: absolute;
-  z-index: 1;
-  bottom: 0.85rem;
-  left: 1.35rem;
-  width: fit-content;
-  border-radius: 0.4rem;
-  background: color-mix(in srgb, var(--color-background) 82%, transparent);
-  padding: 0.1rem 0.45rem;
-}
-
-.sg-tile-line {
-  position: absolute;
-  right: 1.25rem;
-  bottom: 0.9rem;
-  left: 1.25rem;
-  height: 1px;
-  background: var(--sg-ink, var(--color-gold));
-  transform: scaleX(0);
-  transform-origin: left center;
-}
-
 .sg-search {
   border-radius: 999px;
   border: 1px solid color-mix(in srgb, var(--color-gold) 28%, var(--color-border));
@@ -2848,51 +2704,6 @@ body:has(.explore-sheet[open]) {
   box-shadow: none;
 }
 
-.sg-mesh {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.sg-mesh-orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(36px);
-}
-
-.sg-mesh-orb-a {
-  top: 8%;
-  right: -6%;
-  width: 28rem;
-  height: 16rem;
-  background: radial-gradient(circle, color-mix(in srgb, var(--color-gold) 55%, transparent), transparent 68%);
-}
-
-.sg-mesh-orb-b {
-  right: 18%;
-  bottom: -10%;
-  width: 18rem;
-  height: 18rem;
-  background: radial-gradient(circle, color-mix(in srgb, #2fb7a6 40%, transparent), transparent 70%);
-  opacity: 0.45;
-}
-
-.sg-mesh-orb-c {
-  top: 30%;
-  right: 28%;
-  width: 10rem;
-  height: 10rem;
-  background: radial-gradient(circle, color-mix(in srgb, var(--color-gold-bright) 70%, transparent), transparent 70%);
-}
-
-.sg-mesh-shimmer {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 0.05) 48%, transparent 62%);
-  background-size: 220% 100%;
-}
-
 .sg-monogram {
   --sg-ink: var(--sg-ink-raw, var(--color-gold));
   display: inline-flex;
@@ -2913,15 +2724,6 @@ body:has(.explore-sheet[open]) {
   width: 4.5rem;
   height: 4.5rem;
   font-size: 1.35rem;
-}
-
-.sg-card-stripe {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 3px;
-  background: var(--sg-ink, var(--color-gold));
 }
 
 .sg-sheet-body {
@@ -3014,18 +2816,6 @@ body:has(.explore-sheet[open]) {
   .sg-live-dot {
     animation: sg-live 1.6s ease-out infinite;
   }
-  .sg-mesh-orb-a {
-    animation: sg-drift 16s ease-in-out infinite alternate;
-  }
-  .sg-mesh-orb-b {
-    animation: sg-drift 20s ease-in-out infinite alternate-reverse;
-  }
-  .sg-mesh-orb-c {
-    animation: sg-drift 12s ease-in-out infinite alternate;
-  }
-  .sg-mesh-shimmer {
-    animation: sg-shimmer 9s linear infinite;
-  }
   .sg-tile:hover,
   .sg-card:hover {
     border-color: color-mix(in srgb, var(--sg-ink, var(--color-gold)) 70%, var(--color-border));
@@ -3035,11 +2825,6 @@ body:has(.explore-sheet[open]) {
   }
   .sg-card:hover {
     transform: translateY(-4px);
-  }
-  .sg-tile:hover .sg-tile-line,
-  .sg-tile:focus-visible .sg-tile-line {
-    transform: scaleX(1);
-    transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   .sg-panel {
     transform: translate3d(0, 18%, 0);
@@ -3106,21 +2891,6 @@ body:has(.explore-sheet[open]) {
   }
   100% {
     opacity: 1;
-  }
-}
-
-@keyframes sg-drift {
-  to {
-    transform: translate3d(-8%, -10%, 0) scale(1.08);
-  }
-}
-
-@keyframes sg-shimmer {
-  from {
-    background-position: 120% 0;
-  }
-  to {
-    background-position: -120% 0;
   }
 }
 
@@ -3214,14 +2984,9 @@ body:has(.explore-sheet[open]) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sg-tile-line {
-    transform: none;
-  }
   .sg-panel,
   .sg-tile,
   .sg-card,
-  .sg-mesh-orb,
-  .sg-mesh-shimmer,
   .sg-live-dot,
   .sg-quote-price {
     transform: none;
@@ -3296,4 +3061,79 @@ body:has(.explore-sheet[open]) {
       width 220ms ease,
       height 220ms ease;
   }
+}
+
+/* ==========================================================================
+   The homepage's look for every other page: flat dark cards with a hairline
+   and small round corners. Gold is for links, prices and what is chosen.
+   ========================================================================== */
+main {
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 8px;
+  --radius-xl: 8px;
+  --radius-2xl: 8px;
+  --radius-3xl: 8px;
+  --color-surface: #0d0c0a;
+  --color-border: #2f2a21;
+}
+main
+  :is(
+    .btn, .field, .our-choice-badge, .choice-shell, .kit-panel, .stat-strip, .seg, .seg-toggle, .firm-step,
+    .picker-trigger, .picker-trigger-search, .cmp-head, .avatar-gold, .sg-card, .sg-search, .sg-monogram
+  ) {
+  border-radius: 8px;
+}
+main :is(.badge, .pill, .seg-btn) {
+  border-radius: 6px;
+}
+
+main :is(.kit-panel, .listing-card, .sg-card, .tool-card, .broker-card, .detail-hero, .lift-card.bg-surface) {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  box-shadow: none;
+}
+main .listing-card::before {
+  content: none;
+}
+main :is(.listing-card, .sg-card, .tool-card, .broker-card, .lift-card.bg-surface):hover {
+  border-color: #7d682f;
+  box-shadow: none;
+  transform: none;
+}
+/* Picked for comparison. */
+main .listing-card.is-selected {
+  border-color: var(--color-gold);
+  outline: 1px solid var(--color-gold);
+}
+
+/* Markets and coins: a name, a price and a gold line, no box. */
+main .sg-tile {
+  --sg-ink: #e8c56a;
+  border: 0;
+  border-top: 1px solid #2f2a21;
+  border-radius: 0;
+  background: none;
+  padding: 1.25rem 0 0;
+}
+main .sg-tile:hover {
+  border-color: #e8c56a;
+  box-shadow: none;
+  transform: none;
+}
+main .sg-tile:hover .sg-display {
+  color: #e8c56a;
+}
+main .sg-tile-copy {
+  padding-right: 0;
+}
+main .sg-tile-chart {
+  margin: 0.7rem 0 0;
+}
+main .sg-gallery {
+  gap: 2.5rem;
+}
+main .sg-search {
+  background: #131210;
+  backdrop-filter: none;
 }
