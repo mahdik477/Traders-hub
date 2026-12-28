@@ -14,7 +14,7 @@ export default function HomeSearch() {
       aria-keyshortcuts="Control+K Meta+K"
     >
       <SearchIcon className={styles.searchIcon} />
-      Search
+      <span>Search the site</span>
     </button>
   );
 }
