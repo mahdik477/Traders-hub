@@ -3,7 +3,6 @@ import Link from "next/link";
 const LINKS = [
   { href: "/crypto/find-exchange", label: "Find an exchange" },
   { href: "/crypto/fee-calculator", label: "Fee calculator" },
-  { href: "/crypto/uae-guide", label: "First crypto in the UAE" },
 ];
 
 export default function CryptoSectionLinks() {
