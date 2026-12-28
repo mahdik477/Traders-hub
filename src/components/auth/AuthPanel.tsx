@@ -9,6 +9,7 @@ import { PasswordInput, PasswordStrengthHint } from "@/components/auth/PasswordI
 import { passwordProblem } from "@/lib/password-rules";
 import { loadSupabaseBrowser } from "@/lib/supabase/client";
 import { PW_OWNER_COOKIE, safeNextPath } from "@/lib/supabase/config";
+import { PRO_NAME } from "@/lib/pro/plan";
 import { SITE_NAME } from "@/lib/sections";
 
 // The card on /sign-in and /sign-up. Both pages offer the same three ways
@@ -729,9 +730,10 @@ function Benefits() {
         ))}
       </ul>
       <p className="meta mt-6 border-t border-border pt-4">
-        Free, and everything on the site still works without an account. An account stores only your user id, email
+        Free, and everything on the site except {PRO_NAME} works without an account. An account stores only your user id, email
         address and the time you confirmed you&apos;re 18+, plus what you save or tick on {SITE_NAME} and a password if
-        you choose to set one (stored hashed — we never see it). We use your email to sign you in and to send account
+        you choose to set one (stored hashed — we never see it). If you start buying {PRO_NAME}, we also store your plan
+        details, never your card number. We use your email to sign you in and to send account
         emails (sign-in codes, confirming your address, password resets). We don&apos;t use or show your Google name
         or photo. You&apos;ll be asked to confirm you&apos;re 18 or over the first time. See the{" "}
         <Link href="/privacy" className="text-accent underline">

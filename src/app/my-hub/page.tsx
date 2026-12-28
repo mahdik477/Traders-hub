@@ -4,6 +4,7 @@ import { hiddenFirms, propFirms } from "@/lib/propfirms";
 import { strategies } from "@/lib/strategies";
 import { SITE_NAME } from "@/lib/sections";
 import SectionTop from "@/components/blocks/SectionTop";
+import { ProTitleTag } from "@/components/pro/ProTag";
 
 export const metadata: Metadata = {
   title: "My Hub",
@@ -22,7 +23,7 @@ export default function MyHubPage() {
   const unlistedFirms = Object.fromEntries(hiddenFirms.map((f) => [f.id, f.name]));
   return (
     <>
-      <SectionTop title="My Hub" />
+      <SectionTop title={<>My Hub <ProTitleTag /></>} />
       <MyHub quizCount={strategies.length} firmNames={firmNames} unlistedFirms={unlistedFirms} />
     </>
   );

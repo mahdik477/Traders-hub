@@ -18,7 +18,8 @@ listing data files are never touched by design work.
 The homepage (`src/app/page.tsx`, `src/components/home/`) is the site name in
 plain gold over a quiet, made-up candlestick chart, one search line with a
 Start here button, a plain list of all eight sections, then each section in the
-same order with something from it already open. One dark background; gold only
+same order with something from it already open, each in a thin gold outline so
+they do not run together. One dark background; gold only
 for the name, drawings, links and buttons. **No filled colour boxes, no listing
 counts, no slogans or intro sentences.** Nothing is hidden behind a click and
 nothing changes by itself. The striped full-width name and the coloured tiles

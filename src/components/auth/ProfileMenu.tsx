@@ -4,13 +4,16 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
+import ProTag from "@/components/pro/ProTag";
+import { usePro } from "@/components/pro/ProProvider";
 
 // Header account control. Renders nothing when accounts are switched off,
 // a "Sign up" link when signed out (that page links on to /sign-in), and a small initial-letter button with
-// a menu when signed in. The initial comes from the email — we never show a
+// a menu when signed in (solid gold with a Pro tag on a Pro plan). The initial comes from the email — we never show a
 // Google name or photo.
 export default function ProfileMenu() {
   const { status, user, signOut } = useAuth();
+  const { pro, open: proOpen } = usePro();
   const pathname = usePathname();
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -82,11 +85,16 @@ export default function ProfileMenu() {
         aria-haspopup="menu"
         aria-expanded={open}
         aria-controls={menuId}
-        aria-label={`Account menu for ${user.email ?? "your account"}`}
+        aria-label={`Account menu for ${user.email ?? "your account"}${pro ? " (Pro)" : ""}`}
         onClick={() => setOpen((o) => !o)}
-        className="flex size-11 items-center justify-center rounded-full border border-accent/50 bg-accent/12 text-sm font-bold text-accent transition-colors hover:border-accent"
+        className={
+          pro
+            ? "avatar-gold avatar-pro size-11 text-base"
+            : "flex size-11 items-center justify-center rounded-full border border-accent/50 bg-accent/12 text-sm font-bold text-accent transition-colors hover:border-accent"
+        }
       >
         {initial}
+        {pro && <ProTag onAvatar />}
       </button>
       {open && (
         <div
@@ -99,7 +107,13 @@ export default function ProfileMenu() {
           </p>
           <Link role="menuitem" href="/my-hub" className="flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-foreground hover:bg-surface-2">
             My Hub
+            {pro && <ProTag className="ml-auto" />}
           </Link>
+          {proOpen && !pro && (
+            <Link role="menuitem" href="/pro" className="flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-accent hover:bg-surface-2">
+              Get Pro
+            </Link>
+          )}
           <Link role="menuitem" href="/privacy" className="flex min-h-11 items-center rounded-lg px-3 text-sm text-muted hover:bg-surface-2 hover:text-foreground">
             Privacy &amp; your data
           </Link>

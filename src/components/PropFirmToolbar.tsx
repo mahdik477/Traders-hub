@@ -9,12 +9,20 @@ const TOOLS: { href: string; label: string; note: string }[] = [
   { href: "/funded-accounts/drawdown-explained", label: "Drawdown explained", note: "On a made-up account" },
 ];
 
-export default function PropFirmToolbar({ current }: { current?: string }) {
+export default function PropFirmToolbar({
+  current,
+  withQuiz = true,
+}: {
+  current?: string;
+  /** Off on the Prop Firms page, where the quiz has its own card. */
+  withQuiz?: boolean;
+}) {
+  const tools = withQuiz ? TOOLS : TOOLS.filter((tool) => tool.href !== "/funded-accounts/find-my-firm");
   return (
     <Blocks
       label="Prop firm tools"
-      cols={5}
-      items={TOOLS.map((tool) => ({ key: tool.href, ...tool, active: current === tool.href }))}
+      cols={tools.length}
+      items={tools.map((tool) => ({ key: tool.href, ...tool, active: current === tool.href }))}
     />
   );
 }

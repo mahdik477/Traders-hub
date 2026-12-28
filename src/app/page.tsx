@@ -13,13 +13,11 @@ import { tools } from "@/lib/tools";
 import { TOOL_CATEGORY_LABELS } from "@/lib/tool-types";
 import { strategies } from "@/lib/strategies";
 import { STRATEGY_CATEGORY_LABELS } from "@/lib/strategy-types";
-import { LEARN_TOPICS } from "@/lib/learn-topics";
+import { LEARN_GROUPS } from "@/lib/learn-topics";
 import MarketBackdrop from "@/components/home/MarketBackdrop";
 import HomeSearch from "@/components/home/HomeSearch";
 import { SectionLink, HomeSection } from "@/components/home/HomeSections";
 import FeeSlider, { type FeeFirm } from "@/components/home/FeeSlider";
-import SignalDrawing from "@/components/home/SignalDrawing";
-import CandleDiagram from "@/components/home/CandleDiagram";
 import StrategyDrawing from "@/components/blocks/StrategyDrawing";
 import HomeLogo from "@/components/home/HomeLogo";
 import styles from "@/components/home/home.module.css";
@@ -61,14 +59,15 @@ function dateSpan(dates: (string | null)[]): string | null {
   return first === last ? first : `${first} to ${last}`;
 }
 
-const MARKETS: [SignalMarket, string][] = [
-  ["gold", "Gold"],
-  ["forex-majors", "Forex majors"],
-  ["crypto", "Crypto"],
-  ["indices", "Indices"],
-  ["stocks-options", "Stocks"],
-  ["oil", "Oil"],
-  ["forex-minors", "Forex minors"],
+/** Market, its name, and what people trade in it. */
+const MARKETS: [SignalMarket, string, string][] = [
+  ["gold", "Gold", "XAU/USD"],
+  ["forex-majors", "Forex majors", "EUR/USD, GBP/USD, USD/JPY"],
+  ["forex-minors", "Forex minors", "EUR/GBP, GBP/JPY"],
+  ["indices", "Indices", "NASDAQ, S&P 500"],
+  ["crypto", "Crypto", "Bitcoin, Ethereum"],
+  ["oil", "Oil", "Crude oil"],
+  ["stocks-options", "Stocks", "Company shares and options"],
 ];
 // Reddit groups about meme coins, picked by hand: no trade-call groups and
 // none with a warning flag. Shown by size, which says nothing about quality.
@@ -122,15 +121,22 @@ export default function Home() {
       {/* The same order as the list above. */}
       <div className={styles.sections}>
         <HomeSection title={getSection("learn").title} href="/learn" all="All lessons">
-          <div className={styles.withDrawing}>
-            <CandleDiagram />
-            <ul className={styles.lines}>
-              {LEARN_TOPICS.map((topic) => (
-                <li key={topic.slug}>
-                  <Link href={`/learn/${topic.slug}`}>{topic.shortTitle}</Link>
-                </li>
-              ))}
-            </ul>
+          <div className={styles.lessons}>
+            {LEARN_GROUPS.map((group) => (
+              <div key={group.title}>
+                <h3>{group.title}</h3>
+                <ul>
+                  {group.topics.map((topic) => (
+                    <li key={topic.slug}>
+                      <Link href={`/learn/${topic.slug}`}>
+                        <b>{topic.shortTitle}</b>
+                        <small>{topic.covers}</small>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </HomeSection>
 
@@ -167,19 +173,19 @@ export default function Home() {
         <HomeSection
           title={getSection("signal-groups").title}
           href="/signal-groups"
-          all="All signal groups"
-          note="Made-up chart. We don't check any group's results. We may earn commission on some."
+          all="All groups"
+          note="Trade ideas on Telegram. We don't check any group's results. We may earn commission on some."
         >
-          <div className={styles.withDrawing}>
-            <SignalDrawing />
-            <ul className={styles.lines}>
-              {MARKETS.map(([market, label]) => (
-                <li key={market}>
-                  <Link href={`/signal-groups?market=${market}`}>{label}</Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <ul className={styles.markets}>
+            {MARKETS.map(([market, label, traded]) => (
+              <li key={market}>
+                <Link href={`/signal-groups?market=${market}`}>
+                  <b>{label}</b>
+                  <small>{traded}</small>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </HomeSection>
 
         <HomeSection title={getSection("brokers").title} href="/brokers" all="All brokers" note="Partners first. We may earn commission.">

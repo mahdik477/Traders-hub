@@ -13,6 +13,11 @@ const nextConfig: NextConfig = {
         destination: "/funded-accounts/tx3-funding",
         permanent: true,
       },
+      {
+        source: "/crypto/uae-guide",
+        destination: "/crypto",
+        permanent: false,
+      },
     ];
   },
 };
