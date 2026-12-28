@@ -32,8 +32,9 @@ beside headings, cards or list items: both read as template design. Keep
 numbers that say something (prices, counts, minutes, progress) and icons that
 do a job (close, search, back, open/shut, save, the phone menu). Use plain
 bold type, a firm's own logo, or real data instead. A plain list of text
-was tried on Learn and was too basic: use a drawing of what the thing teaches or does. Learn
-(`src/components/learn/learn.module.css`, `LessonDrawing.tsx`) is the example.
+was tried on Learn and was too basic: use a drawing of what the thing teaches or does. Nine
+drawings at once were too many, so Learn shows one beside its list of lessons
+and each lesson page has its own (`LessonDrawing.tsx`).
 
 Every other page follows the homepage, with three pieces from
 `src/components/blocks/`: `SectionTop` (the section's name in plain gold over the

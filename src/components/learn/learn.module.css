@@ -1,53 +1,43 @@
-/* Learn: the homepage's plain list, with a drawing of what each lesson
-   teaches. The page top and the line colours live in blocks.module.css. */
+/* Learn: one drawing beside a plain list of the lessons, like the homepage's
+   Learn section. Each lesson page has its own drawing. The page top and the
+   line colours live in blocks.module.css. */
 
-.tiles {
+.index {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 56px 48px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
+  gap: 32px clamp(48px, 7vw, 130px);
 }
-.tile {
-  position: relative;
+.picture {
+  max-width: 360px;
+  padding-top: 24px;
+}
+.lessons a {
   display: flex;
-  flex-direction: column;
-  min-width: 0;
-  padding-top: 28px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 84px;
+  padding: 16px 0;
   border-top: 1px solid var(--line);
   transition: border-color 0.2s;
 }
-.tile:hover {
-  border-color: #e8c56a;
-}
-.name {
-  margin: 26px 0 0;
-  font: 600 clamp(22px, 1.9vw, 30px) / 1.12 var(--font-heading);
+.lessons b {
+  display: block;
+  font: 600 clamp(20px, 1.7vw, 27px) / 1.15 var(--font-heading);
   letter-spacing: -0.03em;
-  text-wrap: balance;
 }
-/* The link's own box is stretched over the tile. */
-.name a::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-.name a:focus-visible {
-  outline: none;
-}
-.name a:focus-visible::after {
-  outline: 2px solid #e8c56a;
-  outline-offset: 6px;
-}
-.tile:hover .name a {
-  color: #e8c56a;
-}
-.covers {
-  margin-top: 8px;
+.lessons small {
+  display: block;
+  margin-top: 5px;
   font-size: 15px;
-  line-height: 1.45;
+  line-height: 1.4;
   color: var(--sub);
 }
-.done:not(:empty) {
-  margin-top: 12px;
+.lessons a:hover {
+  border-color: #e8c56a;
+}
+.lessons a:hover b {
+  color: #e8c56a;
 }
 
 /* ---- Drawings ---- */
@@ -170,25 +160,23 @@
   letter-spacing: -0.03em;
 }
 
-@media (max-width: 1023px) {
-  .tiles {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 44px 32px;
-  }
-}
 @media (max-width: 767px) {
+  .index,
   .hero {
     grid-template-columns: minmax(0, 1fr);
   }
+  /* On a phone the lessons come first. */
+  .picture {
+    display: none;
+  }
 }
 @media (max-width: 599px) {
-  .tiles,
   .near {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .tile,
+  .lessons a,
   .near a {
     transition: none;
   }
