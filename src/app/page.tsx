@@ -11,6 +11,8 @@ import { memeCommunities } from "@/lib/memecoin-communities";
 import { formatCommunityDate } from "@/lib/memecoin-community-types";
 import { tools } from "@/lib/tools";
 import { TOOL_CATEGORY_LABELS } from "@/lib/tool-types";
+import { strategies } from "@/lib/strategies";
+import { STRATEGY_CATEGORY_LABELS } from "@/lib/strategy-types";
 import { LEARN_TOPICS } from "@/lib/learn-topics";
 import MarketBackdrop from "@/components/home/MarketBackdrop";
 import HomeSearch from "@/components/home/HomeSearch";
@@ -18,7 +20,7 @@ import { SectionLink, HomeSection } from "@/components/home/HomeSections";
 import FeeSlider, { type FeeFirm } from "@/components/home/FeeSlider";
 import SignalDrawing from "@/components/home/SignalDrawing";
 import CandleDiagram from "@/components/home/CandleDiagram";
-import CrossoverDrawing from "@/components/home/CrossoverDrawing";
+import StrategyDrawing from "@/components/blocks/StrategyDrawing";
 import HomeLogo from "@/components/home/HomeLogo";
 import styles from "@/components/home/home.module.css";
 
@@ -80,6 +82,12 @@ const memeGroups = MEME_GROUPS.map((slug) => memeCommunities.find((group) => gro
 const redditName = (url: string | null, name: string) => url?.match(/reddit\.com\/(r\/[^/?#]+)/i)?.[1] ?? name;
 
 const onePerCategory = tools.filter((tool, i) => tool.logo && tools.findIndex((t) => t.logo && t.category === tool.category) === i).slice(0, 8);
+
+// Free strategies whose drawings look clearly different from each other.
+const SHOWN_STRATEGIES = ["moving-average-crossover", "support-and-resistance", "candlestick-reversal-basics", "bollinger-band-basics"];
+const shownStrategies = SHOWN_STRATEGIES.map((slug) => strategies.find((strategy) => strategy.slug === slug))
+  .filter((strategy) => strategy != null)
+  .filter((strategy) => strategy.tier === "free");
 
 const BROKER_KIND = { cfd: "CFD broker", stocks: "Stock broker", crypto: "Crypto exchange" };
 
@@ -224,8 +232,23 @@ export default function Home() {
           </ul>
         </HomeSection>
 
-        <HomeSection title={getSection("strategies").title} href="/strategies" all="All strategies" note="Moving average crossover. Made-up prices.">
-          <CrossoverDrawing />
+        <HomeSection
+          title={getSection("strategies").title}
+          href="/strategies"
+          all="All strategies"
+          note="Some of the free ones. Drawings only, not real prices or results."
+        >
+          <ul className={styles.strategies}>
+            {shownStrategies.map((strategy) => (
+              <li key={strategy.slug}>
+                <Link href={`/strategies/${strategy.slug}`}>
+                  <StrategyDrawing slug={strategy.slug} />
+                  <b>{strategy.name.replace(/ \(.*\)$/, "")}</b>
+                  <small>{STRATEGY_CATEGORY_LABELS[strategy.category]}</small>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </HomeSection>
       </div>
     </div>
