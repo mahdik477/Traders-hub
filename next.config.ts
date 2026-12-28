@@ -18,6 +18,11 @@ const nextConfig: NextConfig = {
         destination: "/crypto",
         permanent: false,
       },
+      {
+        source: "/crypto/fee-calculator",
+        destination: "/crypto",
+        permanent: false,
+      },
     ];
   },
 };

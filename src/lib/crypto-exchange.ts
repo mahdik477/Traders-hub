@@ -112,13 +112,3 @@ export function matchExchanges(brokers: BrokerView[], answers: ExchangeAnswers):
   unknown.sort(byName);
   return { fits, unknown };
 }
-
-/** Trading-fee slice of a 500 USD buy, only when the taker fee is a published percent. */
-export function takerFeeOn(amountUsd: number, fee: string | null): number | null {
-  if (!fee) return null;
-  const match = fee.match(/([\d.]+)\s*%/);
-  if (!match) return null;
-  const percent = Number(match[1]);
-  if (!Number.isFinite(percent)) return null;
-  return Math.round(amountUsd * (percent / 100) * 100) / 100;
-}
