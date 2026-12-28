@@ -9,7 +9,7 @@ export function strategyMetadata(slug: string): Metadata {
   if (!s) return {};
   const image = { url: `/api/og/strategy/${s.slug}`, width: 1200, height: 630, alt: `${s.name} — strategy explained on TolaTrade` };
   // Long names drop their bracketed examples so Google doesn't cut them off.
-  const shortName = s.name.length > 40 ? s.name.split(/\s*\(|\s+\/\s+/)[0] : s.name;
+  const shortName = s.name.length > 40 ? s.name.replace(/\s*\(.*\)$/, "") : s.name;
   return {
     title: `${shortName} explained`,
     description: s.summaryOneLine,

@@ -13,8 +13,9 @@ export async function generateMetadata({ params }: PageProps<"/brokers/[id]">): 
   const broker = getBroker((await params).id);
   if (!broker) return {};
   return {
-    title: `${broker.name} fees, platforms and regulation`,
-    description: broker.tagline ?? `${broker.name}: published fees, platforms and regulation.`,
+    // Only mention regulation when a regulator is on file.
+    title: `${broker.name} ${broker.regulators.length > 0 ? "fees, platforms and regulation" : "fees and platforms"}`,
+    description: broker.tagline ?? `${broker.name}: the fees and platforms we found on its own site.`,
   };
 }
 

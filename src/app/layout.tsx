@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description:
-    "Free trading lessons and strategies, plus prop firms, brokers, courses, signal groups and tools to compare by price and rules. For information only.",
+    "Free trading lessons and strategies, plus prop firms, brokers, courses, signal groups and tools to compare by price and rules. For information only: we list, we do not verify.",
 };
 
 // Dark only. Runs before paint so a saved "light" choice cannot flash a
