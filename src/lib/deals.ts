@@ -15,10 +15,6 @@ export type Deal = {
   /** The code to enter at checkout, or null when the discount is applied
    *  automatically ("current promo"). */
   code: string | null;
-  /** True when there is no single code because each plan has its own. */
-  codesByPlan: boolean;
-  /** A condition on the offer, e.g. which platforms it covers. */
-  terms: string | null;
   /** Biggest percentage off across the discounted accounts, rounded. */
   maxDiscountPct: number;
   /** Smallest percentage off, so a range can be shown when they differ. */
@@ -29,6 +25,10 @@ export type Deal = {
   example: { size: number; promo: number; standard: number; monthly: boolean; plan: string } | null;
   /** YYYY-MM-DD we last saw this offer on the firm's own site. */
   lastUpdated: string | null;
+  /** True when there is no single code because each plan has its own. */
+  codesByPlan: boolean;
+  /** A condition on the offer, e.g. which platforms it covers. */
+  terms: string | null;
 };
 
 export function collectDeals(firms: FirmView[]): Deal[] {
