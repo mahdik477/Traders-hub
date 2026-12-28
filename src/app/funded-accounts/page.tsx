@@ -21,7 +21,7 @@ export default function FundedAccountsPage() {
 
   return (
     <>
-      <SectionTop title={section.title} facts={[`${propFirms.length} firms`]} />
+      <SectionTop title={section.title} fact="Paid tests and funded accounts" />
 
       <div className="mt-2">
         <PropFirmToolbar />

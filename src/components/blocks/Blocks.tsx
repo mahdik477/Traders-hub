@@ -1,12 +1,10 @@
 import Link from "next/link";
-import type { Tone } from "./tones";
 import styles from "./blocks.module.css";
 
 export type Block = {
   key: string;
   label: string;
   note?: string;
-  tone: Tone;
   /** A link, or (inside a client component) a button. */
   href?: string;
   onClick?: () => void;
@@ -14,8 +12,8 @@ export type Block = {
 };
 
 /**
- * A row of colour blocks used as links, tabs or filters. Once one is chosen
- * the others turn dark, so the chosen one stands out without a tick or icon.
+ * The homepage's plain list of names under hairlines, used here as links, tabs
+ * or filters. The chosen one turns gold.
  */
 export default function Blocks({
   items,
@@ -29,14 +27,12 @@ export default function Blocks({
   label: string;
   className?: string;
 }) {
-  const chosen = items.some((item) => item.active);
   const links = items.some((item) => item.href);
   const list = (
     <ul className={styles.blocks} style={{ ["--cols" as string]: cols }}>
       {items.map((item) => {
         const shared = {
-          className: `${styles.tone} ${styles.block}`,
-          "data-tone": chosen && !item.active ? "ink" : item.tone,
+          className: styles.block,
           "data-active": item.active || undefined,
         };
         const body = (
@@ -62,11 +58,11 @@ export default function Blocks({
     </ul>
   );
   return links ? (
-    <nav aria-label={label} className={className}>
+    <nav aria-label={label} className={`${styles.sheet} ${className}`}>
       {list}
     </nav>
   ) : (
-    <div role="group" aria-label={label} className={className}>
+    <div role="group" aria-label={label} className={`${styles.sheet} ${className}`}>
       {list}
     </div>
   );

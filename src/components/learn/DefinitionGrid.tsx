@@ -9,7 +9,7 @@ export default function DefinitionGrid({ items, columns = 2 }: { items: Definiti
       {items.map((item) => (
         <div
           key={item.term}
-          className="border-t-[3px] border-[var(--color-gold)] bg-surface p-5"
+          className="rounded-lg border border-border bg-surface p-5"
         >
           <div className="flex items-center justify-between gap-2">
             <h3 className="text-xl font-bold tracking-tight text-foreground" style={{ fontFamily: "var(--font-heading)" }}>{item.term}</h3>

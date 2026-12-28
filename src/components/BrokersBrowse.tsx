@@ -33,7 +33,7 @@ export default function BrokersBrowse({ category }: { category: BrokerCategory }
   );
   return (
     <div className="pb-8">
-      <SectionTop title={section.title} facts={[`${brokers.length} brokers`]} />
+      <SectionTop title={section.title} fact="CFD, stock and crypto" />
 
       <BrokerCategoryNav active={category} />
       <p className="meta mt-4 max-w-2xl">{BROKER_CATEGORY_DESCRIPTIONS[category]}</p>

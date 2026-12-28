@@ -16,15 +16,15 @@ export const metadata: Metadata = {
 export default function CoursesPage() {
   return (
     <>
-      <SectionTop title={section.title} facts={[`${courses.length + providers.length} courses and providers`]} />
+      <SectionTop title={section.title} fact="Courses and providers" />
       <Blocks
         label="More ways to learn"
         cols={3}
         className="mt-2"
         items={[
-          { key: "learn", href: "/learn", label: "Free lessons", note: "Written by us", tone: "ivory" },
-          { key: "strategies", href: "/strategies", label: "Strategies", note: "A practice chart and quiz in each", tone: "gold" },
-          { key: "compare", href: "/courses/compare", label: "Compare courses", note: "Price, platforms and what is included", tone: "umber" },
+          { key: "learn", href: "/learn", label: "Free lessons", note: "Written by us" },
+          { key: "strategies", href: "/strategies", label: "Strategies", note: "A practice chart and quiz in each" },
+          { key: "compare", href: "/courses/compare", label: "Compare courses", note: "Price, platforms and what is included" },
         ]}
       />
 

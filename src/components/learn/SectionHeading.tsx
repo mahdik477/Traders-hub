@@ -8,7 +8,7 @@ export default function SectionHeading({ id, children }: { id: string; children:
   return (
     <h2
       id={id}
-      className="scroll-mt-24 text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-[1.05] tracking-[-0.035em] text-foreground"
+      className="scroll-mt-24 text-[clamp(1.75rem,3vw,2.5rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-foreground"
       style={{ fontFamily: "var(--font-heading)" }}
     >
       {children}

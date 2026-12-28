@@ -21,8 +21,7 @@ import {
 } from "@/lib/strategy-filters";
 import { SearchIcon } from "@/components/icons";
 import Blocks from "@/components/blocks/Blocks";
-import StrategyDrawing, { STRATEGY_TONES } from "@/components/blocks/StrategyDrawing";
-import blocks from "@/components/blocks/blocks.module.css";
+import StrategyDrawing from "@/components/blocks/StrategyDrawing";
 import SaveButton from "@/components/SaveButton";
 import Picker from "@/components/Picker";
 import { DoneTick } from "@/components/ProgressBits";
@@ -87,14 +86,12 @@ function Directory({
 
   return (
     <div>
-      {/* One block per style. Its colour is the colour of that style's cards. */}
       <Blocks
         label="Strategy styles"
         cols={4}
         items={CATEGORY_ORDER.filter((c) => categoriesPresent.has(c)).map((c) => ({
           key: c,
           label: STRATEGY_CATEGORY_LABELS[c],
-          tone: STRATEGY_TONES[c],
           active: filters.category === c,
           onClick: () => updateFilters({ category: filters.category === c ? "" : c }),
         }))}
@@ -199,7 +196,7 @@ function StrategyCard({ strategy: s, listingQuery }: { strategy: StrategyView; l
 
   return (
     <li className="lift-card kit-panel listing-card group flex cursor-pointer flex-col">
-      <div className={`${blocks.tone} px-5 py-6`} data-tone={STRATEGY_TONES[s.category]}>
+      <div className="border-b border-border px-5 py-6">
         <StrategyDrawing slug={s.slug} />
       </div>
       <div className="flex flex-1 flex-col p-5">

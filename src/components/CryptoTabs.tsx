@@ -13,11 +13,10 @@ export default function CryptoTabs({ active }: { active: "mainstream" | "memes" 
           href: "/crypto/communities",
           label: "Meme coin and crypto groups",
           note: "On Reddit and Telegram",
-          tone: "gold",
           active: active === "communities",
         },
-        { key: "memes", href: "/crypto/memes", label: "Meme coins", tone: "ochre", active: active === "memes" },
-        { key: "mainstream", href: "/crypto", label: "Major coins", tone: "ivory", active: active === "mainstream" },
+        { key: "memes", href: "/crypto/memes", label: "Meme coins", active: active === "memes" },
+        { key: "mainstream", href: "/crypto", label: "Major coins", active: active === "mainstream" },
       ]}
     />
   );

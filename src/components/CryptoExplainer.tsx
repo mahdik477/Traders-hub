@@ -125,8 +125,7 @@ export default function CryptoExplainer() {
   return (
     <section
       aria-labelledby="crypto-explainer-heading"
-      className={`${styles.tone} ${styles.rows} mt-6`}
-      data-tone="ivory"
+      className={`${styles.sheet} ${styles.rows} mt-12`}
     >
       <h2 id="crypto-explainer-heading" className={styles.rowsTitle}>
         What crypto is

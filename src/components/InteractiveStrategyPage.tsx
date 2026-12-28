@@ -8,7 +8,7 @@ import SaveButton from "@/components/SaveButton";
 import TrackView from "@/components/TrackView";
 import MarkDoneButton from "@/components/MarkDoneButton";
 import { PlayIcon } from "@/components/icons";
-import StrategyDrawing, { STRATEGY_TONES } from "@/components/blocks/StrategyDrawing";
+import StrategyDrawing from "@/components/blocks/StrategyDrawing";
 import blocks from "@/components/blocks/blocks.module.css";
 import {
   STRATEGY_CATEGORY_LABELS,
@@ -91,7 +91,7 @@ export default function InteractiveStrategyPage({
       <StrategyBackLink />
       <TrackView kind="strategy" id={s.slug} />
 
-      <header className={`${blocks.tone} ${blocks.hero}`} data-tone={STRATEGY_TONES[s.category]}>
+      <header className={`${blocks.sheet} ${blocks.hero}`}>
         <div className="min-w-0">
           <h1 className={blocks.heroTitle}>{s.name}</h1>
           <p className={blocks.heroFacts}>
@@ -100,6 +100,12 @@ export default function InteractiveStrategyPage({
             {STRATEGY_DIFFICULTY_LABELS[s.difficulty]}
             <br />
             {STRATEGY_EXECUTION_LABELS[s.executionType]}
+            {s.controversyFlag && (
+              <>
+                <br />
+                Debated: not everyone agrees this method works
+              </>
+            )}
           </p>
         </div>
         <StrategyDrawing slug={s.slug} />

@@ -202,8 +202,6 @@ export default function MyHub({
                 href: `/learn/${t.slug}`,
                 label: t.shortTitle,
                 note: learnDoneSet.has(t.slug) ? "Done" : i === nextTopicIndex ? "Up next" : undefined,
-                // Colour fills in as lessons are finished.
-                tone: learnDoneSet.has(t.slug) || i === nextTopicIndex ? t.tone : "ink",
               }))}
             />
             <div className="mt-4 flex flex-wrap items-center gap-3">

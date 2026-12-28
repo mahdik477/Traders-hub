@@ -5,7 +5,6 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, useMemo, useState } from "react";
 import SaveButton from "@/components/SaveButton";
 import Blocks from "@/components/blocks/Blocks";
-import type { Tone } from "@/components/blocks/tones";
 import ToolLogo from "@/components/ToolLogo";
 import {
   TOOL_CATEGORY_LABELS,
@@ -14,18 +13,6 @@ import {
   type ToolCategory,
   type ToolView,
 } from "@/lib/tool-types";
-
-const TONES: Record<ToolCategory, Tone> = {
-  charting: "ivory",
-  indicators: "gold",
-  backtesting: "umber",
-  journals: "stone",
-  automation: "ochre",
-  vps: "sand",
-  "market-data": "bronze",
-  copiers: "gold",
-  wallets: "stone",
-};
 
 export default function ToolDirectory({ tools }: { tools: ToolView[] }) {
   return (
@@ -98,7 +85,6 @@ function Directory({ tools, initialQuery }: { tools: ToolView[]; initialQuery: s
         items={TOOL_CATEGORY_ORDER.filter((id) => (counts.get(id) ?? 0) > 0).map((id) => ({
           key: id,
           label: TOOL_CATEGORY_LABELS[id],
-          tone: TONES[id],
           active: activeCategory === id,
           onClick: () => updateCategory(activeCategory === id ? "all" : id),
         }))}

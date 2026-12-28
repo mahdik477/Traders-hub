@@ -29,7 +29,7 @@ const faqs = [
 export default function ToolsPage() {
   return (
     <>
-      <SectionTop title={section.title} facts={[`${tools.length} tools`]} />
+      <SectionTop title={section.title} fact="Charts, backtesting, hosting" />
 
       <p className="meta mt-4 max-w-2xl">
         Descriptions are in our own words. Prices are copied from each provider&apos;s site on the date

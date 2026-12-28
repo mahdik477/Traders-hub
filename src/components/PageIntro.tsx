@@ -3,8 +3,7 @@ import Link from "next/link";
 import { ChevronLeftIcon } from "@/components/icons";
 
 // The top of every page that is not a section page (those use
-// blocks/SectionTop): an optional back link, one big plain title under a gold
-// rule, and a short line of facts when the page needs one. Server component.
+// blocks/SectionTop): an optional back link, one big plain title, and a short line of facts when the page needs one. Server component.
 export default function PageIntro({
   title,
   lede,
@@ -23,7 +22,7 @@ export default function PageIntro({
           {back.label}
         </Link>
       )}
-      <div className="border-t-[3px] border-[var(--color-gold)] pt-5 sm:pt-6">
+      <div className="pt-2">
         <h1 className="big-title">{title}</h1>
         {lede && <div className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{lede}</div>}
       </div>

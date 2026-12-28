@@ -1,18 +1,4 @@
-import type { StrategyCategory } from "@/lib/strategy-types";
-import type { Tone } from "./tones";
 import styles from "./blocks.module.css";
-
-/** One colour per strategy style, the same on the filter blocks, the cards and the page header. */
-export const STRATEGY_TONES: Record<StrategyCategory, Tone> = {
-  trend_following: "gold",
-  mean_reversion: "umber",
-  breakout: "ochre",
-  price_action: "ivory",
-  momentum: "bronze",
-  volume_order_flow: "sand",
-  market_structure: "stone",
-  quantitative: "ink",
-};
 
 // What each strategy looks for, drawn on a 320 x 120 sheet. Shapes only: no
 // real prices and no result.
@@ -177,7 +163,7 @@ function MarkShape({ mark }: { mark: Mark }) {
   if ("second" in mark) return <path d={mark.second} className={styles.second} />;
   if ("dash" in mark) return <path d={mark.dash} className={styles.dash} />;
   if ("area" in mark) return <path d={mark.area} className={styles.zone} />;
-  if ("dots" in mark) return split(mark.dots).map(([x, y]) => <circle key={`${x} ${y}`} cx={x} cy={y} r="5.5" className={styles.solid} />);
+  if ("dots" in mark) return split(mark.dots).map(([x, y]) => <circle key={`${x} ${y}`} cx={x} cy={y} r="5.5" className={styles.dot} />);
   if ("text" in mark)
     return split(mark.text).map(([x, y, ...words]) => (
       <text key={`${x} ${y}`} x={x} y={y}>
@@ -187,8 +173,8 @@ function MarkShape({ mark }: { mark: Mark }) {
   if ("candles" in mark)
     return split(mark.candles).map(([x, high, top, bottom, low, way]) => (
       <g key={x}>
-        <rect x={Number(x) + 10.5} y={high} width="3" height={Number(low) - Number(high)} className={styles.solid} />
-        <rect x={x} y={top} width="24" height={Number(bottom) - Number(top)} className={way === "u" ? styles.pop : styles.solid} />
+        <path d={`M${Number(x) + 12} ${high}V${low}`} className={styles.up} />
+        <rect x={x} y={top} width="24" height={Number(bottom) - Number(top)} className={way === "u" ? styles.up : styles.down} />
       </g>
     ));
   const [list, look] = "bars" in mark ? [mark.bars, styles.solid] : "pops" in mark ? [mark.pops, styles.pop] : [mark.zone, styles.zone];

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function StartHerePage() {
   return (
     <>
-      <SectionTop title="Start here" facts={["Free"]} />
+      <SectionTop title="Start here" fact="Free" />
       <StartHerePath />
       <p className="meta mt-6 max-w-2xl">
         Markets involve real risk of loss. See the{" "}

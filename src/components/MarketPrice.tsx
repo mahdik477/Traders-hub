@@ -5,7 +5,8 @@ import PriceChart from "@/components/PriceChart";
 import type { SignalMarket } from "@/lib/signal-group-types";
 import type { MarketQuote, PricePayload } from "@/lib/market-quote-types";
 
-const PLACEHOLDER = [42, 44, 43, 46, 45, 47, 46, 49, 48, 50, 49, 51, 50, 52];
+/** Shown while a price loads. It goes sideways: a climbing line would read as gains. */
+const PLACEHOLDER = [46, 48, 45, 47, 50, 47, 44, 46, 49, 47, 45, 48, 46, 47];
 
 const TICKER: Record<SignalMarket, string> = {
   gold: "XAU/USD",

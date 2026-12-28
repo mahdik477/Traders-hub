@@ -5,14 +5,11 @@ import {
   BROKER_CATEGORY_PATHS,
   type BrokerCategory,
 } from "@/lib/broker-types";
-import type { Tone } from "@/components/blocks/tones";
 
-const TONES: Record<BrokerCategory, Tone> = { cfd: "gold", stocks: "ivory", crypto: "ochre" };
-
-/** The three kinds of broker, each a colour block, and the question finder. */
+/** The three kinds of broker, and the question finder. */
 export default function BrokerCategoryNav({ active }: { active: BrokerCategory }) {
   return (
-    <div className="mt-2 grid grid-cols-1 gap-2 lg:grid-cols-[3fr_1fr]">
+    <div className="mt-2 grid grid-cols-1 lg:grid-cols-[3fr_1fr] lg:gap-10">
       <Blocks
         label="Broker types"
         cols={3}
@@ -20,14 +17,13 @@ export default function BrokerCategoryNav({ active }: { active: BrokerCategory }
           key: id,
           href: BROKER_CATEGORY_PATHS[id],
           label: BROKER_CATEGORY_LABELS[id],
-          tone: TONES[id],
           active: id === active,
         }))}
       />
       <Blocks
         label="Broker finder"
         cols={1}
-        items={[{ key: "find", href: "/brokers/find-my-broker", label: "Find my broker", note: "A few questions", tone: "umber" }]}
+        items={[{ key: "find", href: "/brokers/find-my-broker", label: "Find my broker", note: "A few questions" }]}
       />
     </div>
   );

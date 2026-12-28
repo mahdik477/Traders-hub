@@ -1,13 +1,11 @@
 // The "New to trading? Start here" guided path: Learn → Strategies → Funded
-// Accounts. One ordered list, read by the /start-here page and the homepage
-// band, so the two never drift apart. Browser-safe.
+// Accounts. One ordered list for the /start-here page. Browser-safe.
 //
 // Steps that map onto something a visitor can mark as done (a Learn topic,
 // a strategy quiz) carry a progress key; the rest are "go and look" steps.
 
 import { LEARN_TOPICS } from "./learn-topics";
 import type { ProgressKind } from "./progress-store";
-import type { Tone } from "@/components/blocks/tones";
 
 export type PathStep = {
   title: string;
@@ -19,7 +17,6 @@ export type PathStep = {
 
 export type PathStage = {
   id: "learn" | "practice" | "funded";
-  tone: Tone;
   title: string;
   blurb: string;
   href: string;
@@ -36,7 +33,6 @@ const FIRST_STRATEGIES = [
 export const START_HERE_PATH: PathStage[] = [
   {
     id: "learn",
-    tone: "ivory",
     title: "Learn the basics",
     blurb: "Free. No account needed.",
     href: "/learn",
@@ -48,7 +44,6 @@ export const START_HERE_PATH: PathStage[] = [
   },
   {
     id: "practice",
-    tone: "gold",
     title: "Practise on a chart",
     blurb: "Made-up prices, then a short quiz.",
     href: "/strategies",
@@ -61,7 +56,6 @@ export const START_HERE_PATH: PathStage[] = [
   },
   {
     id: "funded",
-    tone: "umber",
     title: "Understand funded accounts",
     blurb: "Prop firms charge a fee for a test. Check the rules before you pay.",
     href: "/funded-accounts",

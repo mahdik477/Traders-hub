@@ -10,7 +10,6 @@ import EdgeFade from "@/components/EdgeFade";
 import Picker from "@/components/Picker";
 import FilterPanel from "@/components/FilterPanel";
 import SectionTop from "@/components/blocks/SectionTop";
-import type { Tone } from "@/components/blocks/tones";
 import blocks from "@/components/blocks/blocks.module.css";
 import SaveButton from "@/components/SaveButton";
 import SignalGroupBonusNote from "@/components/SignalGroupBonusNote";
@@ -56,17 +55,6 @@ const HINT: Record<SignalMarket, string> = {
   crypto: "Digital currencies like Bitcoin and Ethereum.",
   oil: "Trading the price of crude oil.",
   "stocks-options": "Shares in single companies, and contracts on them.",
-};
-
-/** Block colour and chart line of each market. Decoration, not a score. */
-const LOOK: Record<SignalMarket, { tone: Tone; line: string }> = {
-  gold: { tone: "gold", line: "#1a1408" },
-  "forex-majors": { tone: "ivory", line: "#1a1408" },
-  "forex-minors": { tone: "umber", line: "#e9b949" },
-  indices: { tone: "stone", line: "#1a1408" },
-  crypto: { tone: "ochre", line: "#1a1408" },
-  oil: { tone: "ink", line: "#e9b949" },
-  "stocks-options": { tone: "bronze", line: "#e9b949" },
 };
 
 type SortKey = "random" | "name" | "members";
@@ -161,7 +149,7 @@ function Stage({ groups }: { groups: SignalGroupView[] }) {
   useEffect(() => {
     if (skipScroll.current) return;
     skipScroll.current = true;
-    // Scroll so the room's eyebrow sits just under the sticky header. The
+    // Scroll so the room's heading sits just under the sticky header. The
     // header's height changes with the breakpoint (its nav wraps onto a
     // second row on phones) and with the visitor's font size, so measure it
     // instead of guessing with a scroll-margin class. Wait a frame so the
@@ -231,7 +219,7 @@ function Stage({ groups }: { groups: SignalGroupView[] }) {
       <section>
         <div key="sg-lead">
           {landing ? (
-            <SectionTop title="Signal Groups" facts={[`${groups.length} groups`, "On Telegram", "Results not checked"]} />
+            <SectionTop title="Signal Groups" fact="Trade ideas on Telegram. Results not checked." />
           ) : (
             <button
               type="button"
@@ -289,8 +277,7 @@ function Stage({ groups }: { groups: SignalGroupView[] }) {
                 <button
                   key={id}
                   type="button"
-                  data-tone={LOOK[id].tone}
-                  className={`${blocks.tone} sg-tile sg-block sg-in sg-area-${id}`}
+                  className={`${blocks.sheet} sg-tile sg-block sg-in sg-area-${id}`}
                   style={{ animationDelay: `${index * 70}ms` }}
                   onClick={() => commit({ ...room, market: id, page: 1, panel: null }, true)}
                 >
@@ -299,7 +286,7 @@ function Stage({ groups }: { groups: SignalGroupView[] }) {
                     <span className="sg-tile-hint">{HINT[id]}</span>
                     <QuoteLine id={id} quote={quotes?.quotes[id]} variant={id === "gold" ? "hero" : "small"} />
                   </span>
-                  <TileChart quote={quotes?.quotes[id]} color={LOOK[id].line} variant={id === "gold" ? "hero" : "small"} />
+                  <TileChart quote={quotes?.quotes[id]} color="#e8c56a" variant={id === "gold" ? "hero" : "small"} />
                 </button>
               ))}
             </div>
@@ -323,9 +310,9 @@ function Stage({ groups }: { groups: SignalGroupView[] }) {
         <section ref={resultsRef} aria-labelledby="sg-results-heading" className="mt-8">
           {/* The count sits right after the heading, not pushed to the far edge. */}
           <div className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-            <h2 id="sg-results-heading" className="sg-display text-3xl sm:text-4xl">
+            <h1 id="sg-results-heading" className="sg-display text-3xl sm:text-4xl">
               {room.savedOnly ? "Saved groups" : room.market === "all" ? "Search" : SHORT[room.market]}
-            </h2>
+            </h1>
             <p className="readout">
               {filtered.length === 0
                 ? "0 groups"

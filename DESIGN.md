@@ -15,15 +15,15 @@ listing data files are never touched by design work.
 
 ## Homepage (Dec 2026)
 
-The homepage (`src/app/page.tsx`, `src/components/home/`) is a big barred
-"TolaTrade" on its own, one search line, a map of all eight sections (each tile is
-one big link), then one big block per section in the same order, already open.
-Nothing is hidden behind a click and nothing changes by itself: an accordion
-and a flipping board were both tried and dropped. Square corners, flat colour,
-huge numbers. **No slogans or intro sentences:** only names, numbers, facts
-and required notes. On the map no section is given more room than
-another. Older notes below about the homepage (aurora, search box) describe
-the previous version.
+The homepage (`src/app/page.tsx`, `src/components/home/`) is the site name in
+plain gold over a quiet, made-up candlestick chart, one search line with a
+Start here button, a plain list of all eight sections, then each section in the
+same order with something from it already open. One dark background; gold only
+for the name, drawings, links and buttons. **No filled colour boxes, no listing
+counts, no slogans or intro sentences.** Nothing is hidden behind a click and
+nothing changes by itself. The striped full-width name and the coloured tiles
+with huge numbers were dropped: they looked unprofessional. Older notes below
+about the homepage (aurora, search box) describe an earlier version.
 
 ## Numbers and icons (Dec 2026)
 
@@ -32,18 +32,18 @@ beside headings, cards or list items: both read as template design. Keep
 numbers that say something (prices, counts, minutes, progress) and icons that
 do a job (close, search, back, open/shut, save, the phone menu). Use plain
 bold type, a firm's own logo, or real data instead. A plain list of text
-was tried on Learn and was too basic: carry the homepage's scale and colour
-blocks through instead, with a drawing of what the thing teaches or does. Learn
+was tried on Learn and was too basic: use a drawing of what the thing teaches or does. Learn
 (`src/components/learn/learn.module.css`, `LessonDrawing.tsx`) is the example.
 
-Every section page uses the same three pieces from `src/components/blocks/`:
-`SectionTop` (barred gold section name + the section's overall total, the only count on the page), `Blocks` (a row
-of flat colour blocks that are links, tabs or filters; names only, no counts) and, on strategies,
-`StrategyDrawing` (one drawing per strategy). Colours come from the `Tone`
-classes in `blocks.module.css`. Corners inside `<main>` are square and flat:
-the rules are at the end of `globals.css`. The homepage opts out with
-`data-home` because it has its own stylesheet. Notes below about rounded
-corners, gold corner glows, eyebrows and icon chips describe the old look.
+Every other page follows the homepage, with three pieces from
+`src/components/blocks/`: `SectionTop` (the section's name in plain gold over the
+homepage's made-up candles, one line of facts), `Blocks` (a plain list of names
+under hairlines, used as links, tabs or filters; the chosen one turns gold) and,
+on strategies, `StrategyDrawing` (one drawing per strategy). One dark
+background, no filled colour boxes, no listing counts. Cards are flat with a
+hairline border and 8px corners; the rules are at the end of `globals.css`.
+Loading charts go sideways, never up. Notes below about corner glows, eyebrows
+and icon chips describe an older look.
 
 ## 1. The three directions we considered
 
@@ -207,8 +207,8 @@ feature rows, not for dense card grids.
 
 ### Detail pages — reference `src/app/funded-accounts/[firm]/page.tsx`, `src/components/CourseDetail.tsx`
 - `back-link` (← Back to …) first.
-- Hero panel: `detail-hero rounded-2xl border bg-surface p-6` with a gold
-  top line, logo tile (56–96px), `page-title`, tagline in
+- Hero panel: `detail-hero rounded-2xl border bg-surface p-6` flat with a
+  hairline border, logo tile (56–96px), `page-title`, tagline in
   `text-muted`, a `pill`/`badge` row, and the action cluster on the right
   (Save label button + Visit). Under it, a 3-up stat strip
   (`grid grid-cols-3 gap-px bg-border` with `eyebrow` + value cells).
@@ -318,12 +318,12 @@ Plain classes at the end of `globals.css`. Reference pages:
 | `kit-panel` | The lit surface: border, 1rem radius, a hair of gold on the top edge. Use for cards, filter forms, asides. |
 | `listing-card` | Add to a `kit-panel` card in a grid: gold top hairline that brightens on hover/focus; `is-selected` when chosen for compare. |
 | `stat-strip` / `stat-cell` / `stat-value` | A row of 2–4 facts with mono figures (add `grid-cols-N`). |
-| `seg` / `seg-btn` / `seg-count` | Segmented switch for 2–4 exclusive views; state via `aria-pressed`. |
+| `seg` / `seg-btn` | Segmented switch for 2–4 exclusive views; state via `aria-pressed`. |
 | `seg-toggle` (+ `is-on`) | A checkbox drawn as a pill. |
 | `btn-soft` | Gold-tinted button for actions repeated down a grid; turns solid gold on card hover. `btn-primary` stays one-per-view. |
 | `readout` | Mono uppercase caption ("STEP 1", "29 OF 29 FIRMS MATCH"). |
 | `firm-step` | A 56px link row inside a "Next steps" panel. |
-| `PageIntro` (component) | The top of every page: back link, gold line, title, one-line lede. |
+| `PageIntro` (component) | The top of every page: back link, title, one-line lede. |
 
 Page rhythm: `PageIntro` → tools/notes → switch + filter panel → card grid
 (`gap-4`, 1/2/3 columns) → collapsed extras. Detail pages: hero panel with

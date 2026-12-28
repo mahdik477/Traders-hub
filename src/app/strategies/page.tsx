@@ -15,7 +15,7 @@ export default function StrategiesPage() {
     <div>
       <SectionTop
         title={section.title}
-        facts={[`${strategies.length} strategies`, "Chart and quiz in each"]}
+        fact="Practice charts and quizzes"
       />
 
       <div id="browse" className="mt-4 scroll-mt-20">

@@ -16,23 +16,21 @@ export const metadata: Metadata = {
 };
 
 export default function LearnPage() {
-  const minutes = LEARN_TOPICS.reduce((sum, topic) => sum + topic.readMinutes, 0);
   return (
     <div>
-      <SectionTop title={section.title} facts={[`${LEARN_TOPICS.length} free lessons`, `${minutes} minutes in total`]} />
+      <SectionTop title={section.title} fact="Free lessons" />
 
       <ProgressSummary kind="learn" ids={LEARN_TOPICS.map((t) => t.slug)} noun="lessons" className="mt-4" hideWhenEmpty />
 
-      <ol className={styles.tiles}>
+      <ol className={`${blocks.sheet} ${styles.tiles}`}>
         {LEARN_TOPICS.map((topic) => (
-          <li key={topic.slug} className={`${blocks.tone} ${styles.tile}`} data-tone={topic.tone}>
+          <li key={topic.slug} className={styles.tile}>
             <LessonDrawing slug={topic.slug} />
             <h2 className={styles.name}>
               <Link href={`/learn/${topic.slug}`}>{topic.title}</Link>
             </h2>
             <p className={styles.covers}>{topic.covers}</p>
-            <p className={styles.time}>
-              {topic.readMinutes} min
+            <p className={styles.done}>
               <DoneTick kind="learn" id={topic.slug} />
             </p>
           </li>

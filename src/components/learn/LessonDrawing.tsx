@@ -1,14 +1,13 @@
 import styles from "./learn.module.css";
 
 // One drawing per lesson, showing something that lesson teaches. Every price
-// is made up. Colours come from the block it sits on: --fg for lines and
-// text, --pop for the part to notice.
+// is made up. Grey for the plain part, gold for the part to notice.
 
 function Candle({ x, high, top, bottom, low, up }: { x: number; high: number; top: number; bottom: number; low: number; up: boolean }) {
   return (
     <g>
-      <rect x={x + 14} y={high} width="4" height={low - high} className={styles.ink} />
-      <rect x={x} y={top} width="32" height={bottom - top} className={up ? styles.pop : styles.ink} />
+      <path d={`M${x + 16} ${high}V${low}`} className={styles.up} />
+      <rect x={x} y={top} width="32" height={bottom - top} className={up ? styles.up : styles.down} />
     </g>
   );
 }
@@ -20,8 +19,8 @@ const DRAWINGS: Record<string, React.ReactNode> = {
       <text x="0" y="72" className={styles.huge}>EUR/USD</text>
       <rect x="0" y="100" width="150" height="50" className={styles.ink} />
       <rect x="156" y="100" width="164" height="50" className={styles.pop} />
-      <text x="14" y="132" className={styles.onInk}>1 euro</text>
-      <text x="170" y="132" className={styles.label}>1.0850 dollars</text>
+      <text x="14" y="132" className={styles.label}>1 euro</text>
+      <text x="170" y="132" className={styles.onGold}>1.0850 dollars</text>
     </>
   ),
   // 10:1 leverage: one tenth of the position is your own money.
@@ -95,7 +94,7 @@ const DRAWINGS: Record<string, React.ReactNode> = {
   "trading-psychology": (
     <>
       <path d="M0 132L40 126L72 112L100 116L134 84L160 72L196 26L214 34L240 82L262 74L290 122L320 128" className={styles.line} />
-      <circle cx="196" cy="26" r="11" className={styles.ink} />
+      <circle cx="196" cy="26" r="9" className={styles.dot} />
       <text x="178" y="24" textAnchor="end" className={styles.label}>Bought on FOMO</text>
     </>
   ),
@@ -105,7 +104,7 @@ const DRAWINGS: Record<string, React.ReactNode> = {
       <text x="0" y="16" className={styles.small}>Buy</text>
       <text x="0" y="50" className={styles.big}>1.0852</text>
       <rect x="0" y="64" width="320" height="26" className={styles.pop} />
-      <text x="10" y="82" className={styles.small}>Spread: 2 pips</text>
+      <text x="10" y="82" className={styles.onGold}>Spread: 2 pips</text>
       <text x="0" y="112" className={styles.small}>Sell</text>
       <text x="0" y="146" className={styles.big}>1.0850</text>
     </>

@@ -157,17 +157,17 @@ body {
   font-family: var(--font-heading);
   font-size: clamp(2.25rem, 1.5rem + 2.4vw, 4.5rem);
   line-height: 1.02;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.04em;
 }
 
-/* The title of a page without a gold-bar name (PageIntro). */
+/* The title of a page without a gold name (PageIntro). */
 @utility big-title {
   max-width: 20ch;
   font-family: var(--font-heading);
   font-size: clamp(2.5rem, 1.4rem + 3.6vw, 5.25rem);
   line-height: 0.98;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.05em;
   text-wrap: balance;
 }
@@ -177,7 +177,7 @@ body {
   font-family: var(--font-heading);
   font-size: clamp(1.875rem, 1.3rem + 1.8vw, 3.25rem);
   line-height: 1;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.045em;
 }
 
@@ -185,7 +185,7 @@ body {
   font-family: var(--font-heading);
   font-size: 1.5rem;
   line-height: 1.15;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.03em;
   @media (width >= 64rem) {
     font-size: clamp(1.625rem, 1.05rem + 0.9vw, 2.4rem);
@@ -1807,13 +1807,6 @@ body:has(.explore-sheet[open]) {
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-gold-fill) 45%, transparent);
 }
 
-.seg-count {
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.75rem;
-  font-weight: 500;
-  opacity: 0.75;
-}
-
 /* A labelled on/off switch drawn as a pill ("Only show differences"). */
 .seg-toggle {
   display: inline-flex;
@@ -3032,107 +3025,76 @@ body:has(.explore-sheet[open]) {
 }
 
 /* ==========================================================================
-   Square corners and flat colour, as on the homepage. Everything inside
-   <main> except the homepage, which has its own stylesheet. The header,
-   menus and dialogs outside <main> keep their round corners.
+   The homepage's look for every other page: flat dark cards with a hairline
+   and small round corners. Gold is for links, prices and what is chosen.
    ========================================================================== */
-main:not(:has([data-home])) {
-  --radius-sm: 0px;
-  --radius-md: 0px;
-  --radius-lg: 0px;
-  --radius-xl: 0px;
-  --radius-2xl: 0px;
-  --radius-3xl: 0px;
+main {
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 8px;
+  --radius-xl: 8px;
+  --radius-2xl: 8px;
+  --radius-3xl: 8px;
+  --color-surface: #0d0c0a;
+  --color-border: #2f2a21;
 }
-
-main:not(:has([data-home]))
+main
   :is(
-    .btn, .badge, .pill, .field, .rounded, .rounded-full, .our-choice-badge, .choice-shell, .kit-panel, .stat-strip, .seg,
-    .seg-btn, .seg-toggle, .firm-step, .picker-trigger, .picker-trigger-search, .cmp-head, .cmp-same-tag, .cmp-bar, .avatar-gold,
-    .sg-tile, .sg-search, .sg-monogram, .sg-sheet-body
+    .btn, .field, .our-choice-badge, .choice-shell, .kit-panel, .stat-strip, .seg, .seg-toggle, .firm-step,
+    .picker-trigger, .picker-trigger-search, .cmp-head, .avatar-gold, .sg-card, .sg-search, .sg-monogram
   ) {
-  border-radius: 0;
+  border-radius: 8px;
+}
+main :is(.badge, .pill, .seg-btn) {
+  border-radius: 6px;
 }
 
-/* Cards: flat, with the homepage's gold rule on top. */
-main .kit-panel,
-main .lift-card.bg-surface,
-main .lift-card.bg-surface:not(:hover) {
+main :is(.kit-panel, .listing-card, .sg-card, .tool-card, .broker-card, .detail-hero, .lift-card.bg-surface) {
+  border: 1px solid var(--color-border);
   background: var(--color-surface);
   box-shadow: none;
 }
-
-main .listing-card,
-main .sg-card,
-main .tool-card,
-main .broker-card {
-  border-width: 3px 0 0;
-  border-color: var(--color-gold);
-}
-
 main .listing-card::before {
   content: none;
 }
-
-main .listing-card:hover,
-main .listing-card.is-selected,
-main .sg-card:hover,
-main .tool-card:hover,
-main .broker-card:hover {
-  background: var(--color-surface-2);
+main :is(.listing-card, .sg-card, .tool-card, .broker-card, .lift-card.bg-surface):hover {
+  border-color: #7d682f;
   box-shadow: none;
   transform: none;
 }
-/* Picked for comparison: a full gold outline, not just the top line. */
+/* Picked for comparison. */
 main .listing-card.is-selected {
-  outline: 2px solid var(--color-gold);
-  outline-offset: -2px;
-}
-
-main .detail-hero {
-  border-width: 3px 0 0;
   border-color: var(--color-gold);
-  background: var(--color-surface);
-  box-shadow: none;
+  outline: 1px solid var(--color-gold);
 }
 
-/* Market blocks take their colours from a tone (blocks.module.css). */
+/* Markets and coins: a name, a price and a gold line, no box. */
 main .sg-tile {
+  --sg-ink: #e8c56a;
   border: 0;
-  border-top: 3px solid var(--sg-ink, var(--color-gold));
-  background: var(--color-surface);
+  border-top: 1px solid #2f2a21;
+  border-radius: 0;
+  background: none;
+  padding: 1.25rem 0 0;
 }
 main .sg-tile:hover {
+  border-color: #e8c56a;
   box-shadow: none;
+  transform: none;
+}
+main .sg-tile:hover .sg-display {
+  color: #e8c56a;
 }
 main .sg-tile-copy {
   padding-right: 0;
 }
-main .sg-tile.sg-block {
-  border: 0;
-  background: var(--tone);
-  color: var(--fg);
+main .sg-tile-chart {
+  margin: 0.7rem 0 0;
 }
-main .sg-tile.sg-block:hover {
-  filter: brightness(1.09);
-}
-main .sg-tile.sg-block:focus-visible {
-  outline: 3px solid var(--fg);
-  outline-offset: -7px;
-}
-main .sg-block .sg-display {
-  font-weight: 700;
-  letter-spacing: -0.045em;
-}
-main .sg-block :is(.sg-tile-hint, .sg-ticker, .sg-quote-hold, .sg-quote-note) {
-  color: var(--sub);
-}
-/* Up and down read by their sign; one ink keeps them legible on every tone. */
-main .sg-block :is(.sg-change, .sg-quote-price) {
-  color: var(--fg);
-  animation: none;
+main .sg-gallery {
+  gap: 2.5rem;
 }
 main .sg-search {
-  background: var(--color-surface);
+  background: #131210;
   backdrop-filter: none;
 }
