@@ -8,6 +8,7 @@ import {
   Bookmark,
   BookOpen,
   Compass,
+  Crown,
   GraduationCap,
   Home,
   Landmark,
@@ -59,6 +60,7 @@ const EXPLORE_LINKS: NavLink[] = [
     .map((s) => ({ href: `/${s.slug}`, label: s.title, icon: SECTION_ICONS[s.slug] ?? LayoutGrid })),
   { href: "/deals", label: "Deals", icon: Tag },
   { href: "/glossary", label: "Glossary", icon: BookOpen },
+  { href: "/pro", label: "Pro", icon: Crown },
 ];
 
 function tabClass(active: boolean) {
