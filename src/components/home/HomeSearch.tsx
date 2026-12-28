@@ -14,7 +14,7 @@ export default function HomeSearch() {
       aria-keyshortcuts="Control+K Meta+K"
     >
       <SearchIcon className={styles.searchIcon} />
-      Search
+      <span>Search firms, brokers, courses…</span>
     </button>
   );
 }
