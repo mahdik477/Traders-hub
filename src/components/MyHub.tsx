@@ -418,7 +418,7 @@ export default function MyHub({
 
         {/* ---- Account column ------------------------------------------- */}
         <aside className="space-y-4 lg:sticky lg:top-28 lg:self-start">
-          {signedIn && <ProPanel />}
+          <ProPanel />
           {signedIn && (
             <div className="kit-panel p-5">
               <p className="font-semibold text-foreground">

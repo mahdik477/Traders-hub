@@ -8,14 +8,13 @@ import { PRO_NAME } from "@/lib/pro/plan";
 export const longDate = (iso: string) =>
   new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 
-/** My Hub: the plan someone is on. Hidden until Pro is on sale, unless they already have billing. */
+/** My Hub: the plan someone is on, or a way to see Pro. Shown to everyone, signed in or not. */
 export default function ProPanel() {
   const { ready, open, pro, hasBilling, paymentProblem, renewsAt, endsAt, testMode } = usePro();
-  if (!ready || (!open && !hasBilling)) return null;
 
   return (
-    <section aria-label="Your plan" className="kit-panel p-5">
-      <p className="font-semibold text-foreground">{pro ? PRO_NAME : "Free account"}</p>
+    <section aria-label={PRO_NAME} className="kit-panel p-5">
+      <p className="font-semibold text-foreground">{ready && !pro ? "Free account" : PRO_NAME}</p>
       {pro ? (
         <>
           {paymentProblem && (
@@ -27,14 +26,15 @@ export default function ProPanel() {
           {renewsAt && !paymentProblem && <p className="meta mt-2">Next payment on {longDate(renewsAt)}.</p>}
         </>
       ) : (
-        open && (
-          <Link href="/pro" className="btn btn-primary mt-3 w-full">
+        <>
+          {ready && !open && <p className="meta mt-2">{PRO_NAME} isn&apos;t on sale yet.</p>}
+          <Link href="/pro" className={`btn mt-3 w-full ${open ? "btn-primary" : "btn-outline"}`}>
             See {PRO_NAME}
           </Link>
-        )
+        </>
       )}
       {hasBilling && <ManageBilling className="mt-3 w-full" />}
-      {testMode && <p className="meta mt-3">Test mode: no real money is taken.</p>}
+      {testMode && (open || hasBilling) && <p className="meta mt-3">Test mode: no real money is taken.</p>}
     </section>
   );
 }

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
+import { PRO_NAME } from "@/lib/pro/plan";
 import ProTag from "@/components/pro/ProTag";
 import { usePro } from "@/components/pro/ProProvider";
 
@@ -109,9 +110,9 @@ export default function ProfileMenu() {
             My Hub
             {pro && <ProTag className="ml-auto" />}
           </Link>
-          {proOpen && !pro && (
+          {!pro && (
             <Link role="menuitem" href="/pro" className="flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-accent hover:bg-surface-2">
-              Get Pro
+              {proOpen ? "Get Pro" : PRO_NAME}
             </Link>
           )}
           <Link role="menuitem" href="/privacy" className="flex min-h-11 items-center rounded-lg px-3 text-sm text-muted hover:bg-surface-2 hover:text-foreground">
