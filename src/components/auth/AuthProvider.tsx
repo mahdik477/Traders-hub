@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { SupabaseClient, User } from "@supabase/supabase-js";
+import { deleteAccount } from "@/lib/delete-account";
 import { loadSupabaseBrowser } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import AgeConfirmModal from "@/components/auth/AgeConfirmModal";
@@ -132,8 +133,7 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
   // just signed out, so we never keep a child's email address.
   const declineAge = useCallback(async () => {
     if (supabase) {
-      const { error } = await supabase.rpc("delete_my_account");
-      if (error) throw error;
+      if ((await deleteAccount(supabase)) !== "deleted") throw new Error("account not deleted");
     }
     await signOut();
   }, [supabase, signOut]);
