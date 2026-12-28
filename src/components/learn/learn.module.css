@@ -1,43 +1,55 @@
-/* Learn: one drawing beside a plain list of the lessons, like the homepage's
-   Learn section. Each lesson page has its own drawing. The page top and the
-   line colours live in blocks.module.css. */
+/* Learn: the lessons in three groups, no pictures. The interest comes from
+   type, spacing and gold. Each lesson page has its own drawing. The page top
+   and the line colours live in blocks.module.css. */
 
-.index {
+.groups {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
-  gap: 32px clamp(48px, 7vw, 130px);
+  gap: clamp(48px, 5vw, 80px);
 }
-.picture {
-  max-width: 360px;
-  padding-top: 24px;
+.group h2 {
+  font: 600 clamp(30px, 2.9vw, 48px) / 1.05 var(--font-heading);
+  letter-spacing: -0.04em;
 }
-.lessons a {
+.group ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+.group ol > li {
+  position: relative;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  min-height: 84px;
-  padding: 16px 0;
-  border-top: 1px solid var(--line);
-  transition: border-color 0.2s;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 176px;
+  padding: 24px;
 }
-.lessons b {
-  display: block;
-  font: 600 clamp(20px, 1.7vw, 27px) / 1.15 var(--font-heading);
+.group h3 {
+  font: 600 clamp(21px, 1.8vw, 28px) / 1.14 var(--font-heading);
   letter-spacing: -0.03em;
-}
-.lessons small {
-  display: block;
-  margin-top: 5px;
-  font-size: 15px;
-  line-height: 1.4;
-  color: var(--sub);
-}
-.lessons a:hover {
-  border-color: #e8c56a;
-}
-.lessons a:hover b {
+  text-wrap: balance;
   color: #e8c56a;
+}
+/* The link's own box is stretched over the card. */
+.group h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.group h3 a:focus-visible {
+  outline: none;
+}
+.group h3 a:focus-visible::after {
+  border-radius: 8px;
+  outline: 2px solid #e8c56a;
+  outline-offset: 2px;
+}
+.group li p {
+  margin-top: auto;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #cfc6b8;
 }
 
 /* ---- Drawings ---- */
@@ -160,14 +172,19 @@
   letter-spacing: -0.03em;
 }
 
+@media (max-width: 1023px) {
+  .group ol {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .group ol > li {
+    min-height: 0;
+    padding: 20px;
+  }
+}
 @media (max-width: 767px) {
-  .index,
   .hero {
     grid-template-columns: minmax(0, 1fr);
-  }
-  /* On a phone the lessons come first. */
-  .picture {
-    display: none;
   }
 }
 @media (max-width: 599px) {
@@ -176,7 +193,6 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .lessons a,
   .near a {
     transition: none;
   }
