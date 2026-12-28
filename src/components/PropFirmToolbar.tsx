@@ -22,7 +22,7 @@ export default function PropFirmToolbar({
 }) {
   if (slim) {
     return (
-      <nav aria-label="Prop firm tools" className="nav-scroll overflow-x-auto">
+      <nav aria-label="Prop firm tools" className="nav-scroll -m-1 overflow-x-auto p-1">
         <ul className="flex justify-between gap-4 sm:justify-start sm:gap-6">
           {TOOLS.filter((tool) => tool.href !== "/funded-accounts/find-my-firm").map((tool) => (
             <li key={tool.href}>
