@@ -2,7 +2,7 @@
   "_notes": {
     "last_verified": "2026-12-19",
     "promo_checked": "2026-12-28",
-    "promo_note": "Read live: FRIDAY26, 70% off all challenges, auto-applied, ends 28 Dec (replaces XMAS 60%). Discounted prices per size not re-read, so promo is null.",
+    "promo_note": "FRIDAY26 (70%) reached its stated last day, 2026-12-28, and was removed. Any new offer was not readable on 2026-12-29 without a real browser. Discounted prices are null.",
     "source": "Live https://alphafunded.com/ challenge builder re-read in the Claude browser on 2026-12-19 (Forex: 1 Step Lite/PRO, 2 Step Classic/Standard, Instant Standard/PRO, every size; Futures: Evaluations Flex/Daily and Instant Flex/Zero/Daily, every size). Code XMAS (60% off). Earlier: Live https://alphafunded.com/ challenge builder read in Chrome on 2026-10-20 (Forex: every funding model, plan and size; Futures: Flex, Daily, Instant Funding, both rule stages) and https://alphafunded.com/affiliates. Earlier: screenshots (2026-09-30) and help-centre rule pages (2026-10-02).",
     "pricing": "promo = the 'Current XMAS offer' price, standard = the crossed-out price, both from the live challenge builder on 2026-12-19 (60% off every plan with code XMAS, which the site now names). The $10K forex size is no longer offered. Futures Flex and Instant Flex prices are shown with the daily loss limit ON (the site default); the 100% profit split is a paid add-on.",
     "rule_units": "Forex rules are % of account size. Futures rules are fixed USD amounts.",
@@ -94,9 +94,9 @@
     "markets": [
       {
         "market": "forex",
-        "promo_code": "FRIDAY26",
-        "promo_percent": 70,
-        "promo_ends": "2026-12-28",
+        "promo_code": null,
+        "promo_percent": null,
+        "promo_ends": null,
         "programs": [
           {
             "program": "1-step",
@@ -417,9 +417,9 @@
       {
         "market": "futures",
         "partner": "Tradesea",
-        "promo_code": "FRIDAY26",
-        "promo_percent": 70,
-        "promo_ends": "2026-12-28",
+        "promo_code": null,
+        "promo_percent": null,
+        "promo_ends": null,
         "programs": [
           {
             "program": "evaluation",

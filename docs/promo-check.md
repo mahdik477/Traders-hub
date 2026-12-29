@@ -56,7 +56,7 @@ date. If it is gone, remove it. Add new codes. Check the same way every time.
 | FunderPro | funderpro.com | Fetch | Earlier codes were in a homepage banner |
 | FundingPips | fundingpips.com | Chrome | Fetch copy has no date. New-customer code in a banner |
 | FXIFY | fxify.com | Fetch | Announcements section lists codes and end dates |
-| Goat Funded Trader | goatfundedtrader.com, /model | Chrome | Codes show in a fetch; prices per plan need the picker |
+| Goat Funded Trader | goatfundedtrader.com, /model | Fetch for codes, Chrome for prices | Prices per plan need the picker. Separate codes for challenges and Instant; ignore the new-customer code |
 | Hola Prime | holaprime.com/forex/ then 1-step-prime-challenge, 2-step-prime-challenge, 2-step-lite-challenge, direct-account, 1-step-fly, 2-step-fly, direct-fly | Chrome | Every plan has its own code; fetch only shows the banner |
 | Instant Funding | instantfunding.com | Chrome | The page keeps old Black Friday codes hidden in it; only trust what is visible |
 | Lark Funding | larkfunding.com | Fetch | No offer on 28 Dec |
@@ -71,7 +71,7 @@ date. If it is gone, remove it. Add new codes. Check the same way every time.
 | SabioTrade | sabiotrade.com | Fetch | No offer on 28 Dec |
 | Take Profit Trader | takeprofittrader.com | Chrome | Fetch returns an empty page. Takes about 10 seconds to load |
 | The Trading Pit | thetradingpit.com | Fetch | One-day sales: check the date |
-| The5ers | the5ers.com | Chrome | Fetched copy was two months old |
+| The5ers | the5ers.com, the5ers.com/high-stakes/ | Fetch | No offer on 29 Dec (read live). If the copy is old, use Chrome |
 | Top One Futures | toponefutures.com | Fetch | Percent differs by plan; also has buy-one-get-one offers |
 | Topstep | topstep.com | Fetch | No offer on 28 Dec |
 | Trade The Pool | tradethepool.com | Chrome | Offers appear as pop-up images |
