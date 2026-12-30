@@ -1,6 +1,7 @@
 {
   "_notes": {
     "last_verified": "2026-12-07",
+    "promo_note": "2-Step Prime prices and code PRIM20 read live on 2026-12-28, also 1-Step Prime with WELCOME10. The 2-Step Lite, Direct and Fly prices were not re-read, so no promo_checked date.",
     "source": "Live https://holaprime.com/forex/ and https://holaprime.com/futures/ read in the browser on 2026-12-07. Forex platforms named there are MT5 and cTrader. Futures platforms named there are Tradovate and NinjaTrader. The site banner said FLAT 20% OFF on All Fly Challenges, code FLY20.",
     "pricing": "standard is the list price and promo is the discounted price on the forex page. Codes differ by plan: 1-Step Prime and Direct use WELCOME10, 2-Step Prime uses PRIM20, 2-Step Lite uses LITE20, and every Fly plan uses FLY20. Futures shows one fee and no discount, and does not say whether that fee is monthly, so it is stored as a one-time price. The 200K 2-Step Prime account has a lower max loss (8%) and daily loss (4%) than the smaller sizes (10% and 5%), so it is its own tier.",
     "rules_detail": "Classic forex does not show a profit split, so profit_split_max is left null. Fly payouts are shown: 70% on 1-Step Fly and Direct Fly, 80% on 2-Step Fly. Fly profit targets are not shown. Futures payout is 90%, weekly. Futures contract limits are given as minis and micros (10 micros per mini): 1-Step Prime 1/10, 3/30, 7/70, 10/100; Direct 1/10, 3/30, 6/60, 9/90. The table stores the mini count. Futures news trading is allowed; overnight and weekend holding are not. Direct futures daily loss is described as soft.",
@@ -86,11 +87,11 @@
                   "fee_refund": null
                 },
                 "accounts": [
-                  { "size": 5000, "promo": 39, "standard": 49 },
-                  { "size": 10000, "promo": 71, "standard": 89 },
-                  { "size": 25000, "promo": 151, "standard": 189 },
-                  { "size": 50000, "promo": 247, "standard": 309 },
-                  { "size": 100000, "promo": 415, "standard": 519 }
+                  { "size": 5000, "promo": 28, "standard": 35 },
+                  { "size": 10000, "promo": 56, "standard": 69 },
+                  { "size": 25000, "promo": 128, "standard": 159 },
+                  { "size": 50000, "promo": 232, "standard": 289 },
+                  { "size": 100000, "promo": 416, "standard": 519 }
                 ]
               },
               {
@@ -112,7 +113,7 @@
                   "fee_refund": null
                 },
                 "accounts": [
-                  { "size": 200000, "promo": 831, "standard": 1039 }
+                  { "size": 200000, "promo": 832, "standard": 1039 }
                 ]
               },
               {

@@ -1,6 +1,8 @@
 {
   "_notes": {
     "last_verified": "2026-12-19",
+    "promo_checked": "2026-12-28",
+    "promo_note": "CFD code SANTAFN is gone and the CFD plans show full price. Futures code FN still live, Flex prices unchanged.",
     "source": "Live https://fundednext.com/ 'Choose your next challenge' re-read in the Claude browser on 2026-12-19 (CFDs: Stellar 2-Step, 1-Step, Lite, Instant; Futures: Flex, Rapid Pro, Rapid Daily, Direct; every size's price; rules for the default size). Forex code SANTAFN (15% off all sizes), futures code FN; Rapid prices changed; Legacy removed; Stellar Lite minimum days now 2. Earlier: Live https://fundednext.com/#pricing-area read in Chrome on 2026-10-20 (CFDs: Stellar 2-Step, 1-Step, Lite, Instant; Futures: Flex, Rapid Pro/Daily, Direct; every size shown), help.fundednext.com 'Attribution & Commissions' and Google Maps. Earlier sources listed in git history.",
     "pricing": "promo = discounted price, standard = crossed-out list price. Forex (2026-12-19): every size of every Stellar model shows 15% off with code SANTAFN; list prices unchanged. Futures (2026-12-19): code FN ('up to 47% off'). Flex promo $74.99 / $144.99 / $259.99 (unchanged); Flex standard stays the regular price from the help centre ($79.99 / $149.99 / $289.99), not the higher crossed-out price on the page ($141.99 / $273.99 / $490.99). Rapid Pro and Rapid Daily: $125.99 / $299.99 / $483.99, promo $64.99 / $149.99 / $249.99. The Legacy plan is no longer offered (removed). Direct (no evaluation, $50K-$150K) is on the site but not listed here.",
     "billing": "All FundedNext CFD and futures challenges are a one-time fee. The site states 'One-time fee. No subscription.' and the futures help centre describes them as one-time account setup fees. No activation fee is stated. Resets are paid separately (futures reset fees: Flex $77.99/$147.99/$278.99, Legacy $73.99/$183.99/$220.79, Rapid Pro $84.99/$174.99/$299.99, Rapid Daily $89.99/$189.99/$299.99).",
@@ -100,7 +102,7 @@
     "markets": [
       {
         "market": "forex",
-        "promo_code": "SANTAFN",
+        "promo_code": null,
         "programs": [
           {
             "program": "1-step",
@@ -125,32 +127,32 @@
                 "accounts": [
                   {
                     "size": 6000,
-                    "promo": 56.09,
+                    "promo": null,
                     "standard": 65.99
                   },
                   {
                     "size": 15000,
-                    "promo": 110.49,
+                    "promo": null,
                     "standard": 129.99
                   },
                   {
                     "size": 25000,
-                    "promo": 186.99,
+                    "promo": null,
                     "standard": 219.99
                   },
                   {
                     "size": 50000,
-                    "promo": 280.49,
+                    "promo": null,
                     "standard": 329.99
                   },
                   {
                     "size": 100000,
-                    "promo": 484.49,
+                    "promo": null,
                     "standard": 569.99
                   },
                   {
                     "size": 200000,
-                    "promo": 934.99,
+                    "promo": null,
                     "standard": 1099.99
                   }
                 ]
@@ -180,32 +182,32 @@
                 "accounts": [
                   {
                     "size": 6000,
-                    "promo": 50.99,
+                    "promo": null,
                     "standard": 59.99
                   },
                   {
                     "size": 15000,
-                    "promo": 101.99,
+                    "promo": null,
                     "standard": 119.99
                   },
                   {
                     "size": 25000,
-                    "promo": 169.99,
+                    "promo": null,
                     "standard": 199.99
                   },
                   {
                     "size": 50000,
-                    "promo": 254.99,
+                    "promo": null,
                     "standard": 299.99
                   },
                   {
                     "size": 100000,
-                    "promo": 467.49,
+                    "promo": null,
                     "standard": 549.99
                   },
                   {
                     "size": 200000,
-                    "promo": 934.99,
+                    "promo": null,
                     "standard": 1099.99
                   }
                 ]
@@ -230,32 +232,32 @@
                 "accounts": [
                   {
                     "size": 5000,
-                    "promo": 28.04,
+                    "promo": null,
                     "standard": 32.99
                   },
                   {
                     "size": 10000,
-                    "promo": 50.99,
+                    "promo": null,
                     "standard": 59.99
                   },
                   {
                     "size": 25000,
-                    "promo": 118.99,
+                    "promo": null,
                     "standard": 139.99
                   },
                   {
                     "size": 50000,
-                    "promo": 195.49,
+                    "promo": null,
                     "standard": 229.99
                   },
                   {
                     "size": 100000,
-                    "promo": 339.99,
+                    "promo": null,
                     "standard": 399.99
                   },
                   {
                     "size": 200000,
-                    "promo": 679.14,
+                    "promo": null,
                     "standard": 798.99
                   }
                 ]
@@ -285,22 +287,22 @@
                 "accounts": [
                   {
                     "size": 2000,
-                    "promo": 50.99,
+                    "promo": null,
                     "standard": 59.99
                   },
                   {
                     "size": 5000,
-                    "promo": 127.49,
+                    "promo": null,
                     "standard": 149.99
                   },
                   {
                     "size": 10000,
-                    "promo": 254.99,
+                    "promo": null,
                     "standard": 299.99
                   },
                   {
                     "size": 20000,
-                    "promo": 509.99,
+                    "promo": null,
                     "standard": 599.99
                   }
                 ]

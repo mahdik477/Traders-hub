@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import type { Deal } from "@/lib/deals";
 import { daysSince } from "@/lib/deals";
+import { promoEnded } from "@/lib/ended-promos";
 import { sizeLabel } from "@/lib/format-money";
 import { MARKET_LABELS } from "@/lib/propfirm-types";
 import CopyButton from "@/components/CopyButton";
@@ -13,12 +14,20 @@ import { useCurrency } from "@/components/CurrencyProvider";
 
 // The Deals page body: filter chips (market, code vs automatic), then one
 // card per deal with the code, the discount, an example price and the date
-// we last checked. Dates older than a month get a "re-check" nudge, since
+// it was last updated. Dates older than a month get a "re-check" nudge, since
 // promo codes expire quietly.
 
 const STALE_DAYS = 30;
 
-export default function DealsList({ deals }: { deals: Deal[] }) {
+export default function DealsList({ deals: allDeals }: { deals: Deal[] }) {
+  // Ended offers drop off by the visitor's own clock, since the page is only
+  // rebuilt when the site changes.
+  const [now, setNow] = useState<Date | null>(null);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setNow(new Date());
+  }, []);
+  const deals = useMemo(() => (now ? allDeals.filter((d) => !promoEnded(d.ends, now)) : allDeals), [allDeals, now]);
   const [market, setMarket] = useState<"" | "forex" | "futures" | "stocks">("");
   const [onlyCodes, setOnlyCodes] = useState(false);
 
@@ -89,8 +98,8 @@ function DealCard({ deal: d, index }: { deal: Deal; index: number }) {
   const [age, setAge] = useState<number | null>(null);
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setAge(daysSince(d.lastVerified));
-  }, [d.lastVerified]);
+    setAge(daysSince(d.lastUpdated));
+  }, [d.lastUpdated]);
   const stale = age != null && age > STALE_DAYS;
   const pct = d.minDiscountPct === d.maxDiscountPct ? `${d.maxDiscountPct}%` : `${d.minDiscountPct}–${d.maxDiscountPct}%`;
   const period = d.example?.monthly ? "/month" : "";
@@ -129,11 +138,19 @@ function DealCard({ deal: d, index }: { deal: Deal; index: number }) {
           </>
         ) : (
           <div className="min-w-0 flex-1">
-            <p className="eyebrow">No code needed</p>
-            <p className="mt-0.5 text-sm text-foreground">The discount shows on the firm&apos;s pricing page automatically.</p>
+            <p className="eyebrow">{d.codesByPlan ? "Codes differ by plan" : "No code needed"}</p>
+            <p className="mt-0.5 text-sm text-foreground">{d.codesByPlan ? "Each plan has its own code. Open the full pricing to see it." : "The discount shows on the firm's pricing page automatically."}</p>
           </div>
         )}
       </div>
+
+      {d.terms && <p className="mt-3 text-sm text-foreground/90">{d.terms}</p>}
+
+      {!d.example && (
+        <p className="mt-4 text-sm text-foreground/90">
+          This is the discount {d.firmName} advertises. Check the final price at checkout.
+        </p>
+      )}
 
       {d.example && (
         <p className="mt-4 text-sm text-foreground/90">
@@ -150,14 +167,16 @@ function DealCard({ deal: d, index }: { deal: Deal; index: number }) {
       )}
 
       <p className={`meta mt-3 ${stale ? "text-warning" : ""}`}>
-        {d.lastVerified ? (
+        {d.lastUpdated ? (
           <>
-            Seen on the firm&apos;s pricing page {formatDate(d.lastVerified)}
-            {age != null && ` (${age === 0 ? "today" : `${age} day${age === 1 ? "" : "s"} ago`})`}.
+            {d.ends && `Ends ${formatDate(d.ends)}. `}
+            Last updated {age === 0 && "today, "}
+            {formatDate(d.lastUpdated)}
+            {age != null && age > 0 && ` (${age} day${age === 1 ? "" : "s"} ago)`}.
             {stale && " Over a month old — the code may have ended, so check before you rely on it."}
           </>
         ) : (
-          "Date last seen not recorded for this firm."
+          "Last updated date not recorded for this firm."
         )}
       </p>
 

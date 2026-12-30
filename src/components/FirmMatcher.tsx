@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useState } from "react";
 import type { FirmView } from "@/lib/propfirm-types";
+import { useLiveFirms } from "@/components/useLiveFirms";
 import {
   DRAWDOWN_LABELS,
   EMPTY_ANSWERS,
@@ -48,7 +49,8 @@ const STEP_TITLES: Record<Step, string> = {
 
 const BUDGETS = [100, 200, 300, 500, 1000];
 
-export default function FirmMatcher({ firms }: { firms: FirmView[] }) {
+export default function FirmMatcher({ firms: builtFirms }: { firms: FirmView[] }) {
+  const firms = useLiveFirms(builtFirms);
   return (
     <Suspense fallback={<Matcher firms={firms} initial={EMPTY_ANSWERS} />}>
       <MatcherFromAddress firms={firms} />

@@ -1,6 +1,8 @@
 {
   "_notes": {
     "last_verified": "2026-12-19",
+    "promo_checked": "2026-12-28",
+    "promo_note": "Offer re-read 2026-12-28: same code and prices as recorded.",
     "source": "Live https://takeprofittrader.com/ plan cards re-read in the Claude browser on 2026-12-19 (Intraday, Classic and EOD paths; $25K, $50K and $150K each): rebuilt. The firm replaced its single 5-size Test with three paths in three sizes (75K and 100K are gone). Code NOFEE40: 40% off the monthly price plus no activation fee. Test reset prices: Intraday $59/$89/$199, Classic $79/$99/$249, EOD $89/$109/$269. The consistency percentage in the Test is not printed on the cards ('Yes'); 50% kept from the October check. Earlier: Live https://takeprofittrader.com/ plan cards read in Chrome on 2026-10-20 - monthly prices unchanged ($150 / $170 / $245 / $330 / $360). Also /affiliate and /terms. Earlier sources listed in git history.",
     "pricing": "standard = monthly Test price on the plan cards (2026-12-19: Classic, Intraday and EOD paths in 25K / 50K / 150K); promo = the price with code NOFEE40 (40% off the monthly price plus the PRO activation fee waived). The old single 5-size Test plan is gone.",
     "billing": "The Test is a monthly subscription that rebills on the same calendar day each month until the trader passes or cancels; it does not cancel automatically after a rule break. On passing, the subscription stops and a one-time $130 PRO activation fee is charged (waived on accounts bought with some promo codes). No monthly fees in PRO. Test resets cost $79 / $99 / $139 / $169 / $199 (25K-150K) and do not change the renewal date. Simulated commissions of $4.50 (mini) / $1.50 (micro) per round trip apply in Test and PRO.",

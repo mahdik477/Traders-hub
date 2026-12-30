@@ -6,6 +6,7 @@ import CopyButton from "@/components/CopyButton";
 import FirmBadge from "@/components/FirmBadge";
 import { ChevronRightIcon } from "@/components/icons";
 import { daysSince, type Deal } from "@/lib/deals";
+import { promoEnded } from "@/lib/ended-promos";
 
 /** Deals not re-checked for longer than this are left out of the strip (the
  *  full /deals page still lists them, with a "may have ended" warning). */
@@ -42,15 +43,15 @@ export default function DealsStrip({
     setNow(new Date());
   }, []);
   const deals = allDeals.filter((d) => {
-    const age = daysSince(d.lastVerified, now);
-    return age != null && age <= FRESH_DAYS;
+    const age = daysSince(d.lastUpdated, now);
+    return age != null && age <= FRESH_DAYS && !promoEnded(d.ends, now);
   });
   if (deals.length === 0) return null;
   const seen = new Set<string>();
   const shown = deals
     .filter((d) => (seen.has(d.firmId) ? false : (seen.add(d.firmId), true)))
     .slice(0, limit);
-  const summary = `Seen in the last ${FRESH_DAYS} days.`;
+  const summary = `Updated in the last ${FRESH_DAYS} days.`;
   const line = (
     <Link
       href="/deals"
@@ -117,9 +118,10 @@ export default function DealsStrip({
                   </div>
                 ) : (
                   <p className="rounded-lg border border-dashed border-border px-3 py-2 text-sm text-muted">
-                    No code needed. The discount shows on the firm&apos;s page.
+                    {d.codesByPlan ? "Codes differ by plan. See the firm's full pricing." : "No code needed. The discount shows on the firm's page."}
                   </p>
                 )}
+                {d.terms && <p className="meta">{d.terms}</p>}
               </li>
             );
           })}

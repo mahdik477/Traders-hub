@@ -1,6 +1,8 @@
 {
   "_notes": {
     "last_verified": "2026-12-07",
+    "promo_checked": "2026-12-27",
+    "promo_note": "NEW20, 20% off the first challenge. Read from a copy saved 27 Dec.",
     "source": "Live https://www.fintokei.com/programs/ fetched over plain HTTP on 2026-12-07 (every program card and size).",
     "pricing": "One-time fees in USD as shown on the English page. A NEW20 promo link appears on the homepage, not applied.",
     "rules_detail": "SwiftTrader's performance reward ratio is not shown on its card (left blank). ProTrader 'initial' performance reward 80%, rising with the loyalty/scaling programme. Max allowed risk on open trades -3% on SwiftTrader and ProTrader programs. Not available to residents/citizens of the USA, India, Russia and others (FAQ).",
@@ -26,6 +28,9 @@
     "markets": [
       {
         "market": "forex",
+        "promo_code": "NEW20",
+        "promo_percent": 20,
+        "promo_terms": "First challenge only.",
         "programs": [
           {
             "program": "1-step",

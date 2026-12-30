@@ -1,6 +1,8 @@
 {
   "_notes": {
     "last_verified": "2026-12-07",
+    "promo_checked": "2026-12-28",
+    "promo_note": "Read live: FTUK30, 30% off the first purchase. PRO50 is no longer on the site.",
     "source": "Live https://ftuk.com/instant-pro fetched over plain HTTP on 2026-12-07 (size/price list and rules box).",
     "pricing": "standard = normal price, promo = price with code PRO50 (50% off every size).",
     "missing": "Flex Challenge (https://ftuk.com/flex-challenge: $9 to start plus an activation fee after passing, $56 / $98 / $204 / $374 / $672 / $1,200 for $5K-$200K) not listed because the page contradicts itself on the rules (visible text: 4% target, 5% daily, 6% trailing; embedded config: 4% / 4% / 4%). Standard Instant (https://ftuk.com/instant) prices load by script only and the static page shows placeholders. Instant Sim Funding (futures) not listed.",
@@ -30,7 +32,9 @@
     "markets": [
       {
         "market": "forex",
-        "promo_code": "PRO50",
+        "promo_code": "FTUK30",
+        "promo_percent": 30,
+        "promo_terms": "First purchase only.",
         "programs": [
           {
             "program": "instant",
@@ -55,32 +59,32 @@
                 "accounts": [
                   {
                     "size": 5000,
-                    "promo": 99,
+                    "promo": null,
                     "standard": 198
                   },
                   {
                     "size": 10000,
-                    "promo": 149,
+                    "promo": null,
                     "standard": 298
                   },
                   {
                     "size": 25000,
-                    "promo": 299,
+                    "promo": null,
                     "standard": 598
                   },
                   {
                     "size": 50000,
-                    "promo": 449,
+                    "promo": null,
                     "standard": 898
                   },
                   {
                     "size": 100000,
-                    "promo": 749,
+                    "promo": null,
                     "standard": 1498
                   },
                   {
                     "size": 200000,
-                    "promo": 1349,
+                    "promo": null,
                     "standard": 2698
                   }
                 ]

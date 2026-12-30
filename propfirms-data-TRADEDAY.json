@@ -1,6 +1,8 @@
 {
   "_notes": {
     "last_verified": "2026-12-19",
+    "promo_checked": "2026-12-28",
+    "promo_note": "Offer re-read 2026-12-28: same code and prices as recorded.",
     "source": "Live https://www.tradeday.com/ 'Build your account' cards re-read in the Claude browser on 2026-12-19 ('TradeDay 2.0'; Daily Payouts: Intraday and End of Day; Pass in 3 Days: End of Day; all four sizes): rebuilt. Plans are now a one-time fee with no subscription and no activation fee (were monthly). Targets, drawdowns, consistency and minimum days unchanged; position limits updated. Code SALE60 (60% off, banner countdown ~12 days). Earlier: Live https://www.tradeday.com/ pricing cards read in Chrome on 2026-10-20 - list and code prices unchanged from 2026-10-03; Google Maps. Earlier sources listed in git history.",
     "pricing": "All prices USD, one-time fees (TradeDay 2.0, 2026-12-19: no subscription, no activation fee). standard = crossed-out price on the 'Build your account' card; promo = price with code SALE60 (60% off; banner countdown about 12 days on 2026-12-19). Tier names kept from before: Quick Pay (Intraday) = 'Daily Payouts / Intraday', Quick Pay (EOD) = 'Daily Payouts / End of Day (intraday funded drawdown)', Fast Pass = 'Pass in 3 Days / End of Day'.",
     "billing": "Monthly subscription: the first payment is taken at sign-up and recurs every 30 days until you pass or cancel; no time limit to pass. No activation fee on any plan. Resets are extra (help centre, Quick Pay Intraday / Quick Pay EOD / Fast Pass): 25K $45 / $54 / $59, 50K $60 / $85 / $85, 100K $110 / $135 / $140, 150K $165 / $195 / $225. The pricing cards show slightly lower reset prices for some sizes (e.g. 50K Quick Pay Intraday $59, 100K $108), probably the discounted figure.",
@@ -169,6 +171,7 @@
       {
         "market": "futures",
         "promo_code": "SALE60",
+        "promo_ends": "2027-01-01",
         "programs": [
           {
             "program": "evaluation",

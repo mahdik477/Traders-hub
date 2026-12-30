@@ -1,7 +1,7 @@
 // Every active promotion across the prop firm data, in one list for the
 // Deals page. A "deal" is one firm + market that has at least one account
-// with a discounted price. The discount is worked out from the firm's own
-// standard vs promo prices — we never invent a percentage. Browser-safe.
+// with a discounted price, or an advertised percentage when we have no
+// discounted price. We never invent a percentage. Browser-safe.
 
 import type { FirmView, Market } from "./propfirm-types";
 
@@ -23,8 +23,14 @@ export type Deal = {
   discountedAccounts: number;
   /** Cheapest discounted price and what it was, for an example line. */
   example: { size: number; promo: number; standard: number; monthly: boolean; plan: string } | null;
-  /** YYYY-MM-DD we last checked the firm's pricing page. */
-  lastVerified: string | null;
+  /** YYYY-MM-DD we last saw this offer on the firm's own site. */
+  lastUpdated: string | null;
+  /** True when there is no single code because each plan has its own. */
+  codesByPlan: boolean;
+  /** A condition on the offer, e.g. which platforms it covers. */
+  terms: string | null;
+  /** YYYY-MM-DD last day of the offer, when the firm states one. */
+  ends: string | null;
 };
 
 export function collectDeals(firms: FirmView[]): Deal[] {
@@ -32,6 +38,7 @@ export function collectDeals(firms: FirmView[]): Deal[] {
   for (const firm of firms) {
     for (const market of firm.markets) {
       let count = 0;
+      let planCode = false;
       let maxPct = 0;
       let minPct = 100;
       let example: Deal["example"] = null;
@@ -40,6 +47,7 @@ export function collectDeals(firms: FirmView[]): Deal[] {
           for (const a of t.accounts) {
             if (a.promoPrice == null || a.standardPrice == null || a.standardPrice <= 0 || a.promoPrice >= a.standardPrice) continue;
             count += 1;
+            if (t.prices.some((p) => p.discountLabel?.startsWith("with code"))) planCode = true;
             const pct = Math.round((1 - a.promoPrice / a.standardPrice) * 100);
             maxPct = Math.max(maxPct, pct);
             minPct = Math.min(minPct, pct);
@@ -55,7 +63,11 @@ export function collectDeals(firms: FirmView[]): Deal[] {
           }
         }
       }
-      if (count === 0) continue;
+      // No discounted price recorded: use the percentage it advertises.
+      if (count === 0) {
+        if (market.promoPercent == null) continue;
+        maxPct = minPct = market.promoPercent;
+      }
       deals.push({
         firmId: firm.id,
         firmName: firm.name,
@@ -64,11 +76,14 @@ export function collectDeals(firms: FirmView[]): Deal[] {
         currency: firm.currency,
         market: market.market,
         code: market.promoCode,
+        codesByPlan: market.promoCode == null && planCode,
+        terms: market.promoTerms,
+        ends: market.promoEnds,
         maxDiscountPct: maxPct,
         minDiscountPct: minPct,
         discountedAccounts: count,
         example,
-        lastVerified: firm.lastVerified,
+        lastUpdated: firm.promoChecked,
       });
     }
   }

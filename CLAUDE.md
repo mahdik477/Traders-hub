@@ -42,7 +42,7 @@ Pages built around that data (not sections, so they are not in `sections.ts`):
 | Glossary | `/glossary` | Every term from `src/lib/glossary.ts` on one page |
 | Compare prop firms | `/funded-accounts/compare` | Up to 3 plans side by side, shareable `?p=` link |
 | Find my firm | `/funded-accounts/find-my-firm` | 5-question filter; results alphabetical, never ranked |
-| Deals | `/deals` | Every active promo code/discount computed from the data, with the firm's `last_verified` date |
+| Deals | `/deals` | Every active promo code/discount computed from the data, with a "Last updated" date (`promo_checked`, else `last_verified`) |
 | Cost calculator | `/funded-accounts/cost-calculator` | Adds up fees only; activation/reset fees are typed in (they are only free text in `_notes`) |
 | Drawdown explained | `/funded-accounts/drawdown-explained` | Static vs EOD vs intraday trailing on one synthetic chart, labelled an illustration |
 | Start here | `/start-here` | Guided path Learn → free strategies → funded accounts, with progress ticks |

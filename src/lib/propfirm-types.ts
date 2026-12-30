@@ -83,6 +83,8 @@ export type TierView = {
   /** Rule rows down the side; each has one value per account size. */
   rows: { label: string; values: Cell[] }[];
   prices: PriceCell[];
+  /** This tier's own code, when it differs from the market's. */
+  promoCode: string | null;
   /** Raw numbers, one per account size — used by the filter bar, the
    *  compare page, the cost calculator and the deals page. */
   accounts: AccountView[];
@@ -103,6 +105,14 @@ export type MarketView = {
   market: Market;
   partner: string | null;
   promoCode: string | null;
+  /** A condition the visitor must know before using the code, e.g. which
+   *  platforms it covers. Null when there is none. */
+  promoTerms: string | null;
+  /** The percentage the firm advertises. Only used when we
+   *  have no discounted prices, so promoPrice is null on every size. */
+  promoPercent: number | null;
+  /** YYYY-MM-DD last day of the offer, when the firm states one. */
+  promoEnds: string | null;
   challenges: ChallengeView[];
 };
 
@@ -164,6 +174,9 @@ export type FirmView = {
   /** YYYY-MM-DD the data file was last checked against the firm's live
    *  pricing page (from _notes.last_verified). Null if the file has none. */
   lastVerified: string | null;
+  /** YYYY-MM-DD the promo code or discount was last seen on the firm's site:
+   *  the newer of _notes.promo_checked (weekly offer check) and lastVerified. */
+  promoChecked: string | null;
   /** The firm's own website (not the affiliate link). */
   website: string | null;
   founded: number | null;

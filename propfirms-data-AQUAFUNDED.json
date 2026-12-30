@@ -1,6 +1,8 @@
 {
   "_notes": {
     "last_verified": "2026-12-07",
+    "promo_checked": "2026-12-27",
+    "promo_note": "Code NEWYEAR, 35% off every account (CYBER ended 10 Dec). Discounted prices not recorded.",
     "source": "Live https://www.aquafunded.com/forex-funded-account fetched over plain HTTP on 2026-12-07: price config embedded in the page (MT5 prices; Match-Trader, TradeLocker and cTrader same, cTrader +$15) and the per-model rule tables (table-model-for / table-type-for / table-size-for attributes). Rules page https://www.aquafunded.com/forex-rules.",
     "pricing": "standard = full price from the page's price config. Cyber Monday code CYBER gives 35% off every account until Thu 10 Dec 2026 (e.g. a $21 account shows as $14), not applied here. 'One-time fee, 100% refundable'.",
     "rules_detail": "Profit split is 90%, or 100% with a paid add-on at checkout. 2-Step max drawdown is static from the starting balance; daily drawdown is recalculated at 00:00 UTC from the higher of balance/equity. One-step models need 3 winning days (0.5%+ each); three-step has no minimum winning days. Three-step: page shows two targets (6%, 6%), the third is not shown. Aqua Man: 2% target, 400K has 5% max loss. Elite 2-step, One Step Flex and Pay Later are shown without prices in the config, so not listed. Futures (AquaFutures) are a separate site, not listed.",
@@ -36,7 +38,8 @@
     "markets": [
       {
         "market": "forex",
-        "promo_code": "CYBER",
+        "promo_code": "NEWYEAR",
+        "promo_percent": 35,
         "programs": [
           {
             "program": "1-step",

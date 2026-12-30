@@ -1,6 +1,8 @@
 {
   "_notes": {
     "last_verified": "2026-12-19",
+    "promo_checked": "2026-12-28",
+    "promo_note": "Site now shows full prices and code UPTXMAS60, 60% off, first 200 evaluations only. Discounted prices are not shown, so promo stays null.",
     "source": "Live https://uprofit.com/day-programs re-read in the Claude browser on 2026-12-19 (Day Soft and Day Flex, all sizes): full and discounted monthly prices unchanged; rules on Day Soft cards unchanged. Site banner also offers an extra 15% off with code NEWYEAR15 on top of the shown discount (not reflected in the prices here). Earlier: Live https://uprofit.com/day-programs read in Chrome on 2026-10-20 (Day Soft and Day Flex, every size) - prices unchanged; Google Maps. Earlier sources listed in git history.",
     "pricing": "Monthly subscription, renews every 30 days until you pass or cancel. standard = crossed-out price, promo = price shown with the site's 40% discount already applied (no code needed). The help centre lists the same full prices (e.g. Soft 50K $130, Flex 50K $147). For the 7th anniversary, code UPTBDAY gives 20% extra off on top; not applied here.",
     "rules_detail": "Soft and Flex share targets, drawdowns and contracts; Soft has a daily loss limit (trading resumes at the next session), Flex has none ('Daily loss limit: NO'). Evaluation consistency 50%, funded ('Live Virtual') consistency 40%. Drawdown trails up to the starting balance and then stops (e.g. 50K starts at $48,000 and updates up to $50,000); the help pages don't say whether it trails intraday or end of day. No activation fee. Swing trading between sessions not allowed. 10K accounts allow 5 micro contracts (no minis), so max_contracts is null there.",
@@ -66,7 +68,9 @@
     "markets": [
       {
         "market": "futures",
-        "promo_code": null,
+        "promo_code": "UPTXMAS60",
+        "promo_percent": 60,
+        "promo_terms": "Limited to the first 200 evaluations.",
         "programs": [
           {
             "program": "evaluation",
@@ -91,7 +95,7 @@
                     "max_loss": 400,
                     "max_contracts": null,
                     "payout_cap": 300,
-                    "promo": 29,
+                    "promo": null,
                     "standard": 49
                   },
                   {
@@ -101,7 +105,7 @@
                     "max_loss": 2000,
                     "max_contracts": 3,
                     "payout_cap": 1500,
-                    "promo": 78,
+                    "promo": null,
                     "standard": 130
                   },
                   {
@@ -111,7 +115,7 @@
                     "max_loss": 3000,
                     "max_contracts": 6,
                     "payout_cap": 3000,
-                    "promo": 116,
+                    "promo": null,
                     "standard": 193
                   },
                   {
@@ -121,7 +125,7 @@
                     "max_loss": 4500,
                     "max_contracts": 9,
                     "payout_cap": 4500,
-                    "promo": 196,
+                    "promo": null,
                     "standard": 327
                   }
                 ]
@@ -146,7 +150,7 @@
                     "max_loss": 400,
                     "max_contracts": null,
                     "payout_cap": 300,
-                    "promo": 39,
+                    "promo": null,
                     "standard": 65
                   },
                   {
@@ -156,7 +160,7 @@
                     "max_loss": 2000,
                     "max_contracts": 3,
                     "payout_cap": 1500,
-                    "promo": 88,
+                    "promo": null,
                     "standard": 147
                   },
                   {
@@ -166,7 +170,7 @@
                     "max_loss": 3000,
                     "max_contracts": 6,
                     "payout_cap": 3000,
-                    "promo": 136,
+                    "promo": null,
                     "standard": 227
                   },
                   {
@@ -176,7 +180,7 @@
                     "max_loss": 4500,
                     "max_contracts": 9,
                     "payout_cap": 4500,
-                    "promo": 226,
+                    "promo": null,
                     "standard": 377
                   }
                 ]

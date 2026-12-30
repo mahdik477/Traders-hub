@@ -84,12 +84,13 @@ export default function PropFirmPricing({
           {[
             `Prices in ${firm.currency}`,
             market.partner && `Via partner ${market.partner}`,
-            market.promoCode && `Promo code ${market.promoCode}`,
+            (tier.promoCode ?? market.promoCode) && `Promo code ${tier.promoCode ?? market.promoCode}`,
             firm.platforms && `Platforms: ${firm.platforms.join(", ")}`,
           ]
             .filter(Boolean)
             .join(" · ")}
         </p>
+        {market.promoTerms && <p className="meta mt-1">Promo code: {market.promoTerms}</p>}
         {sameForAll.length > 0 && (
           <div className="mt-4 rounded-xl border border-border bg-surface p-4">
             <p className="eyebrow">Same for every account size</p>

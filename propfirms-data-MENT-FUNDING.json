@@ -1,6 +1,8 @@
 {
   "_notes": {
     "last_verified": "2026-12-07",
+    "promo_checked": "2026-12-27",
+    "promo_note": "Code MENTMAX, 40% off (EXCITEMENT ended 13 Dec). Discounted prices not recorded.",
     "source": "Live https://mentfunding.com/ fetched over plain HTTP on 2026-12-07: account-picker data embedded in the page (fees per size, target/daily/max percentages) and the Rules section text.",
     "pricing": "One-time fees in USD before promo. Promo on 2026-12-07: code EXCITEMENT = 40% off + all add-ons free, ends 13 Dec 2026 (from /js/mf-config.js); not applied. $5M forex is reached only via scaling. Equities (PropX: $5K $220 ... $100K $4,286) not listed.",
     "rules_detail": "Forex: 10% target, 5% daily loss from prior day's 5 PM EST balance, 6% static max loss, no time limit, no min days, no consistency, 75% split (90% add-on). Futures: 10% target, 3% daily, 6% static, 90-day evaluation window, 33% consistency, 75%-90% split; USD amounts are the page's percentages times the account size. Contracts: 1 on $25K, 24 on $400K, others 'scale with size'.",
@@ -35,7 +37,8 @@
     "markets": [
       {
         "market": "forex",
-        "promo_code": "EXCITEMENT",
+        "promo_code": "MENTMAX",
+        "promo_percent": 40,
         "programs": [
           {
             "program": "1-step",
@@ -101,7 +104,8 @@
       },
       {
         "market": "futures",
-        "promo_code": "EXCITEMENT",
+        "promo_code": "MENTMAX",
+        "promo_percent": 40,
         "programs": [
           {
             "program": "evaluation",

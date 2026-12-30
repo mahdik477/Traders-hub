@@ -1,6 +1,8 @@
 {
   "_notes": {
     "last_verified": "2026-12-19",
+    "promo_checked": "2026-12-27",
+    "promo_note": "Offer re-read 2026-12-27: same code and prices as recorded. Read from a copy of the site saved that day.",
     "source": "Live fundedtradingplus.com /prop-trading-challenges/one-step, /two-step and /instant-funding re-read in the Claude browser on 2026-12-19 (every size clicked): 2-Step Classic list prices up, rules unchanged, code FTP35 (35%). Earlier: Live fundedtradingplus.com read in Chrome on 2026-10-20 (it no longer blocks a normal browser): /prop-trading-challenges/one-step, /two-step and /instant-funding (every size clicked), /about-us, /refund-policy, /affiliates (FAQ answers opened) and the site footer. Earlier sources (Internet Archive copies and the help centre, 2026-10-03) listed in git history.",
     "pricing": "standard = the 'Total fee' list price on each program page; promo = the price 'with code' shown under it (code FTP35, 35% off all accounts except Activation accounts, site banner 2026-12-19). 2-Step Classic list prices rose on 2026-12-19 ($89/$169/$319/$549 -> $99/$219/$399/$649); 1-Step Express and Instant Funding list prices unchanged. Prices include VAT.",
     "billing": "All prices are one-time fees (the About page says no recurring monthly fees). Activation Accounts are paid in two parts: a $4 challenge fee up front (the 'standard' price here) and an activation fee only after passing, stored as funded_fee: $179 ($25K), $299 ($50K), $489 ($100K), $969 ($200K). No fee refund is stated for any program.",

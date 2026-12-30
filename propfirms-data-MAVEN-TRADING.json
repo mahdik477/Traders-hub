@@ -1,6 +1,8 @@
 {
   "_notes": {
     "last_verified": "2026-12-07",
+    "promo_checked": "2026-12-28",
+    "promo_note": "Offer re-read 2026-12-28: same code and prices as recorded.",
     "source": "Live https://maventrading.com/pricing fetched over plain HTTP on 2026-12-07 (all cards and the rules comparison table).",
     "pricing": "standard = price shown without code; promo = price shown with the site-wide 5% code DIAMOND ('*Price with coupon. Refundable on the third withdrawal'). Omo 2-Step (40% off with code OMO), Buy Now Pay Later and the prediction-market products are not listed.",
     "rules_detail": "Daily loss resets 00:00 UTC (higher of balance/equity). 2-Step needs 3 winning days. Payouts every 10 business days. Fee refunded on the third withdrawal. Minis: no target, 70% split.",

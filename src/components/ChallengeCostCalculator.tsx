@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useMemo, useState } from "react";
 import type { FirmView } from "@/lib/propfirm-types";
+import { useLiveFirms } from "@/components/useLiveFirms";
 import { defaultPlanFor, resolvePlan, type PlanKey } from "@/lib/propfirm-compare";
 import { sizeLabel } from "@/lib/format-money";
 import { useCurrency } from "@/components/CurrencyProvider";
@@ -40,7 +41,8 @@ const DEFAULT_INPUTS: Inputs = {
   feeOverride: "",
 };
 
-export default function ChallengeCostCalculator({ firms }: { firms: FirmView[] }) {
+export default function ChallengeCostCalculator({ firms: builtFirms }: { firms: FirmView[] }) {
+  const firms = useLiveFirms(builtFirms);
   return (
     <Suspense fallback={<Calculator firms={firms} initialFirm={null} />}>
       <CalculatorFromAddress firms={firms} />
@@ -93,6 +95,8 @@ function Calculator({ firms, initialFirm }: { firms: FirmView[]; initialFirm: st
 
   const cur = plan.firm.currency;
   const monthly = plan.tier.billing === "monthly";
+  // A discounted price was read on the newer, offer-only check.
+  const checked = plan.account.promoPrice != null ? plan.firm.promoChecked : plan.firm.lastVerified;
   const fee = num(inputs.feeOverride);
   const attempts = Math.max(1, Math.round(num(inputs.attempts)));
   const months = Math.max(1, Math.round(num(inputs.months)));
@@ -163,7 +167,7 @@ function Calculator({ firms, initialFirm }: { firms: FirmView[]; initialFirm: st
                   ? "Price not confirmed from the firm's page — type it below."
                   : `${format(plan.account.lowestPrice, cur)}${monthly ? "/month" : ""} on the firm's page${
                       plan.account.promoPrice != null ? ` (discounted from ${format(plan.account.standardPrice!, cur)})` : ""
-                    }${plan.firm.lastVerified ? `, checked ${plan.firm.lastVerified}` : ""}.`}
+                    }${checked ? `, checked ${checked}` : ""}.`}
               </p>
             </div>
           </div>

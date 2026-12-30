@@ -6,7 +6,7 @@ import Blocks from "@/components/blocks/Blocks";
 const TOOLS: { href: string; label: string; phoneLabel?: string; note: string }[] = [
   { href: "/funded-accounts/find-my-firm", label: "Find my firm", note: "A few questions" },
   { href: "/funded-accounts/compare", label: "Compare plans", phoneLabel: "Compare", note: "Side by side" },
-  { href: "/deals", label: "Promo codes", note: "With the date we checked" },
+  { href: "/deals", label: "Promo codes", note: "With the date last updated" },
   { href: "/funded-accounts/cost-calculator", label: "Cost calculator", phoneLabel: "Costs", note: "Fees and resets" },
   { href: "/funded-accounts/drawdown-explained", label: "Drawdown explained", phoneLabel: "Drawdown", note: "On a made-up account" },
 ];
